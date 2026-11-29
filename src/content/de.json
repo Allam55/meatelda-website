@@ -1,0 +1,657 @@
+{
+  "meta": {
+    "lang": "de",
+    "dir": "ltr",
+    "nativeName": "Deutsch",
+    "ogLocale": "de_DE",
+    "siteName": "MEATELDA – Premium-Fleisch",
+    "tagline": "In der Natur verwurzelt. Vom Feuer inspiriert.",
+    "brandSub": "Premium-Fleisch"
+  },
+  "nav": {
+    "primary": "Hauptnavigation",
+    "products": "Produkte",
+    "services": "Leistungen",
+    "home": "Startseite",
+    "lamb": "Lamm",
+    "beef": "Rind",
+    "goat": "Ziege",
+    "turkey": "Pute",
+    "wholeLamb": "Ganzes Lamm",
+    "privateLabel": "Eigenmarke",
+    "delivery": "Lieferung",
+    "contact": "Kontakt",
+    "quote": "Angebot anfragen",
+    "quoteShort": "Angebot",
+    "menu": "Menü",
+    "closeMenu": "Menü schließen",
+    "language": "Sprache",
+    "chooseLanguage": "Sprache wählen",
+    "skip": "Zum Inhalt springen",
+    "quoteList": "Anfrageliste",
+    "breadcrumb": "Pfadnavigation"
+  },
+  "common": {
+    "halal": "Halal",
+    "allHalal": "Alle Produkte halal",
+    "requestQuote": "Angebot anfragen",
+    "whatsapp": "WhatsApp",
+    "whatsappUs": "Per WhatsApp schreiben",
+    "chatWhatsapp": "Chatten Sie mit uns auf WhatsApp",
+    "call": "Anrufen",
+    "callUs": "Rufen Sie uns an",
+    "email": "E-Mail",
+    "emailUs": "E-Mail schreiben",
+    "learnMore": "Mehr erfahren",
+    "explore": "{name} entdecken",
+    "productsCount": "{n} Produkte",
+    "addToQuote": "Zur Anfrage hinzufügen",
+    "addedToQuote": "Zur Anfrage hinzugefügt",
+    "inQuote": "In der Anfrage",
+    "remove": "Entfernen",
+    "viewQuoteList": "Anfrageliste ansehen",
+    "continueToQuote": "Weiter zur Anfrage",
+    "close": "Schließen",
+    "illustrative": "Beispielhaft",
+    "new": "Neu",
+    "faq": "Fragen",
+    "backToTop": "Nach oben",
+    "opensWhatsapp": "Öffnet WhatsApp",
+    "kg": "kg",
+    "required": "erforderlich",
+    "optional": "optional"
+  },
+  "species": {
+    "lamb": { "name": "Lamm", "halalName": "Halal-Lamm", "lower": "Lamm" },
+    "beef": { "name": "Rind", "halalName": "Halal-Rind", "lower": "Rind" },
+    "goat": { "name": "Ziege", "halalName": "Halal-Ziege", "lower": "Ziege" },
+    "turkey": { "name": "Pute", "halalName": "Halal-Pute", "lower": "Pute" }
+  },
+  "groups": {
+    "carcass": "Schlachtkörper & Viertel",
+    "cuts": "Teilstücke",
+    "prepared": "Gulasch & Hackfleisch",
+    "offal": "Innereien",
+    "bones": "Knochen"
+  },
+  "units": {
+    "kg": "kg",
+    "pcs": "Stück",
+    "carcass": "Schlachtkörper",
+    "case": "Kartons"
+  },
+  "regions": {
+    "neck": "Hals",
+    "shoulder": "Schulter",
+    "rack": "Karree",
+    "loin": "Rücken",
+    "leg": "Keule",
+    "breast": "Brust & Rippen",
+    "shank": "Haxe",
+    "chuck": "Kamm & Schulter",
+    "rib": "Hochrippe",
+    "round": "Keule & Hüfte",
+    "brisket": "Brust",
+    "plate": "Spannrippe",
+    "flank": "Flanke",
+    "wing": "Flügel",
+    "back": "Rücken",
+    "thigh": "Oberkeule",
+    "drumstick": "Unterkeule",
+    "turkeyBreast": "Brust"
+  },
+  "products": {
+    "lamb-whole-carcass": { "name": "Ganzes Lamm", "note": "Ganzer Halal-Lammschlachtkörper, zur eigenen Zerlegung oder nach Ihren Vorgaben zugeschnitten." },
+    "lamb-half-carcass": { "name": "Lammhälfte", "note": "Längs gespalten, linke oder rechte Seite." },
+    "lamb-chops": { "name": "Koteletts", "note": "Lenden- oder Stielkoteletts, in Ihrer Wunschstärke geschnitten." },
+    "lamb-rack": { "name": "Lammkarree", "note": "Ganz oder mit geputzten Knochen, mit oder ohne Fettdeckel." },
+    "lamb-tenderloin": { "name": "Lammfilet", "note": "Pariertes Filet unterhalb des Rückens." },
+    "lamb-leg": { "name": "Keule", "note": "Ganz mit Knochen, entbeint und gerollt oder im Schmetterlingsschnitt." },
+    "lamb-shoulder": { "name": "Schulter", "note": "Mit Knochen oder entbeint und gerollt." },
+    "lamb-shank": { "name": "Haxe", "note": "Vorder- oder Hinterhaxen, ganz oder quer in Scheiben geschnitten." },
+    "lamb-ribs": { "name": "Rippchen", "note": "Brustrippen, im Ganzen oder portioniert." },
+    "lamb-neck": { "name": "Hals", "note": "Ganz, in Scheiben oder als Nackenfilet." },
+    "lamb-diced": { "name": "Lammgulasch", "note": "Aus Keule oder Schulter, in der gewünschten Würfelgröße." },
+    "lamb-mince": { "name": "Hackfleisch", "note": "Fettgehalt und Körnung nach Ihren Vorgaben." },
+    "lamb-liver": { "name": "Leber", "note": "Frisch, ganz oder in Scheiben." },
+    "lamb-kidneys": { "name": "Nieren", "note": "Frisch, ganz." },
+    "lamb-heart": { "name": "Herz", "note": "Frisch, ganz." },
+    "lamb-bones": { "name": "Knochen", "note": "Für Fonds und Brühen." },
+
+    "beef-whole-carcass": { "name": "Ganzes Rind", "note": "Ganzer Halal-Rinderschlachtkörper zur eigenen Zerlegung." },
+    "beef-half-carcass": { "name": "Rinderhälfte", "note": "Entlang der Wirbelsäule gespalten." },
+    "beef-quarters": { "name": "Rinderviertel", "note": "Vorder- oder Hinterviertel." },
+    "beef-tenderloin": { "name": "Rinderfilet", "note": "Ganz, mit oder ohne Kette, oder portioniert." },
+    "beef-ribeye": { "name": "Ribeye (Hochrippe)", "note": "Ohne Knochen am Stück oder als Steaks nach Ihrem Wunschgewicht." },
+    "beef-striploin": { "name": "Roastbeef", "note": "Am Stück oder als Steaks in Ihrer Wunschstärke." },
+    "beef-round": { "name": "Keule", "note": "Oberschale, Unterschale oder Kugel." },
+    "beef-shoulder": { "name": "Schulter", "note": "Bratenstücke aus Kamm und Bug, mit oder ohne Knochen." },
+    "beef-brisket": { "name": "Brust", "note": "Ganz, als Point oder als Flat." },
+    "beef-ribs": { "name": "Rippen", "note": "Short Ribs aus der Spannrippe oder Back Ribs, auf Wunschlänge geschnitten." },
+    "beef-shank": { "name": "Haxe", "note": "Ganz oder quer in Beinscheiben geschnitten." },
+    "beef-diced": { "name": "Rindergulasch", "note": "Würfelgröße und Parierung nach Ihren Vorgaben." },
+    "beef-mince": { "name": "Hackfleisch", "note": "Fettgehalt und Körnung nach Ihren Vorgaben." },
+    "beef-liver": { "name": "Leber", "note": "Frisch, ganz oder in Scheiben." },
+    "beef-tongue": { "name": "Zunge", "note": "Frisch, ganz." },
+    "beef-heart": { "name": "Herz", "note": "Frisch, ganz." },
+    "beef-kidneys": { "name": "Nieren", "note": "Frisch, ganz." },
+    "beef-marrow-bones": { "name": "Markknochen", "note": "Auf Länge geschnitten oder längs gespalten." },
+
+    "goat-whole-carcass": { "name": "Ganze Ziege", "note": "Ganzer Halal-Ziegenschlachtkörper, zur eigenen Zerlegung oder nach Ihren Vorgaben zugeschnitten." },
+    "goat-half-carcass": { "name": "Ziegenhälfte", "note": "Längs gespalten, linke oder rechte Seite." },
+    "goat-chops": { "name": "Koteletts", "note": "Lenden- oder Rippenkoteletts, in Ihrer Wunschstärke geschnitten." },
+    "goat-leg": { "name": "Keule", "note": "Ganz mit Knochen, entbeint oder in Stücke geschnitten." },
+    "goat-shoulder": { "name": "Schulter", "note": "Mit Knochen, entbeint oder in Stücke geschnitten." },
+    "goat-ribs": { "name": "Rippchen", "note": "Brustrippen, im Ganzen oder portioniert." },
+    "goat-neck": { "name": "Hals", "note": "Ganz oder in Scheiben." },
+    "goat-shank": { "name": "Haxe", "note": "Ganz oder quer in Scheiben geschnitten." },
+    "goat-diced": { "name": "Ziegengulasch", "note": "Mit oder ohne Knochen, in der gewünschten Würfelgröße." },
+    "goat-mince": { "name": "Hackfleisch", "note": "Fettgehalt und Körnung nach Ihren Vorgaben." },
+    "goat-liver": { "name": "Leber", "note": "Frisch, ganz oder in Scheiben." },
+    "goat-kidneys": { "name": "Nieren", "note": "Frisch, ganz." },
+    "goat-heart": { "name": "Herz", "note": "Frisch, ganz." },
+    "goat-bones": { "name": "Knochen", "note": "Für Fonds und Brühen." },
+
+    "turkey-whole": { "name": "Ganze Pute", "note": "Bratfertig, in der gewünschten Gewichtsklasse." },
+    "turkey-half": { "name": "Putenhälfte", "note": "Längs halbiert." },
+    "turkey-breast": { "name": "Brust", "note": "Ganze Brust am Knochen oder ohne Knochen." },
+    "turkey-thighs": { "name": "Oberkeulen", "note": "Mit oder ohne Knochen, mit oder ohne Haut." },
+    "turkey-drumsticks": { "name": "Unterkeulen", "note": "Ganze Unterkeulen." },
+    "turkey-wings": { "name": "Flügel", "note": "Ganze Flügel oder Flügelteile." },
+    "turkey-fillets": { "name": "Filets", "note": "Innenfilets oder Bruststeaks in Ihrer Wunschstärke." },
+    "turkey-diced": { "name": "Putengulasch", "note": "Aus Brust oder Oberkeule, in der gewünschten Würfelgröße." },
+    "turkey-mince": { "name": "Hackfleisch", "note": "Aus Brust oder Oberkeule." },
+    "turkey-liver": { "name": "Leber", "note": "Frisch." },
+    "turkey-heart": { "name": "Herz", "note": "Frisch." },
+    "turkey-gizzards": { "name": "Mägen", "note": "Frisch, gereinigt." }
+  },
+  "home": {
+    "title": "MEATELDA – Frisches Halal-Fleisch, nach Ihren Vorgaben zerlegt",
+    "description": "Frisches Halal-Fleisch von Lamm, Rind, Ziege und Pute für Gastronomie, Metzgereien und Handel: Schlachtkörper, Teilstücke, Eigenmarke – gekühlt in ganz Europa.",
+    "hero": {
+      "eyebrow": "Halal-Lamm · Rind · Ziege · Pute",
+      "titleA": "Frisches Halal-Fleisch.",
+      "titleB": "Zugeschnitten nach Ihren Vorgaben.",
+      "lead": "Ganze Schlachtkörper, einzelne Teilstücke und Verpackung unter Ihrer eigenen Marke – für Gastronomie, Metzgereien und Einzelhandel. Gekühlte Lieferung in ganz Europa.",
+      "facts": ["Ganze & halbe Schlachtkörper", "Teilstücke & Innereien", "Verpackung unter Ihrer Marke", "Auf Wunsch Lieferung vor 06:00 Uhr"]
+    },
+    "range": {
+      "index": "01",
+      "eyebrow": "Das Sortiment",
+      "title": "Vier Tierarten. *Ein Standard für jeden Zuschnitt.*",
+      "lead": "Ganze und halbe Schlachtkörper, Teilstücke, Portionen, Innereien und Knochen – jeweils nach Ihren Vorgaben zugeschnitten, portioniert und verpackt."
+    },
+    "feature": {
+      "index": "02",
+      "eyebrow": "Unsere Spezialität",
+      "title": "Ganzes Lamm, *zerlegt nach Ihren Vorgaben.*",
+      "lead": "Fragen Sie ein ganzes Halal-Lamm an, legen Sie genau fest, wie es zerlegt und verpackt wird, und versehen Sie es mit Ihrem eigenen Markenetikett.",
+      "points": [
+        { "t": "Sie bestimmen jeden Zuschnitt", "d": "Keule, Schulter, Karree, Rücken, Hals, Brust und Haxen – so zugeschnitten, wie Ihre Küche oder Ihre Theke arbeitet." },
+        { "t": "Sie bestimmen die Verpackung", "d": "Vakuumverpackt je Teilstück, in etikettierten Verkaufsschalen oder Großhandelskartons – mit unserem Etikett oder Ihrem." },
+        { "t": "Sie erhalten das Gewichtsprotokoll", "d": "Ausgangsgewicht des Schlachtkörpers, Nettogewicht je Teilstück sowie das Gewicht von Knochen und Abschnitten." },
+        { "t": "Sie bestellen es genau so nach", "d": "Verweisen Sie bei jeder Nachbestellung auf Ihre vereinbarte Spezifikation für Zerlegung und Verpackung." }
+      ],
+      "cta": "Ganzes Lamm anfragen",
+      "secondary": "So funktioniert es"
+    },
+    "audience": {
+      "index": "03",
+      "eyebrow": "Wen wir beliefern",
+      "title": "Gemacht für Küchen, *Theken und Kühlhäuser.*",
+      "items": [
+        { "t": "Gastronomie", "d": "Teilstücke und Portionen passend zu Ihrer Speisekarte, auf Wunsch mit Lieferung vor 06:00 Uhr." },
+        { "t": "Metzgereien", "d": "Ganze und halbe Schlachtkörper zur eigenen Zerlegung oder thekenfertige Teilstücke." },
+        { "t": "Einzelhandel", "d": "Vakuumpackungen und etikettierte Verkaufsschalen, bereit für das Kühlregal – auf Wunsch unter Ihrer eigenen Marke." },
+        { "t": "Großhandel", "d": "Schlachtkörper, Teilstücke und Großhandelskartons – gekühlt geliefert in ganz Europa." }
+      ]
+    },
+    "packaging": {
+      "index": "04",
+      "eyebrow": "Verpackung & Eigenmarke",
+      "title": "Verpackt nach Ihren Wünschen. *Etikettiert mit Ihrem Namen.*",
+      "lead": "Jede Bestellung wird in dem Format verpackt, das zu Ihrem Betrieb passt – und kann Ihre eigene Marke tragen.",
+      "cta": "Mehr zur Eigenmarke"
+    },
+    "delivery": {
+      "index": "05",
+      "eyebrow": "Lieferung",
+      "title": "Gekühlt in ganz Europa. *Vor sechs Uhr, wenn Sie es brauchen.*",
+      "points": [
+        { "t": "Gekühlte Lieferung", "d": "Frisches Halal-Fleisch, gekühlt bis vor Ihre Tür geliefert – in ganz Europa." },
+        { "t": "Vor 06:00 Uhr", "d": "Fordern Sie eine Frühlieferung an, die eintrifft, bevor Ihre Küche oder Ihr Geschäft öffnet." },
+        { "t": "In Ihrem Angebot bestätigt", "d": "Verfügbarkeit für Ihre Adresse, Lieferzeitfenster, Gebühren und Bestellbedingungen – direkt in Ihrem Angebot bestätigt." }
+      ],
+      "cta": "Lieferung an Ihre Adresse prüfen"
+    },
+    "halal": {
+      "index": "06",
+      "eyebrow": "Halal",
+      "title": "Halal. *Klar ausgewiesen, ordnungsgemäß dokumentiert.*",
+      "body": "Jedes Produkt, das wir liefern, ist halal – Lamm, Rind, Ziege und Pute. Die entsprechende Halal-Dokumentation ist zu Ihrer Bestellung erhältlich.",
+      "points": ["Alle Produkte halal", "Dokumentation zu Ihrer Bestellung erhältlich", "Klare Produktkennzeichnung"]
+    },
+    "process": {
+      "index": "07",
+      "eyebrow": "So bestellen Sie",
+      "title": "Von der Anfrage bis zur Lieferung *in vier Schritten.*",
+      "steps": [
+        { "t": "Angebot anfragen", "d": "Nennen Sie uns Produkte, Mengen, Lieferadresse und etwaige Wünsche zu Zuschnitt oder Verpackung." },
+        { "t": "Angebot erhalten", "d": "Wir bestätigen Preise, Verfügbarkeit für Ihre Adresse, Lieferzeitfenster, Gebühren und Bestellbedingungen." },
+        { "t": "Zerlegt & verpackt", "d": "Ihre Bestellung wird nach Ihren Vorgaben zerlegt, portioniert und verpackt." },
+        { "t": "Gekühlt geliefert", "d": "Gekühlt bis vor Ihre Tür – auf Wunsch vor 06:00 Uhr." }
+      ]
+    }
+  },
+  "speciesPage": {
+    "lamb": {
+      "title": "Halal-Lamm – Schlachtkörper, Teilstücke & Innereien | MEATELDA",
+      "description": "Frisches Halal-Lammfleisch für Gastronomie, Metzgereien und Handel: ganze Lämmer, Karree, Keule, Schulter – nach Ihren Vorgaben zerlegt, gekühlt geliefert.",
+      "eyebrow": "Halal-Lamm",
+      "title1": "Lamm, im Ganzen *oder auf Bestellung zerlegt.*",
+      "lead": "Ganze und halbe Schlachtkörper, Teilstücke, Portionen, Innereien und Knochen – nach Ihren Vorgaben zerlegt, portioniert und verpackt."
+    },
+    "beef": {
+      "title": "Halal-Rind – Schlachtkörper, Viertel & Teilstücke | MEATELDA",
+      "description": "Frisches Halal-Rindfleisch für Gastronomie, Metzgereien und Handel: Viertel, Filet, Ribeye, Roastbeef, Brust – nach Ihren Vorgaben zerlegt, gekühlt geliefert.",
+      "eyebrow": "Halal-Rind",
+      "title1": "Rind, vom Viertel *bis zur Portion.*",
+      "lead": "Ganze und halbe Schlachtkörper, Viertel, Edelteile, Bratenstücke, Innereien und Markknochen – nach Ihren Vorgaben zugeschnitten."
+    },
+    "goat": {
+      "title": "Halal-Ziege – Schlachtkörper, Teilstücke & Innereien | MEATELDA",
+      "description": "Frisches Halal-Ziegenfleisch für Gastronomie, Metzgereien und Handel: ganze Ziegen, Koteletts, Keule, Schulter – nach Ihren Vorgaben zerlegt, gekühlt geliefert.",
+      "eyebrow": "Halal-Ziege",
+      "title1": "Ziege, im Ganzen *oder in Teilstücken.*",
+      "lead": "Ganze und halbe Schlachtkörper, Koteletts, Keulen, Schultern, Rippchen und Ziegengulasch, dazu Innereien und Knochen – nach Ihren Vorgaben zerlegt und verpackt."
+    },
+    "turkey": {
+      "title": "Halal-Pute – Ganze Puten & Teilstücke | MEATELDA",
+      "description": "Frisches Halal-Putenfleisch für Gastronomie, Metzgereien und Handel: ganze Puten, Brust, Keulen, Flügel – nach Ihren Vorgaben verpackt, gekühlt geliefert.",
+      "eyebrow": "Halal-Pute",
+      "title1": "Pute, im Ganzen *oder portioniert.*",
+      "lead": "Ganze und halbe Puten, Brust, Ober- und Unterkeulen, Flügel und Filets, dazu Gulasch, Hackfleisch und Innereien – nach Ihren Vorgaben portioniert und verpackt."
+    },
+    "mapTitle": "Das Zerlegeschema",
+    "mapHint": "Wählen Sie ein Teilstück im Schema oder in der Liste, um zu sehen, woher es stammt.",
+    "listTitle": "Gesamtsortiment {species}",
+    "listLead": "Legen Sie Produkte auf Ihre Anfrageliste – Mengen, Portionsgewichte und Packungsgrößen können Sie vor dem Absenden festlegen.",
+    "itemsCount": "{n} Produkte",
+    "customTitle": "Sie suchen ein bestimmtes Teilstück?",
+    "customLead": "Nennen Sie uns Teilstück, Portionsgewicht oder Packungsgröße – wir berücksichtigen es in Ihrem Angebot.",
+    "customPlaceholder": "z. B. Lammhüfte, 200-g-Portionen, 4 Stück pro Vakuumpackung",
+    "customAdd": "Zur Anfrage hinzufügen",
+    "customName": "Sonderwunsch",
+    "specTitle": "Nach Ihren Vorgaben",
+    "specItems": ["Portionsgewicht", "Packungsgröße", "Parierung", "Mit oder ohne Knochen", "Vakuum, Schale oder Karton"],
+    "wholeLambTitle": "Ganzes Lamm, zerlegt nach Ihren Vorgaben",
+    "wholeLambLead": "Ein ganzes Halal-Lamm, nach Ihren Wünschen zerlegt und verpackt – mit Gewichtsprotokoll für jedes Teilstück.",
+    "otherSpecies": "Mehr aus dem Sortiment"
+  },
+  "wholeLamb": {
+    "title": "Ganzes Halal-Lamm, zerlegt nach Ihren Vorgaben | MEATELDA",
+    "description": "Ganzes Halal-Lamm, zerlegt und verpackt nach Ihren Vorgaben, mit Ihrem Markenetikett und Gewichtsprotokoll: Schlachtgewicht, Teilstücke, Knochen und Abschnitte.",
+    "eyebrow": "Unsere Spezialität",
+    "title1": "Ganzes Lamm, *zerlegt nach Ihren Vorgaben.*",
+    "lead": "Fragen Sie ein ganzes Halal-Lamm an, legen Sie fest, wie es zerlegt und verpackt wird, und versehen Sie es mit Ihrem eigenen Markenetikett. Zu jeder Bestellung gehört ein Gewichtsprotokoll.",
+    "cta": "Ganzes Lamm anfragen",
+    "build": "Spezifikation erstellen",
+    "how": {
+      "eyebrow": "So funktioniert es",
+      "title": "Ein Lamm. *Ihr Zerlegeplan.*",
+      "steps": [
+        { "t": "Lamm anfragen", "d": "Nennen Sie uns die Anzahl der Lämmer, das gewünschte Schlachtgewicht und Ihren Liefertermin." },
+        { "t": "Jeden Zuschnitt festlegen", "d": "Legen Sie fest, wie jedes Teil zerlegt wird – Keule, Schulter, Karree, Rücken, Hals, Brust und Haxen." },
+        { "t": "Verpackung & Etikett wählen", "d": "Vakuumpackungen, etikettierte Schalen oder Kartons – mit unserem Etikett, Ihrem Markenetikett oder einem neutralen Etikett." },
+        { "t": "Gewichtsprotokoll erhalten", "d": "Ihr Lamm kommt zerlegt und verpackt an – mit dem Gewicht jedes Teilstücks im Protokoll." }
+      ]
+    },
+    "builder": {
+      "eyebrow": "Konfigurator",
+      "title": "Erstellen Sie *Ihre Zerlegespezifikation.*",
+      "lead": "Wählen Sie, wie jedes Teil zerlegt und verpackt wird. Alles ist unverbindlich – wir bestätigen jedes Detail in Ihrem Angebot.",
+      "parts": {
+        "leg": { "t": "Keule", "o": ["Ganz, mit Knochen", "Entbeint & gerollt", "Schmetterlingsschnitt", "Keulensteaks", "Gewürfelt"] },
+        "shoulder": { "t": "Schulter", "o": ["Ganz, mit Knochen", "Entbeint & gerollt", "Gewürfelt", "Hackfleisch"] },
+        "rack": { "t": "Karree", "o": ["Ganzes Karree", "Knochen geputzt", "Stielkoteletts"] },
+        "loin": { "t": "Rücken", "o": ["Lendenkoteletts", "Lammlachse", "Ganzer Sattel"] },
+        "neck": { "t": "Hals", "o": ["Ganz", "In Scheiben", "Gewürfelt"] },
+        "breast": { "t": "Brust", "o": ["Rippchen", "Gerollte Brust", "Hackfleisch"] },
+        "shank": { "t": "Haxen", "o": ["Ganze Haxen", "Quer in Scheiben"] }
+      },
+      "extras": {
+        "t": "Innereien, Knochen & Abschnitte",
+        "offal": "Innereien mitliefern",
+        "offalItems": ["Leber", "Nieren", "Herz"],
+        "bones": "Knochen",
+        "bonesO": ["Separat verpacken", "Nicht benötigt"],
+        "trim": "Abschnitte",
+        "trimO": ["Zu Hackfleisch verarbeiten", "Separat verpacken", "Nicht benötigt"]
+      },
+      "pack": { "t": "Verpackung", "o": ["Vakuumiert je Teilstück", "Etikettierte Verkaufsschalen", "Großhandelskarton"] },
+      "label": { "t": "Etikett", "o": ["MEATELDA-Etikett", "Ihr Markenetikett", "Neutrales Etikett"] },
+      "order": {
+        "t": "Ihre Bestellung",
+        "lambs": "Anzahl Lämmer",
+        "weight": "Gewünschtes Schlachtgewicht",
+        "weightPh": "z. B. 18–22 kg",
+        "ref": "Referenz der vereinbarten Spezifikation",
+        "refPh": "Bei Nachbestellungen, z. B. eine frühere Bestellnummer",
+        "refHelp": "Nachbestellung? Geben Sie Ihre vereinbarte Spezifikation für Zerlegung und Verpackung an – wir zerlegen und verpacken wieder genauso."
+      },
+      "summary": "Ihre Spezifikation",
+      "add": "Spezifikation zur Anfrage hinzufügen",
+      "added": "Spezifikation zu Ihrer Anfrageliste hinzugefügt",
+      "itemName": "Ganzes Lamm – nach Spezifikation zerlegt",
+      "reset": "Zurücksetzen"
+    },
+    "record": {
+      "eyebrow": "Das Gewichtsprotokoll",
+      "title": "Genau wissen, *was Sie erhalten haben.*",
+      "lead": "Das Herzstück dieser Leistung: eine Gewichtsaufstellung mit dem Ausgangsgewicht des Schlachtkörpers, dem tatsächlichen Nettogewicht je Teilstück sowie dem Gewicht von Knochen und Abschnitten – ein klarer Nachweis, wie viel Sie von jedem Teilstück erhalten haben.",
+      "points": ["Ausgangsgewicht des Schlachtkörpers", "Nettogewicht jedes Teilstücks", "Knochen und Abschnitte, gewogen", "Für Nachbestellungen dokumentiert"]
+    },
+    "repeat": {
+      "eyebrow": "Nachbestellungen",
+      "title": "Derselbe Zuschnitt, *jedes Mal.*",
+      "body": "Sobald Ihre Spezifikation für Zerlegung und Verpackung vereinbart ist, verweisen Sie bei jeder Nachbestellung einfach darauf. Wir zerlegen und verpacken Ihr Lamm jedes Mal auf dieselbe Weise – ohne dass Sie alles erneut erklären müssen."
+    },
+    "faq": [
+      { "q": "Was zeigt das Gewichtsprotokoll?", "a": "Das Ausgangsgewicht des Schlachtkörpers, das Nettogewicht jedes Teilstücks Ihrer Bestellung sowie das Gewicht von Knochen und Abschnitten – so sehen Sie genau, was Sie erhalten haben." },
+      { "q": "Kann meine eigene Marke auf dem Etikett stehen?", "a": "Ja. Wir verpacken mit Ihrem Logo oder Markenetikett oder in individueller Markenverpackung. Die Optionen finden Sie unter „Eigenmarke“." },
+      { "q": "Kann ich ein halbes Lamm bestellen?", "a": "Dieser Service ist auf ganze Lämmer ausgelegt. Lammhälften finden Sie in unserem Lammsortiment – vermerken Sie es einfach in Ihrer Anfrage." },
+      { "q": "Ist eine Halal-Dokumentation verfügbar?", "a": "Ja. Die entsprechende Halal-Dokumentation ist zu Ihrer Bestellung erhältlich." },
+      { "q": "Wie erfolgt die Lieferung?", "a": "Gekühlt, in ganz Europa, auf Wunsch vor 06:00 Uhr. Ihr Angebot bestätigt die Verfügbarkeit für Ihre Adresse, das Lieferzeitfenster, die Gebühren und die Bestellbedingungen." }
+    ]
+  },
+  "record": {
+    "title": "Gewichtsprotokoll",
+    "species": "Halal-Lamm · ganzer Schlachtkörper",
+    "ref": "Nr.",
+    "carcass": "Ausgangsgewicht Schlachtkörper",
+    "cut": "Teilstück",
+    "count": "Stk.",
+    "weight": "Nettogewicht",
+    "share": "Anteil",
+    "netTotal": "Nettogewicht Teilstücke",
+    "bones": "Knochen",
+    "trim": "Abschnitte",
+    "accounted": "Gesamt erfasst",
+    "loss": "Zerlegeverlust",
+    "stamp": "Muster",
+    "note": "Beispielhafte Darstellung. Die Werte variieren je nach Schlachtgewicht, Spezifikation und Parierung.",
+    "rows": {
+      "legBoneless": "Keule, entbeint & gerollt",
+      "shoulderDiced": "Schulter, gewürfelt",
+      "rackFrenched": "Karree, Knochen geputzt",
+      "loinChops": "Lendenkoteletts",
+      "neckSliced": "Hals, in Scheiben",
+      "shanksWhole": "Haxen, ganz",
+      "minceBreastTrim": "Hackfleisch aus Brust & Abschnitten"
+    }
+  },
+  "privateLabel": {
+    "title": "Halal-Fleisch als Eigenmarke & individuelle Verpackung | MEATELDA",
+    "description": "Halal-Fleisch von Lamm, Rind, Ziege und Pute unter Ihrer Marke: Vakuumpackungen, Verkaufsschalen und Kartons mit Ihrem Logo, Etikett oder Markenverpackung.",
+    "eyebrow": "Verpackung & Eigenmarke",
+    "title1": "Ihre Marke. *Unser Zuschnitt.*",
+    "lead": "Vakuumpackungen, etikettierte Verkaufsschalen und Großhandelskartons – mit Ihrem Logo auf dem Etikett oder in vollständig individueller Markenverpackung.",
+    "cta": "Eigenmarke anfragen",
+    "formats": {
+      "eyebrow": "Formate",
+      "title": "Drei Formate. *Ein Standard.*",
+      "vacuum": { "t": "Vakuumpackungen", "d": "Einzelne Teilstücke, eng anliegend vakuumverpackt – saubere Präsentation, einfache Handhabung, klar etikettiert." },
+      "tray": { "t": "Etikettierte Verkaufsschalen", "d": "Portionen in Schalen angerichtet und für das Kühlregal etikettiert – verkaufsfertig." },
+      "case": { "t": "Großhandelskartons", "d": "Teilstücke und Schlachtkörperteile in Kartons, verpackt für Großhandels- und Gastronomiebestellungen." }
+    },
+    "options": {
+      "eyebrow": "Branding-Optionen",
+      "title": "Drei Wege *zur eigenen Marke.*",
+      "items": [
+        { "t": "Ihr Logo auf unserem Etikett", "d": "Ihr Logo oder Markenname, gedruckt auf dem Produktetikett." },
+        { "t": "Ihr eigenes Markenetikett", "d": "Ihr komplettes Etikettendesign, auf jeder Packung." },
+        { "t": "Individuelle Markenverpackung", "d": "Eine Verpackung, die rund um Ihre Marke gestaltet ist – fragen Sie uns, was bei Ihren Mengen möglich ist." }
+      ]
+    },
+    "preview": {
+      "eyebrow": "Etikett-Vorschau",
+      "title": "Sehen Sie Ihre Marke *auf der Packung.*",
+      "lead": "Geben Sie Ihren Markennamen ein – oder fügen Sie Ihr Logo hinzu –, um ihn auf einer Verkaufsschale zu sehen. Ihre Datei bleibt auf Ihrem Gerät; es wird nichts hochgeladen.",
+      "brand": "Markenname",
+      "brandPh": "Ihre Marke",
+      "logo": "Ihr Logo (optional)",
+      "logoHelp": "PNG, JPG oder SVG. Nur zur Vorschau – wird nicht hochgeladen.",
+      "colour": "Etikettenfarbe",
+      "product": "Produkt",
+      "disclaimer": "Vorschau nur zur Veranschaulichung. Inhalt und Layout des Etiketts stimmen wir vor dem Verpacken mit Ihnen ab.",
+      "packedFor": "Verpackt für",
+      "weight": "Nettogewicht",
+      "useBy": "Zu verbrauchen bis",
+      "sample": "Muster"
+    },
+    "process": {
+      "eyebrow": "Ablauf",
+      "title": "Von der Druckvorlage *bis ins Kühlregal.*",
+      "steps": [
+        { "t": "Briefing senden", "d": "Senden Sie uns Ihr Logo oder Ihre Etikettenvorlage und die gewünschten Produkte." },
+        { "t": "Angebot erhalten", "d": "Wir bestätigen Formate, Etikettenoptionen, Mengen und Konditionen." },
+        { "t": "Etikett freigeben", "d": "Sie geben das Etikett frei, bevor etwas verpackt wird." },
+        { "t": "Unter Ihrer Marke verpackt", "d": "Ihre Produkte kommen wie vereinbart zugeschnitten, verpackt und etikettiert an." }
+      ]
+    }
+  },
+  "delivery": {
+    "title": "Gekühlte Lieferung von Halal-Fleisch in ganz Europa | MEATELDA",
+    "description": "Frisches Halal-Fleisch, gekühlt in ganz Europa geliefert – auf Wunsch vor 06:00 Uhr. Verfügbarkeit, Zeitfenster, Gebühren und Konditionen bestätigt Ihr Angebot.",
+    "eyebrow": "Lieferung",
+    "title1": "Gekühlt in ganz Europa. *Auf Wunsch vor sechs Uhr.*",
+    "lead": "Frisches Halal-Fleisch, gekühlt geliefert an Gastronomie, Metzgereien, Einzel- und Großhandel in ganz Europa – mit Frühlieferung vor 06:00 Uhr, wenn Sie sie brauchen.",
+    "pillars": [
+      { "t": "Durchgehend gekühlt", "d": "Ihre Bestellung bleibt von der Verpackung bis zu Ihrer Tür gekühlt." },
+      { "t": "Vor 06:00 Uhr", "d": "Fordern Sie eine Frühlieferung an, bevor Ihre Küche oder Ihr Geschäft öffnet." },
+      { "t": "In Ihrem Angebot bestätigt", "d": "Verfügbarkeit für Ihre Adresse, Lieferzeitfenster, Gebühren und Bestellbedingungen werden direkt in Ihrem Angebot bestätigt." }
+    ],
+    "check": {
+      "eyebrow": "Ihre Adresse",
+      "title": "Prüfen Sie die Lieferung *an Ihre Adresse.*",
+      "lead": "Beginnen Sie mit Land und Postleitzahl. Verfügbarkeit, Lieferzeitfenster und Gebühren bestätigen wir in Ihrem Angebot.",
+      "button": "Weiter zur Anfrage"
+    },
+    "include": {
+      "title": "Für Ihr Lieferangebot benötigen wir",
+      "items": ["Lieferland, Ort und Postleitzahl", "Gewünschtes Lieferdatum und gewünschte Uhrzeit", "Wie oft Sie beliefert werden möchten", "Hinweise zur Anlieferung – Laderampe, Frühzustellung, Schlüsselinhaber"]
+    },
+    "faq": [
+      { "q": "Wohin liefern Sie?", "a": "In ganz Europa. Senden Sie uns Ihre Lieferadresse mit einer Angebotsanfrage – wir bestätigen die Verfügbarkeit." },
+      { "q": "Können Sie vor 06:00 Uhr liefern?", "a": "Ja, auf Wunsch. Wählen Sie im Anfrageformular „Vor 06:00 Uhr“ als gewünschte Lieferzeit." },
+      { "q": "Wie hoch sind die Liefergebühren?", "a": "Die Gebühren richten sich nach Ihrer Adresse, Ihrer Bestellung und dem Lieferzeitfenster. Sie werden direkt in Ihrem Angebot bestätigt." },
+      { "q": "Gibt es eine Mindestbestellung?", "a": "Die Bestellbedingungen, einschließlich einer etwaigen Mindestbestellung, werden in Ihrem Angebot bestätigt." }
+    ]
+  },
+  "quote": {
+    "title": "Angebot anfragen – Halal-Fleisch im Großhandel | MEATELDA",
+    "description": "Angebot für frisches Halal-Fleisch von Lamm, Rind, Ziege und Pute anfragen: Produkte, Mengen, Lieferadresse und -termin, Zuschnitt- und Verpackungswünsche.",
+    "eyebrow": "Angebot anfragen",
+    "title1": "Sagen Sie uns, *was Sie brauchen.*",
+    "lead": "Keine öffentlichen Preislisten – jedes Angebot wird für Ihre Produkte, Mengen und Lieferadresse erstellt.",
+    "steps": ["Produkte", "Unternehmen", "Lieferung", "Zuschnitt & Verpackung"],
+    "products": {
+      "t": "Produkte",
+      "empty": "Ihre Anfrageliste ist leer. Fügen Sie unten Produkte hinzu oder sehen Sie sich das Sortiment an.",
+      "browse": "Sortiment ansehen",
+      "add": "Produkt hinzufügen",
+      "species": "Tierart",
+      "product": "Produkt",
+      "qty": "Menge",
+      "unit": "Einheit",
+      "portion": "Portionsgewicht",
+      "portionPh": "z. B. 250 g",
+      "pack": "Packungsgröße",
+      "packPh": "z. B. 4 pro Packung",
+      "notes": "Anmerkungen",
+      "notesPh": "z. B. Knochen geputzt, ohne Fettdeckel",
+      "addBtn": "Zur Liste hinzufügen",
+      "choose": "Bitte wählen…"
+    },
+    "business": {
+      "t": "Ihr Unternehmen",
+      "company": "Firmenname",
+      "type": "Betriebsart",
+      "types": ["Gastronomie", "Metzgerei", "Einzelhandel", "Großhandel", "Sonstiges"],
+      "name": "Ansprechperson",
+      "email": "E-Mail",
+      "phone": "Telefon / WhatsApp",
+      "contactPref": "Bevorzugter Kontaktweg",
+      "contactPrefs": ["E-Mail", "Telefon", "WhatsApp"]
+    },
+    "delivery": {
+      "t": "Lieferung",
+      "country": "Land",
+      "city": "Ort",
+      "postcode": "Postleitzahl",
+      "date": "Gewünschtes Lieferdatum",
+      "time": "Gewünschte Lieferzeit",
+      "times": ["Vor 06:00 Uhr", "06:00–09:00 Uhr", "09:00–12:00 Uhr", "12:00–17:00 Uhr", "Flexibel"],
+      "frequency": "Lieferhäufigkeit",
+      "frequencies": ["Einmalige Bestellung", "Wöchentlich", "Mehrmals pro Woche", "Alle zwei Wochen", "Monatlich"]
+    },
+    "requirements": {
+      "t": "Zuschnitt & Verpackung",
+      "cutting": "Zuschnittvorgaben",
+      "cuttingPh": "z. B. Keule entbeint und gerollt, Schulter in 3-cm-Würfeln, Koteletts 2 cm dick",
+      "packaging": "Verpackung",
+      "packagingO": ["Vakuumpackungen", "Etikettierte Verkaufsschalen", "Großhandelskartons"],
+      "privateLabel": "Eigenmarke",
+      "privateLabelO": ["Nicht benötigt", "Unser Logo auf Ihrem Etikett", "Unser eigenes Markenetikett", "Individuelle Markenverpackung"],
+      "specRef": "Referenz der vereinbarten Spezifikation",
+      "specRefHelp": "Bei Nachbestellungen: Geben Sie Ihre zuvor vereinbarte Spezifikation für Zerlegung und Verpackung an.",
+      "message": "Weitere Anmerkungen",
+      "messagePh": "Zufahrt, benötigte Zertifikate, Fragen…"
+    },
+    "submit": "Angebotsanfrage senden",
+    "sending": "Wird gesendet…",
+    "privacy": "Wir verwenden Ihre Angaben ausschließlich zur Erstellung und Übermittlung Ihres Angebots. Mehr dazu in unserer {link}.",
+    "privacyLink": "Datenschutzerklärung",
+    "aside": {
+      "t": "So geht es weiter",
+      "items": ["Wir prüfen Ihre Produkte, Mengen und Anforderungen.", "Wir bestätigen die Verfügbarkeit für Ihre Adresse und das Lieferzeitfenster.", "Sie erhalten Preise, Liefergebühren und Bestellbedingungen in Ihrem Angebot."],
+      "talk": "Lieber direkt sprechen?",
+      "talkLead": "Rufen Sie uns an oder schreiben Sie per WhatsApp – wir nehmen Ihre Anfrage auch telefonisch auf."
+    },
+    "success": {
+      "t": "Vielen Dank – Ihre Anfrage ist eingegangen.",
+      "d": "Wir antworten Ihnen auf dem gewünschten Kontaktweg mit Preisen, Verfügbarkeit für Ihre Adresse, Lieferzeitfenster, Gebühren und Bestellbedingungen.",
+      "ref": "Anfragenummer",
+      "again": "Neue Anfrage starten"
+    },
+    "fallback": {
+      "t": "Ihre Anfrage ist versandbereit",
+      "d": "Wir konnten Ihre Anfrage nicht automatisch von dieser Seite senden. Wählen Sie einen Versandweg – alles ist bereits ausgefüllt.",
+      "email": "Per E-Mail senden",
+      "whatsapp": "Per WhatsApp senden",
+      "copy": "Anfrage kopieren",
+      "copied": "Kopiert"
+    },
+    "errors": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "summary": "Bitte prüfen Sie die markierten Felder.",
+      "items": "Fügen Sie mindestens ein Produkt hinzu oder beschreiben Sie Ihren Bedarf unter „Zuschnittvorgaben“."
+    },
+    "summaryTitle": "Angebotsanfrage",
+    "fromPage": "Gesendet von"
+  },
+  "contact": {
+    "title": "MEATELDA kontaktieren – Lieferant für Halal-Fleisch",
+    "description": "MEATELDA per Telefon, WhatsApp oder E-Mail erreichen – für frisches Halal-Fleisch von Lamm, Rind, Ziege und Pute. Oder Preise und Lieferkonditionen anfragen.",
+    "eyebrow": "Kontakt",
+    "title1": "Sprechen Sie mit uns. *Wir hören zu.*",
+    "lead": "Rufen Sie an, schreiben Sie per WhatsApp oder E-Mail – oder senden Sie eine Angebotsanfrage, und wir melden uns mit Preisen und Lieferkonditionen für Ihre Adresse.",
+    "cards": {
+      "phone": "Telefon",
+      "whatsapp": "WhatsApp",
+      "email": "E-Mail",
+      "quote": "Angebotsanfrage"
+    },
+    "quoteLead": "Der schnellste Weg zum Preis: Produkte, Mengen und Lieferadresse in einem Formular.",
+    "company": "Firmenangaben"
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung | MEATELDA",
+    "description": "Wie MEATELDA mit den personenbezogenen Daten umgeht, die Sie über diese Website, per E-Mail oder per WhatsApp übermitteln.",
+    "eyebrow": "Rechtliches",
+    "title1": "Datenschutzerklärung",
+    "updated": "Stand: {date}",
+    "sections": [
+      { "h": "Wer wir sind", "p": "Diese Website wird von {controller} („MEATELDA“, „wir“) betrieben. Bei Fragen zu Ihren personenbezogenen Daten erreichen Sie uns unter {email} oder {phone}." },
+      { "h": "Welche Daten wir erheben", "p": "Wenn Sie ein Angebot anfragen oder uns kontaktieren, erhalten wir die Angaben, die Sie uns machen: Firmenname, Name der Ansprechperson, E-Mail-Adresse, Telefonnummer, Lieferland, Ort und Postleitzahl, gewünschtes Lieferdatum und gewünschte Lieferzeit sowie Ihre Anforderungen an Produkte, Zuschnitt und Verpackung." },
+      { "h": "Wozu wir die Daten verwenden", "p": "Wir verwenden diese Angaben ausschließlich, um Ihr Angebot zu erstellen und zu übermitteln und um mit Ihnen über Ihre Anfrage und eine daraus entstehende Bestellung zu kommunizieren. Rechtsgrundlagen sind die Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse an der Beantwortung geschäftlicher Anfragen (Art. 6 Abs. 1 lit. f DSGVO)." },
+      { "h": "Wer die Daten erhält", "p": "Ihre Anfrage wird uns über unseren Anbieter für Website-Hosting und Formulare übermittelt, der sie in unserem Auftrag verarbeitet. Wenn Sie uns über WhatsApp kontaktieren, verarbeitet WhatsApp (Meta) Ihre Nachrichten nach seinen eigenen Bedingungen. Wir verkaufen Ihre Daten nicht und verwenden sie nicht für Werbung." },
+      { "h": "Wie lange wir die Daten speichern", "p": "Wir speichern Angebotsanfragen so lange, wie es für die Bearbeitung Ihrer Anfrage und eine sich daraus ergebende Geschäftsbeziehung erforderlich ist, und so lange, wie wir gesetzlich zur Aufbewahrung von Geschäftsunterlagen verpflichtet sind." },
+      { "h": "Ihre Rechte", "p": "Sie haben das Recht auf Auskunft über Ihre Daten, auf deren Berichtigung oder Löschung, auf Einschränkung der Verarbeitung, auf Widerspruch gegen die Verarbeitung sowie auf Datenübertragbarkeit. Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren – in der Tschechischen Republik beim Amt für den Schutz personenbezogener Daten (ÚOOÚ, www.uoou.cz)." },
+      { "h": "Cookies und lokaler Speicher", "p": "Diese Website verwendet keine Tracking- oder Werbe-Cookies. Ihre Sprachwahl und Ihre Anfrageliste werden im lokalen Speicher Ihres Browsers abgelegt, damit sie bei Ihrem nächsten Besuch noch vorhanden sind; Sie können sie jederzeit in den Einstellungen Ihres Browsers löschen." },
+      { "h": "Schriftarten", "p": "Zur Darstellung unserer Schriften lädt diese Website Schriftarten von Google Fonts. Dabei baut Ihr Browser eine Verbindung zu Servern von Google auf und übermittelt Ihre IP-Adresse an Google." }
+    ]
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden | MEATELDA",
+    "eyebrow": "404",
+    "title1": "Dieses Stück haben wir *nicht im Sortiment.*",
+    "lead": "Die gesuchte Seite existiert nicht oder wurde verschoben. Versuchen Sie es stattdessen hier:"
+  },
+  "chooser": {
+    "title": "MEATELDA – Premium-Halal-Fleisch · Sprache wählen",
+    "prompt": "Wählen Sie Ihre Sprache"
+  },
+  "cta": {
+    "title": "Sagen Sie uns, *was Sie brauchen.*",
+    "lead": "Senden Sie uns eine Angebotsanfrage – wir melden uns mit Preisen, Verfügbarkeit und Lieferkonditionen für Ihre Adresse.",
+    "or": "oder erreichen Sie uns direkt"
+  },
+  "drawer": {
+    "title": "Ihre Anfrageliste",
+    "empty": "Hier ist noch nichts. Fügen Sie Produkte aus dem Sortiment hinzu – legen Sie dann die Mengen fest und senden Sie Ihre Anfrage.",
+    "items": "{n} Artikel",
+    "item": "1 Artikel",
+    "qty": "Menge",
+    "send": "Weiter zur Angebotsanfrage",
+    "clear": "Liste leeren"
+  },
+  "footer": {
+    "about": "Frisches Halal-Fleisch von Lamm, Rind, Ziege und Pute für Gastronomie, Metzgereien, Einzel- und Großhandel – nach Ihren Vorgaben zugeschnitten und gekühlt in ganz Europa geliefert.",
+    "products": "Produkte",
+    "services": "Leistungen",
+    "company": "Unternehmen",
+    "contact": "Kontakt",
+    "privacy": "Datenschutz",
+    "rights": "Alle Rechte vorbehalten.",
+    "ico": "Firmen-ID (IČO)",
+    "vat": "USt-IdNr.",
+    "follow": "Folgen Sie uns"
+  },
+  "pack": {
+    "vacuum": "Vakuumpackungen",
+    "tray": "Etikettierte Verkaufsschalen",
+    "case": "Großhandelskartons",
+    "vacuumD": "Einzelne Teilstücke, vakuumverpackt und etikettiert.",
+    "trayD": "Fertig für das Kühlregal, mit Produkt und Gewicht etikettiert.",
+    "caseD": "Teilstücke und Schlachtkörperteile in Kartons für Großhandelsbestellungen."
+  },
+  "a11y": {
+    "cutMap": "Zerlegeschema {species}",
+    "openMenu": "Menü öffnen",
+    "quoteCount": "{n} Artikel in Ihrer Anfrageliste",
+    "removeItem": "{name} von der Anfrageliste entfernen",
+    "currentLanguage": "Aktuelle Sprache: {lang}",
+    "whatsappFab": "Mit MEATELDA per WhatsApp chatten",
+    "newTab": "öffnet in einem neuen Tab"
+  },
+  "countries": {
+    "AT": "Österreich", "BE": "Belgien", "BG": "Bulgarien", "HR": "Kroatien", "CY": "Zypern", "CZ": "Tschechien",
+    "DK": "Dänemark", "EE": "Estland", "FI": "Finnland", "FR": "Frankreich", "DE": "Deutschland", "GR": "Griechenland",
+    "HU": "Ungarn", "IE": "Irland", "IT": "Italien", "LV": "Lettland", "LT": "Litauen", "LU": "Luxemburg",
+    "MT": "Malta", "NL": "Niederlande", "PL": "Polen", "PT": "Portugal", "RO": "Rumänien", "SK": "Slowakei",
+    "SI": "Slowenien", "ES": "Spanien", "SE": "Schweden", "NO": "Norwegen", "CH": "Schweiz", "GB": "Vereinigtes Königreich",
+    "OTHER": "Anderes Land"
+  }
+}

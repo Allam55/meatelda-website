@@ -469,6 +469,8 @@ body.menu-open { overflow: hidden; }
 .ticket { font-size: 0.8rem; padding: 1.25rem 1.2rem 3.2rem; }
 .ticket .record__head { align-items: center; }
 .ticket .record__ref { display: none; }
+.ticket .record__title { letter-spacing: 0.08em; font-size: 0.6rem; min-width: 0; overflow-wrap: anywhere; }
+.record__head > * { min-width: 0; }
 .ticket .record__carcass { display: grid; gap: 0.35rem; }
 .ticket .record__carcass strong { font-size: 1.9rem; }
 .ticket td { padding: 0.35rem 0; font-size: 0.74rem; }
