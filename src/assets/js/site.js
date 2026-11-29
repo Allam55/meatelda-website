@@ -380,19 +380,15 @@
         const bits = [it.qty ? `${it.qty} ${(I.units || {})[it.unit] || it.unit}` : '', it.portion && `${T.portion}: ${it.portion}`, it.pack && `${T.pack}: ${it.pack}`, it.notes].filter(Boolean).join(' · ');
         return `${i + 1}. ${speciesOf(it) ? speciesOf(it) + ' – ' : ''}${nameOf(it)}${bits ? ' — ' + bits : ''}${it.kind === 'spec' ? '\n   ' + String(it.summary || '').split('\n').join('\n   ') : ''}`;
       });
+      const block = (...ls) => ls.filter(Boolean).join('\n');
       return [
         `${T.summaryTitle} ${ref}`,
-        '',
-        `${L.products}:`, items.length ? items.join('\n') : '—',
-        '',
-        line(L.company, fd.get('company')), line(L.type, fd.get('business_type')), line(L.name, fd.get('contact_name')), line(L.email, fd.get('email')), line(L.phone, fd.get('phone')), line(L.pref, fd.get('contact_pref')),
-        '',
-        line(L.country, ($('#q-country').selectedOptions[0] || {}).text), line(L.city, fd.get('city')), line(L.postcode, fd.get('postcode')), line(L.date, fd.get('delivery_date')), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency')),
-        '',
-        line(L.cutting, fd.get('cutting')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.message, fd.get('message')),
-        '',
+        block(`${L.products}:`, items.length ? items.join('\n') : '—'),
+        block(line(L.company, fd.get('company')), line(L.type, fd.get('business_type')), line(L.name, fd.get('contact_name')), line(L.email, fd.get('email')), line(L.phone, fd.get('phone')), line(L.pref, fd.get('contact_pref'))),
+        block(line(L.country, ($('#q-country').selectedOptions[0] || {}).text), line(L.city, fd.get('city')), line(L.postcode, fd.get('postcode')), line(L.date, fd.get('delivery_date')), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency'))),
+        block(line(L.cutting, fd.get('cutting')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.message, fd.get('message'))),
         `${T.fromPage}: ${location.href.split('?')[0]} (${I.lang})`,
-      ].filter((x, i, a) => !(x === '' && a[i - 1] === '')).join('\n').replace(/\n{3,}/g, '\n\n');
+      ].filter(Boolean).join('\n\n');
     };
     const makeRef = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `MEL-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`; };
     const showResult = (tplId, ref, summary) => {
