@@ -337,7 +337,7 @@ export function i18nPayload(ctx) {
 export function layout(ctx, { title, description, body, jsonld = [], bodyClass = '', noindex = false, ogImage }) {
   const s = ctx.site;
   const alts = s.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${ctx.absUrl(ctx.page.key, l)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${ctx.page.key === 'home' ? s.baseUrl + '/' : ctx.absUrl(ctx.page.key, s.defaultLanguage)}">`;
-  const og = ogImage || `${s.baseUrl}/assets/img/og/og-${ctx.lang}.png`;
+  const og = ogImage || `${s.baseUrl}/assets/img/og/og-${ctx.lang}.jpg`;
   const ld = jsonld.filter(Boolean).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n');
   return `<!doctype html>
 <html lang="${ctx.lang}" dir="${ctx.dir}">
@@ -391,7 +391,7 @@ export function orgLd(ctx) {
   return {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': `${s.baseUrl}/#organization`,
     name: 'MEATELDA', alternateName: 'MEATELDA – Premium Meat', url: `${s.baseUrl}/`,
-    logo: `${s.baseUrl}/assets/img/brand/logo-512.png`, image: `${s.baseUrl}/assets/img/og/og-en.png`,
+    logo: `${s.baseUrl}/assets/img/brand/logo-512.png`, image: `${s.baseUrl}/assets/img/og/og-en.jpg`,
     slogan: 'Rooted in Nature. Inspired by Fire.', email: s.email, telephone: s.phoneHref,
     ...(L.companyName ? { legalName: L.companyName } : {}),
     ...(L.ico ? { identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: L.ico } } : {}),

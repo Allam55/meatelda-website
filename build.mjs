@@ -94,7 +94,7 @@ ${alts}
 <link rel="alternate" hreflang="x-default" href="${site.baseUrl}/">
 <meta property="og:title" content="${esc(strip(en.home.title))}">
 <meta property="og:description" content="${esc(en.home.description)}">
-<meta property="og:image" content="${site.baseUrl}/assets/img/og/og-en.png">
+<meta property="og:image" content="${site.baseUrl}/assets/img/og/og-en.jpg">
 <meta name="theme-color" content="#110e0c">
 <link rel="icon" href="${rel('favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${rel('favicon-32.png')}" sizes="32x32" type="image/png">

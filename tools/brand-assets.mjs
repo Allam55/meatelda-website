@@ -72,7 +72,7 @@ for (const l of site.languages) {
   .meta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(239,231,220,.18)}
   .halal{border:1.5px solid #c9a46a;color:#c9a46a;border-radius:99px;padding:8px 18px;font:500 16px 'DM Mono';letter-spacing:.18em;white-space:nowrap}.halal b{font-family:Amiri;font-weight:700;font-size:21px;letter-spacing:0}
   .url{font:500 17px 'DM Mono';letter-spacing:.12em;color:#a89c90}`;
-  jobs.push({ in: page('og-' + l, 1200, 630, body, css), out: out(`src/assets/img/og/og-${l}.png`), w: 1200, h: 630, wait: 600 });
+  jobs.push({ in: page('og-' + l, 1200, 630, body, css), out: out(`src/assets/img/og/og-${l}.jpg`), w: 1200, h: 630, wait: 600 });
 }
 const jf = path.join(GEN, 'jobs.json');
 fs.writeFileSync(jf, JSON.stringify(jobs.map((j) => ({ ...j, in: j.in.replace(/\\/g, '/') }))));

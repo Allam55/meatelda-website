@@ -55,7 +55,7 @@ async function main() {
         clip = { x: 0, y: 0, width: j.w, height: Math.ceil(m.cssContentSize.height), scale: 1 };
       }
       const fmt = j.format || (j.out.endsWith('.jpg') ? 'jpeg' : 'png');
-      const shot = await S('Page.captureScreenshot', { format: fmt, ...(fmt === 'jpeg' ? { quality: 88 } : {}), captureBeyondViewport: !!clip, ...(clip ? { clip } : {}) });
+      const shot = await S('Page.captureScreenshot', { format: fmt, ...(fmt === 'jpeg' ? { quality: 84 } : {}), captureBeyondViewport: !!clip, ...(clip ? { clip } : {}) });
       mkdirSync(path.dirname(path.resolve(j.out)), { recursive: true });
       writeFileSync(j.out, Buffer.from(shot.data, 'base64'));
       console.log('wrote', j.out);

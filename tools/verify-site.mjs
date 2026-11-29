@@ -61,7 +61,7 @@ const locs = (sm.match(/<loc>/g) || []).length;
 if (locs !== langs.length * PAGES.length) problems.push(`sitemap has ${locs} URLs, expected ${langs.length * PAGES.length}`);
 const chooser = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 for (const l of langs) if (!chooser.includes(`hreflang="${l}" lang="${l}"`)) problems.push(`chooser missing ${l}`);
-for (const l of langs) if (!fs.existsSync(path.join(DIST, `assets/img/og/og-${l}.png`))) problems.push(`share image missing og-${l}.png`);
+for (const l of langs) if (!fs.existsSync(path.join(DIST, `assets/img/og/og-${l}.jpg`))) problems.push(`share image missing og-${l}.jpg`);
 
 console.log('lang  pages  clean');
 for (const [l, n, ok] of rows) console.log(`${l.padEnd(5)} ${String(n).padStart(5)}  ${String(ok).padStart(5)}`);
