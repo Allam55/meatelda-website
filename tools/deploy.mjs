@@ -29,6 +29,9 @@ run('git', ['init', '-q', '-b', 'gh-pages'], DIST);
 run('git', ['config', 'user.name', name], DIST);
 run('git', ['config', 'user.email', email], DIST);
 run('git', ['config', 'core.autocrlf', 'false'], DIST);
+// reuse the account the main repository signs in with, so the saved sign-in is found without a prompt
+const ghUser = (() => { try { return run('git', ['config', 'credential.https://github.com.username'], ROOT, true); } catch { return ''; } })();
+if (ghUser) run('git', ['config', 'credential.https://github.com.username', ghUser], DIST);
 run('git', ['add', '-A'], DIST);
 run('git', ['commit', '-q', '-m', `Deploy site from ${sha} (${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC)`], DIST);
 console.log(`Publishing dist/ → ${remote} (gh-pages)…`);
