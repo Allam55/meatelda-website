@@ -204,7 +204,7 @@ export function crumbs(ctx, items) {
 function fontLinks(ctx) {
   if (ctx.site.fonts && ctx.site.fonts.provider === 'self') return `<link rel="stylesheet" href="${ctx.asset('assets/fonts/fonts.css')}">`;
   const latin = 'family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..500,0..100,0..1&family=Instrument+Sans:wght@400..700&family=DM+Mono:wght@400;500';
-  const ar = '&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700';
+  const ar = '&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600'; // 500 renders as 400 and 700 as 600: fewer files on slow mobile networks
   return `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${latin}${ctx.lang === 'ar' ? ar : '&family=Amiri:wght@400&text=%D8%AD%D9%84%D8%A7%D9%84'}&display=swap">`;
