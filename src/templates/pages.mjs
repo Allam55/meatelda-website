@@ -389,7 +389,7 @@ export function privateLabel(ctx) {
         <div class="lbl" data-lbl style="--lc:#191512">
           <div class="lbl__brand"><img data-lbl-logo alt="" hidden><span data-lbl-name>${esc(pv.brandPh)}</span></div>
           <div class="lbl__row"><div><span class="lbl__k">${esc(pv.product)}</span><b class="lbl__p" data-lbl-product></b></div><span class="halal lbl__halal"><span>${ctx.t('common.halal')}</span><span class="halal__ar" lang="ar">حلال</span></span></div>
-          <div class="lbl__grid"><div><span class="lbl__k">${esc(pv.weight)}</span><b class="mono">0,850 kg</b></div><div><span class="lbl__k">${esc(pv.useBy)}</span><b class="mono">— — —</b></div><div class="lbl__bars" aria-hidden="true"></div></div>
+          <div class="lbl__grid"><div><span class="lbl__k">${esc(pv.weight)}</span><b class="mono">${ctx.num(0.85, 3)} kg</b></div><div><span class="lbl__k">${esc(pv.useBy)}</span><b class="mono">— — —</b></div><div class="lbl__bars" aria-hidden="true"></div></div>
           <div class="lbl__foot"><span>${esc(pv.packedFor)} <span data-lbl-name2>${esc(pv.brandPh)}</span></span><span class="mono">${esc(pv.sample)}</span></div>
         </div>
         <div class="lp__tray" aria-hidden="true">${ctx.svg('pack-tray')}</div>

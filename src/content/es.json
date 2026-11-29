@@ -1,0 +1,657 @@
+{
+  "meta": {
+    "lang": "es",
+    "dir": "ltr",
+    "nativeName": "Español",
+    "ogLocale": "es_ES",
+    "siteName": "MEATELDA – Carne premium",
+    "tagline": "Arraigada en la naturaleza. Inspirada por el fuego.",
+    "brandSub": "Carne premium"
+  },
+  "nav": {
+    "primary": "Navegación principal",
+    "products": "Productos",
+    "services": "Servicios",
+    "home": "Inicio",
+    "lamb": "Cordero",
+    "beef": "Vacuno",
+    "goat": "Caprino",
+    "turkey": "Pavo",
+    "wholeLamb": "Cordero entero",
+    "privateLabel": "Marca blanca",
+    "delivery": "Entrega",
+    "contact": "Contacto",
+    "quote": "Solicitar presupuesto",
+    "quoteShort": "Presupuesto",
+    "menu": "Menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma",
+    "chooseLanguage": "Elegir idioma",
+    "skip": "Saltar al contenido",
+    "quoteList": "Lista de presupuesto",
+    "breadcrumb": "Ruta de navegación"
+  },
+  "common": {
+    "halal": "Halal",
+    "allHalal": "Todos los productos son halal",
+    "requestQuote": "Solicitar presupuesto",
+    "whatsapp": "WhatsApp",
+    "whatsappUs": "Escríbanos por WhatsApp",
+    "chatWhatsapp": "Hable con nosotros por WhatsApp",
+    "call": "Llamar",
+    "callUs": "Llámenos",
+    "email": "Correo electrónico",
+    "emailUs": "Envíenos un correo",
+    "learnMore": "Más información",
+    "explore": "Ver la gama de {name}",
+    "productsCount": "{n} productos",
+    "addToQuote": "Añadir al presupuesto",
+    "addedToQuote": "Añadido al presupuesto",
+    "inQuote": "En el presupuesto",
+    "remove": "Eliminar",
+    "viewQuoteList": "Ver lista de presupuesto",
+    "continueToQuote": "Continuar con el presupuesto",
+    "close": "Cerrar",
+    "illustrative": "Ilustrativo",
+    "new": "Novedad",
+    "faq": "Preguntas frecuentes",
+    "backToTop": "Volver arriba",
+    "opensWhatsapp": "Abre WhatsApp",
+    "kg": "kg",
+    "required": "obligatorio",
+    "optional": "opcional"
+  },
+  "species": {
+    "lamb": { "name": "Cordero", "halalName": "Cordero halal", "lower": "cordero" },
+    "beef": { "name": "Vacuno", "halalName": "Vacuno halal", "lower": "vacuno" },
+    "goat": { "name": "Caprino", "halalName": "Caprino halal", "lower": "caprino" },
+    "turkey": { "name": "Pavo", "halalName": "Pavo halal", "lower": "pavo" }
+  },
+  "groups": {
+    "carcass": "Canales y cuartos",
+    "cuts": "Cortes",
+    "prepared": "Troceado y picado",
+    "offal": "Casquería",
+    "bones": "Huesos"
+  },
+  "units": {
+    "kg": "kg",
+    "pcs": "piezas",
+    "carcass": "canales",
+    "case": "cajas"
+  },
+  "regions": {
+    "neck": "Cuello",
+    "shoulder": "Paletilla",
+    "rack": "Costillar",
+    "loin": "Lomo",
+    "leg": "Pierna",
+    "breast": "Pecho y costillas",
+    "shank": "Jarrete",
+    "chuck": "Aguja y espaldilla",
+    "rib": "Lomo alto",
+    "round": "Pierna y cadera",
+    "brisket": "Pecho",
+    "plate": "Falda y costillas",
+    "flank": "Vacío",
+    "wing": "Ala",
+    "back": "Espalda",
+    "thigh": "Contramuslo",
+    "drumstick": "Muslo",
+    "turkeyBreast": "Pechuga"
+  },
+  "products": {
+    "lamb-whole-carcass": { "name": "Canal entera", "note": "Canal entera de cordero halal, para su propio despiece o despiezada según su especificación." },
+    "lamb-half-carcass": { "name": "Media canal", "note": "Partida longitudinalmente, lado izquierdo o derecho." },
+    "lamb-chops": { "name": "Chuletas", "note": "De riñonada o de costillar, cortadas al grosor que necesite." },
+    "lamb-rack": { "name": "Costillar (carré)", "note": "Entero o limpio a la francesa, con o sin capa de grasa." },
+    "lamb-tenderloin": { "name": "Solomillo", "note": "Pieza limpia, situada bajo el lomo." },
+    "lamb-leg": { "name": "Pierna", "note": "Entera con hueso, deshuesada y enrollada, o abierta en mariposa." },
+    "lamb-shoulder": { "name": "Paletilla", "note": "Con hueso, o deshuesada y enrollada." },
+    "lamb-shank": { "name": "Jarrete", "note": "Jarretes delanteros o traseros, enteros o en rodajas." },
+    "lamb-ribs": { "name": "Costillas", "note": "Costillas de pecho, enteras o en porciones." },
+    "lamb-neck": { "name": "Cuello", "note": "Entero, en rodajas o en filete deshuesado." },
+    "lamb-diced": { "name": "Cordero en dados", "note": "De pierna o paletilla, en dados del tamaño que indique." },
+    "lamb-mince": { "name": "Carne picada", "note": "Con el porcentaje de grasa y el tipo de picado que indique." },
+    "lamb-liver": { "name": "Hígado", "note": "Fresco, entero o fileteado." },
+    "lamb-kidneys": { "name": "Riñones", "note": "Frescos, enteros." },
+    "lamb-heart": { "name": "Corazón", "note": "Fresco, entero." },
+    "lamb-bones": { "name": "Huesos", "note": "Para fondos y caldos." },
+
+    "beef-whole-carcass": { "name": "Canal entera", "note": "Canal entera de vacuno halal, para su propio despiece." },
+    "beef-half-carcass": { "name": "Media canal", "note": "Partida a lo largo de la columna vertebral." },
+    "beef-quarters": { "name": "Cuartos", "note": "Cuarto delantero o cuarto trasero." },
+    "beef-tenderloin": { "name": "Solomillo", "note": "Entero, con o sin cordón, o cortado en porciones." },
+    "beef-ribeye": { "name": "Lomo alto", "note": "Pieza deshuesada o en entrecots al peso que indique." },
+    "beef-striploin": { "name": "Lomo bajo", "note": "Entero o en filetes cortados al grosor que necesite." },
+    "beef-round": { "name": "Pierna", "note": "Tapa, contra o babilla." },
+    "beef-shoulder": { "name": "Espaldilla", "note": "Piezas de aguja y espaldilla, con o sin hueso." },
+    "beef-brisket": { "name": "Pecho", "note": "Entero, la punta o el plano." },
+    "beef-ribs": { "name": "Costillas", "note": "Costilla de falda o de lomo alto, cortada al largo que indique." },
+    "beef-shank": { "name": "Morcillo", "note": "Entero o en rodajas." },
+    "beef-diced": { "name": "Vacuno en dados", "note": "En dados del tamaño y con el grado de limpieza que indique." },
+    "beef-mince": { "name": "Carne picada", "note": "Con el porcentaje de grasa y el tipo de picado que indique." },
+    "beef-liver": { "name": "Hígado", "note": "Fresco, entero o fileteado." },
+    "beef-tongue": { "name": "Lengua", "note": "Fresca, entera." },
+    "beef-heart": { "name": "Corazón", "note": "Fresco, entero." },
+    "beef-kidneys": { "name": "Riñones", "note": "Frescos, enteros." },
+    "beef-marrow-bones": { "name": "Huesos de tuétano", "note": "Cortados a medida o partidos a lo largo." },
+
+    "goat-whole-carcass": { "name": "Canal entera", "note": "Canal entera de caprino halal, para su propio despiece o despiezada según su especificación." },
+    "goat-half-carcass": { "name": "Media canal", "note": "Partida longitudinalmente, lado izquierdo o derecho." },
+    "goat-chops": { "name": "Chuletas", "note": "De riñonada o de costillar, cortadas al grosor que necesite." },
+    "goat-leg": { "name": "Pierna", "note": "Entera con hueso, deshuesada o troceada." },
+    "goat-shoulder": { "name": "Paletilla", "note": "Con hueso, deshuesada o troceada." },
+    "goat-ribs": { "name": "Costillas", "note": "Costillas de pecho, enteras o en porciones." },
+    "goat-neck": { "name": "Cuello", "note": "Entero o en rodajas." },
+    "goat-shank": { "name": "Jarrete", "note": "Entero o en rodajas." },
+    "goat-diced": { "name": "Caprino troceado", "note": "Con o sin hueso, en trozos del tamaño que indique." },
+    "goat-mince": { "name": "Carne picada", "note": "Con el porcentaje de grasa y el tipo de picado que indique." },
+    "goat-liver": { "name": "Hígado", "note": "Fresco, entero o fileteado." },
+    "goat-kidneys": { "name": "Riñones", "note": "Frescos, enteros." },
+    "goat-heart": { "name": "Corazón", "note": "Fresco, entero." },
+    "goat-bones": { "name": "Huesos", "note": "Para fondos y caldos." },
+
+    "turkey-whole": { "name": "Pavo entero", "note": "Listo para hornear, en el rango de peso que indique." },
+    "turkey-half": { "name": "Medio pavo", "note": "Partido longitudinalmente." },
+    "turkey-breast": { "name": "Pechuga", "note": "Entera con hueso o deshuesada." },
+    "turkey-thighs": { "name": "Contramuslos", "note": "Con o sin hueso, con o sin piel." },
+    "turkey-drumsticks": { "name": "Muslos", "note": "Muslos enteros." },
+    "turkey-wings": { "name": "Alas", "note": "Enteras o en porciones." },
+    "turkey-fillets": { "name": "Filetes", "note": "Solomillos de pechuga, o filetes de pechuga al grosor que necesite." },
+    "turkey-diced": { "name": "Pavo en dados", "note": "De pechuga o contramuslo, en dados del tamaño que indique." },
+    "turkey-mince": { "name": "Carne picada", "note": "De pechuga o de contramuslo." },
+    "turkey-liver": { "name": "Hígado", "note": "Fresco." },
+    "turkey-heart": { "name": "Corazón", "note": "Fresco." },
+    "turkey-gizzards": { "name": "Mollejas", "note": "Frescas, limpias." }
+  },
+  "home": {
+    "title": "MEATELDA – Carne halal fresca, cortada según su especificación",
+    "description": "Cordero, vacuno, caprino y pavo halal frescos para hostelería, carnicerías, tiendas y distribuidores. Canales, cortes y marca blanca. Entrega en frío en Europa.",
+    "hero": {
+      "eyebrow": "Halal: cordero · vacuno · caprino · pavo",
+      "titleA": "Carne halal fresca.",
+      "titleB": "Cortada según su especificación.",
+      "lead": "Canales enteras, cortes individuales y envasado en marca blanca para restaurantes, carnicerías y minoristas. Entrega refrigerada en toda Europa.",
+      "facts": ["Canales enteras y medias canales", "Cortes individuales y casquería", "Envasado en marca blanca", "Entrega antes de las 06:00 a petición"]
+    },
+    "range": {
+      "index": "01",
+      "eyebrow": "La gama",
+      "title": "Cuatro especies. *Un mismo estándar de corte.*",
+      "lead": "Canales enteras y medias canales, cortes primarios, porciones, casquería y huesos, cada uno cortado, porcionado y envasado según su especificación."
+    },
+    "feature": {
+      "index": "02",
+      "eyebrow": "Servicio insignia",
+      "title": "Cordero entero, *despiezado según su especificación.*",
+      "lead": "Solicite un cordero halal entero, elija exactamente cómo se despieza y se envasa, y añada la etiqueta de su marca.",
+      "points": [
+        { "t": "Usted elige cada corte", "d": "Pierna, paletilla, costillar, lomo, cuello, pecho y jarretes, cortados como trabaja su cocina o su mostrador." },
+        { "t": "Usted elige el envase", "d": "Al vacío por corte, en bandejas etiquetadas para venta al público o en cajas para mayoristas, con nuestra etiqueta o con la suya." },
+        { "t": "Usted recibe el registro de pesos", "d": "Peso inicial de la canal, peso neto por corte y pesos de huesos y recortes." },
+        { "t": "Usted lo repite exactamente igual", "d": "En cada pedido recurrente, indique la referencia de su especificación acordada de despiece y envasado." }
+      ],
+      "cta": "Solicitar presupuesto de cordero entero",
+      "secondary": "Ver cómo funciona"
+    },
+    "audience": {
+      "index": "03",
+      "eyebrow": "A quién suministramos",
+      "title": "Pensado para cocinas, *mostradores y cámaras frigoríficas.*",
+      "items": [
+        { "t": "Restaurantes", "d": "Cortes y porciones preparados según su carta, con entrega antes de las 06:00 a petición." },
+        { "t": "Carnicerías", "d": "Canales enteras y medias canales para su propio despiece, o cortes primarios listos para el mostrador." },
+        { "t": "Minoristas", "d": "Envases al vacío y bandejas etiquetadas para venta al público, listos para el expositor refrigerado y, si lo desea, con su propia marca." },
+        { "t": "Distribuidores", "d": "Canales, cortes y cajas para mayoristas, con entrega refrigerada en toda Europa." }
+      ]
+    },
+    "packaging": {
+      "index": "04",
+      "eyebrow": "Envasado y marca blanca",
+      "title": "Envasado a su manera. *Etiquetado con su nombre.*",
+      "lead": "Cada pedido se envasa en el formato que mejor se adapta a su negocio, y puede llevar su propia marca.",
+      "cta": "Ver opciones de marca blanca"
+    },
+    "delivery": {
+      "index": "05",
+      "eyebrow": "Entrega",
+      "title": "En frío, por toda Europa. *Antes de las seis, si lo necesita.*",
+      "points": [
+        { "t": "Entrega refrigerada", "d": "Carne halal fresca, entregada en frío hasta su puerta en toda Europa." },
+        { "t": "Antes de las 06:00", "d": "Solicite una entrega a primera hora que llegue antes de que abra su cocina o su tienda." },
+        { "t": "Confirmado en su presupuesto", "d": "Disponibilidad para su dirección, franja de entrega, costes y condiciones del pedido, confirmados directamente en su presupuesto." }
+      ],
+      "cta": "Comprobar la entrega en su dirección"
+    },
+    "halal": {
+      "index": "06",
+      "eyebrow": "Halal",
+      "title": "Halal. *Claramente indicado, debidamente documentado.*",
+      "body": "Todos los productos que suministramos son halal: cordero, vacuno, caprino y pavo. La documentación halal correspondiente está disponible con su pedido.",
+      "points": ["Todos los productos son halal", "Documentación disponible con su pedido", "Etiquetado claro de los productos"]
+    },
+    "process": {
+      "index": "07",
+      "eyebrow": "Cómo hacer un pedido",
+      "title": "De la solicitud a la entrega, *en cuatro pasos.*",
+      "steps": [
+        { "t": "Solicite un presupuesto", "d": "Indíquenos los productos, las cantidades, la dirección de entrega y cualquier requisito de corte o envasado." },
+        { "t": "Reciba su presupuesto", "d": "Confirmamos precios, disponibilidad para su dirección, franja de entrega, costes y condiciones del pedido." },
+        { "t": "Cortado y envasado", "d": "Su pedido se corta, se porciona y se envasa según su especificación." },
+        { "t": "Entregado en frío", "d": "Entregado en frío hasta su puerta; antes de las 06:00, si lo ha solicitado." }
+      ]
+    }
+  },
+  "speciesPage": {
+    "lamb": {
+      "title": "Cordero halal – Canales, cortes y casquería | MEATELDA",
+      "description": "Cordero halal fresco para hostelería, carnicerías y comercios: canales, carré, pierna, paletilla y casquería. Corte a medida y entrega en frío en Europa.",
+      "eyebrow": "Cordero halal",
+      "title1": "Cordero, entero *o cortado a medida.*",
+      "lead": "Canales enteras y medias canales, cortes primarios, porciones, casquería y huesos: todo cortado, porcionado y envasado según su especificación."
+    },
+    "beef": {
+      "title": "Vacuno halal – Canales, cuartos y cortes | MEATELDA",
+      "description": "Vacuno halal fresco para hostelería, carnicerías y comercios: canales, cuartos, solomillo, lomo alto y lomo bajo. Corte a medida y entrega en frío en Europa.",
+      "eyebrow": "Vacuno halal",
+      "title1": "Vacuno, del cuarto *a la porción.*",
+      "lead": "Canales enteras y medias canales, cuartos, cortes nobles, piezas para asar, casquería y huesos de tuétano, todo preparado según su especificación."
+    },
+    "goat": {
+      "title": "Caprino halal – Canales, cortes y casquería | MEATELDA",
+      "description": "Caprino halal fresco para hostelería, carnicerías y comercios: canales, chuletas, pierna, paletilla y casquería. Corte a medida y entrega en frío en Europa.",
+      "eyebrow": "Caprino halal",
+      "title1": "Caprino, en canal *o por piezas.*",
+      "lead": "Canales enteras y medias canales, chuletas, piernas, paletillas, costillas y caprino troceado, además de casquería y huesos, todo cortado y envasado según su especificación."
+    },
+    "turkey": {
+      "title": "Pavo halal – Entero y en porciones | MEATELDA",
+      "description": "Pavo halal fresco para hostelería, carnicerías y comercios: entero o medio, pechuga, contramuslos, muslos y alas. Envasado a medida y entrega en frío en Europa.",
+      "eyebrow": "Pavo halal",
+      "title1": "Pavo, entero *o en porciones.*",
+      "lead": "Pavos enteros y medios pavos, pechuga, contramuslos, muslos, alas y filetes, además de dados, carne picada y menudillos, todo porcionado y envasado según su especificación."
+    },
+    "mapTitle": "Mapa de despiece",
+    "mapHint": "Seleccione un corte en el mapa o en la lista para ver de qué parte procede.",
+    "listTitle": "Gama completa de {species}",
+    "listLead": "Añada productos a su lista de presupuesto: podrá indicar cantidades, pesos por porción y tamaños de envase antes de enviarla.",
+    "itemsCount": "{n} productos",
+    "customTitle": "¿Necesita un corte concreto?",
+    "customLead": "Indíquenos el corte, el peso por porción o el tamaño de envase que necesita y lo incluiremos en su presupuesto.",
+    "customPlaceholder": "p. ej., cadera de cordero, porciones de 200 g, 4 por envase al vacío",
+    "customAdd": "Añadir al presupuesto",
+    "customName": "Solicitud personalizada",
+    "specTitle": "Defínalo a su manera",
+    "specItems": ["Peso por porción", "Tamaño del envase", "Grado de limpieza", "Con o sin hueso", "Al vacío, en bandeja o en caja"],
+    "wholeLambTitle": "Cordero entero, despiezado según su especificación",
+    "wholeLambLead": "Un cordero halal entero, despiezado y envasado a su manera, con el registro de peso de cada corte.",
+    "otherSpecies": "Más de nuestra gama"
+  },
+  "wholeLamb": {
+    "title": "Cordero halal entero, despiece a medida | MEATELDA",
+    "description": "Cordero halal entero, despiezado y envasado según su especificación, con su marca en la etiqueta y registro de pesos: canal, neto por corte, huesos y recortes.",
+    "eyebrow": "Servicio insignia",
+    "title1": "Cordero entero, *despiezado según su especificación.*",
+    "lead": "Solicite un cordero halal entero, elija cómo se despieza y se envasa, y añada la etiqueta de su marca. Cada pedido incluye un registro de pesos.",
+    "cta": "Solicitar presupuesto de cordero entero",
+    "build": "Crear su especificación",
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "Un cordero. *Su hoja de despiece.*",
+      "steps": [
+        { "t": "Solicite su cordero", "d": "Indíquenos cuántos corderos necesita, el peso de canal que prefiere y la fecha de entrega." },
+        { "t": "Defina cada corte", "d": "Decida cómo se corta cada parte: pierna, paletilla, costillar, lomo, cuello, pecho y jarretes." },
+        { "t": "Elija envase y etiqueta", "d": "Envases al vacío, bandejas etiquetadas o cajas, con nuestra etiqueta, la de su marca o una etiqueta neutra." },
+        { "t": "Reciba el registro de pesos", "d": "Su cordero llega despiezado y envasado, con el peso de cada corte registrado." }
+      ]
+    },
+    "builder": {
+      "eyebrow": "Configurador de especificación",
+      "title": "Cree su *especificación de despiece.*",
+      "lead": "Elija cómo se corta y se envasa cada parte. Nada es vinculante: confirmamos cada detalle en su presupuesto.",
+      "parts": {
+        "leg": { "t": "Pierna", "o": ["Entera, con hueso", "Deshuesada y enrollada", "Abierta en mariposa", "Filetes", "En dados"] },
+        "shoulder": { "t": "Paletilla", "o": ["Entera, con hueso", "Deshuesada y enrollada", "En dados", "Picada"] },
+        "rack": { "t": "Costillar", "o": ["Costillar entero", "Limpio a la francesa", "Chuletas de costillar"] },
+        "loin": { "t": "Lomo", "o": ["Chuletas de riñonada", "Lomo deshuesado", "Silla entera"] },
+        "neck": { "t": "Cuello", "o": ["Entero", "En rodajas", "En dados"] },
+        "breast": { "t": "Pecho", "o": ["Costillas", "Pecho enrollado", "Picada"] },
+        "shank": { "t": "Jarretes", "o": ["Jarretes enteros", "En rodajas"] }
+      },
+      "extras": {
+        "t": "Casquería, huesos y recortes",
+        "offal": "Incluir casquería",
+        "offalItems": ["Hígado", "Riñones", "Corazón"],
+        "bones": "Huesos",
+        "bonesO": ["Envasar por separado", "No se necesitan"],
+        "trim": "Recortes",
+        "trimO": ["Para carne picada", "Envasar por separado", "No se necesitan"]
+      },
+      "pack": { "t": "Envasado", "o": ["Al vacío, por corte", "Bandejas etiquetadas para venta al público", "Caja para mayoristas"] },
+      "label": { "t": "Etiqueta", "o": ["Etiqueta MEATELDA", "Etiqueta de su marca", "Etiqueta neutra"] },
+      "order": {
+        "t": "Su pedido",
+        "lambs": "Número de corderos",
+        "weight": "Peso de canal preferido",
+        "weightPh": "p. ej., 18–22 kg",
+        "ref": "Referencia de la especificación acordada",
+        "refPh": "Para pedidos recurrentes, p. ej., un número de pedido anterior",
+        "refHelp": "¿Repite pedido? Indique la especificación de despiece y envasado acordada y lo despiezaremos y envasaremos de la misma manera."
+      },
+      "summary": "Su especificación",
+      "add": "Añadir especificación al presupuesto",
+      "added": "Especificación añadida a su lista de presupuesto",
+      "itemName": "Cordero entero – despiece según especificación",
+      "reset": "Restablecer"
+    },
+    "record": {
+      "eyebrow": "El registro de pesos",
+      "title": "Sepa exactamente *qué ha recibido.*",
+      "lead": "El elemento central de este servicio: un desglose de pesos que muestra el peso inicial de la canal, el peso neto real de cada corte y los pesos de huesos y recortes; un registro claro de cuánto ha recibido de cada corte.",
+      "points": ["Peso inicial de la canal", "Peso neto de cada corte", "Huesos y recortes, pesados", "Archivado para pedidos recurrentes"]
+    },
+    "repeat": {
+      "eyebrow": "Pedidos recurrentes",
+      "title": "El mismo corte, *cada vez.*",
+      "body": "Una vez acordada su especificación de despiece y envasado, indíquela en cada pedido recurrente. Despiezamos y envasamos su cordero siempre de la misma manera, sin necesidad de volver a explicarlo."
+    },
+    "faq": [
+      { "q": "¿Qué muestra el registro de pesos?", "a": "El peso inicial de la canal, el peso neto de cada corte de su pedido y los pesos de huesos y recortes, para que vea exactamente qué ha recibido." },
+      { "q": "¿Puede figurar mi propia marca en la etiqueta?", "a": "Sí. Podemos envasar con su logotipo o con la etiqueta de su marca, o en envases personalizados con su marca. Consulte las opciones en Marca blanca." },
+      { "q": "¿Puedo pedir medio cordero?", "a": "Este servicio está pensado para corderos enteros. Las medias canales están disponibles en nuestra gama de cordero: basta con indicarlo en su solicitud de presupuesto." },
+      { "q": "¿Hay documentación halal disponible?", "a": "Sí. La documentación halal correspondiente está disponible con su pedido." },
+      { "q": "¿Cómo se organiza la entrega?", "a": "En frío, en toda Europa, con entrega antes de las 06:00 a petición. Su presupuesto confirma la disponibilidad para su dirección, la franja de entrega, los costes y las condiciones del pedido." }
+    ]
+  },
+  "record": {
+    "title": "Registro de pesos",
+    "species": "Cordero halal · canal entera",
+    "ref": "Ref.",
+    "carcass": "Peso inicial de la canal",
+    "cut": "Corte",
+    "count": "Cant.",
+    "weight": "Peso neto",
+    "share": "Proporción",
+    "netTotal": "Peso neto de los cortes",
+    "bones": "Huesos",
+    "trim": "Recortes",
+    "accounted": "Total contabilizado",
+    "loss": "Merma de despiece",
+    "stamp": "Muestra",
+    "note": "Ejemplo ilustrativo. Las cifras varían según el peso de la canal, la especificación y el grado de limpieza.",
+    "rows": {
+      "legBoneless": "Pierna, deshuesada y enrollada",
+      "shoulderDiced": "Paletilla, en dados",
+      "rackFrenched": "Costillar, limpio a la francesa",
+      "loinChops": "Chuletas de riñonada",
+      "neckSliced": "Cuello, en rodajas",
+      "shanksWhole": "Jarretes, enteros",
+      "minceBreastTrim": "Picada, de pecho y recortes"
+    }
+  },
+  "privateLabel": {
+    "title": "Carne halal en marca blanca y envases personalizados | MEATELDA",
+    "description": "Cordero, vacuno, caprino y pavo halal en marca blanca: al vacío, en bandejas etiquetadas o en cajas, con su logotipo, su etiqueta o envase personalizado.",
+    "eyebrow": "Envasado y marca blanca",
+    "title1": "Su marca. *Nuestro corte.*",
+    "lead": "Envases al vacío, bandejas etiquetadas para venta al público y cajas para mayoristas, con su logotipo en la etiqueta o en envases totalmente personalizados con su marca.",
+    "cta": "Solicitar marca blanca",
+    "formats": {
+      "eyebrow": "Formatos",
+      "title": "Tres formatos. *Un mismo estándar.*",
+      "vacuum": { "t": "Envases al vacío", "d": "Cortes individuales sellados en envases al vacío ajustados: presentación limpia, manipulación sencilla y etiquetado claro." },
+      "tray": { "t": "Bandejas etiquetadas para venta al público", "d": "Porciones dispuestas en bandejas y etiquetadas para el expositor refrigerado, listas para la venta." },
+      "case": { "t": "Cajas para mayoristas", "d": "Cortes y porciones de canal envasados en cajas para pedidos de mayoristas y hostelería." }
+    },
+    "options": {
+      "eyebrow": "Opciones de marca",
+      "title": "Tres maneras *de hacerlo suyo.*",
+      "items": [
+        { "t": "Su logotipo en nuestra etiqueta", "d": "Su logotipo o nombre de marca, impreso en la etiqueta del producto." },
+        { "t": "La etiqueta de su marca", "d": "Su diseño de etiqueta completo, aplicado en cada envase." },
+        { "t": "Envase personalizado con su marca", "d": "Envases diseñados en torno a su marca: consúltenos qué es posible según sus volúmenes." }
+      ]
+    },
+    "preview": {
+      "eyebrow": "Vista previa de la etiqueta",
+      "title": "Vea su marca *en el envase.*",
+      "lead": "Escriba el nombre de su marca, o añada su logotipo, para ver cómo queda en una bandeja de venta al público. Su archivo permanece en su dispositivo: no se sube nada.",
+      "brand": "Nombre de la marca",
+      "brandPh": "Su marca",
+      "logo": "Logotipo (opcional)",
+      "logoHelp": "PNG, JPG o SVG. Solo para la vista previa: no se sube.",
+      "colour": "Color de la etiqueta",
+      "product": "Producto",
+      "disclaimer": "Vista previa solo a título ilustrativo. El contenido y el diseño final de la etiqueta se acuerdan con usted antes del envasado.",
+      "packedFor": "Envasado para",
+      "weight": "Peso neto",
+      "useBy": "Fecha de caducidad",
+      "sample": "Muestra"
+    },
+    "process": {
+      "eyebrow": "Proceso",
+      "title": "Del arte final *al expositor.*",
+      "steps": [
+        { "t": "Envíenos sus indicaciones", "d": "Comparta su logotipo o el arte final de su etiqueta, y los productos que necesita." },
+        { "t": "Reciba su presupuesto", "d": "Confirmamos formatos, opciones de etiqueta, cantidades y condiciones." },
+        { "t": "Apruebe su etiqueta", "d": "Usted aprueba la etiqueta antes de que se envase nada." },
+        { "t": "Envasado con su marca", "d": "Sus productos llegan cortados, envasados y etiquetados según lo acordado." }
+      ]
+    }
+  },
+  "delivery": {
+    "title": "Entrega refrigerada de carne halal en toda Europa | MEATELDA",
+    "description": "Carne halal fresca entregada en frío en toda Europa, antes de las 06:00 a petición. Su presupuesto confirma disponibilidad, franja, costes y condiciones.",
+    "eyebrow": "Entrega",
+    "title1": "En frío, por toda Europa. *Antes de las seis, a petición.*",
+    "lead": "Carne halal fresca entregada en frío a restaurantes, carnicerías, minoristas y distribuidores de toda Europa, con entrega antes de las 06:00 cuando la necesite.",
+    "pillars": [
+      { "t": "En frío, de principio a fin", "d": "Su pedido viaja refrigerado desde el envasado hasta su puerta." },
+      { "t": "Antes de las 06:00", "d": "Solicite una entrega a primera hora, antes de que abra su cocina o su tienda." },
+      { "t": "Confirmado en su presupuesto", "d": "La disponibilidad para su dirección, la franja de entrega, los costes y las condiciones del pedido se confirman directamente en su presupuesto." }
+    ],
+    "check": {
+      "eyebrow": "Su dirección",
+      "title": "Compruebe la entrega *en su dirección.*",
+      "lead": "Empiece por su país y su código postal. Confirmaremos la disponibilidad, la franja de entrega y los costes en su presupuesto.",
+      "button": "Continuar con el presupuesto"
+    },
+    "include": {
+      "title": "Para presupuestar su entrega, necesitamos",
+      "items": ["País, ciudad y código postal de entrega", "Fecha y hora de entrega preferidas", "Con qué frecuencia desea recibir entregas", "Indicaciones de acceso, si las hay: muelle de carga, entrega de madrugada, persona con llave"]
+    },
+    "faq": [
+      { "q": "¿Dónde entregan?", "a": "En toda Europa. Envíe su dirección de entrega en una solicitud de presupuesto y le confirmaremos la disponibilidad." },
+      { "q": "¿Pueden entregar antes de las 06:00?", "a": "Sí, a petición. Elija «Antes de las 06:00» como hora preferida en el formulario de presupuesto." },
+      { "q": "¿Cuáles son los costes de entrega?", "a": "Los costes dependen de su dirección, del pedido y de la franja de entrega. Se confirman directamente en su presupuesto." },
+      { "q": "¿Hay un pedido mínimo?", "a": "Las condiciones del pedido, incluido cualquier pedido mínimo, se confirman en su presupuesto." }
+    ]
+  },
+  "quote": {
+    "title": "Solicitar presupuesto – Proveedor de carne halal | MEATELDA",
+    "description": "Solicite presupuesto de cordero, vacuno, caprino y pavo halal frescos: productos, cantidades, dirección y fecha de entrega, y requisitos de corte y envasado.",
+    "eyebrow": "Solicitar presupuesto",
+    "title1": "Cuéntenos *qué necesita.*",
+    "lead": "Sin listas de precios públicas: cada presupuesto se elabora para sus productos, cantidades y dirección de entrega.",
+    "steps": ["Productos", "Empresa", "Entrega", "Corte y envasado"],
+    "products": {
+      "t": "Productos",
+      "empty": "Su lista de presupuesto está vacía. Añada productos a continuación o consulte la gama.",
+      "browse": "Ver la gama",
+      "add": "Añadir un producto",
+      "species": "Especie",
+      "product": "Producto",
+      "qty": "Cantidad",
+      "unit": "Unidad",
+      "portion": "Peso por porción",
+      "portionPh": "p. ej., 250 g",
+      "pack": "Tamaño del envase",
+      "packPh": "p. ej., 4 por envase",
+      "notes": "Observaciones",
+      "notesPh": "p. ej., limpio a la francesa, sin capa de grasa",
+      "addBtn": "Añadir a la lista",
+      "choose": "Seleccione…"
+    },
+    "business": {
+      "t": "Su empresa",
+      "company": "Nombre de la empresa",
+      "type": "Tipo de negocio",
+      "types": ["Restaurante", "Carnicería", "Minorista", "Distribuidor", "Otro"],
+      "name": "Persona de contacto",
+      "email": "Correo electrónico",
+      "phone": "Teléfono / WhatsApp",
+      "contactPref": "Medio de contacto preferido",
+      "contactPrefs": ["Correo electrónico", "Teléfono", "WhatsApp"]
+    },
+    "delivery": {
+      "t": "Entrega",
+      "country": "País",
+      "city": "Ciudad",
+      "postcode": "Código postal",
+      "date": "Fecha de entrega preferida",
+      "time": "Hora de entrega preferida",
+      "times": ["Antes de las 06:00", "06:00–09:00", "09:00–12:00", "12:00–17:00", "Flexible"],
+      "frequency": "Frecuencia de entrega",
+      "frequencies": ["Pedido puntual", "Semanal", "Varias veces por semana", "Cada dos semanas", "Mensual"]
+    },
+    "requirements": {
+      "t": "Corte y envasado",
+      "cutting": "Requisitos de corte",
+      "cuttingPh": "p. ej., pierna deshuesada y enrollada, paletilla en dados de 3 cm, chuletas de 2 cm de grosor",
+      "packaging": "Envasado",
+      "packagingO": ["Envases al vacío", "Bandejas etiquetadas para venta al público", "Cajas para mayoristas"],
+      "privateLabel": "Marca blanca",
+      "privateLabelO": ["No es necesaria", "Nuestro logotipo en su etiqueta", "La etiqueta de nuestra propia marca", "Envase personalizado con nuestra marca"],
+      "specRef": "Referencia de la especificación acordada",
+      "specRefHelp": "Para pedidos recurrentes: indique la especificación de despiece y envasado acordada anteriormente.",
+      "message": "¿Algo más?",
+      "messagePh": "Acceso para la entrega, certificados que necesite, preguntas…"
+    },
+    "submit": "Enviar solicitud de presupuesto",
+    "sending": "Enviando…",
+    "privacy": "Utilizamos sus datos únicamente para preparar y enviarle su presupuesto. Consulte nuestra {link}.",
+    "privacyLink": "política de privacidad",
+    "aside": {
+      "t": "Próximos pasos",
+      "items": ["Revisamos sus productos, cantidades y requisitos.", "Confirmamos la disponibilidad para su dirección y la franja de entrega.", "En su presupuesto recibirá los precios, los costes de entrega y las condiciones del pedido."],
+      "talk": "¿Prefiere hablar con nosotros?",
+      "talkLead": "Llámenos o escríbanos por WhatsApp: podemos tomar nota de su solicitud por teléfono."
+    },
+    "success": {
+      "t": "Gracias. Hemos recibido su solicitud.",
+      "d": "Le responderemos por su medio de contacto preferido con los precios, la disponibilidad para su dirección, la franja de entrega, los costes y las condiciones del pedido.",
+      "ref": "Referencia de la solicitud",
+      "again": "Iniciar una nueva solicitud"
+    },
+    "fallback": {
+      "t": "Su solicitud está lista para enviar",
+      "d": "No hemos podido enviarla automáticamente desde esta página. Elija cómo enviarla: ya está todo completado.",
+      "email": "Enviar por correo electrónico",
+      "whatsapp": "Enviar por WhatsApp",
+      "copy": "Copiar solicitud",
+      "copied": "Copiado"
+    },
+    "errors": {
+      "required": "Rellene este campo.",
+      "email": "Introduzca una dirección de correo electrónico válida.",
+      "summary": "Revise los campos resaltados.",
+      "items": "Añada al menos un producto o describa lo que necesita en «Requisitos de corte»."
+    },
+    "summaryTitle": "Solicitud de presupuesto",
+    "fromPage": "Enviado desde"
+  },
+  "contact": {
+    "title": "Contactar con MEATELDA – Proveedor de carne halal",
+    "description": "Teléfono, WhatsApp o correo: contacte con MEATELDA para cordero, vacuno, caprino y pavo halal frescos, o pida presupuesto con precios y condiciones de entrega.",
+    "eyebrow": "Contacto",
+    "title1": "Hable con nosotros. *Le escuchamos.*",
+    "lead": "Llámenos, escríbanos por WhatsApp o envíenos un correo; o bien envíe una solicitud de presupuesto y le responderemos con precios y condiciones de entrega para su dirección.",
+    "cards": {
+      "phone": "Teléfono",
+      "whatsapp": "WhatsApp",
+      "email": "Correo electrónico",
+      "quote": "Solicitud de presupuesto"
+    },
+    "quoteLead": "La forma más rápida de obtener precio: productos, cantidades y dirección de entrega en un solo formulario.",
+    "company": "Datos de la empresa"
+  },
+  "privacy": {
+    "title": "Política de privacidad | MEATELDA",
+    "description": "Cómo trata MEATELDA los datos personales que nos envía a través de este sitio web, por correo electrónico o por WhatsApp.",
+    "eyebrow": "Información legal",
+    "title1": "Política de privacidad",
+    "updated": "Última actualización: {date}",
+    "sections": [
+      { "h": "Quiénes somos", "p": "Este sitio web está gestionado por {controller} («MEATELDA», «nosotros»). Para cualquier consulta sobre sus datos personales, puede escribirnos a {email} o llamarnos al {phone}." },
+      { "h": "Qué datos recogemos", "p": "Cuando solicita un presupuesto o se pone en contacto con nosotros, recibimos los datos que nos facilita: nombre de la empresa, persona de contacto, dirección de correo electrónico, número de teléfono, país, ciudad y código postal de entrega, fecha y hora de entrega preferidas, y sus requisitos de producto, corte y envasado." },
+      { "h": "Para qué los utilizamos", "p": "Utilizamos estos datos únicamente para preparar y enviarle su presupuesto, y para comunicarnos con usted sobre su solicitud y cualquier pedido que se derive de ella. La base jurídica es la aplicación, a petición suya, de medidas precontractuales (art. 6.1.b del RGPD) y nuestro interés legítimo en responder a consultas comerciales (art. 6.1.f del RGPD)." },
+      { "h": "Quién los recibe", "p": "Su solicitud nos llega a través de nuestro proveedor de alojamiento web y de formularios, que la trata por cuenta nuestra. Si contacta con nosotros por WhatsApp, WhatsApp (Meta) trata sus mensajes conforme a sus propias condiciones. No vendemos sus datos ni los utilizamos con fines publicitarios." },
+      { "h": "Cuánto tiempo los conservamos", "p": "Conservamos las solicitudes de presupuesto durante el tiempo necesario para atender su consulta y cualquier relación comercial posterior, y durante el plazo que la ley nos exija conservar los registros comerciales." },
+      { "h": "Sus derechos", "p": "Puede solicitar el acceso a sus datos, su rectificación o supresión, la limitación de su tratamiento o su oposición a él, así como la portabilidad de los datos. También puede presentar una reclamación ante una autoridad de protección de datos; en la República Checa, la Oficina para la Protección de Datos Personales (ÚOOÚ, www.uoou.cz)." },
+      { "h": "Cookies y almacenamiento local", "p": "Este sitio web no utiliza cookies de seguimiento ni de publicidad. Guarda su elección de idioma y su lista de presupuesto en el almacenamiento local de su navegador para que sigan ahí cuando vuelva; puede borrarlas en cualquier momento desde la configuración del navegador." },
+      { "h": "Fuentes tipográficas", "p": "Para mostrar nuestras tipografías, este sitio web carga fuentes desde Google Fonts, lo que significa que su navegador se conecta a los servidores de Google y comparte su dirección IP con Google." }
+    ]
+  },
+  "notFound": {
+    "title": "Página no encontrada | MEATELDA",
+    "eyebrow": "404",
+    "title1": "Este corte no está *en la lista.*",
+    "lead": "La página que busca no existe o ha cambiado de dirección. Pruebe con una de estas:"
+  },
+  "chooser": {
+    "title": "MEATELDA – Carne halal premium · Elija su idioma",
+    "prompt": "Elija su idioma"
+  },
+  "cta": {
+    "title": "Cuéntenos *qué necesita.*",
+    "lead": "Envíe una solicitud de presupuesto y le responderemos con precios, disponibilidad y condiciones de entrega para su dirección.",
+    "or": "o contacte directamente con nosotros"
+  },
+  "drawer": {
+    "title": "Su lista de presupuesto",
+    "empty": "Aún no hay nada. Añada productos de la gama y, a continuación, indique las cantidades y envíe su solicitud.",
+    "items": "{n} artículos",
+    "item": "1 artículo",
+    "qty": "Cant.",
+    "send": "Continuar con la solicitud de presupuesto",
+    "clear": "Vaciar la lista"
+  },
+  "footer": {
+    "about": "Cordero, vacuno, caprino y pavo halal frescos para restaurantes, carnicerías, minoristas y distribuidores, cortados según su especificación y entregados en frío en toda Europa.",
+    "products": "Productos",
+    "services": "Servicios",
+    "company": "Empresa",
+    "contact": "Contacto",
+    "privacy": "Privacidad",
+    "rights": "Todos los derechos reservados.",
+    "ico": "N.º de identificación (IČO)",
+    "vat": "NIF-IVA",
+    "follow": "Síganos"
+  },
+  "pack": {
+    "vacuum": "Envases al vacío",
+    "tray": "Bandejas etiquetadas para venta al público",
+    "case": "Cajas para mayoristas",
+    "vacuumD": "Cortes individuales, envasados al vacío y etiquetados.",
+    "trayD": "Listas para el expositor refrigerado, etiquetadas con producto y peso.",
+    "caseD": "Cortes y porciones de canal en cajas para pedidos al por mayor."
+  },
+  "a11y": {
+    "cutMap": "Diagrama de los cortes de {species}",
+    "openMenu": "Abrir menú",
+    "quoteCount": "{n} artículos en su lista de presupuesto",
+    "removeItem": "Eliminar {name} de la lista de presupuesto",
+    "currentLanguage": "Idioma actual: {lang}",
+    "whatsappFab": "Escriba a MEATELDA por WhatsApp",
+    "newTab": "se abre en una pestaña nueva"
+  },
+  "countries": {
+    "AT": "Austria", "BE": "Bélgica", "BG": "Bulgaria", "HR": "Croacia", "CY": "Chipre", "CZ": "República Checa",
+    "DK": "Dinamarca", "EE": "Estonia", "FI": "Finlandia", "FR": "Francia", "DE": "Alemania", "GR": "Grecia",
+    "HU": "Hungría", "IE": "Irlanda", "IT": "Italia", "LV": "Letonia", "LT": "Lituania", "LU": "Luxemburgo",
+    "MT": "Malta", "NL": "Países Bajos", "PL": "Polonia", "PT": "Portugal", "RO": "Rumanía", "SK": "Eslovaquia",
+    "SI": "Eslovenia", "ES": "España", "SE": "Suecia", "NO": "Noruega", "CH": "Suiza", "GB": "Reino Unido",
+    "OTHER": "Otro país"
+  }
+}

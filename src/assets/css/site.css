@@ -38,7 +38,7 @@
   --f-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --f-arabic-display: 'Amiri', 'Noto Naskh Arabic', 'Times New Roman', serif;
 
-  --t-hero: clamp(2.6rem, 1.25rem + 5.6vw, 6.9rem);
+  --t-hero: clamp(2.6rem, 1.2rem + 4.7vw, 6.3rem);
   --t-h1: clamp(2.4rem, 1.4rem + 4vw, 5.4rem);
   --t-h2: clamp(2rem, 1.25rem + 2.9vw, 4.1rem);
   --t-h3: clamp(1.3rem, 1.12rem + 0.7vw, 1.8rem);
@@ -803,7 +803,8 @@ body.menu-open { overflow: hidden; }
 .builder { display: grid; gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: start; }
 @media (min-width: 1100px) { .builder { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); } }
 .bparts { display: grid; gap: 0; border-top: 1px solid var(--ink); }
-.bpart { display: grid; gap: 0.75rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+.bpart { display: grid; gap: 0.75rem; padding: 1.25rem 0; margin: 0; min-width: 0; border: 0; border-bottom: 1px solid var(--line); }
+.bpart__t svg { width: 22px; height: 22px; flex: none; color: var(--ember-ink); }
 @media (min-width: 760px) { .bpart { grid-template-columns: 11rem 1fr; align-items: start; } }
 .bpart__t { display: flex; align-items: center; gap: 0.65rem; font-family: var(--f-display); font-size: 1.35rem; font-weight: 380; padding-top: 0.4rem; }
 .bpart__t b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ember); color: var(--soot); font: 600 0.68rem/1 var(--f-mono); }

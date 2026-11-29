@@ -1,0 +1,62 @@
+# MEATELDA – Premium Meat · website
+
+*Rooted in Nature. Inspired by Fire.*
+
+Static, multilingual website (Czech, German, English, Arabic (RTL), Italian, French, Spanish) for
+MEATELDA — supplier of fresh halal lamb, beef, goat and turkey to restaurants, butchers, retailers
+and distributors. No frameworks, no build dependencies: Node.js 18+ is the only requirement.
+
+## Everyday commands
+
+| Task | Command |
+|---|---|
+| Build the site into `dist/` | `node build.mjs` |
+| Preview locally | `python -m http.server 8080 --directory dist` → http://localhost:8080 |
+| Publish to GitHub Pages | `node tools/deploy.mjs` |
+| Check a translation | `node tools/check-i18n.mjs de` (or `all`) |
+| Regenerate icons + share images | `node tools/brand-assets.mjs` |
+| Audit a page (same tool used for competitors) | `node tools/audit.mjs --url <url> --out research/x` |
+
+## Where things live
+
+| What | File |
+|---|---|
+| Phone, WhatsApp, email, **company legal details (IČO, VAT, address)**, social links, form settings | `src/data/site.json` |
+| All English copy (master) | `src/content/en.json` |
+| Translations | `src/content/{cs,de,ar,it,fr,es}.json` |
+| Product catalogue (species → cuts → map regions) | `src/data/products.json` |
+| Whole-lamb weight record (replace with real trial figures, set `"illustrative": false`) | `src/data/weight-record.json` |
+| Design system | `src/assets/css/site.css` |
+| Behaviour (quote list, cut maps, spec builder, label preview, quote form) | `src/assets/js/site.js` |
+| Page templates | `src/templates/*.mjs` |
+| Illustrations (cut maps, packaging, Europe map) | `src/assets/img/**.svg` |
+
+### Adding the registered company details
+Fill `legal` in `src/data/site.json` (`companyName`, `address`, `ico`, `vat`, `registry`), then build and deploy.
+They appear in the footer, on the Contact page, in the privacy notice and in the structured data.
+
+### Quote form delivery
+GitHub Pages cannot process forms, so the form uses **Web3Forms** (free):
+1. Go to https://web3forms.com, enter the inbox that should receive quote requests, copy the access key from the email.
+2. Paste it into `src/data/site.json` → `form.accessKey`, then `node tools/deploy.mjs`.
+
+Until a key is set, the form still works: it prepares the full request and lets the customer send it by
+email or WhatsApp with one click.
+
+## Hosting: GitHub Pages + Namecheap
+
+* Source code: branch `main`. Built site: branch `gh-pages` (published by `tools/deploy.mjs`).
+* Custom domain: `src/static/CNAME` (`meatelda.com`).
+* Namecheap → Domain List → meatelda.com → **Advanced DNS** → remove the parking records, then add:
+
+| Type | Host | Value |
+|---|---|---|
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | `<github-username>.github.io.` |
+
+* GitHub → repository → Settings → Pages → tick **Enforce HTTPS** once the certificate is issued.
+* Email: Namecheap → meatelda.com → **Mail Settings → Email Forwarding** → forward `info@` to your inbox (free),
+  or use a paid mailbox (Namecheap Private Email, Google Workspace, Zoho).
