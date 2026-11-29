@@ -1,0 +1,94 @@
+{
+  "species": [
+    {
+      "key": "lamb",
+      "page": "lamb",
+      "regions": ["neck", "shoulder", "rack", "loin", "leg", "breast", "shank"],
+      "items": [
+        { "id": "lamb-whole-carcass", "group": "carcass", "regions": ["*"], "unit": "carcass" },
+        { "id": "lamb-half-carcass", "group": "carcass", "regions": ["*"], "unit": "carcass" },
+        { "id": "lamb-chops", "group": "cuts", "regions": ["loin"], "unit": "kg" },
+        { "id": "lamb-rack", "group": "cuts", "regions": ["rack"], "unit": "kg" },
+        { "id": "lamb-tenderloin", "group": "cuts", "regions": ["loin"], "unit": "kg" },
+        { "id": "lamb-leg", "group": "cuts", "regions": ["leg"], "unit": "kg" },
+        { "id": "lamb-shoulder", "group": "cuts", "regions": ["shoulder"], "unit": "kg" },
+        { "id": "lamb-shank", "group": "cuts", "regions": ["shank"], "unit": "kg" },
+        { "id": "lamb-ribs", "group": "cuts", "regions": ["breast"], "unit": "kg" },
+        { "id": "lamb-neck", "group": "cuts", "regions": ["neck"], "unit": "kg" },
+        { "id": "lamb-diced", "group": "prepared", "regions": ["shoulder", "leg"], "unit": "kg" },
+        { "id": "lamb-mince", "group": "prepared", "regions": ["breast", "shoulder"], "unit": "kg" },
+        { "id": "lamb-liver", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "lamb-kidneys", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "lamb-heart", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "lamb-bones", "group": "bones", "regions": [], "unit": "kg" }
+      ]
+    },
+    {
+      "key": "beef",
+      "page": "beef",
+      "regions": ["neck", "chuck", "rib", "loin", "round", "brisket", "plate", "flank", "shank"],
+      "items": [
+        { "id": "beef-whole-carcass", "group": "carcass", "regions": ["*"], "unit": "carcass" },
+        { "id": "beef-half-carcass", "group": "carcass", "regions": ["*"], "unit": "carcass" },
+        { "id": "beef-quarters", "group": "carcass", "regions": ["*"], "unit": "pcs" },
+        { "id": "beef-tenderloin", "group": "cuts", "regions": ["loin"], "unit": "kg" },
+        { "id": "beef-ribeye", "group": "cuts", "regions": ["rib"], "unit": "kg" },
+        { "id": "beef-striploin", "group": "cuts", "regions": ["loin"], "unit": "kg" },
+        { "id": "beef-round", "group": "cuts", "regions": ["round"], "unit": "kg" },
+        { "id": "beef-shoulder", "group": "cuts", "regions": ["chuck"], "unit": "kg" },
+        { "id": "beef-brisket", "group": "cuts", "regions": ["brisket"], "unit": "kg" },
+        { "id": "beef-ribs", "group": "cuts", "regions": ["plate", "rib"], "unit": "kg" },
+        { "id": "beef-shank", "group": "cuts", "regions": ["shank"], "unit": "kg" },
+        { "id": "beef-diced", "group": "prepared", "regions": ["chuck", "round"], "unit": "kg" },
+        { "id": "beef-mince", "group": "prepared", "regions": ["chuck", "flank"], "unit": "kg" },
+        { "id": "beef-liver", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "beef-tongue", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "beef-heart", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "beef-kidneys", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "beef-marrow-bones", "group": "bones", "regions": [], "unit": "kg" }
+      ]
+    },
+    {
+      "key": "goat",
+      "page": "goat",
+      "regions": ["neck", "shoulder", "rack", "loin", "leg", "breast", "shank"],
+      "items": [
+        { "id": "goat-whole-carcass", "group": "carcass", "regions": ["*"], "unit": "carcass" },
+        { "id": "goat-half-carcass", "group": "carcass", "regions": ["*"], "unit": "carcass" },
+        { "id": "goat-chops", "group": "cuts", "regions": ["loin", "rack"], "unit": "kg" },
+        { "id": "goat-leg", "group": "cuts", "regions": ["leg"], "unit": "kg" },
+        { "id": "goat-shoulder", "group": "cuts", "regions": ["shoulder"], "unit": "kg" },
+        { "id": "goat-ribs", "group": "cuts", "regions": ["breast"], "unit": "kg" },
+        { "id": "goat-neck", "group": "cuts", "regions": ["neck"], "unit": "kg" },
+        { "id": "goat-shank", "group": "cuts", "regions": ["shank"], "unit": "kg" },
+        { "id": "goat-diced", "group": "prepared", "regions": ["shoulder", "leg"], "unit": "kg" },
+        { "id": "goat-mince", "group": "prepared", "regions": ["breast", "shoulder"], "unit": "kg" },
+        { "id": "goat-liver", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "goat-kidneys", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "goat-heart", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "goat-bones", "group": "bones", "regions": [], "unit": "kg" }
+      ]
+    },
+    {
+      "key": "turkey",
+      "page": "turkey",
+      "regions": ["neck", "breast", "wing", "back", "thigh", "drumstick"],
+      "items": [
+        { "id": "turkey-whole", "group": "carcass", "regions": ["*"], "unit": "pcs" },
+        { "id": "turkey-half", "group": "carcass", "regions": ["*"], "unit": "pcs" },
+        { "id": "turkey-breast", "group": "cuts", "regions": ["breast"], "unit": "kg" },
+        { "id": "turkey-thighs", "group": "cuts", "regions": ["thigh"], "unit": "kg" },
+        { "id": "turkey-drumsticks", "group": "cuts", "regions": ["drumstick"], "unit": "kg" },
+        { "id": "turkey-wings", "group": "cuts", "regions": ["wing"], "unit": "kg" },
+        { "id": "turkey-fillets", "group": "cuts", "regions": ["breast"], "unit": "kg" },
+        { "id": "turkey-diced", "group": "prepared", "regions": ["breast", "thigh"], "unit": "kg" },
+        { "id": "turkey-mince", "group": "prepared", "regions": ["thigh", "breast"], "unit": "kg" },
+        { "id": "turkey-liver", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "turkey-heart", "group": "offal", "regions": [], "unit": "kg" },
+        { "id": "turkey-gizzards", "group": "offal", "regions": [], "unit": "kg" }
+      ]
+    }
+  ],
+  "groups": ["carcass", "cuts", "prepared", "offal", "bones"],
+  "units": ["kg", "pcs", "carcass", "case"]
+}

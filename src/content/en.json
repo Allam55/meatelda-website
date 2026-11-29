@@ -1,0 +1,657 @@
+{
+  "meta": {
+    "lang": "en",
+    "dir": "ltr",
+    "nativeName": "English",
+    "ogLocale": "en_GB",
+    "siteName": "MEATELDA – Premium Meat",
+    "tagline": "Rooted in Nature. Inspired by Fire.",
+    "brandSub": "Premium Meat"
+  },
+  "nav": {
+    "primary": "Main navigation",
+    "products": "Products",
+    "services": "Services",
+    "home": "Home",
+    "lamb": "Lamb",
+    "beef": "Beef",
+    "goat": "Goat",
+    "turkey": "Turkey",
+    "wholeLamb": "Whole Lamb",
+    "privateLabel": "Private Label",
+    "delivery": "Delivery",
+    "contact": "Contact",
+    "quote": "Request a Quote",
+    "quoteShort": "Quote",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "chooseLanguage": "Choose language",
+    "skip": "Skip to content",
+    "quoteList": "Quote list",
+    "breadcrumb": "Breadcrumb"
+  },
+  "common": {
+    "halal": "Halal",
+    "allHalal": "All products halal",
+    "requestQuote": "Request a Quote",
+    "whatsapp": "WhatsApp",
+    "whatsappUs": "WhatsApp us",
+    "chatWhatsapp": "Chat with us on WhatsApp",
+    "call": "Call",
+    "callUs": "Call us",
+    "email": "Email",
+    "emailUs": "Email us",
+    "learnMore": "Learn more",
+    "explore": "Explore {name}",
+    "productsCount": "{n} products",
+    "addToQuote": "Add to quote",
+    "addedToQuote": "Added to quote",
+    "inQuote": "In quote",
+    "remove": "Remove",
+    "viewQuoteList": "View quote list",
+    "continueToQuote": "Continue to quote",
+    "close": "Close",
+    "illustrative": "Illustrative",
+    "new": "New",
+    "faq": "Questions",
+    "backToTop": "Back to top",
+    "opensWhatsapp": "Opens WhatsApp",
+    "kg": "kg",
+    "required": "required",
+    "optional": "optional"
+  },
+  "species": {
+    "lamb": { "name": "Lamb", "halalName": "Halal lamb", "lower": "lamb" },
+    "beef": { "name": "Beef", "halalName": "Halal beef", "lower": "beef" },
+    "goat": { "name": "Goat", "halalName": "Halal goat", "lower": "goat" },
+    "turkey": { "name": "Turkey", "halalName": "Halal turkey", "lower": "turkey" }
+  },
+  "groups": {
+    "carcass": "Carcasses & quarters",
+    "cuts": "Cuts",
+    "prepared": "Diced & mince",
+    "offal": "Offal",
+    "bones": "Bones"
+  },
+  "units": {
+    "kg": "kg",
+    "pcs": "pieces",
+    "carcass": "carcasses",
+    "case": "cases"
+  },
+  "regions": {
+    "neck": "Neck",
+    "shoulder": "Shoulder",
+    "rack": "Rack",
+    "loin": "Loin",
+    "leg": "Leg",
+    "breast": "Breast & ribs",
+    "shank": "Shank",
+    "chuck": "Chuck & shoulder",
+    "rib": "Rib",
+    "round": "Round & rump",
+    "brisket": "Brisket",
+    "plate": "Plate & short ribs",
+    "flank": "Flank",
+    "wing": "Wing",
+    "back": "Back",
+    "thigh": "Thigh",
+    "drumstick": "Drumstick",
+    "turkeyBreast": "Breast"
+  },
+  "products": {
+    "lamb-whole-carcass": { "name": "Whole carcass", "note": "Whole halal lamb carcass, for your own cutting or cut to specification." },
+    "lamb-half-carcass": { "name": "Half carcass", "note": "Split lengthways, left or right side." },
+    "lamb-chops": { "name": "Chops", "note": "Loin or cutlet chops, cut to your thickness." },
+    "lamb-rack": { "name": "Bone-in rack", "note": "Whole or French-trimmed, cap on or off." },
+    "lamb-tenderloin": { "name": "Tenderloin", "note": "Trimmed fillet from under the loin." },
+    "lamb-leg": { "name": "Leg", "note": "Whole bone-in, boneless and rolled, or butterflied." },
+    "lamb-shoulder": { "name": "Shoulder", "note": "Bone-in or boneless and rolled." },
+    "lamb-shank": { "name": "Shank", "note": "Fore or hind shanks, whole or cross-cut." },
+    "lamb-ribs": { "name": "Ribs", "note": "Breast ribs, whole or cut into portions." },
+    "lamb-neck": { "name": "Neck", "note": "Whole, sliced or neck fillet." },
+    "lamb-diced": { "name": "Diced lamb", "note": "Diced to your size from leg or shoulder." },
+    "lamb-mince": { "name": "Mince", "note": "Minced to your fat level and grind." },
+    "lamb-liver": { "name": "Liver", "note": "Fresh, whole or sliced." },
+    "lamb-kidneys": { "name": "Kidneys", "note": "Fresh, whole." },
+    "lamb-heart": { "name": "Heart", "note": "Fresh, whole." },
+    "lamb-bones": { "name": "Bones", "note": "For stocks and broths." },
+
+    "beef-whole-carcass": { "name": "Whole carcass", "note": "Whole halal beef carcass, for your own cutting." },
+    "beef-half-carcass": { "name": "Half carcass", "note": "Side of beef, split along the spine." },
+    "beef-quarters": { "name": "Quarters", "note": "Forequarter or hindquarter." },
+    "beef-tenderloin": { "name": "Tenderloin", "note": "Whole, chain on or off, or cut into portions." },
+    "beef-ribeye": { "name": "Ribeye", "note": "Boneless roll or steaks cut to your weight." },
+    "beef-striploin": { "name": "Striploin", "note": "Whole, or steaks cut to your thickness." },
+    "beef-round": { "name": "Round", "note": "Topside, silverside or thick flank." },
+    "beef-shoulder": { "name": "Shoulder", "note": "Chuck and shoulder joints, bone-in or boneless." },
+    "beef-brisket": { "name": "Brisket", "note": "Whole, point or flat." },
+    "beef-ribs": { "name": "Ribs", "note": "Short ribs or back ribs, cut to length." },
+    "beef-shank": { "name": "Shank", "note": "Whole or cross-cut." },
+    "beef-diced": { "name": "Diced beef", "note": "Diced to your size and trim level." },
+    "beef-mince": { "name": "Mince", "note": "Minced to your fat level and grind." },
+    "beef-liver": { "name": "Liver", "note": "Fresh, whole or sliced." },
+    "beef-tongue": { "name": "Tongue", "note": "Fresh, whole." },
+    "beef-heart": { "name": "Heart", "note": "Fresh, whole." },
+    "beef-kidneys": { "name": "Kidneys", "note": "Fresh, whole." },
+    "beef-marrow-bones": { "name": "Marrow bones", "note": "Cut to length, or split lengthways." },
+
+    "goat-whole-carcass": { "name": "Whole carcass", "note": "Whole halal goat carcass, for your own cutting or cut to specification." },
+    "goat-half-carcass": { "name": "Half carcass", "note": "Split lengthways, left or right side." },
+    "goat-chops": { "name": "Chops", "note": "Loin or rib chops, cut to your thickness." },
+    "goat-leg": { "name": "Leg", "note": "Whole bone-in, boneless, or cut into pieces." },
+    "goat-shoulder": { "name": "Shoulder", "note": "Bone-in, boneless, or cut into pieces." },
+    "goat-ribs": { "name": "Ribs", "note": "Breast ribs, whole or cut into portions." },
+    "goat-neck": { "name": "Neck", "note": "Whole or sliced." },
+    "goat-shank": { "name": "Shank", "note": "Whole or cross-cut." },
+    "goat-diced": { "name": "Diced goat", "note": "Bone-in or boneless, diced to your size." },
+    "goat-mince": { "name": "Mince", "note": "Minced to your fat level and grind." },
+    "goat-liver": { "name": "Liver", "note": "Fresh, whole or sliced." },
+    "goat-kidneys": { "name": "Kidneys", "note": "Fresh, whole." },
+    "goat-heart": { "name": "Heart", "note": "Fresh, whole." },
+    "goat-bones": { "name": "Bones", "note": "For stocks and broths." },
+
+    "turkey-whole": { "name": "Whole turkey", "note": "Oven-ready whole bird, to your weight range." },
+    "turkey-half": { "name": "Half turkey", "note": "Split lengthways." },
+    "turkey-breast": { "name": "Breast", "note": "Bone-in crown or boneless breast." },
+    "turkey-thighs": { "name": "Thighs", "note": "Bone-in or boneless, skin on or off." },
+    "turkey-drumsticks": { "name": "Drumsticks", "note": "Whole drumsticks." },
+    "turkey-wings": { "name": "Wings", "note": "Whole wings or wing portions." },
+    "turkey-fillets": { "name": "Fillets", "note": "Inner breast fillets, or breast steaks cut to your thickness." },
+    "turkey-diced": { "name": "Diced turkey", "note": "Breast or thigh, diced to your size." },
+    "turkey-mince": { "name": "Mince", "note": "Breast or thigh mince." },
+    "turkey-liver": { "name": "Liver", "note": "Fresh." },
+    "turkey-heart": { "name": "Heart", "note": "Fresh." },
+    "turkey-gizzards": { "name": "Gizzards", "note": "Fresh, cleaned." }
+  },
+  "home": {
+    "title": "MEATELDA – Fresh Halal Meat, Cut to Your Specification",
+    "description": "Fresh halal lamb, beef, goat and turkey for restaurants, butchers, retailers and distributors. Whole carcasses, individual cuts and private-label packaging, with chilled delivery across Europe.",
+    "hero": {
+      "eyebrow": "Halal lamb · beef · goat · turkey",
+      "titleA": "Fresh Halal Meat.",
+      "titleB": "Cut to Your Specification.",
+      "lead": "Whole carcasses, individual cuts and private-label packaging for restaurants, butchers and retailers. Chilled delivery across Europe.",
+      "facts": ["Whole & half carcasses", "Individual cuts & offal", "Private-label packing", "Delivery before 06:00 on request"]
+    },
+    "range": {
+      "index": "01",
+      "eyebrow": "The range",
+      "title": "Four species. *One standard of cut.*",
+      "lead": "Whole and half carcasses, primal cuts, portions, offal and bones — each cut, portioned and packed to your specification."
+    },
+    "feature": {
+      "index": "02",
+      "eyebrow": "Signature service",
+      "title": "Whole Lamb, *Cut to Your Specification.*",
+      "lead": "Request a whole halal lamb, choose exactly how it is cut and packed, and add your own brand label.",
+      "points": [
+        { "t": "You choose every cut", "d": "Leg, shoulder, rack, loin, neck, breast and shanks — cut the way your kitchen or counter works." },
+        { "t": "You choose the pack", "d": "Vacuum-packed per cut, labelled retail trays or wholesale cases — under our label or yours." },
+        { "t": "You get the weight record", "d": "Starting carcass weight, net weight by cut, and the weights of bones and trim." },
+        { "t": "You repeat it exactly", "d": "Reference your agreed cutting and packing specification on every repeat order." }
+      ],
+      "cta": "Request a Whole Lamb Quote",
+      "secondary": "See how it works"
+    },
+    "audience": {
+      "index": "03",
+      "eyebrow": "Who we supply",
+      "title": "Built for kitchens, *counters and cold stores.*",
+      "items": [
+        { "t": "Restaurants", "d": "Cuts and portions prepared to your menu, with delivery before 06:00 on request." },
+        { "t": "Butchers", "d": "Whole and half carcasses for your own cutting, or primals ready for the counter." },
+        { "t": "Retailers", "d": "Vacuum packs and labelled retail trays, ready for the chiller — under your own brand if you choose." },
+        { "t": "Distributors", "d": "Carcasses, cuts and wholesale cases, with chilled delivery across Europe." }
+      ]
+    },
+    "packaging": {
+      "index": "04",
+      "eyebrow": "Packaging & private label",
+      "title": "Packed your way. *Labelled with your name.*",
+      "lead": "Every order is packed in the format that suits your business — and can carry your own brand.",
+      "cta": "Explore private label"
+    },
+    "delivery": {
+      "index": "05",
+      "eyebrow": "Delivery",
+      "title": "Chilled across Europe. *Before six, if you need it.*",
+      "points": [
+        { "t": "Chilled delivery", "d": "Fresh halal meat delivered chilled to your door, across Europe." },
+        { "t": "Before 06:00", "d": "Request an early delivery that arrives before your kitchen or shop opens." },
+        { "t": "Confirmed in your quote", "d": "Availability for your address, the delivery window, fees and order terms — confirmed directly in your quote." }
+      ],
+      "cta": "Check delivery to your address"
+    },
+    "halal": {
+      "index": "06",
+      "eyebrow": "Halal",
+      "title": "Halal. *Clearly stated, properly documented.*",
+      "body": "Every product we supply is halal — lamb, beef, goat and turkey. Applicable halal documentation is available with your order.",
+      "points": ["All products halal", "Documentation available with your order", "Clear product labelling"]
+    },
+    "process": {
+      "index": "07",
+      "eyebrow": "How ordering works",
+      "title": "From request to delivery, *in four steps.*",
+      "steps": [
+        { "t": "Request a quote", "d": "Tell us the products, quantities, delivery address and any cutting or packing requirements." },
+        { "t": "Receive your quote", "d": "We confirm prices, availability for your address, the delivery window, fees and order terms." },
+        { "t": "Cut & packed", "d": "Your order is cut, portioned and packed to your specification." },
+        { "t": "Delivered chilled", "d": "Delivered chilled to your door — before 06:00 if you requested it." }
+      ]
+    }
+  },
+  "speciesPage": {
+    "lamb": {
+      "title": "Halal Lamb – Carcasses, Cuts & Offal | MEATELDA",
+      "description": "Fresh halal lamb for restaurants, butchers and retailers: whole and half carcasses, racks, legs, shoulders, chops, shanks, offal and bones — cut to your specification and delivered chilled across Europe.",
+      "eyebrow": "Halal lamb",
+      "title1": "Lamb, whole *or cut to order.*",
+      "lead": "Whole and half carcasses, primal cuts, portions, offal and bones — cut, portioned and packed to your specification."
+    },
+    "beef": {
+      "title": "Halal Beef – Carcasses, Quarters & Cuts | MEATELDA",
+      "description": "Fresh halal beef for restaurants, butchers and retailers: carcasses, quarters, tenderloin, ribeye, striploin, brisket, ribs, offal and marrow bones — cut to your specification, delivered chilled across Europe.",
+      "eyebrow": "Halal beef",
+      "title1": "Beef, from quarters *to portions.*",
+      "lead": "Whole and half carcasses, quarters, prime cuts, roasting joints, offal and marrow bones — prepared to your specification."
+    },
+    "goat": {
+      "title": "Halal Goat – Carcasses, Cuts & Offal | MEATELDA",
+      "description": "Fresh halal goat for restaurants, butchers and retailers: whole and half carcasses, chops, leg, shoulder, ribs, neck, diced goat, offal and bones — cut to your specification, delivered chilled across Europe.",
+      "eyebrow": "Halal goat",
+      "title1": "Goat, whole *or by the cut.*",
+      "lead": "Whole and half carcasses, chops, legs, shoulders, ribs and diced goat, plus offal and bones — cut and packed to your specification."
+    },
+    "turkey": {
+      "title": "Halal Turkey – Whole Birds & Portions | MEATELDA",
+      "description": "Fresh halal turkey for restaurants, butchers and retailers: whole and half turkeys, breast, thighs, drumsticks, wings, fillets, diced, mince and giblets — packed to your specification, delivered chilled across Europe.",
+      "eyebrow": "Halal turkey",
+      "title1": "Turkey, whole *or in portions.*",
+      "lead": "Whole and half turkeys, breast, thighs, drumsticks, wings and fillets, plus diced, mince and giblets — portioned and packed to your specification."
+    },
+    "mapTitle": "The cut map",
+    "mapHint": "Select a cut on the map or in the list to see where it comes from.",
+    "listTitle": "Full {species} range",
+    "listLead": "Add products to your quote list — you can set quantities, portion weights and pack sizes before you send it.",
+    "itemsCount": "{n} products",
+    "customTitle": "Need a specific cut?",
+    "customLead": "Tell us the cut, portion weight or pack size you need and we'll include it in your quote.",
+    "customPlaceholder": "e.g. lamb rump, 200 g portions, 4 per vacuum pack",
+    "customAdd": "Add to quote",
+    "customName": "Custom request",
+    "specTitle": "Specify it your way",
+    "specItems": ["Portion weight", "Pack size", "Trim level", "Bone-in or boneless", "Vacuum pack, tray or case"],
+    "wholeLambTitle": "Whole Lamb, Cut to Your Specification",
+    "wholeLambLead": "One whole halal lamb, cut and packed your way — with a weight record for every cut.",
+    "otherSpecies": "More from the range"
+  },
+  "wholeLamb": {
+    "title": "Whole Lamb, Cut to Your Specification | MEATELDA",
+    "description": "Order a whole halal lamb cut and packed to your specification, with your own brand label and a full weight record: carcass weight, net weight by cut, bones and trim.",
+    "eyebrow": "Signature service",
+    "title1": "Whole Lamb, *Cut to Your Specification.*",
+    "lead": "Request a whole halal lamb, choose how it is cut and packed, and add your own brand label. Every order comes with a weight record.",
+    "cta": "Request a Whole Lamb Quote",
+    "build": "Build your specification",
+    "how": {
+      "eyebrow": "How it works",
+      "title": "One lamb. *Your cutting sheet.*",
+      "steps": [
+        { "t": "Request your lamb", "d": "Tell us how many lambs, your preferred carcass weight and your delivery date." },
+        { "t": "Specify every cut", "d": "Decide how each part is cut — leg, shoulder, rack, loin, neck, breast and shanks." },
+        { "t": "Choose pack & label", "d": "Vacuum packs, labelled trays or cases — with our label, your brand label or a plain label." },
+        { "t": "Receive the weight record", "d": "Your lamb arrives cut and packed, with the weight of every cut on record." }
+      ]
+    },
+    "builder": {
+      "eyebrow": "Specification builder",
+      "title": "Build your *cutting specification.*",
+      "lead": "Choose how each part is cut and packed. Nothing is binding — we confirm every detail in your quote.",
+      "parts": {
+        "leg": { "t": "Leg", "o": ["Whole, bone-in", "Boneless & rolled", "Butterflied", "Steaks", "Diced"] },
+        "shoulder": { "t": "Shoulder", "o": ["Whole, bone-in", "Boneless & rolled", "Diced", "Mince"] },
+        "rack": { "t": "Rack", "o": ["Whole rack", "French-trimmed", "Cutlets"] },
+        "loin": { "t": "Loin", "o": ["Loin chops", "Boneless loin", "Saddle, whole"] },
+        "neck": { "t": "Neck", "o": ["Whole", "Sliced", "Diced"] },
+        "breast": { "t": "Breast", "o": ["Ribs", "Rolled breast", "Mince"] },
+        "shank": { "t": "Shanks", "o": ["Whole shanks", "Cross-cut"] }
+      },
+      "extras": {
+        "t": "Offal, bones & trim",
+        "offal": "Include offal",
+        "offalItems": ["Liver", "Kidneys", "Heart"],
+        "bones": "Bones",
+        "bonesO": ["Pack separately", "Not required"],
+        "trim": "Trim",
+        "trimO": ["Into mince", "Pack separately", "Not required"]
+      },
+      "pack": { "t": "Packing", "o": ["Vacuum pack per cut", "Labelled retail trays", "Wholesale case"] },
+      "label": { "t": "Label", "o": ["MEATELDA label", "Your brand label", "Plain label"] },
+      "order": {
+        "t": "Your order",
+        "lambs": "Number of lambs",
+        "weight": "Preferred carcass weight",
+        "weightPh": "e.g. 18–22 kg",
+        "ref": "Agreed specification reference",
+        "refPh": "For repeat orders, e.g. a previous order number",
+        "refHelp": "Repeat order? Quote your agreed cutting and packing specification and we'll cut and pack it the same way."
+      },
+      "summary": "Your specification",
+      "add": "Add specification to quote",
+      "added": "Specification added to your quote list",
+      "itemName": "Whole lamb – cut to specification",
+      "reset": "Reset"
+    },
+    "record": {
+      "eyebrow": "The weight record",
+      "title": "Know exactly *what you received.*",
+      "lead": "The main feature of this service: a weight breakdown that shows the starting carcass weight, the actual net weight by cut, and the weights of bones and trim — a clear record of how much of each cut you received.",
+      "points": ["Starting carcass weight", "Net weight of every cut", "Bones and trim, weighed", "Kept on record for repeat orders"]
+    },
+    "repeat": {
+      "eyebrow": "Repeat orders",
+      "title": "The same cut, *every time.*",
+      "body": "Once your cutting and packing specification is agreed, reference it on every repeat order. We cut and pack your lamb the same way each time — no need to explain it again."
+    },
+    "faq": [
+      { "q": "What does the weight record show?", "a": "The starting carcass weight, the net weight of every cut in your order, and the weights of bones and trim — so you can see exactly what you received." },
+      { "q": "Can my own brand be on the label?", "a": "Yes. We can pack with your logo or brand label, or in custom-branded packaging. See Private Label for the options." },
+      { "q": "Can I order half a lamb?", "a": "This service is built around whole lambs. Half carcasses are available in our lamb range — just mention it in your quote." },
+      { "q": "Is halal documentation available?", "a": "Yes. Applicable halal documentation is available with your order." },
+      { "q": "How is delivery arranged?", "a": "Chilled, across Europe, with delivery before 06:00 on request. Your quote confirms availability for your address, the delivery window, fees and order terms." }
+    ]
+  },
+  "record": {
+    "title": "Weight record",
+    "species": "Halal lamb · whole carcass",
+    "ref": "Ref.",
+    "carcass": "Starting carcass weight",
+    "cut": "Cut",
+    "count": "Qty",
+    "weight": "Net weight",
+    "share": "Share",
+    "netTotal": "Net weight of cuts",
+    "bones": "Bones",
+    "trim": "Trim",
+    "accounted": "Total accounted",
+    "loss": "Cutting loss",
+    "stamp": "Specimen",
+    "note": "Illustrative example. Figures vary with carcass weight, specification and trim.",
+    "rows": {
+      "legBoneless": "Leg, boneless & rolled",
+      "shoulderDiced": "Shoulder, diced",
+      "rackFrenched": "Rack, French-trimmed",
+      "loinChops": "Loin chops",
+      "neckSliced": "Neck, sliced",
+      "shanksWhole": "Shanks, whole",
+      "minceBreastTrim": "Mince, from breast & trim"
+    }
+  },
+  "privateLabel": {
+    "title": "Private Label Halal Meat & Custom Packaging | MEATELDA",
+    "description": "Halal lamb, beef, goat and turkey packed under your brand: vacuum packs, labelled retail trays and wholesale cases with your logo, your own label or custom-branded packaging.",
+    "eyebrow": "Packaging & private label",
+    "title1": "Your brand. *Our cut.*",
+    "lead": "Vacuum packs, labelled retail trays and wholesale cases — with your logo on the label, or in fully custom-branded packaging.",
+    "cta": "Request Private Label",
+    "formats": {
+      "eyebrow": "Formats",
+      "title": "Three formats. *One standard.*",
+      "vacuum": { "t": "Vacuum packs", "d": "Individual cuts sealed in close-fitting vacuum packs — clean presentation, easy handling, clearly labelled." },
+      "tray": { "t": "Labelled retail trays", "d": "Portions arranged in trays and labelled for the retail chiller, ready to sell." },
+      "case": { "t": "Wholesale cases", "d": "Cuts and carcass portions packed in cases for wholesale and foodservice orders." }
+    },
+    "options": {
+      "eyebrow": "Branding options",
+      "title": "Three ways *to make it yours.*",
+      "items": [
+        { "t": "Your logo on our label", "d": "Your logo or brand name printed on the product label." },
+        { "t": "Your own brand label", "d": "Your complete label design, applied to every pack." },
+        { "t": "Custom-branded packaging", "d": "Packaging designed around your brand — ask us what's possible for your volumes." }
+      ]
+    },
+    "preview": {
+      "eyebrow": "Label preview",
+      "title": "See your brand *on the pack.*",
+      "lead": "Type your brand name — or add your logo — to preview it on a retail tray. Your file stays on your device; nothing is uploaded.",
+      "brand": "Brand name",
+      "brandPh": "Your brand",
+      "logo": "Logo (optional)",
+      "logoHelp": "PNG, JPG or SVG. Preview only — not uploaded.",
+      "colour": "Label colour",
+      "product": "Product",
+      "disclaimer": "Preview for illustration only. Final label content and layout are agreed with you before packing.",
+      "packedFor": "Packed for",
+      "weight": "Net weight",
+      "useBy": "Use by",
+      "sample": "Sample"
+    },
+    "process": {
+      "eyebrow": "Process",
+      "title": "From artwork *to the chiller.*",
+      "steps": [
+        { "t": "Send your brief", "d": "Share your logo or label artwork and the products you need." },
+        { "t": "Receive your quote", "d": "We confirm formats, label options, quantities and terms." },
+        { "t": "Approve your label", "d": "You approve the label before anything is packed." },
+        { "t": "Packed under your brand", "d": "Your products arrive cut, packed and labelled as agreed." }
+      ]
+    }
+  },
+  "delivery": {
+    "title": "Chilled Halal Meat Delivery Across Europe | MEATELDA",
+    "description": "Fresh halal meat delivered chilled across Europe, with delivery before 06:00 on request. Availability for your address, delivery window, fees and order terms are confirmed in your quote.",
+    "eyebrow": "Delivery",
+    "title1": "Chilled across Europe. *Before six, on request.*",
+    "lead": "Fresh halal meat delivered chilled to restaurants, butchers, retailers and distributors across Europe — with early delivery before 06:00 when you need it.",
+    "pillars": [
+      { "t": "Chilled, start to finish", "d": "Your order travels chilled from packing to your door." },
+      { "t": "Before 06:00", "d": "Request an early delivery before your kitchen or shop opens." },
+      { "t": "Confirmed in your quote", "d": "Availability for your address, the delivery window, fees and order terms are confirmed directly in your quote." }
+    ],
+    "check": {
+      "eyebrow": "Your address",
+      "title": "Check delivery *to your address.*",
+      "lead": "Start with your country and postcode. We'll confirm availability, the delivery window and fees in your quote.",
+      "button": "Continue to quote"
+    },
+    "include": {
+      "title": "To quote your delivery, we need",
+      "items": ["Delivery country, city and postcode", "Preferred delivery date and time", "How often you'd like deliveries", "Any access notes — loading bay, early-morning drop, key holder"]
+    },
+    "faq": [
+      { "q": "Where do you deliver?", "a": "Across Europe. Send your delivery address in a quote request and we'll confirm availability." },
+      { "q": "Can you deliver before 06:00?", "a": "Yes, on request. Choose “Before 06:00” as your preferred time in the quote form." },
+      { "q": "What are the delivery fees?", "a": "Fees depend on your address, order and delivery window. They are confirmed directly in your quote." },
+      { "q": "Is there a minimum order?", "a": "Order terms, including any minimum order, are confirmed in your quote." }
+    ]
+  },
+  "quote": {
+    "title": "Request a Quote – Halal Meat Supplier | MEATELDA",
+    "description": "Request a quote for fresh halal lamb, beef, goat and turkey: products, quantities, delivery address and date, and your cutting and packaging requirements.",
+    "eyebrow": "Request a quote",
+    "title1": "Tell us *what you need.*",
+    "lead": "No public price lists — every quote is prepared for your products, quantities and delivery address.",
+    "steps": ["Products", "Business", "Delivery", "Cutting & packing"],
+    "products": {
+      "t": "Products",
+      "empty": "Your quote list is empty. Add products below, or browse the range.",
+      "browse": "Browse the range",
+      "add": "Add a product",
+      "species": "Species",
+      "product": "Product",
+      "qty": "Quantity",
+      "unit": "Unit",
+      "portion": "Portion weight",
+      "portionPh": "e.g. 250 g",
+      "pack": "Pack size",
+      "packPh": "e.g. 4 per pack",
+      "notes": "Notes",
+      "notesPh": "e.g. French-trimmed, cap off",
+      "addBtn": "Add to list",
+      "choose": "Choose…"
+    },
+    "business": {
+      "t": "Your business",
+      "company": "Company name",
+      "type": "Business type",
+      "types": ["Restaurant", "Butcher", "Retailer", "Distributor", "Other"],
+      "name": "Contact name",
+      "email": "Email",
+      "phone": "Phone / WhatsApp",
+      "contactPref": "Preferred contact",
+      "contactPrefs": ["Email", "Phone", "WhatsApp"]
+    },
+    "delivery": {
+      "t": "Delivery",
+      "country": "Country",
+      "city": "City",
+      "postcode": "Postcode",
+      "date": "Preferred delivery date",
+      "time": "Preferred delivery time",
+      "times": ["Before 06:00", "06:00–09:00", "09:00–12:00", "12:00–17:00", "Flexible"],
+      "frequency": "Delivery frequency",
+      "frequencies": ["One-off order", "Weekly", "Several times a week", "Every two weeks", "Monthly"]
+    },
+    "requirements": {
+      "t": "Cutting & packaging",
+      "cutting": "Cutting requirements",
+      "cuttingPh": "e.g. leg boneless and rolled, shoulder diced 3 cm, chops 2 cm thick",
+      "packaging": "Packaging",
+      "packagingO": ["Vacuum packs", "Labelled retail trays", "Wholesale cases"],
+      "privateLabel": "Private label",
+      "privateLabelO": ["Not needed", "Our logo on your label", "Our own brand label", "Custom-branded packaging"],
+      "specRef": "Agreed specification reference",
+      "specRefHelp": "For repeat orders: quote your previously agreed cutting and packing specification.",
+      "message": "Anything else?",
+      "messagePh": "Delivery access, certificates you need, questions…"
+    },
+    "submit": "Send quote request",
+    "sending": "Sending…",
+    "privacy": "We use your details only to prepare and send your quote. Read our {link}.",
+    "privacyLink": "privacy notice",
+    "aside": {
+      "t": "What happens next",
+      "items": ["We review your products, quantities and requirements.", "We confirm availability for your address and the delivery window.", "You receive prices, delivery fees and order terms in your quote."],
+      "talk": "Prefer to talk?",
+      "talkLead": "Call or WhatsApp us — we can take your request by phone."
+    },
+    "success": {
+      "t": "Thank you — your request is in.",
+      "d": "We'll reply by your preferred contact method with prices, availability for your address, the delivery window, fees and order terms.",
+      "ref": "Request reference",
+      "again": "Start a new request"
+    },
+    "fallback": {
+      "t": "Your request is ready to send",
+      "d": "We couldn't send it automatically from this page. Choose how to send it — everything is already filled in.",
+      "email": "Send by email",
+      "whatsapp": "Send via WhatsApp",
+      "copy": "Copy request",
+      "copied": "Copied"
+    },
+    "errors": {
+      "required": "Please fill in this field.",
+      "email": "Please enter a valid email address.",
+      "summary": "Please check the highlighted fields.",
+      "items": "Add at least one product, or describe what you need under cutting requirements."
+    },
+    "summaryTitle": "Quote request",
+    "fromPage": "Sent from"
+  },
+  "contact": {
+    "title": "Contact MEATELDA – Halal Meat Supplier",
+    "description": "Call, WhatsApp or email MEATELDA for fresh halal lamb, beef, goat and turkey — or send a quote request for prices and delivery terms to your address.",
+    "eyebrow": "Contact",
+    "title1": "Talk to us. *We're listening.*",
+    "lead": "Call, WhatsApp or email — or send a quote request and we'll come back with prices and delivery terms for your address.",
+    "cards": {
+      "phone": "Phone",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "quote": "Quote request"
+    },
+    "quoteLead": "The fastest way to a price: products, quantities and your delivery address in one form.",
+    "company": "Company details"
+  },
+  "privacy": {
+    "title": "Privacy Notice | MEATELDA",
+    "description": "How MEATELDA handles the personal data you send through this website, by email or by WhatsApp.",
+    "eyebrow": "Legal",
+    "title1": "Privacy notice",
+    "updated": "Last updated: {date}",
+    "sections": [
+      { "h": "Who we are", "p": "This website is operated by {controller} (“MEATELDA”, “we”). For any question about your personal data, contact us at {email} or {phone}." },
+      { "h": "What we collect", "p": "When you request a quote or contact us, we receive the details you provide: your company name, contact name, email address, phone number, delivery country, city and postcode, preferred delivery date and time, and your product, cutting and packaging requirements." },
+      { "h": "Why we use it", "p": "We use these details only to prepare and send your quote and to communicate with you about your request and any resulting order. The legal basis is taking steps at your request before entering into a contract (Art. 6(1)(b) GDPR) and our legitimate interest in answering business enquiries (Art. 6(1)(f) GDPR)." },
+      { "h": "Who receives it", "p": "Your request is delivered to us through our website hosting and form provider, which processes it on our behalf. If you contact us via WhatsApp, WhatsApp (Meta) processes your messages under its own terms. We do not sell your data or use it for advertising." },
+      { "h": "How long we keep it", "p": "We keep quote requests for as long as needed to handle your enquiry and any business relationship that follows, and for as long as the law requires us to keep business records." },
+      { "h": "Your rights", "p": "You can ask for access to, correction or deletion of your data, restriction of or objection to its processing, and data portability. You can also complain to a data protection authority — in the Czech Republic, the Office for Personal Data Protection (ÚOOÚ, www.uoou.cz)." },
+      { "h": "Cookies and local storage", "p": "This website does not use tracking or advertising cookies. It stores your language choice and your quote list in your browser's local storage so they are still there when you come back; you can clear them at any time in your browser settings." },
+      { "h": "Fonts", "p": "To display our typefaces, this website loads fonts from Google Fonts, which means your browser connects to Google's servers and shares your IP address with Google." }
+    ]
+  },
+  "notFound": {
+    "title": "Page not found | MEATELDA",
+    "eyebrow": "404",
+    "title1": "This cut isn't *on the list.*",
+    "lead": "The page you were looking for doesn't exist or has moved. Try one of these instead:"
+  },
+  "chooser": {
+    "title": "MEATELDA – Premium Halal Meat · Choose your language",
+    "prompt": "Choose your language"
+  },
+  "cta": {
+    "title": "Tell us *what you need.*",
+    "lead": "Send a quote request and we'll come back with prices, availability and delivery terms for your address.",
+    "or": "or reach us directly"
+  },
+  "drawer": {
+    "title": "Your quote list",
+    "empty": "Nothing here yet. Add products from the range — then set quantities and send your request.",
+    "items": "{n} items",
+    "item": "1 item",
+    "qty": "Qty",
+    "send": "Continue to quote request",
+    "clear": "Clear list"
+  },
+  "footer": {
+    "about": "Fresh halal lamb, beef, goat and turkey for restaurants, butchers, retailers and distributors — cut to your specification and delivered chilled across Europe.",
+    "products": "Products",
+    "services": "Services",
+    "company": "Company",
+    "contact": "Contact",
+    "privacy": "Privacy",
+    "rights": "All rights reserved.",
+    "ico": "Company ID (IČO)",
+    "vat": "VAT ID",
+    "follow": "Follow us"
+  },
+  "pack": {
+    "vacuum": "Vacuum packs",
+    "tray": "Labelled retail trays",
+    "case": "Wholesale cases",
+    "vacuumD": "Individual cuts, vacuum-sealed and labelled.",
+    "trayD": "Ready for the retail chiller, labelled with product and weight.",
+    "caseD": "Cuts and carcass portions in cases for wholesale orders."
+  },
+  "a11y": {
+    "cutMap": "Diagram of {species} cuts",
+    "openMenu": "Open menu",
+    "quoteCount": "{n} items in your quote list",
+    "removeItem": "Remove {name} from quote list",
+    "currentLanguage": "Current language: {lang}",
+    "whatsappFab": "Chat with MEATELDA on WhatsApp",
+    "newTab": "opens in a new tab"
+  },
+  "countries": {
+    "AT": "Austria", "BE": "Belgium", "BG": "Bulgaria", "HR": "Croatia", "CY": "Cyprus", "CZ": "Czech Republic",
+    "DK": "Denmark", "EE": "Estonia", "FI": "Finland", "FR": "France", "DE": "Germany", "GR": "Greece",
+    "HU": "Hungary", "IE": "Ireland", "IT": "Italy", "LV": "Latvia", "LT": "Lithuania", "LU": "Luxembourg",
+    "MT": "Malta", "NL": "Netherlands", "PL": "Poland", "PT": "Portugal", "RO": "Romania", "SK": "Slovakia",
+    "SI": "Slovenia", "ES": "Spain", "SE": "Sweden", "NO": "Norway", "CH": "Switzerland", "GB": "United Kingdom",
+    "OTHER": "Other country"
+  }
+}

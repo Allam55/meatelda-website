@@ -1,0 +1,35 @@
+{
+  "brand": "MEATELDA",
+  "baseUrl": "https://meatelda.com",
+  "phone": "+420 725 701 606",
+  "phoneHref": "+420725701606",
+  "whatsapp": "https://wa.me/420725701606",
+  "whatsappNumber": "420725701606",
+  "email": "info@meatelda.com",
+  "legal": {
+    "companyName": "",
+    "address": "",
+    "ico": "",
+    "vat": "",
+    "registry": ""
+  },
+  "social": {
+    "instagram": "",
+    "facebook": ""
+  },
+  "form": {
+    "provider": "web3forms",
+    "endpoint": "",
+    "accessKey": "",
+    "comment": "provider: netlify | formspree | web3forms | custom | email. For formspree/custom set endpoint (https URL); for web3forms set accessKey. Any failure falls back to email/WhatsApp."
+  },
+  "fonts": {
+    "provider": "google",
+    "comment": "google = load from fonts.googleapis.com; self = serve /assets/fonts/fonts.css (run tools/self-host-fonts first)"
+  },
+  "features": {
+    "qrRecords": false
+  },
+  "languages": ["cs", "de", "en", "ar", "it", "fr", "es"],
+  "defaultLanguage": "en"
+}

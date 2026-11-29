@@ -1,0 +1,405 @@
+import { icons, mark } from './icons.mjs';
+
+export const PAGES = [
+  { key: 'home', slug: '' },
+  { key: 'lamb', slug: 'lamb', species: 'lamb' },
+  { key: 'beef', slug: 'beef', species: 'beef' },
+  { key: 'goat', slug: 'goat', species: 'goat' },
+  { key: 'turkey', slug: 'turkey', species: 'turkey' },
+  { key: 'wholeLamb', slug: 'whole-lamb' },
+  { key: 'privateLabel', slug: 'private-label' },
+  { key: 'delivery', slug: 'delivery' },
+  { key: 'quote', slug: 'quote' },
+  { key: 'contact', slug: 'contact' },
+  { key: 'privacy', slug: 'privacy' },
+];
+
+export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// *emphasis* → <em>, after escaping
+export const em = (v) => esc(v).replace(/\*(.+?)\*/g, '<em>$1</em>');
+export const strip = (v) => String(v ?? '').replace(/\*/g, '');
+
+export function get(obj, path) {
+  return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+}
+
+export function fill(str, vars = {}) {
+  return String(str ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+}
+
+export function makeCtx({ lang, content, en, site, products, record, svgs, mode, assetVersion, page, langNames }) {
+  const c = content;
+  const dir = c.meta.dir || 'ltr';
+  const pageDir = (key, l = lang) => {
+    const p = PAGES.find((x) => x.key === key);
+    return `/${l}/${p.slug ? p.slug + '/' : ''}`;
+  };
+  const here = pageDir(page.key);
+  const rel = (to) => {
+    // relative path from "here" (a directory) to "to" (directory or file path)
+    const from = here.split('/').filter(Boolean);
+    const target = to.split('/').filter(Boolean);
+    let i = 0;
+    while (i < from.length && i < target.length && from[i] === target[i]) i++;
+    const up = from.slice(i).map(() => '..');
+    const down = target.slice(i);
+    const out = [...up, ...down].join('/');
+    return out || '.';
+  };
+  const ctx = {
+    lang, dir, c, en, site, products, record, svgs, mode, page,
+    t: (path, vars) => {
+      const v = get(c, path) ?? get(en, path);
+      if (v == null) { console.warn(`[i18n] missing ${lang}:${path}`); return ''; }
+      return esc(fill(v, vars));
+    },
+    tm: (path, vars) => {
+      const v = get(c, path) ?? get(en, path);
+      return em(fill(v ?? '', vars));
+    },
+    raw: (path) => get(c, path) ?? get(en, path),
+    url: (key, l = lang, hash = '') => {
+      const d = pageDir(key, l);
+      if (mode === 'prod' || mode === 'abs') return d + hash;
+      const r = rel(d);
+      return (r === '.' ? '' : r + '/') + 'index.html' + hash;
+    },
+    absUrl: (key, l = lang) => site.baseUrl + pageDir(key, l),
+    asset: (p) => {
+      const q = assetVersion ? `?v=${assetVersion}` : '';
+      if (mode === 'prod' || mode === 'abs') return `/${p}${q}`;
+      return `${rel('/' + p)}${q}`;
+    },
+    rootFile: (p) => (mode === 'prod' || mode === 'abs') ? `/${p}` : rel('/' + p),
+    langNames,
+    num: (n, d = 2) => new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { minimumFractionDigits: d, maximumFractionDigits: d }).format(n),
+    pct: (n) => new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n),
+    svg: (name, opts) => inlineSvg(svgs, name, opts),
+  };
+  return ctx;
+}
+
+let svgCounter = 0;
+export function inlineSvg(svgs, name, { cls = '', label = '', quiet = false } = {}) {
+  const src = svgs[name];
+  if (!src) return `<div class="svg-missing" data-missing="${esc(name)}"></div>`;
+  const uid = `u${++svgCounter}`;
+  let out = src.replace(/<\?xml[^>]*>/g, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+  const ids = [...out.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  for (const id of ids) {
+    const re = new RegExp(`(["(#])${id.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}([")])`, 'g');
+    out = out.replace(new RegExp(`\\sid="${id}"`, 'g'), ` id="${id}-${uid}"`).replace(re, `$1${id}-${uid}$2`);
+  }
+  const a11y = label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true" focusable="false"';
+  out = out.replace(/<svg\b([^>]*)>/, (m, attrs) => {
+    let a = attrs.replace(/\s(width|height)="[^"]*"/g, '');
+    if (/class="/.test(a)) a = a.replace(/class="([^"]*)"/, `class="$1 ${cls}${quiet ? ' cutmap--quiet' : ''}"`);
+    else a += ` class="${cls}${quiet ? ' cutmap--quiet' : ''}"`;
+    return `<svg${a}${a11y}>`;
+  });
+  return out;
+}
+
+/* ---------------- Small components ---------------- */
+export function halalChip(ctx, extra = '') {
+  return `<span class="halal ${extra}"><span>${ctx.t('common.halal')}</span><span class="halal__dot" aria-hidden="true"></span><span class="halal__ar" lang="ar">حلال</span></span>`;
+}
+
+export function eyebrow(idx, text, { rule = true } = {}) {
+  return `<p class="eyebrow">${idx ? `<span class="eyebrow__idx">${esc(idx)}</span>` : ''}${rule ? '<span class="eyebrow__rule" aria-hidden="true"></span>' : ''}<span>${text}</span></p>`;
+}
+
+export function waHref(ctx, text = '') {
+  return `${ctx.site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+}
+
+export function btnQuote(ctx, { label, href, cls = '' } = {}) {
+  return `<a class="btn ${cls}" href="${href || ctx.url('quote')}">${label || ctx.t('common.requestQuote')}${icons.arrow}</a>`;
+}
+export function btnWa(ctx, { label, cls = 'btn--ghost' } = {}) {
+  return `<a class="btn ${cls} btn--wa" href="${waHref(ctx)}" target="_blank" rel="noopener">${icons.whatsapp}<span>${label || ctx.t('common.whatsappUs')}</span><span class="sr-only"> (${ctx.t('a11y.newTab')})</span></a>`;
+}
+
+export function recordCard(ctx, { mini = false } = {}) {
+  const R = ctx.record;
+  const net = R.cuts.reduce((a, r) => a + r.kg, 0);
+  const accounted = net + R.bonesKg + R.trimKg;
+  const loss = Math.max(0, R.carcassKg - accounted);
+  const share = (kg) => kg / R.carcassKg;
+  const rows = mini ? R.cuts.slice(0, 4) : R.cuts;
+  const kg = ctx.t('common.kg');
+  const bar = `<div class="record__bar" aria-hidden="true"><i class="b-cuts" style="width:${(share(net) * 100).toFixed(1)}%"></i><i class="b-bones" style="width:${(share(R.bonesKg) * 100).toFixed(1)}%"></i><i class="b-trim" style="width:${(share(R.trimKg) * 100).toFixed(1)}%"></i><i class="b-loss" style="width:${Math.max(0.6, share(loss) * 100).toFixed(1)}%"></i></div>`;
+  const legend = `<div class="record__legend" aria-hidden="true"><span style="--c:var(--ember)">${ctx.t('record.netTotal')}</span><span style="--c:var(--brass)">${ctx.t('record.bones')}</span><span style="--c:var(--sage)">${ctx.t('record.trim')}</span></div>`;
+  return `<figure class="record ${mini ? 'ticket' : ''}${R.illustrative ? ' record--illus' : ''}" aria-label="${ctx.t('record.title')}">
+  <div class="record__head">
+    <div class="record__brand">${mark()}<b>MEATELDA</b></div>
+    <div class="record__title"><strong>${ctx.t('record.title')}</strong><span class="record__ref">${ctx.t('record.ref')} ${esc(R.reference)}</span></div>
+  </div>
+  <div class="record__carcass"><span>${ctx.t('record.carcass')}</span><strong>${ctx.num(R.carcassKg)}<small>${kg}</small></strong></div>
+  ${bar}${mini ? '' : legend}
+  <table>
+    <thead><tr><th scope="col">${ctx.t('record.cut')}</th>${mini ? '' : `<th scope="col">${ctx.t('record.count')}</th>`}<th scope="col">${ctx.t('record.weight')}</th>${mini ? '' : `<th scope="col">${ctx.t('record.share')}</th>`}</tr></thead>
+    <tbody>
+      ${rows.map((r) => `<tr><td>${ctx.t('record.rows.' + r.key)}</td>${mini ? '' : `<td>${esc(r.count || '—')}</td>`}<td>${ctx.num(r.kg)}</td>${mini ? '' : `<td class="c-share">${ctx.pct(share(r.kg))}<span class="bar" style="width:${(share(r.kg) * 100 * 3).toFixed(1)}%"></span></td>`}</tr>`).join('')}
+      ${mini ? `<tr class="r-sub"><td>${ctx.t('record.netTotal')}</td><td>${ctx.num(net)}</td></tr>` : `
+      <tr class="r-sub"><td>${ctx.t('record.netTotal')}</td><td></td><td>${ctx.num(net)}</td><td class="c-share">${ctx.pct(share(net))}</td></tr>
+      <tr><td>${ctx.t('record.bones')}</td><td></td><td>${ctx.num(R.bonesKg)}</td><td class="c-share">${ctx.pct(share(R.bonesKg))}</td></tr>
+      <tr><td>${ctx.t('record.trim')}</td><td></td><td>${ctx.num(R.trimKg)}</td><td class="c-share">${ctx.pct(share(R.trimKg))}</td></tr>
+      <tr><td>${ctx.t('record.loss')}</td><td></td><td>${ctx.num(loss)}</td><td class="c-share">${ctx.pct(share(loss))}</td></tr>
+      <tr class="r-total"><td>${ctx.t('record.carcass')}</td><td></td><td>${ctx.num(R.carcassKg)}</td><td class="c-share">${ctx.pct(1)}</td></tr>`}
+    </tbody>
+  </table>
+  ${R.illustrative ? `<span class="stamp" aria-hidden="true">${ctx.t('record.stamp')}</span>` : ''}
+  ${!mini && R.illustrative ? `<figcaption class="record__note">${ctx.t('record.note')}</figcaption>` : ''}
+</figure>`;
+}
+
+export function ctaBand(ctx) {
+  const s = ctx.site;
+  return `<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap cta-band__grid">
+    <div>
+      <h2 class="h2" id="cta-title">${ctx.tm('cta.title')}</h2>
+      <p class="lead">${ctx.t('cta.lead')}</p>
+      <div class="actions">${btnQuote(ctx)}${btnWa(ctx)}</div>
+    </div>
+    <div>
+      <p class="direct__or">${ctx.t('cta.or')}</p>
+      <div class="direct">
+        <a href="tel:${s.phoneHref}"><span>${icons.phone}<span class="ltr">${esc(s.phone)}</span></span><small>${ctx.t('common.call')}</small></a>
+        <a href="${waHref(ctx)}" target="_blank" rel="noopener"><span>${icons.whatsapp}<span class="ltr">${esc(s.phone)}</span></span><small>${ctx.t('common.whatsapp')}</small></a>
+        <a href="mailto:${s.email}"><span>${icons.mail}<span class="ltr">${esc(s.email)}</span></span><small>${ctx.t('common.email')}</small></a>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+export function faqBlock(ctx, path) {
+  const items = ctx.raw(path) || [];
+  return `<div class="faq">${items.map((f) => `<details><summary>${esc(f.q)}<i aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
+}
+
+export function stepsList(ctx, path, { headingTag = 'h3' } = {}) {
+  const steps = ctx.raw(path) || [];
+  return `<ol class="steps">${steps.map((st, i) => `<li class="rv rv-d${i % 4}"><${headingTag}>${esc(st.t)}</${headingTag}><p>${esc(st.d)}</p></li>`).join('')}</ol>`;
+}
+
+export function crumbs(ctx, items) {
+  const all = [{ name: ctx.t('nav.home'), href: ctx.url('home') }, ...items];
+  return `<nav aria-label="${ctx.t('nav.breadcrumb')}"><ol class="crumbs">${all.map((it, i) => i === all.length - 1 ? `<li aria-current="page">${it.name}</li>` : `<li><a href="${it.href}">${it.name}</a></li>`).join('')}</ol></nav>`;
+}
+
+/* ---------------- Layout ---------------- */
+function fontLinks(ctx) {
+  if (ctx.site.fonts && ctx.site.fonts.provider === 'self') return `<link rel="stylesheet" href="${ctx.asset('assets/fonts/fonts.css')}">`;
+  const latin = 'family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..500,0..100,0..1&family=Instrument+Sans:wght@400..700&family=DM+Mono:wght@400;500';
+  const ar = '&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700';
+  return `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${latin}${ctx.lang === 'ar' ? ar : '&family=Amiri:wght@400&text=%D8%AD%D9%84%D8%A7%D9%84'}&display=swap">`;
+}
+
+export function header(ctx) {
+  const n = (k) => `<li><a class="nav__link" href="${ctx.url(k)}"${ctx.page.key === k ? ' aria-current="page"' : ''}>${ctx.t('nav.' + k)}</a></li>`;
+  const langs = ctx.site.languages;
+  const cur = ctx.c.meta;
+  return `<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <a class="brand" href="${ctx.url('home')}" aria-label="MEATELDA – ${ctx.t('meta.brandSub')}, ${ctx.t('nav.home')}">
+      ${mark({ cls: 'brand__mark' })}
+      <span class="brand__text" aria-hidden="true"><span class="brand__word">MEATELDA</span><span class="brand__sub">${ctx.t('meta.brandSub')}</span></span>
+    </a>
+    <nav class="nav" aria-label="${ctx.t('nav.primary')}">
+      <ul class="nav__list">${n('lamb')}${n('beef')}${n('goat')}${n('turkey')}<li class="nav__sep" aria-hidden="true"></li>${n('wholeLamb')}${n('privateLabel')}${n('delivery')}</ul>
+    </nav>
+    <div class="hdr__tools">
+      <div class="lang" data-lang>
+        <button class="lang__btn" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="${ctx.t('nav.chooseLanguage')} — ${ctx.t('a11y.currentLanguage', { lang: cur.nativeName })}">${icons.globe}<span>${ctx.lang.toUpperCase()}</span>${icons.chev}</button>
+        <ul class="lang__menu" id="lang-menu" hidden>
+          ${langs.map((l) => `<li><a href="${ctx.url(ctx.page.key, l)}" hreflang="${l}" lang="${l}" data-setlang="${l}"${l === ctx.lang ? ' aria-current="true"' : ''}>${esc(ctx.langNames[l])}<span>${l.toUpperCase()}</span></a></li>`).join('')}
+        </ul>
+      </div>
+      <button class="qbtn" type="button" data-drawer-open aria-label="${ctx.t('nav.quoteList')}">${icons.list}<span class="qbtn__count" data-qcount aria-hidden="true">0</span></button>
+      <a class="btn btn--sm hdr__cta" href="${ctx.url('quote')}">${ctx.t('nav.quote')}</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="${ctx.t('nav.menu')}" data-burger><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav" hidden>
+  <ul class="mnav__list">
+    ${['lamb', 'beef', 'goat', 'turkey', 'wholeLamb', 'privateLabel', 'delivery', 'contact'].map((k, i) => `<li><a href="${ctx.url(k)}"${ctx.page.key === k ? ' aria-current="page"' : ''}>${ctx.t('nav.' + k)}<span>0${i + 1}</span></a></li>`).join('')}
+  </ul>
+  <div class="mnav__contact">
+    ${btnQuote(ctx, { cls: 'btn--block' })}
+    ${btnWa(ctx, { cls: 'btn--ghost btn--block' })}
+    <a class="btn btn--ghost btn--block" href="tel:${ctx.site.phoneHref}">${icons.phone}<span class="ltr">${esc(ctx.site.phone)}</span></a>
+  </div>
+  <div>
+    <p class="eyebrow">${ctx.t('nav.language')}</p>
+    <div class="mnav__langs">${langs.map((l) => `<a href="${ctx.url(ctx.page.key, l)}" hreflang="${l}" lang="${l}" data-setlang="${l}"${l === ctx.lang ? ' aria-current="true"' : ''}>${esc(ctx.langNames[l])}</a>`).join('')}</div>
+  </div>
+</div>`;
+}
+
+export function footer(ctx) {
+  const s = ctx.site;
+  const L = s.legal || {};
+  const legalLine = [L.companyName, L.address, L.ico ? `${ctx.t('footer.ico')}: ${L.ico}` : '', L.vat ? `${ctx.t('footer.vat')}: ${L.vat}` : '', L.registry].filter(Boolean).map(esc).join(' · ');
+  const social = [s.social?.instagram && `<a href="${esc(s.social.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${icons.instagram}</a>`, s.social?.facebook && `<a href="${esc(s.social.facebook)}" target="_blank" rel="noopener" aria-label="Facebook">${icons.facebook}</a>`].filter(Boolean).join('');
+  const year = new Date().getFullYear();
+  return `<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__about">
+        <a class="brand" href="${ctx.url('home')}" aria-label="MEATELDA">${mark({ cls: 'brand__mark' })}<span class="brand__text" aria-hidden="true"><span class="brand__word">MEATELDA</span><span class="brand__sub">${ctx.t('meta.brandSub')}</span></span></a>
+        <p class="ftr__tag">${ctx.t('meta.tagline')}</p>
+        <p>${ctx.t('footer.about')}</p>
+        ${social ? `<div class="social" aria-label="${ctx.t('footer.follow')}">${social}</div>` : ''}
+      </div>
+      <div><h2>${ctx.t('footer.products')}</h2><ul>${['lamb', 'beef', 'goat', 'turkey'].map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('species.' + k + '.halalName')}</a></li>`).join('')}</ul></div>
+      <div><h2>${ctx.t('footer.services')}</h2><ul>${['wholeLamb', 'privateLabel', 'delivery', 'quote'].map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('nav.' + k)}</a></li>`).join('')}</ul></div>
+      <div><h2>${ctx.t('footer.company')}</h2><ul><li><a href="${ctx.url('contact')}">${ctx.t('nav.contact')}</a></li><li><a href="${ctx.url('privacy')}">${ctx.t('footer.privacy')}</a></li></ul></div>
+      <div><h2>${ctx.t('footer.contact')}</h2>
+        <ul>
+          <li><a href="tel:${s.phoneHref}"><span class="ltr">${esc(s.phone)}</span></a></li>
+          <li><a href="${waHref(ctx)}" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:${s.email}">${esc(s.email)}</a></li>
+        </ul>
+        <h2 class="mt-2">${ctx.t('nav.language')}</h2>
+        <div class="ftr__langs">${s.languages.map((l) => `<a href="${ctx.url(ctx.page.key, l)}" hreflang="${l}" lang="${l}" data-setlang="${l}"${l === ctx.lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div>
+      </div>
+    </div>
+    <p class="ftr__word" aria-hidden="true">MEATELDA</p>
+    <div class="ftr__legal">
+      <span>© ${year} MEATELDA. ${ctx.t('footer.rights')} ${legalLine ? ' · ' + legalLine : ''}</span>
+      <span>${halalChip(ctx)}&nbsp; ${ctx.t('common.allHalal')}</span>
+    </div>
+  </div>
+</footer>`;
+}
+
+function chrome(ctx) {
+  return `<a class="wa-fab" href="${waHref(ctx)}" target="_blank" rel="noopener" aria-label="${ctx.t('a11y.whatsappFab')} (${ctx.t('a11y.newTab')})">${icons.whatsapp}<span>WhatsApp</span></a>
+<div class="actionbar">
+  <a class="btn" href="${ctx.url('quote')}">${ctx.t('nav.quote')}</a>
+  <a class="actionbar__ic actionbar__ic--wa" href="${waHref(ctx)}" target="_blank" rel="noopener" aria-label="${ctx.t('a11y.whatsappFab')}">${icons.whatsapp}</a>
+  <a class="actionbar__ic" href="tel:${ctx.site.phoneHref}" aria-label="${ctx.t('common.callUs')} ${esc(ctx.site.phone)}">${icons.phone}</a>
+</div>
+<div class="scrim" data-scrim></div>
+<aside class="drawer" id="drawer" aria-labelledby="drawer-title" role="dialog" aria-modal="true" data-drawer>
+  <div class="drawer__head"><h2 id="drawer-title">${ctx.t('drawer.title')}</h2><button class="drawer__x" type="button" data-drawer-close aria-label="${ctx.t('common.close')}">${icons.x}</button></div>
+  <div class="drawer__body" data-drawer-body></div>
+  <div class="drawer__foot"><a class="btn btn--block" href="${ctx.url('quote')}" data-drawer-send>${ctx.t('drawer.send')}${icons.arrow}</a><button class="btn btn--ghost btn--sm" type="button" data-drawer-clear>${ctx.t('drawer.clear')}</button></div>
+</aside>
+<div class="toast" role="status" aria-live="polite" data-toast></div>`;
+}
+
+export function i18nPayload(ctx) {
+  const P = {};
+  for (const sp of ctx.products.species) for (const it of sp.items) P[it.id] = { n: strip(ctx.raw('products.' + it.id + '.name')), s: sp.key, u: it.unit };
+  return {
+    lang: ctx.lang, dir: ctx.dir,
+    urls: { quote: ctx.url('quote'), privacy: ctx.url('privacy'), wholeLamb: ctx.url('wholeLamb') },
+    site: { email: ctx.site.email, wa: ctx.site.whatsappNumber, phone: ctx.site.phone },
+    form: { provider: ctx.site.form.provider, endpoint: ctx.site.form.endpoint, accessKey: ctx.site.form.accessKey },
+    products: P,
+    species: Object.fromEntries(Object.entries(ctx.raw('species')).map(([k, v]) => [k, v.name])),
+    units: ctx.raw('units'),
+    t: {
+      add: ctx.raw('common.addToQuote'), added: ctx.raw('common.addedToQuote'), remove: ctx.raw('common.remove'), view: ctx.raw('common.viewQuoteList'),
+      drawerEmpty: ctx.raw('drawer.empty'), items: ctx.raw('drawer.items'), item: ctx.raw('drawer.item'), qty: ctx.raw('drawer.qty'),
+      unit: ctx.raw('quote.products.unit'), portion: ctx.raw('quote.products.portion'), portionPh: ctx.raw('quote.products.portionPh'),
+      pack: ctx.raw('quote.products.pack'), packPh: ctx.raw('quote.products.packPh'), notes: ctx.raw('quote.products.notes'), notesPh: ctx.raw('quote.products.notesPh'),
+      empty: ctx.raw('quote.products.empty'), browse: ctx.raw('quote.products.browse'), choose: ctx.raw('quote.products.choose'),
+      custom: ctx.raw('speciesPage.customName'), spec: ctx.raw('wholeLamb.builder.itemName'), specAdded: ctx.raw('wholeLamb.builder.added'),
+      errRequired: ctx.raw('quote.errors.required'), errEmail: ctx.raw('quote.errors.email'), errSummary: ctx.raw('quote.errors.summary'), errItems: ctx.raw('quote.errors.items'),
+      sending: ctx.raw('quote.sending'), submit: ctx.raw('quote.submit'), copied: ctx.raw('quote.fallback.copied'), summaryTitle: ctx.raw('quote.summaryTitle'), fromPage: ctx.raw('quote.fromPage'),
+      aQuoteCount: ctx.raw('a11y.quoteCount'), aRemove: ctx.raw('a11y.removeItem'),
+      labels: {
+        company: ctx.raw('quote.business.company'), type: ctx.raw('quote.business.type'), name: ctx.raw('quote.business.name'), email: ctx.raw('quote.business.email'), phone: ctx.raw('quote.business.phone'), pref: ctx.raw('quote.business.contactPref'),
+        country: ctx.raw('quote.delivery.country'), city: ctx.raw('quote.delivery.city'), postcode: ctx.raw('quote.delivery.postcode'), date: ctx.raw('quote.delivery.date'), time: ctx.raw('quote.delivery.time'), frequency: ctx.raw('quote.delivery.frequency'),
+        cutting: ctx.raw('quote.requirements.cutting'), packaging: ctx.raw('quote.requirements.packaging'), privateLabel: ctx.raw('quote.requirements.privateLabel'), specRef: ctx.raw('quote.requirements.specRef'), message: ctx.raw('quote.requirements.message'), products: ctx.raw('quote.products.t'),
+      },
+    },
+  };
+}
+
+export function layout(ctx, { title, description, body, jsonld = [], bodyClass = '', noindex = false, ogImage }) {
+  const s = ctx.site;
+  const alts = s.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${ctx.absUrl(ctx.page.key, l)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${ctx.page.key === 'home' ? s.baseUrl + '/' : ctx.absUrl(ctx.page.key, s.defaultLanguage)}">`;
+  const og = ogImage || `${s.baseUrl}/assets/img/og/og-${ctx.lang}.png`;
+  const ld = jsonld.filter(Boolean).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n');
+  return `<!doctype html>
+<html lang="${ctx.lang}" dir="${ctx.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com https://formspree.io; form-action 'self' https://api.web3forms.com https://formspree.io; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${ctx.absUrl(ctx.page.key)}">\n${alts}`}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(strip(ctx.raw('meta.siteName')))}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${ctx.absUrl(ctx.page.key)}">
+<meta property="og:image" content="${og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="${esc(ctx.raw('meta.ogLocale'))}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#110e0c">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="${ctx.rootFile('favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${ctx.rootFile('favicon-32.png')}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${ctx.rootFile('apple-touch-icon.png')}">
+<link rel="manifest" href="${ctx.rootFile('site.webmanifest')}">
+${fontLinks(ctx)}
+<link rel="stylesheet" href="${ctx.asset('assets/css/site.css')}">
+${ld}
+</head>
+<body class="${bodyClass}">
+<a class="skip-link" href="#main">${ctx.t('nav.skip')}</a>
+${header(ctx)}
+<main id="main" tabindex="-1">
+${body}
+</main>
+${footer(ctx)}
+${chrome(ctx)}
+<script id="i18n" type="application/json">${JSON.stringify(i18nPayload(ctx)).replace(/</g, '\\u003c')}</script>
+<script src="${ctx.asset('assets/js/site.js')}" defer></script>
+</body>
+</html>`;
+}
+
+export function orgLd(ctx) {
+  const s = ctx.site;
+  const sameAs = [s.social?.instagram, s.social?.facebook].filter(Boolean);
+  const L = s.legal || {};
+  return {
+    '@context': 'https://schema.org', '@type': 'Organization', '@id': `${s.baseUrl}/#organization`,
+    name: 'MEATELDA', alternateName: 'MEATELDA – Premium Meat', url: `${s.baseUrl}/`,
+    logo: `${s.baseUrl}/assets/img/brand/logo-512.png`, image: `${s.baseUrl}/assets/img/og/og-en.png`,
+    slogan: 'Rooted in Nature. Inspired by Fire.', email: s.email, telephone: s.phoneHref,
+    ...(L.companyName ? { legalName: L.companyName } : {}),
+    ...(L.ico ? { identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: L.ico } } : {}),
+    ...(L.vat ? { vatID: L.vat } : {}),
+    ...(L.address ? { address: L.address } : {}),
+    areaServed: { '@type': 'Place', name: 'Europe' },
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: s.phoneHref, email: s.email, areaServed: 'Europe' }],
+    knowsAbout: ['Halal lamb', 'Halal beef', 'Halal goat', 'Halal turkey', 'Meat cutting to specification', 'Private label meat packaging'],
+    ...(sameAs.length ? { sameAs } : {}),
+  };
+}
+
+export function breadcrumbLd(ctx, trail) {
+  const items = [{ name: strip(ctx.raw('nav.home')), url: ctx.absUrl('home') }, ...trail];
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })) };
+}
+
+export function faqLd(ctx, path) {
+  const items = ctx.raw(path) || [];
+  return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+}

@@ -1,0 +1,14 @@
+# Build output (deployed to the gh-pages branch by tools/deploy.mjs)
+dist/
+dist-preview/
+
+# Local working files — not published
+.scratch/
+research/
+social/
+.claude/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

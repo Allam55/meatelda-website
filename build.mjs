@@ -1,0 +1,165 @@
+#!/usr/bin/env node
+// MEATELDA static site generator — zero dependencies.
+//   node build.mjs            → dist/          (production, root-relative URLs)
+//   node build.mjs --preview  → dist-preview/  (relative URLs + index.html links; works from file:// and sub-paths)
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { PAGES, makeCtx, layout, esc, strip } from './src/templates/core.mjs';
+import { RENDERERS, notFound } from './src/templates/pages.mjs';
+import { mark, markPaths } from './src/templates/icons.mjs';
+
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const preview = process.argv.includes('--preview');
+const OUT = path.join(ROOT, preview ? 'dist-preview' : 'dist');
+const mode = preview ? 'rel' : 'prod';
+
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const readJSON = (p) => JSON.parse(read(p));
+const exists = (p) => fs.existsSync(path.join(ROOT, p));
+const write = (rel, data) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
+const copyDir = (from, to) => {
+  if (!fs.existsSync(from)) return;
+  for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    const a = path.join(from, e.name), b = path.join(to, e.name);
+    if (e.isDirectory()) copyDir(a, b); else { fs.mkdirSync(to, { recursive: true }); fs.copyFileSync(a, b); }
+  }
+};
+
+const site = readJSON('src/data/site.json');
+const products = readJSON('src/data/products.json');
+const record = readJSON('src/data/weight-record.json');
+const en = readJSON('src/content/en.json');
+const content = {};
+for (const l of site.languages) content[l] = exists(`src/content/${l}.json`) ? readJSON(`src/content/${l}.json`) : en;
+const langNames = Object.fromEntries(site.languages.map((l) => [l, (content[l].meta && content[l].meta.lang === l ? content[l].meta.nativeName : null) || { cs: 'Čeština', de: 'Deutsch', en: 'English', ar: 'العربية', it: 'Italiano', fr: 'Français', es: 'Español' }[l]]));
+const untranslated = site.languages.filter((l) => !(content[l].meta && content[l].meta.lang === l));
+
+const SVG_FILES = {
+  lamb: 'src/assets/img/cuts/lamb.svg', beef: 'src/assets/img/cuts/beef.svg', goat: 'src/assets/img/cuts/goat.svg', turkey: 'src/assets/img/cuts/turkey.svg',
+  'pack-vacuum': 'src/assets/img/pack/vacuum.svg', 'pack-tray': 'src/assets/img/pack/tray.svg', 'pack-case': 'src/assets/img/pack/case.svg',
+  map: 'src/assets/img/map/europe-dots.svg',
+};
+const svgs = {};
+for (const [k, f] of Object.entries(SVG_FILES)) if (exists(f)) svgs[k] = read(f);
+
+const css = read('src/assets/css/site.css');
+const js = read('src/assets/js/site.js');
+const assetVersion = crypto.createHash('sha1').update(css + js).digest('hex').slice(0, 10);
+
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+
+let count = 0;
+for (const lang of site.languages) {
+  for (const page of PAGES) {
+    const ctx = makeCtx({ lang, content: content[lang], en, site, products, record, svgs, mode, assetVersion, page, langNames });
+    const r = RENDERERS[page.key](ctx);
+    const html = layout(ctx, { ...r, bodyClass: `p-${page.key}` });
+    write(`${lang}/${page.slug ? page.slug + '/' : ''}index.html`, html);
+    count++;
+  }
+}
+
+// 404 (root-relative links — served from any path)
+{
+  const page = { key: 'home', slug: '' };
+  const ctx = makeCtx({ lang: 'en', content: en, en, site, products, record, svgs, mode: 'abs', assetVersion, page, langNames });
+  const r = notFound(ctx);
+  write('404.html', layout(ctx, { ...r, bodyClass: 'p-404' }));
+}
+
+// Root language chooser (x-default)
+{
+  const alts = site.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.baseUrl}/${l}/">`).join('\n');
+  const rel = (p) => (mode === 'prod' ? '/' + p : p);
+  const link = (l) => (mode === 'prod' ? `/${l}/` : `${l}/index.html`);
+  const html = `<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(en.chooser.title)}</title>
+<meta name="description" content="${esc(en.home.description)}">
+<link rel="canonical" href="${site.baseUrl}/">
+${alts}
+<link rel="alternate" hreflang="x-default" href="${site.baseUrl}/">
+<meta property="og:title" content="${esc(strip(en.home.title))}">
+<meta property="og:description" content="${esc(en.home.description)}">
+<meta property="og:image" content="${site.baseUrl}/assets/img/og/og-en.png">
+<meta name="theme-color" content="#110e0c">
+<link rel="icon" href="${rel('favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${rel('favicon-32.png')}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${rel('apple-touch-icon.png')}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Instrument+Sans:wght@400..600&family=DM+Mono&display=swap">
+<link rel="stylesheet" href="${rel('assets/css/site.css')}?v=${assetVersion}">
+</head>
+<body data-chooser data-langs="${site.languages.join(',')}" data-mode="${mode}">
+<main class="chooser">
+  <div class="chooser__in">
+    ${mark({ title: 'MEATELDA' })}
+    <h1 class="h2" style="font-size:clamp(2rem,1.2rem + 3vw,3.6rem)">MEATELDA<br><em style="font-size:.5em;letter-spacing:.02em">${esc(en.meta.tagline)}</em></h1>
+    <p class="eyebrow" style="justify-content:center;margin:0">${site.languages.map((l) => esc((content[l].chooser && content[l].meta.lang === l ? content[l].chooser.prompt : null) || en.chooser.prompt)).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</p>
+    <ul class="chooser__langs">${site.languages.map((l) => `<li><a href="${link(l)}" hreflang="${l}" lang="${l}" data-setlang="${l}">${esc(langNames[l])}</a></li>`).join('')}</ul>
+  </div>
+</main>
+<script src="${rel('assets/js/site.js')}?v=${assetVersion}" defer></script>
+</body>
+</html>`;
+  write('index.html', html);
+}
+
+// Assets
+write('assets/css/site.css', css);
+write('assets/js/site.js', js);
+copyDir(path.join(ROOT, 'src/assets/img/brand'), path.join(OUT, 'assets/img/brand'));
+copyDir(path.join(ROOT, 'src/assets/img/og'), path.join(OUT, 'assets/img/og'));
+copyDir(path.join(ROOT, 'src/assets/fonts'), path.join(OUT, 'assets/fonts'));
+copyDir(path.join(ROOT, 'src/static'), OUT);
+
+// Favicon SVG (always regenerated from the mark)
+write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#110e0c"/><g transform="translate(5.5 5.5) scale(.83)"><path fill="#A3AE8E" d="${markPaths.leaf}"/><path fill="#E0592A" fill-rule="evenodd" d="${markPaths.flame}"/></g></svg>`);
+
+// Manifest
+write('site.webmanifest', JSON.stringify({
+  name: 'MEATELDA – Premium Meat', short_name: 'MEATELDA', start_url: '/', display: 'standalone', background_color: '#110e0c', theme_color: '#110e0c',
+  icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
+}, null, 2));
+
+// Sitemap + robots
+const today = new Date().toISOString().slice(0, 10);
+const urls = [];
+for (const page of PAGES) for (const l of site.languages) {
+  const loc = `${site.baseUrl}/${l}/${page.slug ? page.slug + '/' : ''}`;
+  const alts = site.languages.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${site.baseUrl}/${x}/${page.slug ? page.slug + '/' : ''}"/>`).join('\n');
+  const def = page.key === 'home' ? `${site.baseUrl}/` : `${site.baseUrl}/${site.defaultLanguage}/${page.slug}/`;
+  urls.push(`  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${def}"/>\n  </url>`);
+}
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`);
+
+// Security & caching headers (Netlify / Cloudflare Pages format)
+const fontSrc = site.fonts && site.fonts.provider === 'self' ? '' : ' https://fonts.gstatic.com';
+const styleSrc = site.fonts && site.fonts.provider === 'self' ? '' : ' https://fonts.googleapis.com';
+write('_headers', `/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'${styleSrc}; font-src 'self'${fontSrc}; img-src 'self' data: blob:; connect-src 'self' https://formspree.io https://api.web3forms.com; form-action 'self' https://formspree.io https://api.web3forms.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+
+/assets/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/img/*
+  Cache-Control: public, max-age=604800
+`);
+write('_redirects', `# Language-less shortcuts\n/quote   /en/quote/   301\n/contact /en/contact/ 301\n`);
+
+console.log(`Built ${count} pages (${site.languages.length} languages × ${PAGES.length}) + chooser + 404 → ${path.relative(ROOT, OUT)}  [assets v${assetVersion}]`);
+if (Object.keys(svgs).length < Object.keys(SVG_FILES).length) console.log('Missing illustrations:', Object.keys(SVG_FILES).filter((k) => !svgs[k]).join(', '));
+if (untranslated.length) console.log('Using English fallback for:', untranslated.join(', '));

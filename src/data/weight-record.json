@@ -1,0 +1,18 @@
+{
+  "comment": "Replace with real figures from the processing-partner trial, then set illustrative to false. All weights in kg.",
+  "illustrative": true,
+  "reference": "WR-0001",
+  "species": "lamb",
+  "carcassKg": 19.6,
+  "cuts": [
+    { "key": "legBoneless", "count": "2", "kg": 4.62 },
+    { "key": "shoulderDiced", "count": "2", "kg": 2.95 },
+    { "key": "rackFrenched", "count": "2", "kg": 1.08 },
+    { "key": "loinChops", "count": "14", "kg": 1.72 },
+    { "key": "neckSliced", "count": "1", "kg": 0.86 },
+    { "key": "shanksWhole", "count": "4", "kg": 1.48 },
+    { "key": "minceBreastTrim", "count": "", "kg": 2.1 }
+  ],
+  "bonesKg": 3.52,
+  "trimKg": 1.09
+}
