@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const en = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/en.json'), 'utf8'));
-const META = { cs: ['ltr', 'Čeština'], de: ['ltr', 'Deutsch'], ar: ['rtl', 'العربية'], it: ['ltr', 'Italiano'], fr: ['ltr', 'Français'], es: ['ltr', 'Español'], en: ['ltr', 'English'] };
+const META = { cs: ['ltr', 'Čeština'], de: ['ltr', 'Deutsch'], ar: ['rtl', 'العربية'], it: ['ltr', 'Italiano'], fr: ['ltr', 'Français'], es: ['ltr', 'Español'], tr: ['ltr', 'Türkçe'], en: ['ltr', 'English'] };
 const ALLOWED_SAME = /^(MEATELDA.*|Halal|WhatsApp|Email|E-mail|OK|kg|Ribeye|Info|SPEC.*|[\d\s:–\-+.,/%()]+|Instagram|Facebook)$/i;
 
 function check(lang) {
@@ -47,7 +47,7 @@ function check(lang) {
 }
 
 const arg = process.argv[2] || 'all';
-const langs = arg === 'all' ? ['cs', 'de', 'ar', 'it', 'fr', 'es'] : [arg];
+const langs = arg === 'all' ? ['cs', 'de', 'ar', 'it', 'fr', 'es', 'tr'] : [arg];
 let bad = 0;
 for (const l of langs) {
   const r = check(l);

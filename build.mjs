@@ -28,12 +28,16 @@ const copyDir = (from, to) => {
 };
 
 const site = readJSON('src/data/site.json');
+// Only publish languages that have a translation file (English is the master).
+const pending = site.languages.filter((l) => l !== 'en' && !exists(`src/content/${l}.json`));
+site.languages = site.languages.filter((l) => !pending.includes(l));
+if (pending.length) console.log('Not yet translated (skipped):', pending.join(', '));
 const products = readJSON('src/data/products.json');
 const record = readJSON('src/data/weight-record.json');
 const en = readJSON('src/content/en.json');
 const content = {};
 for (const l of site.languages) content[l] = exists(`src/content/${l}.json`) ? readJSON(`src/content/${l}.json`) : en;
-const langNames = Object.fromEntries(site.languages.map((l) => [l, (content[l].meta && content[l].meta.lang === l ? content[l].meta.nativeName : null) || { cs: 'Čeština', de: 'Deutsch', en: 'English', ar: 'العربية', it: 'Italiano', fr: 'Français', es: 'Español' }[l]]));
+const langNames = Object.fromEntries(site.languages.map((l) => [l, (content[l].meta && content[l].meta.lang === l ? content[l].meta.nativeName : null) || { cs: 'Čeština', de: 'Deutsch', en: 'English', ar: 'العربية', it: 'Italiano', fr: 'Français', es: 'Español', tr: 'Türkçe' }[l]]));
 const untranslated = site.languages.filter((l) => !(content[l].meta && content[l].meta.lang === l));
 
 const SVG_FILES = {
