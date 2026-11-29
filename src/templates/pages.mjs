@@ -132,7 +132,13 @@ export function species(ctx) {
   const key = ctx.page.species;
   const S = ctx.products.species.find((s) => s.key === key);
   const P = `speciesPage.${key}`;
-  const regionLabel = (r) => (key === 'turkey' && r === 'breast') ? ctx.t('regions.turkeyBreast') : ctx.t('regions.' + r);
+  // Language-own lookup (no English fallback) for optional species-specific region names, e.g. French "Cou" for turkey neck.
+  const own = (p) => p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), ctx.c);
+  const regionLabel = (r) => {
+    if (key === 'turkey' && r === 'breast') return ctx.t('regions.turkeyBreast');
+    if (key === 'turkey' && r === 'neck' && own('regions.turkeyNeck')) return esc(own('regions.turkeyNeck'));
+    return ctx.t('regions.' + r);
+  };
   const groups = ctx.products.groups.map((g) => ({ g, items: S.items.filter((it) => it.group === g) })).filter((x) => x.items.length);
   const others = SPECIES.filter((s) => s !== key);
   const body = `
@@ -388,8 +394,8 @@ export function privateLabel(ctx) {
       <div class="lp__stage" aria-live="polite">
         <div class="lbl" data-lbl style="--lc:#191512">
           <div class="lbl__brand"><img data-lbl-logo alt="" hidden><span data-lbl-name>${esc(pv.brandPh)}</span></div>
-          <div class="lbl__row"><div><span class="lbl__k">${esc(pv.product)}</span><b class="lbl__p" data-lbl-product></b></div><span class="halal lbl__halal"><span>${ctx.t('common.halal')}</span><span class="halal__ar" lang="ar">حلال</span></span></div>
-          <div class="lbl__grid"><div><span class="lbl__k">${esc(pv.weight)}</span><b class="mono">${ctx.num(0.85, 3)} kg</b></div><div><span class="lbl__k">${esc(pv.useBy)}</span><b class="mono">— — —</b></div><div class="lbl__bars" aria-hidden="true"></div></div>
+          <div class="lbl__row"><div><span class="lbl__k">${esc(pv.product)}</span><b class="lbl__p" data-lbl-product></b></div><span class="halal lbl__halal">${ctx.lang === 'ar' ? '<span class="halal__ar">حلال</span><span lang="en" dir="ltr">HALAL</span>' : `<span>${ctx.t('common.halal')}</span><span class="halal__ar" lang="ar">حلال</span>`}</span></div>
+          <div class="lbl__grid"><div><span class="lbl__k">${esc(pv.weight)}</span><b class="mono">${ctx.num(0.85, 3)} ${ctx.t('common.kg')}</b></div><div><span class="lbl__k">${esc(pv.useBy)}</span><b class="mono">— — —</b></div><div class="lbl__bars" aria-hidden="true"></div></div>
           <div class="lbl__foot"><span>${esc(pv.packedFor)} <span data-lbl-name2>${esc(pv.brandPh)}</span></span><span class="mono">${esc(pv.sample)}</span></div>
         </div>
         <div class="lp__tray" aria-hidden="true">${ctx.svg('pack-tray')}</div>

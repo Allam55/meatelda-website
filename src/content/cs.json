@@ -49,7 +49,7 @@
     "addedToQuote": "Přidáno do poptávky",
     "inQuote": "V poptávce",
     "remove": "Odebrat",
-    "viewQuoteList": "Zobrazit poptávkový seznam",
+    "viewQuoteList": "Zobrazit seznam",
     "continueToQuote": "Pokračovat k poptávce",
     "close": "Zavřít",
     "illustrative": "Ilustrační",
@@ -76,7 +76,7 @@
   },
   "units": {
     "kg": "kg",
-    "pcs": "kusy",
+    "pcs": "ks",
     "carcass": "těla",
     "case": "kartony"
   },
@@ -108,7 +108,7 @@
     "lamb-tenderloin": { "name": "Panenka", "note": "Očištěná, z vnitřní strany hřbetu." },
     "lamb-leg": { "name": "Kýta", "note": "Celá s kostí, vykostěná a rolovaná, nebo rozložená na plát." },
     "lamb-shoulder": { "name": "Plec", "note": "S kostí, nebo vykostěná a rolovaná." },
-    "lamb-shank": { "name": "Kolínko", "note": "Přední nebo zadní kolínka, celá nebo příčně krájená." },
+    "lamb-shank": { "name": "Kližka", "note": "Přední nebo zadní kližky (kolínka), celé nebo příčně krájené." },
     "lamb-ribs": { "name": "Žebírka", "note": "Z hrudí, vcelku nebo naporcovaná." },
     "lamb-neck": { "name": "Krk", "note": "Celý, na plátky nebo jako vykostěná krkovice." },
     "lamb-diced": { "name": "Jehněčí na kostky", "note": "Z kýty nebo plece, kostky v požadované velikosti." },
@@ -119,7 +119,7 @@
     "lamb-bones": { "name": "Kosti", "note": "Na vývary a fondy." },
 
     "beef-whole-carcass": { "name": "Celé tělo", "note": "Celé halal hovězí tělo k vlastnímu bourání." },
-    "beef-half-carcass": { "name": "Půlené tělo", "note": "Hovězí půlka, půlená podél páteře." },
+    "beef-half-carcass": { "name": "Půlené tělo", "note": "Hovězí půlka, dělená podél páteře." },
     "beef-quarters": { "name": "Čtvrtě", "note": "Přední nebo zadní čtvrť." },
     "beef-tenderloin": { "name": "Svíčková", "note": "Celá s řetízkem nebo bez něj, případně naporcovaná." },
     "beef-ribeye": { "name": "Vysoký roštěnec", "note": "Vykostěný vcelku, nebo ribeye steaky v požadované hmotnosti." },
@@ -135,7 +135,7 @@
     "beef-tongue": { "name": "Jazyk", "note": "Čerstvý, vcelku." },
     "beef-heart": { "name": "Srdce", "note": "Čerstvé, vcelku." },
     "beef-kidneys": { "name": "Ledviny", "note": "Čerstvé, vcelku." },
-    "beef-marrow-bones": { "name": "Morkové kosti", "note": "Nařezané na délku, nebo podélně rozpůlené." },
+    "beef-marrow-bones": { "name": "Morkové kosti", "note": "Nařezané na požadovanou délku, nebo podélně rozpůlené." },
 
     "goat-whole-carcass": { "name": "Celé tělo", "note": "Celé halal kozí tělo k vlastnímu bourání, nebo rozbourané podle Vaší specifikace." },
     "goat-half-carcass": { "name": "Půlené tělo", "note": "Podélně půlené, levá nebo pravá půlka." },
@@ -144,7 +144,7 @@
     "goat-shoulder": { "name": "Plec", "note": "S kostí, vykostěná, nebo nakrájená na kusy." },
     "goat-ribs": { "name": "Žebírka", "note": "Z hrudí, vcelku nebo naporcovaná." },
     "goat-neck": { "name": "Krk", "note": "Celý nebo na plátky." },
-    "goat-shank": { "name": "Kolínko", "note": "Vcelku nebo příčně krájené." },
+    "goat-shank": { "name": "Kližka", "note": "Vcelku nebo příčně krájená." },
     "goat-diced": { "name": "Kozí na kostky", "note": "S kostí nebo bez kosti, kostky v požadované velikosti." },
     "goat-mince": { "name": "Mleté maso", "note": "S požadovaným podílem tuku a hrubostí mletí." },
     "goat-liver": { "name": "Játra", "note": "Čerstvá, vcelku nebo na plátky." },
@@ -167,7 +167,7 @@
   },
   "home": {
     "title": "MEATELDA – Čerstvé halal maso bourané podle Vaší specifikace",
-    "description": "Čerstvé halal jehněčí, hovězí, kozí a krůtí maso pro restaurace, řeznictví, obchody a distributory. Celá těla, díly i privátní značka, chlazeně po Evropě.",
+    "description": "Čerstvé halal jehněčí, hovězí, kozí a krůtí maso pro gastronomii, řeznictví, maloobchod i velkoobchod. Celá těla, díly i privátní značka, chlazeně po Evropě.",
     "hero": {
       "eyebrow": "Halal jehněčí · hovězí · kozí · krůtí",
       "titleA": "Čerstvé halal maso.",
@@ -187,7 +187,7 @@
       "title": "Celé jehně, *rozbourané podle Vaší specifikace.*",
       "lead": "Poptejte celé halal jehně, určete přesně, jak má být rozbourané a zabalené, a přidejte etiketu s vlastní značkou.",
       "points": [
-        { "t": "Každý díl volíte Vy", "d": "Kýta, plec, karé, hřbet, krk, hrudí i kolínka – bourané přesně tak, jak to potřebuje Vaše kuchyně nebo prodejní pult." },
+        { "t": "Každý díl volíte Vy", "d": "Kýta, plec, karé, hřbet, krk, hrudí i kližky – bourané přesně tak, jak to potřebuje Vaše kuchyně nebo prodejní pult." },
         { "t": "Balení volíte Vy", "d": "Vakuové balení po dílech, maloobchodní vaničky s etiketou nebo velkoobchodní kartony – pod naší značkou, nebo pod Vaší." },
         { "t": "Obdržíte vážní protokol", "d": "Výchozí hmotnost těla, čistá hmotnost jednotlivých dílů a hmotnost kostí a odřezků." },
         { "t": "Přesně stejně i příště", "d": "Při každé opakované objednávce se stačí odvolat na odsouhlasenou specifikaci bourání a balení." }
@@ -209,7 +209,7 @@
     "packaging": {
       "index": "04",
       "eyebrow": "Balení a privátní značka",
-      "title": "Zabaleno podle Vás. *S Vaším jménem na etiketě.*",
+      "title": "Zabaleno na míru. *S Vaším jménem na etiketě.*",
       "lead": "Každou objednávku zabalíme ve formátu, který vyhovuje Vašemu provozu – a můžeme ji opatřit Vaší vlastní značkou.",
       "cta": "Více o privátní značce"
     },
@@ -246,7 +246,7 @@
   "speciesPage": {
     "lamb": {
       "title": "Halal jehněčí maso – celá těla, díly a vnitřnosti | MEATELDA",
-      "description": "Čerstvé halal jehněčí maso pro restaurace, řeznictví a obchody: těla, karé, kýty, plece, kotlety, kolínka i vnitřnosti. Bourání na míru, chlazeně po Evropě.",
+      "description": "Čerstvé halal jehněčí maso pro restaurace, řeznictví a obchody: těla, karé, kýty, plece, kotlety, kližky i vnitřnosti. Bourání na míru, chlazeně po Evropě.",
       "eyebrow": "Halal jehněčí",
       "title1": "Jehněčí vcelku *nebo bourané na míru.*",
       "lead": "Celá a půlená těla, základní díly, porce, vnitřnosti i kosti – bourané, porcované a balené podle Vaší specifikace."
@@ -279,13 +279,13 @@
     "itemsCount": "{n} produktů",
     "customTitle": "Potřebujete konkrétní díl?",
     "customLead": "Napište nám díl, hmotnost porce nebo velikost balení, které potřebujete, a zahrneme je do nabídky.",
-    "customPlaceholder": "např. jehněčí kýta bez kosti, porce 200 g, 4 ks v jednom vakuu",
+    "customPlaceholder": "např. jehněčí kýta bez kosti, porce 200 g, 4 ks ve vakuu",
     "customAdd": "Přidat do poptávky",
     "customName": "Individuální požadavek",
     "specTitle": "Vše podle Vašich požadavků",
     "specItems": ["Hmotnost porce", "Velikost balení", "Míra očištění", "S kostí nebo bez kosti", "Vakuum, vanička nebo karton"],
     "wholeLambTitle": "Celé jehně rozbourané podle Vaší specifikace",
-    "wholeLambLead": "Jedno celé halal jehně, rozbourané a zabalené podle Vás – s vážním protokolem pro každý díl.",
+    "wholeLambLead": "Jedno celé halal jehně, rozbourané a zabalené podle Vašich požadavků – s vážním protokolem pro každý díl.",
     "otherSpecies": "Další ze sortimentu"
   },
   "wholeLamb": {
@@ -301,8 +301,8 @@
       "title": "Jedno jehně. *Váš rozpis bourání.*",
       "steps": [
         { "t": "Poptejte jehně", "d": "Sdělte nám počet jehňat, preferovanou hmotnost těla a datum doručení." },
-        { "t": "Určete každý díl", "d": "Rozhodněte, jak se má bourat každá část – kýta, plec, karé, hřbet, krk, hrudí a kolínka." },
-        { "t": "Zvolte balení a etiketu", "d": "Vakuová balení, vaničky s etiketou nebo kartony – s naší etiketou, etiketou Vaší značky, nebo s neutrální etiketou." },
+        { "t": "Určete každý díl", "d": "Rozhodněte, jak se má bourat každá část – kýta, plec, karé, hřbet, krk, hrudí a kližky." },
+        { "t": "Zvolte balení a etiketu", "d": "Vakuová balení, vaničky s etiketou nebo kartony – s naší etiketou, etiketou Vaší značky nebo neutrální etiketou." },
         { "t": "Obdržíte vážní protokol", "d": "Jehně dorazí rozbourané a zabalené, s hmotností každého dílu v protokolu." }
       ]
     },
@@ -317,7 +317,7 @@
         "loin": { "t": "Hřbet", "o": ["Kotlety z hřbetu", "Vykostěný hřbet", "Celé sedlo"] },
         "neck": { "t": "Krk", "o": ["Celý", "Na plátky", "Na kostky"] },
         "breast": { "t": "Hrudí", "o": ["Žebírka", "Rolované hrudí", "Mleté"] },
-        "shank": { "t": "Kolínka", "o": ["Celá kolínka", "Příčně krájená"] }
+        "shank": { "t": "Kližky", "o": ["Celé kližky", "Příčně krájené"] }
       },
       "extras": {
         "t": "Vnitřnosti, kosti a odřezky",
@@ -348,7 +348,7 @@
     "record": {
       "eyebrow": "Vážní protokol",
       "title": "Přesně víte, *co jste obdrželi.*",
-      "lead": "Hlavní přednost této služby: rozpis hmotností s výchozí hmotností těla, skutečnou čistou hmotností jednotlivých dílů a hmotností kostí a odřezků – jasný přehled o tom, kolik jste z každého dílu obdrželi.",
+      "lead": "Hlavní přednost této služby: vážní rozpis, který ukazuje výchozí hmotnost těla, skutečnou čistou hmotnost jednotlivých dílů i hmotnost kostí a odřezků – jasný přehled o tom, kolik jste z každého dílu obdrželi.",
       "points": ["Výchozí hmotnost těla", "Čistá hmotnost každého dílu", "Zvážené kosti a odřezky", "Uchováno pro opakované objednávky"]
     },
     "repeat": {
@@ -359,7 +359,7 @@
     "faq": [
       { "q": "Co obsahuje vážní protokol?", "a": "Výchozí hmotnost těla, čistou hmotnost každého dílu ve Vaší objednávce a hmotnost kostí a odřezků – takže přesně vidíte, co jste obdrželi." },
       { "q": "Může být na etiketě naše vlastní značka?", "a": "Ano. Můžeme balit s Vaším logem nebo etiketou Vaší značky, případně do obalů navržených na míru Vaší značce. Možnosti najdete v sekci Privátní značka." },
-      { "q": "Mohu objednat půlku jehněte?", "a": "Tato služba je postavená na celých jehňatech. Půlená těla najdete v našem sortimentu jehněčího masa – stačí je uvést v poptávce." },
+      { "q": "Mohu objednat půlku jehněte?", "a": "Tato služba je určena pro celá jehňata. Půlená těla najdete v našem sortimentu jehněčího masa – stačí je uvést v poptávce." },
       { "q": "Je k dispozici halal dokumentace?", "a": "Ano. K objednávce je k dispozici příslušná halal dokumentace." },
       { "q": "Jak probíhá doprava?", "a": "Chlazeně, po celé Evropě, na vyžádání s doručením před 06:00. V nabídce potvrdíme dostupnost pro Vaši adresu, časové okno doručení, poplatky a podmínky objednávky." }
     ]
@@ -386,7 +386,7 @@
       "rackFrenched": "Karé, s očištěnými kostmi",
       "loinChops": "Kotlety z hřbetu",
       "neckSliced": "Krk, na plátky",
-      "shanksWhole": "Kolínka, celá",
+      "shanksWhole": "Kližky, celé",
       "minceBreastTrim": "Mleté maso z hrudí a odřezků"
     }
   },
@@ -424,7 +424,7 @@
       "colour": "Barva etikety",
       "product": "Produkt",
       "disclaimer": "Náhled je pouze ilustrační. Konečný obsah a rozvržení etikety s Vámi odsouhlasíme před zabalením.",
-      "packedFor": "Baleno pro",
+      "packedFor": "Baleno pro:",
       "weight": "Čistá hmotnost",
       "useBy": "Spotřebujte do",
       "sample": "Ukázka"
@@ -433,7 +433,7 @@
       "eyebrow": "Postup",
       "title": "Od grafiky *až do chladicího regálu.*",
       "steps": [
-        { "t": "Zašlete zadání", "d": "Sdílejte s námi logo nebo grafiku etikety a seznam produktů, které potřebujete." },
+        { "t": "Zašlete zadání", "d": "Pošlete nám logo nebo grafiku etikety a seznam produktů, které potřebujete." },
         { "t": "Obdržíte nabídku", "d": "Potvrdíme formáty, možnosti etiket, množství a podmínky." },
         { "t": "Schválíte etiketu", "d": "Etiketu schválíte ještě předtím, než cokoli zabalíme." },
         { "t": "Baleno pod Vaší značkou", "d": "Produkty dorazí rozbourané, zabalené a označené podle dohody." }
@@ -525,7 +525,7 @@
       "privateLabelO": ["Není potřeba", "Naše logo na etiketě MEATELDA", "Etiketa naší vlastní značky", "Obaly na míru naší značce"],
       "specRef": "Číslo odsouhlasené specifikace",
       "specRefHelp": "U opakovaných objednávek uveďte dříve odsouhlasenou specifikaci bourání a balení.",
-      "message": "Ještě něco dalšího?",
+      "message": "Ještě něco?",
       "messagePh": "Přístup pro dopravu, požadované certifikáty, dotazy…"
     },
     "submit": "Odeslat poptávku",
@@ -597,7 +597,7 @@
     "title": "Stránka nenalezena | MEATELDA",
     "eyebrow": "404",
     "title1": "Tento díl *v seznamu není.*",
-    "lead": "Stránka, kterou hledáte, neexistuje nebo byla přesunuta. Zkuste raději některou z těchto:"
+    "lead": "Stránka, kterou hledáte, neexistuje nebo byla přesunuta. Zkuste některou z těchto stránek:"
   },
   "chooser": {
     "title": "MEATELDA – Prémiové halal maso · Vyberte jazyk",

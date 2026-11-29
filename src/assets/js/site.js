@@ -8,6 +8,7 @@
   const I = (() => { try { return JSON.parse(($('#i18n') || {}).textContent || '{}'); } catch { return {}; } })();
   const T = I.t || {};
   const fill = (s, v = {}) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  const COLON = I.lang === 'fr' ? ' : ' : ': '; // French typography: narrow no-break space before the colon
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -94,7 +95,7 @@
   const nameOf = (it) => {
     if (it.kind === 'product') { if (it.id === 'whole-lamb') return T.spec; const p = (I.products || {})[it.id]; return p ? p.n : it.id; }
     if (it.kind === 'spec') return T.spec;
-    return `${T.custom}: ${it.text || ''}`;
+    return `${T.custom}${COLON}${it.text || ''}`;
   };
   const speciesOf = (it) => {
     if (it.kind === 'product') { if (it.id === 'whole-lamb') return (I.species || {}).lamb; const p = (I.products || {})[it.id]; return p ? (I.species || {})[p.s] : ''; }
@@ -162,14 +163,14 @@
   }
   $$('[data-add]').forEach((b) => b.addEventListener('click', () => {
     const added = Q.toggle(b.dataset.add);
-    if (added) { const qb = $('.qbtn'); qb && (qb.classList.remove('bump'), void qb.offsetWidth, qb.classList.add('bump')); toast(`${T.added}: ${nameOf({ kind: 'product', id: b.dataset.add })}`, { label: T.view, fn: openDrawer }); }
+    if (added) { const qb = $('.qbtn'); qb && (qb.classList.remove('bump'), void qb.offsetWidth, qb.classList.add('bump')); toast(`${T.added}${COLON}${nameOf({ kind: 'product', id: b.dataset.add })}`, { label: T.view, fn: openDrawer }); }
   }));
   $$('[data-custom]').forEach((f) => f.addEventListener('submit', (e) => {
     e.preventDefault();
     const inp = $('input', f); const v = inp.value.trim(); if (!v) { inp.focus(); return; }
     Q.add({ kind: 'custom', text: v, species: f.dataset.custom, unit: 'kg' });
     inp.value = '';
-    toast(`${T.added}: ${T.custom}`, { label: T.view, fn: openDrawer });
+    toast(`${T.added}${COLON}${T.custom}`, { label: T.view, fn: openDrawer });
   }));
 
   const cm = $('[data-cutmap]');
@@ -247,7 +248,7 @@
     render();
     const saveSpec = () => {
       const rows = specSummary(builder);
-      const summary = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+      const summary = rows.map(([k, v]) => `${k}${COLON}${v}`).join('\n');
       const list = Q.all().filter((x) => !(x.kind === 'product' && x.id === 'whole-lamb'));
       const lambs = (new FormData(builder).get('lambs') || '1').toString();
       list.push({ uid: uid(), kind: 'spec', summary, qty: lambs, unit: 'carcass', portion: '', pack: '', notes: '' });
@@ -375,9 +376,9 @@
     const L = T.labels || {};
     const buildSummary = (ref) => {
       const fd = new FormData(qform);
-      const line = (k, v) => (v ? `${k}: ${v}` : '');
+      const line = (k, v) => (v ? `${k}${COLON}${v}` : '');
       const items = Q.all().map((it, i) => {
-        const bits = [it.qty ? `${it.qty} ${(I.units || {})[it.unit] || it.unit}` : '', it.portion && `${T.portion}: ${it.portion}`, it.pack && `${T.pack}: ${it.pack}`, it.notes].filter(Boolean).join(' · ');
+        const bits = [it.qty ? `${it.qty} ${(I.units || {})[it.unit] || it.unit}` : '', it.portion && `${T.portion}${COLON}${it.portion}`, it.pack && `${T.pack}${COLON}${it.pack}`, it.notes].filter(Boolean).join(' · ');
         return `${i + 1}. ${speciesOf(it) ? speciesOf(it) + ' – ' : ''}${nameOf(it)}${bits ? ' — ' + bits : ''}${it.kind === 'spec' ? '\n   ' + String(it.summary || '').split('\n').join('\n   ') : ''}`;
       });
       const block = (...ls) => ls.filter(Boolean).join('\n');
@@ -387,7 +388,7 @@
         block(line(L.company, fd.get('company')), line(L.type, fd.get('business_type')), line(L.name, fd.get('contact_name')), line(L.email, fd.get('email')), line(L.phone, fd.get('phone')), line(L.pref, fd.get('contact_pref'))),
         block(line(L.country, ($('#q-country').selectedOptions[0] || {}).text), line(L.city, fd.get('city')), line(L.postcode, fd.get('postcode')), line(L.date, fd.get('delivery_date')), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency'))),
         block(line(L.cutting, fd.get('cutting')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.message, fd.get('message'))),
-        `${T.fromPage}: ${location.href.split('?')[0]} (${I.lang})`,
+        `${T.fromPage}${COLON}${location.href.split('?')[0]} (${I.lang})`,
       ].filter(Boolean).join('\n\n');
     };
     const makeRef = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `MEL-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`; };

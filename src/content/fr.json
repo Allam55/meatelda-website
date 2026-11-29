@@ -62,10 +62,26 @@
     "optional": "facultatif"
   },
   "species": {
-    "lamb": { "name": "Agneau", "halalName": "Agneau halal", "lower": "agneau" },
-    "beef": { "name": "Bœuf", "halalName": "Bœuf halal", "lower": "bœuf" },
-    "goat": { "name": "Chèvre", "halalName": "Chèvre halal", "lower": "chèvre" },
-    "turkey": { "name": "Dinde", "halalName": "Dinde halal", "lower": "dinde" }
+    "lamb": {
+      "name": "Agneau",
+      "halalName": "Agneau halal",
+      "lower": "agneau"
+    },
+    "beef": {
+      "name": "Bœuf",
+      "halalName": "Bœuf halal",
+      "lower": "bœuf"
+    },
+    "goat": {
+      "name": "Chèvre",
+      "halalName": "Chèvre halal",
+      "lower": "chèvre"
+    },
+    "turkey": {
+      "name": "Dinde",
+      "halalName": "Dinde halal",
+      "lower": "dinde"
+    }
   },
   "groups": {
     "carcass": "Carcasses & quartiers",
@@ -81,7 +97,7 @@
     "case": "cartons"
   },
   "regions": {
-    "neck": "Cou",
+    "neck": "Collier",
     "shoulder": "Épaule",
     "rack": "Carré",
     "loin": "Filet",
@@ -98,72 +114,250 @@
     "back": "Dos",
     "thigh": "Haut de cuisse",
     "drumstick": "Pilon",
-    "turkeyBreast": "Filet"
+    "turkeyBreast": "Filet",
+    "turkeyNeck": "Cou"
   },
   "products": {
-    "lamb-whole-carcass": { "name": "Carcasse entière", "note": "Carcasse d'agneau halal entière, pour votre propre découpe ou découpée selon votre cahier des charges." },
-    "lamb-half-carcass": { "name": "Demi-carcasse", "note": "Fendue dans la longueur, côté gauche ou droit." },
-    "lamb-chops": { "name": "Côtelettes", "note": "Côtes filet ou côtelettes, coupées à l'épaisseur souhaitée." },
-    "lamb-rack": { "name": "Carré", "note": "Entier ou manchonné, avec ou sans couverture de gras." },
-    "lamb-tenderloin": { "name": "Filet mignon", "note": "Paré, prélevé sous la selle." },
-    "lamb-leg": { "name": "Gigot", "note": "Entier avec os, désossé et roulé, ou ouvert en papillon." },
-    "lamb-shoulder": { "name": "Épaule", "note": "Avec os, ou désossée et roulée." },
-    "lamb-shank": { "name": "Souris & jarrets", "note": "Jarrets avant ou souris, entiers ou tranchés." },
-    "lamb-ribs": { "name": "Travers", "note": "Côtes de poitrine, entières ou en portions." },
-    "lamb-neck": { "name": "Collier", "note": "Entier, tranché ou filet de collier." },
-    "lamb-diced": { "name": "Agneau en cubes", "note": "Gigot ou épaule, à la taille souhaitée." },
-    "lamb-mince": { "name": "Haché", "note": "Taux de matière grasse et finesse de hachage au choix." },
-    "lamb-liver": { "name": "Foie", "note": "Frais, entier ou tranché." },
-    "lamb-kidneys": { "name": "Rognons", "note": "Frais, entiers." },
-    "lamb-heart": { "name": "Cœur", "note": "Frais, entier." },
-    "lamb-bones": { "name": "Os", "note": "Pour fonds et bouillons." },
-
-    "beef-whole-carcass": { "name": "Carcasse entière", "note": "Carcasse de bœuf halal entière, pour votre propre découpe." },
-    "beef-half-carcass": { "name": "Demi-carcasse", "note": "Demi-bœuf, fendu le long de la colonne vertébrale." },
-    "beef-quarters": { "name": "Quartiers", "note": "Quartier avant ou quartier arrière." },
-    "beef-tenderloin": { "name": "Filet", "note": "Entier, avec ou sans chaînette, ou en portions." },
-    "beef-ribeye": { "name": "Entrecôte", "note": "Noix d'entrecôte entière, ou steaks taillés au poids souhaité." },
-    "beef-striploin": { "name": "Faux-filet", "note": "Entier, ou en steaks à l'épaisseur souhaitée." },
-    "beef-round": { "name": "Cuisse", "note": "Tende de tranche, gîte à la noix ou tranche grasse." },
-    "beef-shoulder": { "name": "Épaule", "note": "Paleron et pièces d'épaule, avec ou sans os." },
-    "beef-brisket": { "name": "Poitrine", "note": "Entière, pointe ou plat." },
-    "beef-ribs": { "name": "Travers", "note": "Plat de côtes ou côtes de dos, coupés à la longueur souhaitée." },
-    "beef-shank": { "name": "Jarret", "note": "Entier ou tranché." },
-    "beef-diced": { "name": "Bœuf en cubes", "note": "Taille des cubes et niveau de parage au choix." },
-    "beef-mince": { "name": "Haché", "note": "Taux de matière grasse et finesse de hachage au choix." },
-    "beef-liver": { "name": "Foie", "note": "Frais, entier ou tranché." },
-    "beef-tongue": { "name": "Langue", "note": "Fraîche, entière." },
-    "beef-heart": { "name": "Cœur", "note": "Frais, entier." },
-    "beef-kidneys": { "name": "Rognons", "note": "Frais, entiers." },
-    "beef-marrow-bones": { "name": "Os à moelle", "note": "Tronçonnés à la longueur souhaitée, ou fendus dans la longueur." },
-
-    "goat-whole-carcass": { "name": "Carcasse entière", "note": "Carcasse de chèvre halal entière, pour votre propre découpe ou découpée selon votre cahier des charges." },
-    "goat-half-carcass": { "name": "Demi-carcasse", "note": "Fendue dans la longueur, côté gauche ou droit." },
-    "goat-chops": { "name": "Côtelettes", "note": "Côtes filet ou côtelettes, coupées à l'épaisseur souhaitée." },
-    "goat-leg": { "name": "Gigot", "note": "Entier avec os, désossé ou coupé en morceaux." },
-    "goat-shoulder": { "name": "Épaule", "note": "Avec os, désossée ou coupée en morceaux." },
-    "goat-ribs": { "name": "Travers", "note": "Côtes de poitrine, entières ou en portions." },
-    "goat-neck": { "name": "Collier", "note": "Entier ou tranché." },
-    "goat-shank": { "name": "Jarret", "note": "Entier ou tranché." },
-    "goat-diced": { "name": "Chèvre en cubes", "note": "Avec ou sans os, à la taille souhaitée." },
-    "goat-mince": { "name": "Haché", "note": "Taux de matière grasse et finesse de hachage au choix." },
-    "goat-liver": { "name": "Foie", "note": "Frais, entier ou tranché." },
-    "goat-kidneys": { "name": "Rognons", "note": "Frais, entiers." },
-    "goat-heart": { "name": "Cœur", "note": "Frais, entier." },
-    "goat-bones": { "name": "Os", "note": "Pour fonds et bouillons." },
-
-    "turkey-whole": { "name": "Dinde entière", "note": "Volaille entière prête à cuire, dans la fourchette de poids souhaitée." },
-    "turkey-half": { "name": "Demi-dinde", "note": "Fendue dans la longueur." },
-    "turkey-breast": { "name": "Filet", "note": "Coffre avec os ou filet désossé." },
-    "turkey-thighs": { "name": "Hauts de cuisse", "note": "Avec ou sans os, avec ou sans peau." },
-    "turkey-drumsticks": { "name": "Pilons", "note": "Pilons entiers." },
-    "turkey-wings": { "name": "Ailes", "note": "Ailes entières ou en portions." },
-    "turkey-fillets": { "name": "Aiguillettes & escalopes", "note": "Aiguillettes, ou escalopes taillées à l'épaisseur souhaitée." },
-    "turkey-diced": { "name": "Dinde en cubes", "note": "Filet ou haut de cuisse, à la taille souhaitée." },
-    "turkey-mince": { "name": "Haché", "note": "À base de filet ou de haut de cuisse." },
-    "turkey-liver": { "name": "Foie", "note": "Frais." },
-    "turkey-heart": { "name": "Cœur", "note": "Frais." },
-    "turkey-gizzards": { "name": "Gésiers", "note": "Frais, nettoyés." }
+    "lamb-whole-carcass": {
+      "name": "Carcasse entière",
+      "note": "Carcasse d'agneau halal entière, pour votre propre découpe ou découpée selon votre cahier des charges."
+    },
+    "lamb-half-carcass": {
+      "name": "Demi-carcasse",
+      "note": "Fendue dans la longueur, côté gauche ou droit."
+    },
+    "lamb-chops": {
+      "name": "Côtelettes",
+      "note": "Côtes filet ou côtelettes, coupées à l'épaisseur souhaitée."
+    },
+    "lamb-rack": {
+      "name": "Carré",
+      "note": "Entier ou manchonné, avec ou sans couverture de gras."
+    },
+    "lamb-tenderloin": {
+      "name": "Filet mignon",
+      "note": "Paré, prélevé sous la selle."
+    },
+    "lamb-leg": {
+      "name": "Gigot",
+      "note": "Entier avec os, désossé et roulé, ou ouvert en papillon."
+    },
+    "lamb-shoulder": {
+      "name": "Épaule",
+      "note": "Avec os, ou désossée et roulée."
+    },
+    "lamb-shank": {
+      "name": "Souris & jarrets",
+      "note": "Jarrets avant ou souris, entiers ou tranchés."
+    },
+    "lamb-ribs": {
+      "name": "Travers",
+      "note": "Côtes de poitrine, entières ou en portions."
+    },
+    "lamb-neck": {
+      "name": "Collier",
+      "note": "Entier, tranché ou filet de collier."
+    },
+    "lamb-diced": {
+      "name": "Agneau en cubes",
+      "note": "Gigot ou épaule, à la taille souhaitée."
+    },
+    "lamb-mince": {
+      "name": "Haché",
+      "note": "Taux de matière grasse et finesse de hachage au choix."
+    },
+    "lamb-liver": {
+      "name": "Foie",
+      "note": "Frais, entier ou tranché."
+    },
+    "lamb-kidneys": {
+      "name": "Rognons",
+      "note": "Frais, entiers."
+    },
+    "lamb-heart": {
+      "name": "Cœur",
+      "note": "Frais, entier."
+    },
+    "lamb-bones": {
+      "name": "Os",
+      "note": "Pour fonds et bouillons."
+    },
+    "beef-whole-carcass": {
+      "name": "Carcasse entière",
+      "note": "Carcasse de bœuf halal entière, pour votre propre découpe."
+    },
+    "beef-half-carcass": {
+      "name": "Demi-carcasse",
+      "note": "Demi-bœuf, fendu le long de la colonne vertébrale."
+    },
+    "beef-quarters": {
+      "name": "Quartiers",
+      "note": "Quartier avant ou quartier arrière."
+    },
+    "beef-tenderloin": {
+      "name": "Filet",
+      "note": "Entier, avec ou sans chaînette, ou en portions."
+    },
+    "beef-ribeye": {
+      "name": "Entrecôte",
+      "note": "Noix d'entrecôte entière, ou steaks taillés au poids souhaité."
+    },
+    "beef-striploin": {
+      "name": "Faux-filet",
+      "note": "Entier, ou en steaks à l'épaisseur souhaitée."
+    },
+    "beef-round": {
+      "name": "Cuisse",
+      "note": "Tende de tranche, gîte à la noix ou tranche grasse."
+    },
+    "beef-shoulder": {
+      "name": "Épaule",
+      "note": "Paleron et pièces d'épaule, avec ou sans os."
+    },
+    "beef-brisket": {
+      "name": "Poitrine",
+      "note": "Entière, pointe ou plat."
+    },
+    "beef-ribs": {
+      "name": "Travers",
+      "note": "Plat de côtes ou côtes de dos, coupés à la longueur souhaitée."
+    },
+    "beef-shank": {
+      "name": "Jarret",
+      "note": "Entier ou tranché."
+    },
+    "beef-diced": {
+      "name": "Bœuf en cubes",
+      "note": "Taille des cubes et niveau de parage au choix."
+    },
+    "beef-mince": {
+      "name": "Haché",
+      "note": "Taux de matière grasse et finesse de hachage au choix."
+    },
+    "beef-liver": {
+      "name": "Foie",
+      "note": "Frais, entier ou tranché."
+    },
+    "beef-tongue": {
+      "name": "Langue",
+      "note": "Fraîche, entière."
+    },
+    "beef-heart": {
+      "name": "Cœur",
+      "note": "Frais, entier."
+    },
+    "beef-kidneys": {
+      "name": "Rognons",
+      "note": "Frais, entiers."
+    },
+    "beef-marrow-bones": {
+      "name": "Os à moelle",
+      "note": "Tronçonnés à la longueur souhaitée, ou fendus dans la longueur."
+    },
+    "goat-whole-carcass": {
+      "name": "Carcasse entière",
+      "note": "Carcasse de chèvre halal entière, pour votre propre découpe ou découpée selon votre cahier des charges."
+    },
+    "goat-half-carcass": {
+      "name": "Demi-carcasse",
+      "note": "Fendue dans la longueur, côté gauche ou droit."
+    },
+    "goat-chops": {
+      "name": "Côtelettes",
+      "note": "Côtes filet ou côtelettes, coupées à l'épaisseur souhaitée."
+    },
+    "goat-leg": {
+      "name": "Gigot",
+      "note": "Entier avec os, désossé ou coupé en morceaux."
+    },
+    "goat-shoulder": {
+      "name": "Épaule",
+      "note": "Avec os, désossée ou coupée en morceaux."
+    },
+    "goat-ribs": {
+      "name": "Travers",
+      "note": "Côtes de poitrine, entières ou en portions."
+    },
+    "goat-neck": {
+      "name": "Collier",
+      "note": "Entier ou tranché."
+    },
+    "goat-shank": {
+      "name": "Jarret",
+      "note": "Entier ou tranché."
+    },
+    "goat-diced": {
+      "name": "Chèvre en cubes",
+      "note": "Avec ou sans os, à la taille souhaitée."
+    },
+    "goat-mince": {
+      "name": "Haché",
+      "note": "Taux de matière grasse et finesse de hachage au choix."
+    },
+    "goat-liver": {
+      "name": "Foie",
+      "note": "Frais, entier ou tranché."
+    },
+    "goat-kidneys": {
+      "name": "Rognons",
+      "note": "Frais, entiers."
+    },
+    "goat-heart": {
+      "name": "Cœur",
+      "note": "Frais, entier."
+    },
+    "goat-bones": {
+      "name": "Os",
+      "note": "Pour fonds et bouillons."
+    },
+    "turkey-whole": {
+      "name": "Dinde entière",
+      "note": "Volaille entière prête à cuire, dans la fourchette de poids souhaitée."
+    },
+    "turkey-half": {
+      "name": "Demi-dinde",
+      "note": "Fendue dans la longueur."
+    },
+    "turkey-breast": {
+      "name": "Filet",
+      "note": "Coffre avec os ou filet désossé."
+    },
+    "turkey-thighs": {
+      "name": "Hauts de cuisse",
+      "note": "Avec ou sans os, avec ou sans peau."
+    },
+    "turkey-drumsticks": {
+      "name": "Pilons",
+      "note": "Pilons entiers."
+    },
+    "turkey-wings": {
+      "name": "Ailes",
+      "note": "Ailes entières ou en portions."
+    },
+    "turkey-fillets": {
+      "name": "Aiguillettes & escalopes",
+      "note": "Aiguillettes, ou escalopes taillées à l'épaisseur souhaitée."
+    },
+    "turkey-diced": {
+      "name": "Dinde en cubes",
+      "note": "Filet ou haut de cuisse, à la taille souhaitée."
+    },
+    "turkey-mince": {
+      "name": "Haché",
+      "note": "À base de filet ou de haut de cuisse."
+    },
+    "turkey-liver": {
+      "name": "Foie",
+      "note": "Frais."
+    },
+    "turkey-heart": {
+      "name": "Cœur",
+      "note": "Frais."
+    },
+    "turkey-gizzards": {
+      "name": "Gésiers",
+      "note": "Frais, nettoyés."
+    }
   },
   "home": {
     "title": "MEATELDA – Viande halal fraîche en gros, découpée sur mesure",
@@ -172,8 +366,13 @@
       "eyebrow": "Halal : agneau · bœuf · chèvre · dinde",
       "titleA": "Viande halal fraîche.",
       "titleB": "Découpée sur mesure.",
-      "lead": "Carcasses entières, morceaux à la pièce et conditionnement en marque blanche pour les restaurateurs, bouchers et détaillants. Livraison réfrigérée dans toute l'Europe.",
-      "facts": ["Carcasses entières & demi-carcasses", "Morceaux à la pièce & abats", "Conditionnement en marque blanche", "Livraison avant 06:00 sur demande"]
+      "lead": "Carcasses entières, morceaux de découpe et conditionnement en marque blanche pour les restaurateurs, bouchers et détaillants. Livraison réfrigérée dans toute l'Europe.",
+      "facts": [
+        "Carcasses entières & demi-carcasses",
+        "Morceaux de découpe & abats",
+        "Conditionnement en marque blanche",
+        "Livraison avant 06:00 sur demande"
+      ]
     },
     "range": {
       "index": "01",
@@ -187,10 +386,22 @@
       "title": "Agneau entier, *découpé sur mesure.*",
       "lead": "Demandez un agneau halal entier, choisissez précisément sa découpe et son conditionnement, et apposez votre propre étiquette de marque.",
       "points": [
-        { "t": "Vous choisissez chaque découpe", "d": "Gigot, épaule, carré, filet, collier, poitrine et jarrets — découpés selon les besoins de votre cuisine ou de votre étal." },
-        { "t": "Vous choisissez le conditionnement", "d": "Sous vide par morceau, barquettes étiquetées ou cartons de gros — sous notre étiquette ou la vôtre." },
-        { "t": "Vous recevez le relevé de pesée", "d": "Poids initial de la carcasse, poids net par morceau, poids des os et des parures." },
-        { "t": "Vous recommandez à l'identique", "d": "Indiquez la référence de votre cahier des charges de découpe et de conditionnement à chaque nouvelle commande." }
+        {
+          "t": "Vous choisissez chaque découpe",
+          "d": "Gigot, épaule, carré, filet, collier, poitrine et jarrets — découpés selon les besoins de votre cuisine ou de votre étal."
+        },
+        {
+          "t": "Vous choisissez le conditionnement",
+          "d": "Sous vide par morceau, barquettes étiquetées ou cartons de gros — sous notre étiquette ou la vôtre."
+        },
+        {
+          "t": "Vous recevez le relevé de pesée",
+          "d": "Poids initial de la carcasse, poids net par morceau, poids des os et des parures."
+        },
+        {
+          "t": "Vous recommandez à l'identique",
+          "d": "À chaque nouvelle commande, indiquez la référence de votre cahier des charges de découpe et de conditionnement convenu."
+        }
       ],
       "cta": "Demander un devis agneau entier",
       "secondary": "Découvrir le principe"
@@ -200,10 +411,22 @@
       "eyebrow": "Nos clients",
       "title": "Pensé pour les cuisines, *les étals et les chambres froides.*",
       "items": [
-        { "t": "Restaurateurs", "d": "Morceaux et portions préparés selon votre carte, avec livraison avant 06:00 sur demande." },
-        { "t": "Bouchers", "d": "Carcasses entières et demi-carcasses pour votre propre découpe, ou grosses pièces prêtes pour l'étal." },
-        { "t": "Détaillants", "d": "Sachets sous vide et barquettes étiquetées, prêts pour le rayon frais — sous votre propre marque si vous le souhaitez." },
-        { "t": "Distributeurs", "d": "Carcasses, morceaux et cartons de gros, avec livraison réfrigérée dans toute l'Europe." }
+        {
+          "t": "Restaurateurs",
+          "d": "Morceaux et portions préparés selon votre carte, avec livraison avant 06:00 sur demande."
+        },
+        {
+          "t": "Bouchers",
+          "d": "Carcasses entières et demi-carcasses pour votre propre découpe, ou grosses pièces prêtes pour l'étal."
+        },
+        {
+          "t": "Détaillants",
+          "d": "Sachets sous vide et barquettes étiquetées, prêts pour le rayon frais — sous votre propre marque si vous le souhaitez."
+        },
+        {
+          "t": "Distributeurs",
+          "d": "Carcasses, morceaux et cartons de gros, avec livraison réfrigérée dans toute l'Europe."
+        }
       ]
     },
     "packaging": {
@@ -218,9 +441,18 @@
       "eyebrow": "Livraison",
       "title": "Livraison réfrigérée dans toute l'Europe. *Avant six heures, si besoin.*",
       "points": [
-        { "t": "Livraison réfrigérée", "d": "Viande halal fraîche livrée réfrigérée jusqu'à votre porte, partout en Europe." },
-        { "t": "Avant 06:00", "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce." },
-        { "t": "Confirmé dans votre devis", "d": "Disponibilité à votre adresse, créneau de livraison, frais et conditions de commande — confirmés directement dans votre devis." }
+        {
+          "t": "Livraison réfrigérée",
+          "d": "Viande halal fraîche livrée réfrigérée jusqu'à votre porte, partout en Europe."
+        },
+        {
+          "t": "Avant 06:00",
+          "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce."
+        },
+        {
+          "t": "Confirmé dans votre devis",
+          "d": "Disponibilité à votre adresse, créneau de livraison, frais et conditions de commande — confirmés directement dans votre devis."
+        }
       ],
       "cta": "Vérifier la livraison à votre adresse"
     },
@@ -229,17 +461,33 @@
       "eyebrow": "Halal",
       "title": "Halal. *Clairement affiché, dûment documenté.*",
       "body": "Tous les produits que nous fournissons sont halal — agneau, bœuf, chèvre et dinde. La documentation halal applicable est disponible avec votre commande.",
-      "points": ["Tous nos produits sont halal", "Documentation disponible avec votre commande", "Étiquetage clair des produits"]
+      "points": [
+        "Tous nos produits sont halal",
+        "Documentation disponible avec votre commande",
+        "Étiquetage clair des produits"
+      ]
     },
     "process": {
       "index": "07",
       "eyebrow": "Comment commander",
       "title": "De la demande à la livraison, *en quatre étapes.*",
       "steps": [
-        { "t": "Demandez un devis", "d": "Indiquez-nous les produits, les quantités, l'adresse de livraison et vos éventuelles exigences de découpe ou de conditionnement." },
-        { "t": "Recevez votre devis", "d": "Nous confirmons les prix, la disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande." },
-        { "t": "Découpe & conditionnement", "d": "Votre commande est découpée, portionnée et conditionnée selon votre cahier des charges." },
-        { "t": "Livraison réfrigérée", "d": "Votre commande vous est livrée réfrigérée — avant 06:00 si vous l'avez demandé." }
+        {
+          "t": "Demandez un devis",
+          "d": "Indiquez-nous les produits, les quantités, l'adresse de livraison et vos éventuelles exigences de découpe ou de conditionnement."
+        },
+        {
+          "t": "Recevez votre devis",
+          "d": "Nous confirmons les prix, la disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande."
+        },
+        {
+          "t": "Découpe & conditionnement",
+          "d": "Votre commande est découpée, portionnée et conditionnée selon votre cahier des charges."
+        },
+        {
+          "t": "Livraison réfrigérée",
+          "d": "Votre commande vous est livrée réfrigérée — avant 06:00 si vous l'avez demandé."
+        }
       ]
     }
   },
@@ -272,18 +520,24 @@
       "title1": "La dinde, entière *ou en portions.*",
       "lead": "Dindes entières et demi-dindes, filets, hauts de cuisse, pilons, ailes, aiguillettes et escalopes, ainsi que la dinde en cubes, le haché et les abats — portionnés et conditionnés selon votre cahier des charges."
     },
-    "mapTitle": "La carte des morceaux",
-    "mapHint": "Sélectionnez un morceau sur la carte ou dans la liste pour voir d'où il provient.",
+    "mapTitle": "Schéma de découpe",
+    "mapHint": "Sélectionnez un morceau sur le schéma ou dans la liste pour voir d'où il provient.",
     "listTitle": "Toute la gamme {species}",
     "listLead": "Ajoutez des produits à votre liste de devis — vous pourrez préciser les quantités, les poids de portion et les formats de conditionnement avant de l'envoyer.",
     "itemsCount": "{n} produits",
     "customTitle": "Besoin d'une découpe spécifique ?",
     "customLead": "Précisez la découpe, le poids de portion ou le format de conditionnement dont vous avez besoin : nous l'intégrerons à votre devis.",
-    "customPlaceholder": "Ex. : quasi d'agneau, portions de 200 g, 4 par sachet sous vide",
+    "customPlaceholder": "Ex. : quasi d'agneau, portions de 200 g, 4 par sachet",
     "customAdd": "Ajouter au devis",
     "customName": "Demande spécifique",
     "specTitle": "Précisez vos exigences",
-    "specItems": ["Poids de portion", "Format de conditionnement", "Niveau de parage", "Avec ou sans os", "Sous vide, barquette ou carton"],
+    "specItems": [
+      "Poids de portion",
+      "Format de conditionnement",
+      "Niveau de parage",
+      "Avec ou sans os",
+      "Sous vide, barquette ou carton"
+    ],
     "wholeLambTitle": "Agneau entier, découpé sur mesure",
     "wholeLambLead": "Un agneau halal entier, découpé et conditionné à votre façon — avec un relevé de pesée pour chaque morceau.",
     "otherSpecies": "Également dans la gamme"
@@ -300,43 +554,131 @@
       "eyebrow": "Le principe",
       "title": "Un agneau. *Votre fiche de découpe.*",
       "steps": [
-        { "t": "Demandez votre agneau", "d": "Indiquez-nous le nombre d'agneaux, le poids de carcasse souhaité et votre date de livraison." },
-        { "t": "Précisez chaque découpe", "d": "Choisissez la découpe de chaque partie — gigot, épaule, carré, filet, collier, poitrine et jarrets." },
-        { "t": "Choisissez le conditionnement et l'étiquette", "d": "Sachets sous vide, barquettes étiquetées ou cartons — avec notre étiquette, votre étiquette de marque ou une étiquette neutre." },
-        { "t": "Recevez le relevé de pesée", "d": "Votre agneau arrive découpé et conditionné, avec le poids de chaque morceau consigné." }
+        {
+          "t": "Demandez votre agneau",
+          "d": "Indiquez-nous le nombre d'agneaux, le poids de carcasse souhaité et votre date de livraison."
+        },
+        {
+          "t": "Précisez chaque découpe",
+          "d": "Choisissez la découpe de chaque partie — gigot, épaule, carré, filet, collier, poitrine et jarrets."
+        },
+        {
+          "t": "Choisissez emballage et étiquette",
+          "d": "Sachets sous vide, barquettes étiquetées ou cartons — avec notre étiquette, votre étiquette de marque ou une étiquette neutre."
+        },
+        {
+          "t": "Recevez le relevé de pesée",
+          "d": "Votre agneau arrive découpé et conditionné, avec le poids de chaque morceau consigné."
+        }
       ]
     },
     "builder": {
       "eyebrow": "Configurateur de découpe",
       "title": "Établissez votre *cahier des charges de découpe.*",
-      "lead": "Choisissez la découpe et le conditionnement de chaque partie. Rien ne vous engage — nous confirmons chaque détail dans votre devis.",
+      "lead": "Choisissez la découpe et le conditionnement de chaque partie. Sans engagement : nous confirmons chaque détail dans votre devis.",
       "parts": {
-        "leg": { "t": "Gigot", "o": ["Entier, avec os", "Désossé & roulé", "Ouvert en papillon", "Tranches", "En cubes"] },
-        "shoulder": { "t": "Épaule", "o": ["Entière, avec os", "Désossée & roulée", "En cubes", "Hachée"] },
-        "rack": { "t": "Carré", "o": ["Carré entier", "Manchonné", "Côtelettes"] },
-        "loin": { "t": "Filet", "o": ["Côtes filet", "Filet désossé", "Selle entière"] },
-        "neck": { "t": "Collier", "o": ["Entier", "Tranché", "En cubes"] },
-        "breast": { "t": "Poitrine", "o": ["Travers", "Poitrine roulée", "Hachée"] },
-        "shank": { "t": "Jarrets", "o": ["Jarrets entiers", "Tranchés"] }
+        "leg": {
+          "t": "Gigot",
+          "o": [
+            "Entier, avec os",
+            "Désossé & roulé",
+            "Ouvert en papillon",
+            "Tranches",
+            "En cubes"
+          ]
+        },
+        "shoulder": {
+          "t": "Épaule",
+          "o": [
+            "Entière, avec os",
+            "Désossée & roulée",
+            "En cubes",
+            "Hachée"
+          ]
+        },
+        "rack": {
+          "t": "Carré",
+          "o": [
+            "Carré entier",
+            "Manchonné",
+            "Côtelettes"
+          ]
+        },
+        "loin": {
+          "t": "Filet",
+          "o": [
+            "Côtes filet",
+            "Filet désossé",
+            "Selle entière"
+          ]
+        },
+        "neck": {
+          "t": "Collier",
+          "o": [
+            "Entier",
+            "Tranché",
+            "En cubes"
+          ]
+        },
+        "breast": {
+          "t": "Poitrine",
+          "o": [
+            "Travers",
+            "Poitrine roulée",
+            "Hachée"
+          ]
+        },
+        "shank": {
+          "t": "Jarrets",
+          "o": [
+            "Jarrets entiers",
+            "Tranchés"
+          ]
+        }
       },
       "extras": {
         "t": "Abats, os & parures",
         "offal": "Inclure les abats",
-        "offalItems": ["Foie", "Rognons", "Cœur"],
+        "offalItems": [
+          "Foie",
+          "Rognons",
+          "Cœur"
+        ],
         "bones": "Os",
-        "bonesO": ["Conditionner à part", "Ne pas fournir"],
+        "bonesO": [
+          "Conditionner à part",
+          "Ne pas fournir"
+        ],
         "trim": "Parures",
-        "trimO": ["Transformer en haché", "Conditionner à part", "Ne pas fournir"]
+        "trimO": [
+          "Transformer en haché",
+          "Conditionner à part",
+          "Ne pas fournir"
+        ]
       },
-      "pack": { "t": "Conditionnement", "o": ["Sous vide, par morceau", "Barquettes étiquetées", "Carton de gros"] },
-      "label": { "t": "Étiquette", "o": ["Étiquette MEATELDA", "Votre étiquette de marque", "Étiquette neutre"] },
+      "pack": {
+        "t": "Emballage",
+        "o": [
+          "Sous vide, par morceau",
+          "Barquettes étiquetées",
+          "Carton de gros"
+        ]
+      },
+      "label": {
+        "t": "Étiquette",
+        "o": [
+          "Étiquette MEATELDA",
+          "Votre étiquette de marque",
+          "Étiquette neutre"
+        ]
+      },
       "order": {
         "t": "Votre commande",
         "lambs": "Nombre d'agneaux",
         "weight": "Poids de carcasse souhaité",
         "weightPh": "Ex. : 18–22 kg",
         "ref": "Référence du cahier des charges convenu",
-        "refPh": "Pour une commande renouvelée, ex. : un ancien numéro de commande",
+        "refPh": "Pour une commande renouvelée, ex. : le numéro d'une commande précédente",
         "refHelp": "Commande renouvelée ? Indiquez la référence de votre cahier des charges de découpe et de conditionnement : nous découperons et conditionnerons votre agneau à l'identique."
       },
       "summary": "Votre cahier des charges",
@@ -349,7 +691,12 @@
       "eyebrow": "Le relevé de pesée",
       "title": "Sachez exactement *ce que vous avez reçu.*",
       "lead": "Le cœur de ce service : un relevé détaillé indiquant le poids initial de la carcasse, le poids net réel de chaque morceau, ainsi que le poids des os et des parures — une trace claire de la quantité reçue pour chaque morceau.",
-      "points": ["Poids initial de la carcasse", "Poids net de chaque morceau", "Os et parures pesés", "Conservé pour vos commandes renouvelées"]
+      "points": [
+        "Poids initial de la carcasse",
+        "Poids net de chaque morceau",
+        "Os et parures pesés",
+        "Conservé pour vos commandes renouvelées"
+      ]
     },
     "repeat": {
       "eyebrow": "Commandes renouvelées",
@@ -357,11 +704,26 @@
       "body": "Une fois votre cahier des charges de découpe et de conditionnement validé, il vous suffit d'en indiquer la référence à chaque nouvelle commande. Nous découpons et conditionnons votre agneau de la même façon à chaque fois — inutile de tout réexpliquer."
     },
     "faq": [
-      { "q": "Que contient le relevé de pesée ?", "a": "Le poids initial de la carcasse, le poids net de chaque morceau de votre commande, ainsi que le poids des os et des parures — pour savoir exactement ce que vous avez reçu." },
-      { "q": "Ma propre marque peut-elle figurer sur l'étiquette ?", "a": "Oui. Nous pouvons conditionner avec votre logo ou votre étiquette de marque, ou dans un emballage personnalisé à votre marque. Consultez la page Marque blanche pour découvrir les options." },
-      { "q": "Puis-je commander un demi-agneau ?", "a": "Ce service est conçu pour les agneaux entiers. Les demi-carcasses sont disponibles dans notre gamme agneau — il suffit de le préciser dans votre demande de devis." },
-      { "q": "La documentation halal est-elle disponible ?", "a": "Oui. La documentation halal applicable est disponible avec votre commande." },
-      { "q": "Comment la livraison est-elle organisée ?", "a": "Réfrigérée, partout en Europe, avec livraison avant 06:00 sur demande. Votre devis confirme la disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande." }
+      {
+        "q": "Que contient le relevé de pesée ?",
+        "a": "Le poids initial de la carcasse, le poids net de chaque morceau de votre commande, ainsi que le poids des os et des parures — pour savoir exactement ce que vous avez reçu."
+      },
+      {
+        "q": "Ma propre marque peut-elle figurer sur l'étiquette ?",
+        "a": "Oui. Nous pouvons conditionner avec votre logo ou votre étiquette de marque, ou dans un emballage personnalisé à votre marque. Consultez la page Marque blanche pour découvrir les options."
+      },
+      {
+        "q": "Puis-je commander un demi-agneau ?",
+        "a": "Ce service est conçu pour les agneaux entiers. Les demi-carcasses sont disponibles dans notre gamme agneau — il suffit de le préciser dans votre demande de devis."
+      },
+      {
+        "q": "La documentation halal est-elle disponible ?",
+        "a": "Oui. La documentation halal applicable est disponible avec votre commande."
+      },
+      {
+        "q": "Comment la livraison est-elle organisée ?",
+        "a": "Réfrigérée, partout en Europe, avec livraison avant 06:00 sur demande. Votre devis confirme la disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande."
+      }
     ]
   },
   "record": {
@@ -400,17 +762,35 @@
     "formats": {
       "eyebrow": "Formats",
       "title": "Trois formats. *Une même exigence.*",
-      "vacuum": { "t": "Sachets sous vide", "d": "Chaque morceau scellé dans un sachet sous vide ajusté — présentation soignée, manipulation facile, étiquetage clair." },
-      "tray": { "t": "Barquettes étiquetées", "d": "Portions disposées en barquettes et étiquetées pour le rayon libre-service, prêtes à la vente." },
-      "case": { "t": "Cartons de gros", "d": "Morceaux et portions de carcasse conditionnés en cartons pour la vente en gros et la restauration hors domicile." }
+      "vacuum": {
+        "t": "Sachets sous vide",
+        "d": "Chaque morceau scellé dans un sachet sous vide ajusté — présentation soignée, manipulation facile, étiquetage clair."
+      },
+      "tray": {
+        "t": "Barquettes étiquetées",
+        "d": "Portions disposées en barquettes et étiquetées pour le rayon libre-service, prêtes à la vente."
+      },
+      "case": {
+        "t": "Cartons de gros",
+        "d": "Morceaux et portions de carcasse conditionnés en cartons pour la vente en gros et la restauration hors domicile."
+      }
     },
     "options": {
       "eyebrow": "Options de personnalisation",
       "title": "Trois façons *d'afficher votre marque.*",
       "items": [
-        { "t": "Votre logo sur notre étiquette", "d": "Votre logo ou votre nom de marque imprimé sur l'étiquette du produit." },
-        { "t": "Votre propre étiquette de marque", "d": "Votre étiquette, entièrement conçue par vos soins, apposée sur chaque emballage." },
-        { "t": "Emballage personnalisé", "d": "Un emballage conçu autour de votre marque — demandez-nous ce qui est possible selon vos volumes." }
+        {
+          "t": "Votre logo sur notre étiquette",
+          "d": "Votre logo ou votre nom de marque imprimé sur l'étiquette du produit."
+        },
+        {
+          "t": "Votre propre étiquette de marque",
+          "d": "Votre étiquette, entièrement conçue par vos soins, apposée sur chaque emballage."
+        },
+        {
+          "t": "Emballage personnalisé",
+          "d": "Un emballage conçu autour de votre marque — demandez-nous ce qui est possible selon vos volumes."
+        }
       ]
     },
     "preview": {
@@ -418,7 +798,7 @@
       "title": "Visualisez votre marque *sur l'emballage.*",
       "lead": "Saisissez votre nom de marque — ou ajoutez votre logo — pour le visualiser sur une barquette. Votre fichier reste sur votre appareil : rien n'est envoyé.",
       "brand": "Nom de marque",
-      "brandPh": "Votre marque",
+      "brandPh": "Ma marque",
       "logo": "Logo (facultatif)",
       "logoHelp": "PNG, JPG ou SVG. Aperçu uniquement — aucun envoi.",
       "colour": "Couleur de l'étiquette",
@@ -433,10 +813,22 @@
       "eyebrow": "Déroulement",
       "title": "De la maquette *au rayon frais.*",
       "steps": [
-        { "t": "Envoyez votre brief", "d": "Transmettez votre logo ou la maquette de votre étiquette, ainsi que les produits souhaités." },
-        { "t": "Recevez votre devis", "d": "Nous confirmons les formats, les options d'étiquetage, les quantités et les conditions." },
-        { "t": "Validez votre étiquette", "d": "Vous validez l'étiquette avant tout conditionnement." },
-        { "t": "Conditionné sous votre marque", "d": "Vos produits arrivent découpés, conditionnés et étiquetés comme convenu." }
+        {
+          "t": "Envoyez votre brief",
+          "d": "Transmettez votre logo ou la maquette de votre étiquette, ainsi que les produits souhaités."
+        },
+        {
+          "t": "Recevez votre devis",
+          "d": "Nous confirmons les formats, les options d'étiquetage, les quantités et les conditions."
+        },
+        {
+          "t": "Validez votre étiquette",
+          "d": "Vous validez l'étiquette avant tout conditionnement."
+        },
+        {
+          "t": "Conditionné sous votre marque",
+          "d": "Vos produits arrivent découpés, conditionnés et étiquetés comme convenu."
+        }
       ]
     }
   },
@@ -447,9 +839,18 @@
     "title1": "Livraison réfrigérée dans toute l'Europe. *Avant six heures, sur demande.*",
     "lead": "Viande halal fraîche livrée réfrigérée aux restaurateurs, bouchers, détaillants et distributeurs dans toute l'Europe — avec une livraison matinale avant 06:00 si vous en avez besoin.",
     "pillars": [
-      { "t": "Chaîne du froid de bout en bout", "d": "Votre commande voyage réfrigérée, du conditionnement jusqu'à votre porte." },
-      { "t": "Avant 06:00", "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce." },
-      { "t": "Confirmé dans votre devis", "d": "La disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande sont confirmés directement dans votre devis." }
+      {
+        "t": "Chaîne du froid de bout en bout",
+        "d": "Votre commande voyage réfrigérée, du conditionnement jusqu'à votre porte."
+      },
+      {
+        "t": "Avant 06:00",
+        "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce."
+      },
+      {
+        "t": "Confirmé dans votre devis",
+        "d": "La disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande sont confirmés directement dans votre devis."
+      }
     ],
     "check": {
       "eyebrow": "Votre adresse",
@@ -459,13 +860,30 @@
     },
     "include": {
       "title": "Ce dont nous avons besoin pour chiffrer votre livraison",
-      "items": ["Pays, ville et code postal de livraison", "Date et horaire de livraison souhaités", "Fréquence de livraison souhaitée", "Vos consignes d'accès — quai de livraison, dépose tôt le matin, détenteur des clés"]
+      "items": [
+        "Pays, ville et code postal de livraison",
+        "Date et horaire de livraison souhaités",
+        "Fréquence de livraison souhaitée",
+        "Vos consignes d'accès — quai de livraison, dépose tôt le matin, détenteur des clés"
+      ]
     },
     "faq": [
-      { "q": "Où livrez-vous ?", "a": "Dans toute l'Europe. Indiquez votre adresse de livraison dans une demande de devis et nous vous confirmerons la disponibilité." },
-      { "q": "Pouvez-vous livrer avant 06:00 ?", "a": "Oui, sur demande. Choisissez « Avant 06:00 » comme horaire souhaité dans le formulaire de devis." },
-      { "q": "Quels sont les frais de livraison ?", "a": "Les frais dépendent de votre adresse, de votre commande et du créneau de livraison. Ils sont confirmés directement dans votre devis." },
-      { "q": "Y a-t-il un minimum de commande ?", "a": "Les conditions de commande, y compris un éventuel minimum, sont confirmées dans votre devis." }
+      {
+        "q": "Où livrez-vous ?",
+        "a": "Dans toute l'Europe. Indiquez votre adresse de livraison dans une demande de devis et nous vous confirmerons la disponibilité."
+      },
+      {
+        "q": "Pouvez-vous livrer avant 06:00 ?",
+        "a": "Oui, sur demande. Choisissez « Avant 06:00 » comme horaire souhaité dans le formulaire de devis."
+      },
+      {
+        "q": "Quels sont les frais de livraison ?",
+        "a": "Les frais dépendent de votre adresse, de votre commande et du créneau de livraison. Ils sont confirmés directement dans votre devis."
+      },
+      {
+        "q": "Y a-t-il un minimum de commande ?",
+        "a": "Les conditions de commande, y compris un éventuel minimum, sont confirmées dans votre devis."
+      }
     ]
   },
   "quote": {
@@ -474,7 +892,12 @@
     "eyebrow": "Demande de devis",
     "title1": "Dites-nous *ce dont vous avez besoin.*",
     "lead": "Pas de grille tarifaire publique — chaque devis est établi en fonction de vos produits, de vos quantités et de votre adresse de livraison.",
-    "steps": ["Produits", "Entreprise", "Livraison", "Découpe & conditionnement"],
+    "steps": [
+      "Produits",
+      "Entreprise",
+      "Livraison",
+      "Découpe & conditionnement"
+    ],
     "products": {
       "t": "Produits",
       "empty": "Votre liste de devis est vide. Ajoutez des produits ci-dessous ou parcourez la gamme.",
@@ -497,12 +920,22 @@
       "t": "Votre entreprise",
       "company": "Nom de l'entreprise",
       "type": "Type d'activité",
-      "types": ["Restauration", "Boucherie", "Commerce de détail", "Distribution", "Autre"],
+      "types": [
+        "Restauration",
+        "Boucherie",
+        "Commerce de détail",
+        "Distribution",
+        "Autre"
+      ],
       "name": "Nom du contact",
       "email": "E-mail",
       "phone": "Téléphone / WhatsApp",
       "contactPref": "Mode de contact préféré",
-      "contactPrefs": ["E-mail", "Téléphone", "WhatsApp"]
+      "contactPrefs": [
+        "E-mail",
+        "Téléphone",
+        "WhatsApp"
+      ]
     },
     "delivery": {
       "t": "Livraison",
@@ -511,22 +944,43 @@
       "postcode": "Code postal",
       "date": "Date de livraison souhaitée",
       "time": "Horaire de livraison souhaité",
-      "times": ["Avant 06:00", "06:00–09:00", "09:00–12:00", "12:00–17:00", "Sans préférence"],
+      "times": [
+        "Avant 06:00",
+        "06:00–09:00",
+        "09:00–12:00",
+        "12:00–17:00",
+        "Sans préférence"
+      ],
       "frequency": "Fréquence de livraison",
-      "frequencies": ["Commande ponctuelle", "Chaque semaine", "Plusieurs fois par semaine", "Toutes les deux semaines", "Chaque mois"]
+      "frequencies": [
+        "Commande ponctuelle",
+        "Chaque semaine",
+        "Plusieurs fois par semaine",
+        "Toutes les deux semaines",
+        "Chaque mois"
+      ]
     },
     "requirements": {
       "t": "Découpe & conditionnement",
       "cutting": "Exigences de découpe",
       "cuttingPh": "Ex. : gigot désossé et roulé, épaule en cubes de 3 cm, côtelettes de 2 cm d'épaisseur",
       "packaging": "Conditionnement",
-      "packagingO": ["Sachets sous vide", "Barquettes étiquetées", "Cartons de gros"],
+      "packagingO": [
+        "Sachets sous vide",
+        "Barquettes étiquetées",
+        "Cartons de gros"
+      ],
       "privateLabel": "Marque blanche",
-      "privateLabelO": ["Non nécessaire", "Notre logo sur votre étiquette", "Notre propre étiquette de marque", "Emballage personnalisé"],
+      "privateLabelO": [
+        "Non nécessaire",
+        "Notre logo sur votre étiquette",
+        "Notre propre étiquette de marque",
+        "Emballage personnalisé"
+      ],
       "specRef": "Référence du cahier des charges convenu",
       "specRefHelp": "Pour une commande renouvelée : indiquez la référence du cahier des charges de découpe et de conditionnement convenu précédemment.",
       "message": "Informations complémentaires",
-      "messagePh": "Accès de livraison, certificats nécessaires, questions…"
+      "messagePh": "Accès pour la livraison, certificats nécessaires, questions…"
     },
     "submit": "Envoyer la demande de devis",
     "sending": "Envoi en cours…",
@@ -534,7 +988,11 @@
     "privacyLink": "politique de confidentialité",
     "aside": {
       "t": "Prochaines étapes",
-      "items": ["Nous étudions vos produits, vos quantités et vos exigences.", "Nous confirmons la disponibilité à votre adresse et le créneau de livraison.", "Vous recevez les prix, les frais de livraison et les conditions de commande dans votre devis."],
+      "items": [
+        "Nous étudions vos produits, vos quantités et vos exigences.",
+        "Nous confirmons la disponibilité à votre adresse et le créneau de livraison.",
+        "Vous recevez les prix, les frais de livraison et les conditions de commande dans votre devis."
+      ],
       "talk": "Vous préférez en parler ?",
       "talkLead": "Appelez-nous ou écrivez-nous sur WhatsApp — nous pouvons prendre votre demande par téléphone."
     },
@@ -583,14 +1041,38 @@
     "title1": "Politique de confidentialité",
     "updated": "Dernière mise à jour : {date}",
     "sections": [
-      { "h": "Qui sommes-nous ?", "p": "Ce site est exploité par {controller} (« MEATELDA », « nous »). Pour toute question relative à vos données personnelles, contactez-nous à l'adresse {email} ou au {phone}." },
-      { "h": "Données collectées", "p": "Lorsque vous demandez un devis ou nous contactez, nous recevons les informations que vous nous communiquez : nom de l'entreprise, nom du contact, adresse e-mail, numéro de téléphone, pays, ville et code postal de livraison, date et horaire de livraison souhaités, ainsi que vos exigences concernant les produits, la découpe et le conditionnement." },
-      { "h": "Finalités et bases légales", "p": "Nous utilisons ces informations uniquement pour établir et vous envoyer votre devis, et pour échanger avec vous au sujet de votre demande et de toute commande qui en découlerait. Les bases légales du traitement sont l'exécution de mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD) et notre intérêt légitime à répondre aux demandes professionnelles (art. 6.1.f du RGPD)." },
-      { "h": "Destinataires", "p": "Votre demande nous est transmise par l'intermédiaire de notre prestataire d'hébergement et de formulaires, qui la traite pour notre compte. Si vous nous contactez via WhatsApp, WhatsApp (Meta) traite vos messages selon ses propres conditions. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires." },
-      { "h": "Durée de conservation", "p": "Nous conservons les demandes de devis aussi longtemps que nécessaire pour traiter votre demande et toute relation commerciale qui en découle, et aussi longtemps que la loi nous impose de conserver nos documents commerciaux." },
-      { "h": "Vos droits", "p": "Vous disposez d'un droit d'accès, de rectification et d'effacement de vos données, d'un droit à la limitation du traitement, d'un droit d'opposition et d'un droit à la portabilité. Vous pouvez également introduire une réclamation auprès d'une autorité de protection des données — en République tchèque, l'Office pour la protection des données personnelles (ÚOOÚ, www.uoou.cz)." },
-      { "h": "Cookies et stockage local", "p": "Ce site n'utilise aucun cookie de suivi ni cookie publicitaire. Il enregistre votre choix de langue et votre liste de devis dans le stockage local de votre navigateur, afin que vous les retrouviez lors de votre prochaine visite ; vous pouvez les effacer à tout moment dans les paramètres de votre navigateur." },
-      { "h": "Polices de caractères", "p": "Pour afficher nos polices de caractères, ce site les charge depuis Google Fonts : votre navigateur se connecte donc aux serveurs de Google et lui communique votre adresse IP." }
+      {
+        "h": "Qui sommes-nous ?",
+        "p": "Ce site est exploité par {controller} (« MEATELDA », « nous »). Pour toute question relative à vos données personnelles, contactez-nous à l'adresse {email} ou au {phone}."
+      },
+      {
+        "h": "Données collectées",
+        "p": "Lorsque vous demandez un devis ou nous contactez, nous recevons les informations que vous nous communiquez : nom de l'entreprise, nom du contact, adresse e-mail, numéro de téléphone, pays, ville et code postal de livraison, date et horaire de livraison souhaités, ainsi que vos exigences concernant les produits, la découpe et le conditionnement."
+      },
+      {
+        "h": "Finalités et bases légales",
+        "p": "Nous utilisons ces informations uniquement pour établir et vous envoyer votre devis, et pour échanger avec vous au sujet de votre demande et de toute commande qui en découlerait. Les bases légales du traitement sont l'exécution de mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD) et notre intérêt légitime à répondre aux demandes professionnelles (art. 6.1.f du RGPD)."
+      },
+      {
+        "h": "Destinataires",
+        "p": "Votre demande nous est transmise par l'intermédiaire de notre prestataire d'hébergement et de formulaires, qui la traite pour notre compte. Si vous nous contactez via WhatsApp, WhatsApp (Meta) traite vos messages selon ses propres conditions. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires."
+      },
+      {
+        "h": "Durée de conservation",
+        "p": "Nous conservons les demandes de devis aussi longtemps que nécessaire pour traiter votre demande et toute relation commerciale qui en découle, et aussi longtemps que la loi nous impose de conserver nos documents commerciaux."
+      },
+      {
+        "h": "Vos droits",
+        "p": "Vous disposez d'un droit d'accès, de rectification et d'effacement de vos données, d'un droit à la limitation du traitement, d'un droit d'opposition et d'un droit à la portabilité. Vous pouvez également introduire une réclamation auprès d'une autorité de protection des données — en République tchèque, l'Office pour la protection des données personnelles (ÚOOÚ, www.uoou.cz)."
+      },
+      {
+        "h": "Cookies et stockage local",
+        "p": "Ce site n'utilise aucun cookie de suivi ni cookie publicitaire. Il enregistre votre choix de langue et votre liste de devis dans le stockage local de votre navigateur, afin que vous les retrouviez lors de votre prochaine visite ; vous pouvez les effacer à tout moment dans les paramètres de votre navigateur."
+      },
+      {
+        "h": "Polices de caractères",
+        "p": "Pour afficher nos polices de caractères, ce site les charge depuis Google Fonts : votre navigateur se connecte donc aux serveurs de Google et lui communique votre adresse IP."
+      }
     ]
   },
   "notFound": {
@@ -633,25 +1115,50 @@
     "vacuum": "Sachets sous vide",
     "tray": "Barquettes étiquetées",
     "case": "Cartons de gros",
-    "vacuumD": "Morceaux à la pièce, conditionnés sous vide et étiquetés.",
+    "vacuumD": "Morceaux conditionnés individuellement sous vide et étiquetés.",
     "trayD": "Prêtes pour le rayon libre-service, étiquetées avec le produit et le poids.",
     "caseD": "Morceaux et portions de carcasse en cartons, pour les commandes de gros."
   },
   "a11y": {
-    "cutMap": "Schéma des morceaux : {species}",
+    "cutMap": "Schéma de découpe : {species}",
     "openMenu": "Ouvrir le menu",
-    "quoteCount": "{n} articles dans votre liste de devis",
+    "quoteCount": "Articles dans votre liste de devis : {n}",
     "removeItem": "Retirer {name} de la liste de devis",
     "currentLanguage": "Langue actuelle : {lang}",
     "whatsappFab": "Échanger avec MEATELDA sur WhatsApp",
     "newTab": "s'ouvre dans un nouvel onglet"
   },
   "countries": {
-    "AT": "Autriche", "BE": "Belgique", "BG": "Bulgarie", "HR": "Croatie", "CY": "Chypre", "CZ": "République tchèque",
-    "DK": "Danemark", "EE": "Estonie", "FI": "Finlande", "FR": "France", "DE": "Allemagne", "GR": "Grèce",
-    "HU": "Hongrie", "IE": "Irlande", "IT": "Italie", "LV": "Lettonie", "LT": "Lituanie", "LU": "Luxembourg",
-    "MT": "Malte", "NL": "Pays-Bas", "PL": "Pologne", "PT": "Portugal", "RO": "Roumanie", "SK": "Slovaquie",
-    "SI": "Slovénie", "ES": "Espagne", "SE": "Suède", "NO": "Norvège", "CH": "Suisse", "GB": "Royaume-Uni",
+    "AT": "Autriche",
+    "BE": "Belgique",
+    "BG": "Bulgarie",
+    "HR": "Croatie",
+    "CY": "Chypre",
+    "CZ": "République tchèque",
+    "DK": "Danemark",
+    "EE": "Estonie",
+    "FI": "Finlande",
+    "FR": "France",
+    "DE": "Allemagne",
+    "GR": "Grèce",
+    "HU": "Hongrie",
+    "IE": "Irlande",
+    "IT": "Italie",
+    "LV": "Lettonie",
+    "LT": "Lituanie",
+    "LU": "Luxembourg",
+    "MT": "Malte",
+    "NL": "Pays-Bas",
+    "PL": "Pologne",
+    "PT": "Portugal",
+    "RO": "Roumanie",
+    "SK": "Slovaquie",
+    "SI": "Slovénie",
+    "ES": "Espagne",
+    "SE": "Suède",
+    "NO": "Norvège",
+    "CH": "Suisse",
+    "GB": "Royaume-Uni",
     "OTHER": "Autre pays"
   }
 }

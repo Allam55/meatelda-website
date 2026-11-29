@@ -1,0 +1,657 @@
+{
+  "meta": {
+    "lang": "tr",
+    "dir": "ltr",
+    "nativeName": "Türkçe",
+    "ogLocale": "tr_TR",
+    "siteName": "MEATELDA – Premium Et",
+    "tagline": "Kökü Doğada. İlhamı Ateşte.",
+    "brandSub": "Premium Et"
+  },
+  "nav": {
+    "primary": "Ana menü",
+    "products": "Ürünler",
+    "services": "Hizmetler",
+    "home": "Ana sayfa",
+    "lamb": "Kuzu",
+    "beef": "Dana",
+    "goat": "Keçi",
+    "turkey": "Hindi",
+    "wholeLamb": "Bütün Kuzu",
+    "privateLabel": "Özel Marka",
+    "delivery": "Teslimat",
+    "contact": "İletişim",
+    "quote": "Teklif İsteyin",
+    "quoteShort": "Teklif",
+    "menu": "Menü",
+    "closeMenu": "Menüyü kapat",
+    "language": "Dil",
+    "chooseLanguage": "Dil seçin",
+    "skip": "İçeriğe atla",
+    "quoteList": "Teklif listesi",
+    "breadcrumb": "Sayfa yolu"
+  },
+  "common": {
+    "halal": "Helal",
+    "allHalal": "Tüm ürünler helaldir",
+    "requestQuote": "Teklif İsteyin",
+    "whatsapp": "WhatsApp",
+    "whatsappUs": "WhatsApp'tan yazın",
+    "chatWhatsapp": "WhatsApp'tan bize yazın",
+    "call": "Arayın",
+    "callUs": "Bizi arayın",
+    "email": "E-posta",
+    "emailUs": "Bize e-posta gönderin",
+    "learnMore": "Daha fazla bilgi",
+    "explore": "Tüm {name} ürünleri",
+    "productsCount": "{n} ürün",
+    "addToQuote": "Teklife ekle",
+    "addedToQuote": "Teklife eklendi",
+    "inQuote": "Listede",
+    "remove": "Kaldır",
+    "viewQuoteList": "Teklif listesini görüntüle",
+    "continueToQuote": "Teklif formuna geç",
+    "close": "Kapat",
+    "illustrative": "Temsilî",
+    "new": "Yeni",
+    "faq": "Sorular",
+    "backToTop": "Başa dön",
+    "opensWhatsapp": "WhatsApp'ı açar",
+    "kg": "kg",
+    "required": "zorunlu",
+    "optional": "isteğe bağlı"
+  },
+  "species": {
+    "lamb": { "name": "Kuzu", "halalName": "Helal kuzu eti", "lower": "kuzu" },
+    "beef": { "name": "Dana", "halalName": "Helal dana eti", "lower": "dana" },
+    "goat": { "name": "Keçi", "halalName": "Helal keçi eti", "lower": "keçi" },
+    "turkey": { "name": "Hindi", "halalName": "Helal hindi eti", "lower": "hindi" }
+  },
+  "groups": {
+    "carcass": "Karkas ve çeyrek karkas",
+    "cuts": "Parça etler",
+    "prepared": "Kuşbaşı ve kıyma",
+    "offal": "Sakatat",
+    "bones": "Kemik"
+  },
+  "units": {
+    "kg": "kg",
+    "pcs": "adet",
+    "carcass": "karkas",
+    "case": "koli"
+  },
+  "regions": {
+    "neck": "Boyun",
+    "shoulder": "Kol",
+    "rack": "Kafes",
+    "loin": "Sırt",
+    "leg": "But",
+    "breast": "Döş ve kaburga",
+    "shank": "İncik",
+    "chuck": "Kol ve kürek",
+    "rib": "Antrikot",
+    "round": "But ve kuyruk sokumu",
+    "brisket": "Döş",
+    "plate": "Kaburga",
+    "flank": "Etek",
+    "wing": "Kanat",
+    "back": "Sırt",
+    "thigh": "Üst but",
+    "drumstick": "Baget",
+    "turkeyBreast": "Göğüs"
+  },
+  "products": {
+    "lamb-whole-carcass": { "name": "Bütün karkas", "note": "Bütün helal kuzu karkası; kendiniz parçalamak üzere ya da isteğinize göre kesilmiş olarak." },
+    "lamb-half-carcass": { "name": "Yarım karkas", "note": "Boylamasına bölünmüş; sol ya da sağ taraf." },
+    "lamb-chops": { "name": "Pirzola", "note": "Sırt ya da kafes pirzola; istediğiniz kalınlıkta kesilir." },
+    "lamb-rack": { "name": "Kemikli kafes", "note": "Bütün ya da Fransız usulü temizlenmiş; üst yağı bırakılmış ya da alınmış." },
+    "lamb-tenderloin": { "name": "Bonfile", "note": "Sırtın altından çıkan, temizlenmiş fileto." },
+    "lamb-leg": { "name": "But", "note": "Bütün kemikli, kemiksiz rulo ya da kelebek kesim." },
+    "lamb-shoulder": { "name": "Kol", "note": "Kemikli ya da kemiksiz rulo." },
+    "lamb-shank": { "name": "İncik", "note": "Ön ya da arka incik; bütün ya da enine kesilmiş." },
+    "lamb-ribs": { "name": "Kaburga", "note": "Döş kaburgası; bütün ya da porsiyonlara bölünmüş." },
+    "lamb-neck": { "name": "Boyun", "note": "Bütün, dilimlenmiş ya da boyun filetosu." },
+    "lamb-diced": { "name": "Kuzu kuşbaşı", "note": "But ya da koldan, istediğiniz boyutta doğranır." },
+    "lamb-mince": { "name": "Kıyma", "note": "İstediğiniz yağ oranında ve çekim inceliğinde hazırlanır." },
+    "lamb-liver": { "name": "Ciğer", "note": "Taze; bütün ya da dilimlenmiş." },
+    "lamb-kidneys": { "name": "Böbrek", "note": "Taze, bütün." },
+    "lamb-heart": { "name": "Yürek", "note": "Taze, bütün." },
+    "lamb-bones": { "name": "Kemik", "note": "Fond ve et suyu için." },
+
+    "beef-whole-carcass": { "name": "Bütün karkas", "note": "Bütün helal dana karkası; kendiniz parçalamak üzere." },
+    "beef-half-carcass": { "name": "Yarım karkas", "note": "Omurga boyunca ikiye bölünmüş dana karkasının bir yarısı." },
+    "beef-quarters": { "name": "Çeyrek karkas", "note": "Ön çeyrek ya da arka çeyrek." },
+    "beef-tenderloin": { "name": "Bonfile", "note": "Bütün (zincirli ya da zincirsiz) veya porsiyonlanmış." },
+    "beef-ribeye": { "name": "Antrikot", "note": "Kemiksiz bütün parça ya da istediğiniz gramajda kesilmiş steakler." },
+    "beef-striploin": { "name": "Kontrfile", "note": "Bütün ya da istediğiniz kalınlıkta steak olarak kesilmiş." },
+    "beef-round": { "name": "But", "note": "Nuar, kontrnuar ya da tranç." },
+    "beef-shoulder": { "name": "Kol", "note": "Kol ve kürek parçaları; kemikli ya da kemiksiz." },
+    "beef-brisket": { "name": "Döş", "note": "Bütün, kalın uç (point) ya da ince kısım (flat)." },
+    "beef-ribs": { "name": "Kaburga", "note": "Kısa kaburga ya da sırt kaburgası; istediğiniz uzunlukta kesilir." },
+    "beef-shank": { "name": "İncik", "note": "Bütün ya da enine kesilmiş." },
+    "beef-diced": { "name": "Dana kuşbaşı", "note": "İstediğiniz boyutta doğranır; yağ ve sinir temizliği isteğinize göre." },
+    "beef-mince": { "name": "Kıyma", "note": "İstediğiniz yağ oranında ve çekim inceliğinde hazırlanır." },
+    "beef-liver": { "name": "Ciğer", "note": "Taze; bütün ya da dilimlenmiş." },
+    "beef-tongue": { "name": "Dil", "note": "Taze, bütün." },
+    "beef-heart": { "name": "Yürek", "note": "Taze, bütün." },
+    "beef-kidneys": { "name": "Böbrek", "note": "Taze, bütün." },
+    "beef-marrow-bones": { "name": "İlikli kemik", "note": "İstediğiniz uzunlukta kesilmiş ya da boylamasına ikiye bölünmüş." },
+
+    "goat-whole-carcass": { "name": "Bütün karkas", "note": "Bütün helal keçi karkası; kendiniz parçalamak üzere ya da isteğinize göre kesilmiş olarak." },
+    "goat-half-carcass": { "name": "Yarım karkas", "note": "Boylamasına bölünmüş; sol ya da sağ taraf." },
+    "goat-chops": { "name": "Pirzola", "note": "Sırt ya da kafes pirzola; istediğiniz kalınlıkta kesilir." },
+    "goat-leg": { "name": "But", "note": "Bütün kemikli, kemiksiz ya da parçalara ayrılmış." },
+    "goat-shoulder": { "name": "Kol", "note": "Kemikli, kemiksiz ya da parçalara ayrılmış." },
+    "goat-ribs": { "name": "Kaburga", "note": "Döş kaburgası; bütün ya da porsiyonlara bölünmüş." },
+    "goat-neck": { "name": "Boyun", "note": "Bütün ya da dilimlenmiş." },
+    "goat-shank": { "name": "İncik", "note": "Bütün ya da enine kesilmiş." },
+    "goat-diced": { "name": "Keçi kuşbaşı", "note": "Kemikli ya da kemiksiz; istediğiniz boyutta doğranır." },
+    "goat-mince": { "name": "Kıyma", "note": "İstediğiniz yağ oranında ve çekim inceliğinde hazırlanır." },
+    "goat-liver": { "name": "Ciğer", "note": "Taze; bütün ya da dilimlenmiş." },
+    "goat-kidneys": { "name": "Böbrek", "note": "Taze, bütün." },
+    "goat-heart": { "name": "Yürek", "note": "Taze, bütün." },
+    "goat-bones": { "name": "Kemik", "note": "Fond ve et suyu için." },
+
+    "turkey-whole": { "name": "Bütün hindi", "note": "Fırına hazır bütün hindi; istediğiniz ağırlık aralığında." },
+    "turkey-half": { "name": "Yarım hindi", "note": "Boylamasına ikiye bölünmüş." },
+    "turkey-breast": { "name": "Göğüs", "note": "Kemikli bütün göğüs ya da kemiksiz göğüs." },
+    "turkey-thighs": { "name": "Üst but", "note": "Kemikli ya da kemiksiz; derili ya da derisiz." },
+    "turkey-drumsticks": { "name": "Baget", "note": "Bütün baget." },
+    "turkey-wings": { "name": "Kanat", "note": "Bütün kanat ya da kanat parçaları." },
+    "turkey-fillets": { "name": "Fileto", "note": "İç göğüs filetosu ya da istediğiniz kalınlıkta kesilmiş göğüs dilimleri." },
+    "turkey-diced": { "name": "Hindi kuşbaşı", "note": "Göğüs ya da üst but etinden, istediğiniz boyutta doğranır." },
+    "turkey-mince": { "name": "Kıyma", "note": "Göğüs ya da üst but kıyması." },
+    "turkey-liver": { "name": "Ciğer", "note": "Taze." },
+    "turkey-heart": { "name": "Yürek", "note": "Taze." },
+    "turkey-gizzards": { "name": "Taşlık", "note": "Taze, temizlenmiş." }
+  },
+  "home": {
+    "title": "MEATELDA – Toptan Taze Helal Et, İsteğinize Göre Kesim",
+    "description": "Restoran, kasap, market ve toptancılara taze helal kuzu, dana, keçi ve hindi eti: karkas, parça et, özel marka ambalaj. Avrupa geneline soğuk zincirle teslimat.",
+    "hero": {
+      "eyebrow": "Helal kuzu · dana · keçi · hindi",
+      "titleA": "Taze Helal Et.",
+      "titleB": "İsteğinize Göre Kesilir.",
+      "lead": "Restoranlar, kasaplar ve perakendeciler için bütün karkas, parça et ve özel marka ambalaj. Avrupa geneline soğuk zincirle teslimat.",
+      "facts": ["Bütün ve yarım karkas", "Parça et ve sakatat", "Özel marka paketleme", "Talep üzerine 06:00'dan önce teslimat"]
+    },
+    "range": {
+      "index": "01",
+      "eyebrow": "Ürün yelpazesi",
+      "title": "Dört tür et. *Tek kesim standardı.*",
+      "lead": "Bütün ve yarım karkas, ana parçalar, porsiyonlar, sakatat ve kemik — her biri isteğinize göre kesilir, porsiyonlanır ve paketlenir."
+    },
+    "feature": {
+      "index": "02",
+      "eyebrow": "İmza hizmetimiz",
+      "title": "Bütün Kuzu, *İsteğinize Göre Kesim.*",
+      "lead": "Bütün bir helal kuzu talep edin, nasıl kesilip paketleneceğini tam olarak siz belirleyin ve kendi marka etiketinizi ekleyin.",
+      "points": [
+        { "t": "Her kesimi siz seçersiniz", "d": "But, kol, kafes, sırt, boyun, döş ve incik — mutfağınızın ya da tezgâhınızın çalışma düzenine göre kesilir." },
+        { "t": "Ambalajı siz seçersiniz", "d": "Her parça ayrı vakum paket, etiketli perakende tabakları ya da toptan satış kolileri — bizim etiketimizle veya sizinkiyle." },
+        { "t": "Ağırlık kaydını alırsınız", "d": "Başlangıç karkas ağırlığı, parça bazında net ağırlık ve kemik ile kırpıntı ağırlıkları." },
+        { "t": "Siparişi birebir tekrarlarsınız", "d": "Her tekrar siparişte onaylı kesim ve paketleme spesifikasyonunuzu referans olarak belirtin." }
+      ],
+      "cta": "Bütün Kuzu İçin Teklif İsteyin",
+      "secondary": "Nasıl işlediğini görün"
+    },
+    "audience": {
+      "index": "03",
+      "eyebrow": "Kimlere tedarik ediyoruz",
+      "title": "Mutfaklar, *tezgâhlar ve soğuk depolar için.*",
+      "items": [
+        { "t": "Restoranlar", "d": "Menünüze göre hazırlanan parça etler ve porsiyonlar; talep üzerine 06:00'dan önce teslimat." },
+        { "t": "Kasaplar", "d": "Kendiniz parçalamak üzere bütün ve yarım karkaslar ya da tezgâha hazır ana parçalar." },
+        { "t": "Perakendeciler", "d": "Soğuk reyona hazır vakum paketler ve etiketli perakende tabakları — dilerseniz kendi markanızla." },
+        { "t": "Distribütörler", "d": "Karkaslar, parça etler ve toptan satış kolileri; Avrupa geneline soğuk zincirle teslimat." }
+      ]
+    },
+    "packaging": {
+      "index": "04",
+      "eyebrow": "Ambalaj ve özel marka",
+      "title": "İstediğiniz gibi paketlenir. *Sizin adınızla etiketlenir.*",
+      "lead": "Her sipariş, işletmenize uygun formatta paketlenir — ve kendi markanızı taşıyabilir.",
+      "cta": "Özel marka seçenekleri"
+    },
+    "delivery": {
+      "index": "05",
+      "eyebrow": "Teslimat",
+      "title": "Avrupa geneline soğuk zincirle. *Gerekirse sabah altıdan önce.*",
+      "points": [
+        { "t": "Soğuk zincirle teslimat", "d": "Taze helal et, Avrupa genelinde soğuk zincirle kapınıza teslim edilir." },
+        { "t": "06:00'dan önce", "d": "Mutfağınız ya da dükkânınız açılmadan önce ulaşan erken teslimat talep edin." },
+        { "t": "Teklifinizde netleşir", "d": "Adresiniz için teslimat uygunluğu, teslimat saat aralığı, ücretler ve sipariş koşulları — doğrudan teklifinizde teyit edilir." }
+      ],
+      "cta": "Adresinize teslimatı kontrol edin"
+    },
+    "halal": {
+      "index": "06",
+      "eyebrow": "Helal",
+      "title": "Helal. *Açıkça belirtilir, usulüne uygun belgelenir.*",
+      "body": "Tedarik ettiğimiz her ürün helaldir — kuzu, dana, keçi ve hindi. İlgili helal belgeleri siparişinizle birlikte temin edilebilir.",
+      "points": ["Tüm ürünler helaldir", "Belgeler siparişinizle birlikte temin edilebilir", "Açık ve net ürün etiketlemesi"]
+    },
+    "process": {
+      "index": "07",
+      "eyebrow": "Sipariş süreci",
+      "title": "Talepten teslimata, *dört adımda.*",
+      "steps": [
+        { "t": "Teklif isteyin", "d": "Ürünleri, miktarları, teslimat adresini ve varsa kesim ya da paketleme taleplerinizi bize iletin." },
+        { "t": "Teklifinizi alın", "d": "Fiyatları, adresiniz için teslimat uygunluğunu, teslimat saat aralığını, ücretleri ve sipariş koşullarını teyit ederiz." },
+        { "t": "Kesim ve paketleme", "d": "Siparişiniz isteğinize göre kesilir, porsiyonlanır ve paketlenir." },
+        { "t": "Soğuk zincirle teslim", "d": "Soğuk zincirle kapınıza teslim edilir — talep ettiyseniz 06:00'dan önce." }
+      ]
+    }
+  },
+  "speciesPage": {
+    "lamb": {
+      "title": "Toptan Helal Kuzu Eti – Karkas, Parça Et ve Sakatat | MEATELDA",
+      "description": "Restoran, kasap ve marketlere taze helal kuzu eti: karkas, kafes, but, kol, pirzola, incik, sakatat. İsteğe göre kesim, Avrupa geneline soğuk zincirle teslimat.",
+      "eyebrow": "Helal kuzu eti",
+      "title1": "Kuzu, bütün *ya da siparişe göre kesilmiş.*",
+      "lead": "Bütün ve yarım karkas, ana parçalar, porsiyonlar, sakatat ve kemik — isteğinize göre kesilir, porsiyonlanır ve paketlenir."
+    },
+    "beef": {
+      "title": "Toptan Helal Dana Eti – Karkas, Çeyrek ve Parça Et | MEATELDA",
+      "description": "Restoran, kasap ve marketlere taze helal dana eti: karkas, çeyrek, bonfile, antrikot, kontrfile. İsteğe göre kesim, Avrupa geneline soğuk zincirle teslimat.",
+      "eyebrow": "Helal dana eti",
+      "title1": "Dana eti, çeyrek karkastan *porsiyona kadar.*",
+      "lead": "Bütün ve yarım karkas, çeyrek karkas, birinci sınıf parçalar, fırınlık etler, sakatat ve ilikli kemik — isteğinize göre hazırlanır."
+    },
+    "goat": {
+      "title": "Toptan Helal Keçi Eti – Karkas, Parça Et ve Sakatat | MEATELDA",
+      "description": "Restoran, kasap ve marketlere taze helal keçi eti: karkas, pirzola, but, kol, kuşbaşı, sakatat. İsteğe göre kesim, Avrupa geneline soğuk zincirle teslimat.",
+      "eyebrow": "Helal keçi eti",
+      "title1": "Keçi, ister bütün *ister parça.*",
+      "lead": "Bütün ve yarım karkas, pirzola, but, kol, kaburga ve keçi kuşbaşının yanı sıra sakatat ve kemik — isteğinize göre kesilir ve paketlenir."
+    },
+    "turkey": {
+      "title": "Toptan Helal Hindi Eti – Bütün ve Parça Hindi | MEATELDA",
+      "description": "Restoran, kasap ve marketlere taze helal hindi eti: bütün hindi, göğüs, üst but, baget, kanat, fileto, kıyma, sakatat. Avrupa geneline soğuk zincirle teslimat.",
+      "eyebrow": "Helal hindi eti",
+      "title1": "Hindi, bütün *ya da porsiyonlara ayrılmış.*",
+      "lead": "Bütün ve yarım hindi, göğüs, üst but, baget, kanat ve filetonun yanı sıra kuşbaşı, kıyma ve sakatat — isteğinize göre porsiyonlanır ve paketlenir."
+    },
+    "mapTitle": "Kesim haritası",
+    "mapHint": "Nereden çıktığını görmek için haritadan ya da listeden bir parça seçin.",
+    "listTitle": "Tüm {species} ürünlerimiz",
+    "listLead": "Ürünleri teklif listenize ekleyin — göndermeden önce miktarları, porsiyon ağırlıklarını ve paket boyutlarını belirleyebilirsiniz.",
+    "itemsCount": "{n} ürün",
+    "customTitle": "Belirli bir kesime mi ihtiyacınız var?",
+    "customLead": "İhtiyacınız olan kesimi, porsiyon ağırlığını ya da paket boyutunu yazın; teklifinize ekleyelim.",
+    "customPlaceholder": "ör. kuzu kuyruk sokumu, vakum pakette 4 × 200 g",
+    "customAdd": "Teklife ekle",
+    "customName": "Özel talep",
+    "specTitle": "İstediğiniz gibi belirleyin",
+    "specItems": ["Porsiyon ağırlığı", "Paket boyutu", "Yağ ve sinir temizliği", "Kemikli ya da kemiksiz", "Vakum paket, tabak ya da koli"],
+    "wholeLambTitle": "Bütün Kuzu, İsteğinize Göre Kesim",
+    "wholeLambLead": "Bütün bir helal kuzu, istediğiniz gibi kesilip paketlenir — her parça için ağırlık kaydıyla.",
+    "otherSpecies": "Diğer ürün gruplarımız"
+  },
+  "wholeLamb": {
+    "title": "Bütün Helal Kuzu, İsteğinize Göre Kesim | MEATELDA",
+    "description": "Bütün helal kuzuyu isteğinize göre kestirip paketletin; kendi marka etiketinizle ve tam ağırlık kaydıyla: karkas, parça bazında net ağırlık, kemik ve kırpıntı.",
+    "eyebrow": "İmza hizmetimiz",
+    "title1": "Bütün Kuzu, *İsteğinize Göre Kesim.*",
+    "lead": "Bütün bir helal kuzu talep edin, nasıl kesilip paketleneceğini seçin ve kendi marka etiketinizi ekleyin. Her sipariş bir ağırlık kaydıyla birlikte gelir.",
+    "cta": "Bütün Kuzu İçin Teklif İsteyin",
+    "build": "Spesifikasyonunuzu oluşturun",
+    "how": {
+      "eyebrow": "Nasıl işler",
+      "title": "Tek kuzu. *Sizin kesim planınız.*",
+      "steps": [
+        { "t": "Kuzunuzu talep edin", "d": "Kaç kuzu istediğinizi, tercih ettiğiniz karkas ağırlığını ve teslimat tarihinizi bildirin." },
+        { "t": "Her kesimi belirleyin", "d": "Her bölümün nasıl kesileceğine siz karar verin — but, kol, kafes, sırt, boyun, döş ve incik." },
+        { "t": "Ambalajı ve etiketi seçin", "d": "Vakum paket, etiketli tabak ya da koli — bizim etiketimizle, kendi marka etiketinizle ya da sade bir etiketle." },
+        { "t": "Ağırlık kaydını alın", "d": "Kuzunuz kesilmiş ve paketlenmiş olarak ulaşır; her parçanın ağırlığı kayıt altındadır." }
+      ]
+    },
+    "builder": {
+      "eyebrow": "Spesifikasyon oluşturucu",
+      "title": "Kendi *kesim spesifikasyonunuzu oluşturun.*",
+      "lead": "Her bölümün nasıl kesilip paketleneceğini seçin. Hiçbir seçim bağlayıcı değildir — tüm ayrıntıları teklifinizde teyit ederiz.",
+      "parts": {
+        "leg": { "t": "But", "o": ["Bütün, kemikli", "Kemiksiz rulo", "Kelebek kesim", "Steak dilimleri", "Kuşbaşı"] },
+        "shoulder": { "t": "Kol", "o": ["Bütün, kemikli", "Kemiksiz rulo", "Kuşbaşı", "Kıyma"] },
+        "rack": { "t": "Kafes", "o": ["Bütün kafes", "Fransız usulü temizlenmiş", "Pirzola"] },
+        "loin": { "t": "Sırt", "o": ["Sırt pirzola", "Kemiksiz sırt", "Çift sırt, bütün"] },
+        "neck": { "t": "Boyun", "o": ["Bütün", "Dilimlenmiş", "Kuşbaşı"] },
+        "breast": { "t": "Döş", "o": ["Kaburga", "Rulo döş", "Kıyma"] },
+        "shank": { "t": "İncik", "o": ["Bütün incik", "Enine kesilmiş"] }
+      },
+      "extras": {
+        "t": "Sakatat, kemik ve kırpıntı",
+        "offal": "Eklenecek sakatat",
+        "offalItems": ["Ciğer", "Böbrek", "Yürek"],
+        "bones": "Kemik",
+        "bonesO": ["Ayrı paketlensin", "İstenmiyor"],
+        "trim": "Kırpıntı",
+        "trimO": ["Kıymaya çekilsin", "Ayrı paketlensin", "İstenmiyor"]
+      },
+      "pack": { "t": "Paketleme", "o": ["Her parça ayrı vakum paket", "Etiketli perakende tabakları", "Toptan satış kolisi"] },
+      "label": { "t": "Etiket", "o": ["MEATELDA etiketi", "Kendi marka etiketiniz", "Sade etiket"] },
+      "order": {
+        "t": "Siparişiniz",
+        "lambs": "Kuzu sayısı",
+        "weight": "Tercih edilen karkas ağırlığı",
+        "weightPh": "ör. 18–22 kg",
+        "ref": "Onaylı spesifikasyon referansı",
+        "refPh": "Tekrar siparişler için, ör. önceki bir sipariş numarası",
+        "refHelp": "Tekrar sipariş mi veriyorsunuz? Onaylı kesim ve paketleme spesifikasyonunuzu belirtin; aynı şekilde kesip paketleyelim."
+      },
+      "summary": "Spesifikasyonunuz",
+      "add": "Spesifikasyonu teklife ekle",
+      "added": "Spesifikasyon teklif listenize eklendi",
+      "itemName": "Bütün kuzu – spesifikasyona göre kesim",
+      "reset": "Sıfırla"
+    },
+    "record": {
+      "eyebrow": "Ağırlık kaydı",
+      "title": "Tam olarak *ne aldığınızı bilin.*",
+      "lead": "Bu hizmetin temel özelliği: başlangıç karkas ağırlığını, parça bazında gerçek net ağırlığı ve kemik ile kırpıntı ağırlıklarını gösteren bir ağırlık dökümü — her parçadan ne kadar aldığınızın açık bir kaydı.",
+      "points": ["Başlangıç karkas ağırlığı", "Her parçanın net ağırlığı", "Tartılan kemik ve kırpıntı", "Tekrar siparişler için kayıt altında"]
+    },
+    "repeat": {
+      "eyebrow": "Tekrar siparişler",
+      "title": "Aynı kesim, *her seferinde.*",
+      "body": "Kesim ve paketleme spesifikasyonunuz bir kez onaylandıktan sonra, her tekrar siparişte bunu belirtmeniz yeterlidir. Kuzunuzu her seferinde aynı şekilde keser ve paketleriz — yeniden anlatmanıza gerek kalmaz."
+    },
+    "faq": [
+      { "q": "Ağırlık kaydı neleri gösterir?", "a": "Başlangıç karkas ağırlığını, siparişinizdeki her parçanın net ağırlığını ve kemik ile kırpıntı ağırlıklarını gösterir; böylece tam olarak ne aldığınızı görebilirsiniz." },
+      { "q": "Etikette kendi markam yer alabilir mi?", "a": "Evet. Ürünleri logonuz ya da marka etiketinizle veya markanıza özel ambalajla paketleyebiliriz. Seçenekler için Özel Marka sayfasına göz atın." },
+      { "q": "Yarım kuzu sipariş edebilir miyim?", "a": "Bu hizmet bütün kuzu üzerine kuruludur. Yarım karkaslar kuzu ürün yelpazemizde mevcuttur — teklif talebinizde belirtmeniz yeterli." },
+      { "q": "Helal belgeleri temin edilebiliyor mu?", "a": "Evet. İlgili helal belgeleri siparişinizle birlikte temin edilebilir." },
+      { "q": "Teslimat nasıl düzenleniyor?", "a": "Avrupa genelinde soğuk zincirle teslim edilir; talep üzerine teslimat 06:00'dan önce yapılabilir. Adresiniz için teslimat uygunluğu, teslimat saat aralığı, ücretler ve sipariş koşulları teklifinizde teyit edilir." }
+    ]
+  },
+  "record": {
+    "title": "Ağırlık kaydı",
+    "species": "Helal kuzu · bütün karkas",
+    "ref": "Referans",
+    "carcass": "Başlangıç karkas ağırlığı",
+    "cut": "Parça",
+    "count": "Adet",
+    "weight": "Net ağırlık",
+    "share": "Oran",
+    "netTotal": "Parçaların net ağırlığı",
+    "bones": "Kemik",
+    "trim": "Kırpıntı",
+    "accounted": "Tartılan toplam",
+    "loss": "Kesim firesi",
+    "stamp": "Örnektir",
+    "note": "Temsilî örnektir. Rakamlar karkas ağırlığına, spesifikasyona ve kırpıntıya göre değişir.",
+    "rows": {
+      "legBoneless": "But, kemiksiz rulo",
+      "shoulderDiced": "Kol, kuşbaşı",
+      "rackFrenched": "Kafes, Fransız usulü",
+      "loinChops": "Sırt pirzola",
+      "neckSliced": "Boyun, dilimlenmiş",
+      "shanksWhole": "İncik, bütün",
+      "minceBreastTrim": "Kıyma, döş ve kırpıntıdan"
+    }
+  },
+  "privateLabel": {
+    "title": "Özel Marka Helal Et ve Markanıza Özel Ambalaj | MEATELDA",
+    "description": "Kendi markanızla paketlenen helal kuzu, dana, keçi ve hindi eti: logonuz, etiketiniz ya da markanıza özel ambalajla vakum paket, etiketli tabak ve toptan koli.",
+    "eyebrow": "Ambalaj ve özel marka",
+    "title1": "Sizin markanız. *Bizim kesimimiz.*",
+    "lead": "Vakum paketler, etiketli perakende tabakları ve toptan satış kolileri — etikette logonuzla ya da tamamen markanıza özel tasarlanmış ambalajla.",
+    "cta": "Özel Marka Teklifi İsteyin",
+    "formats": {
+      "eyebrow": "Formatlar",
+      "title": "Üç format. *Tek standart.*",
+      "vacuum": { "t": "Vakum paketler", "d": "Her parça, ürüne tam oturan vakum ambalajla kapatılır — temiz sunum, kolay kullanım, net etiketleme." },
+      "tray": { "t": "Etiketli perakende tabakları", "d": "Porsiyonlar tabaklara yerleştirilir ve soğuk reyon için etiketlenir; satışa hazır gelir." },
+      "case": { "t": "Toptan satış kolileri", "d": "Parça etler ve karkas bölümleri, toptan satış ve toplu tüketim siparişleri için kolilere paketlenir." }
+    },
+    "options": {
+      "eyebrow": "Markalama seçenekleri",
+      "title": "Ürünü *size özel kılmanın üç yolu.*",
+      "items": [
+        { "t": "Etiketimizde sizin logonuz", "d": "Logonuz ya da marka adınız ürün etiketine basılır." },
+        { "t": "Kendi marka etiketiniz", "d": "Eksiksiz etiket tasarımınız her pakete uygulanır." },
+        { "t": "Markanıza özel ambalaj", "d": "Tamamen markanız için tasarlanan ambalaj — sipariş hacminiz için nelerin mümkün olduğunu bize sorun." }
+      ]
+    },
+    "preview": {
+      "eyebrow": "Etiket önizlemesi",
+      "title": "Markanızı *ambalajın üzerinde görün.*",
+      "lead": "Marka adınızı yazın — ya da logonuzu ekleyin — ve perakende tabağı üzerinde önizleyin. Dosyanız cihazınızda kalır; hiçbir şey yüklenmez.",
+      "brand": "Marka adı",
+      "brandPh": "Markanız",
+      "logo": "Logo (isteğe bağlı)",
+      "logoHelp": "PNG, JPG veya SVG. Yalnızca önizleme içindir — yüklenmez.",
+      "colour": "Etiket rengi",
+      "product": "Ürün",
+      "disclaimer": "Önizleme yalnızca fikir vermek içindir. Nihai etiket içeriği ve yerleşimi, paketlemeden önce sizinle birlikte kararlaştırılır.",
+      "packedFor": "Marka sahibi:",
+      "weight": "Net ağırlık",
+      "useBy": "Son tüketim tarihi",
+      "sample": "Örnek"
+    },
+    "process": {
+      "eyebrow": "Süreç",
+      "title": "Tasarımdan *soğuk reyona.*",
+      "steps": [
+        { "t": "Brifinizi gönderin", "d": "Logonuzu ya da etiket tasarımınızı ve ihtiyaç duyduğunuz ürünleri bizimle paylaşın." },
+        { "t": "Teklifinizi alın", "d": "Formatları, etiket seçeneklerini, miktarları ve koşulları teyit ederiz." },
+        { "t": "Etiketinizi onaylayın", "d": "Paketlemeye başlamadan önce etiketi siz onaylarsınız." },
+        { "t": "Kendi markanızla paketlenir", "d": "Ürünleriniz kararlaştırıldığı gibi kesilmiş, paketlenmiş ve etiketlenmiş olarak ulaşır." }
+      ]
+    }
+  },
+  "delivery": {
+    "title": "Avrupa Geneline Soğuk Zincirle Helal Et Teslimatı | MEATELDA",
+    "description": "Avrupa geneline soğuk zincirle taze helal et; talep üzerine 06:00'dan önce teslimat. Adresinize teslimat, saat aralığı, ücret ve koşullar teklifinizde netleşir.",
+    "eyebrow": "Teslimat",
+    "title1": "Avrupa geneline soğuk zincirle. *Talep üzerine sabah altıdan önce.*",
+    "lead": "Avrupa genelindeki restoran, kasap, perakendeci ve distribütörlere soğuk zincirle taze helal et — ihtiyaç duyduğunuzda 06:00'dan önce erken teslimatla.",
+    "pillars": [
+      { "t": "Baştan sona soğuk zincir", "d": "Siparişiniz paketlemeden kapınıza kadar soğuk zincirde taşınır." },
+      { "t": "06:00'dan önce", "d": "Mutfağınız ya da dükkânınız açılmadan önce erken teslimat talep edin." },
+      { "t": "Teklifinizde netleşir", "d": "Adresiniz için teslimat uygunluğu, teslimat saat aralığı, ücretler ve sipariş koşulları doğrudan teklifinizde teyit edilir." }
+    ],
+    "check": {
+      "eyebrow": "Adresiniz",
+      "title": "Adresinize *teslimatı kontrol edin.*",
+      "lead": "Ülkeniz ve posta kodunuzla başlayın. Teslimat uygunluğunu, saat aralığını ve ücretleri teklifinizde teyit ederiz.",
+      "button": "Teklif formuna geç"
+    },
+    "include": {
+      "title": "Teslimat teklifi için ihtiyacımız olan bilgiler",
+      "items": ["Teslimat ülkesi, şehri ve posta kodu", "Tercih ettiğiniz teslimat tarihi ve saati", "Hangi sıklıkla teslimat istediğiniz", "Varsa erişim bilgileri — yükleme rampası, sabah erken teslim, anahtar sorumlusu"]
+    },
+    "faq": [
+      { "q": "Nerelere teslimat yapıyorsunuz?", "a": "Avrupa geneline. Teklif talebinizde teslimat adresinizi gönderin; teslimat uygunluğunu teyit edelim." },
+      { "q": "06:00'dan önce teslimat yapabiliyor musunuz?", "a": "Evet, talep üzerine. Teklif formunda tercih ettiğiniz saat olarak “06:00'dan önce” seçeneğini işaretleyin." },
+      { "q": "Teslimat ücretleri ne kadar?", "a": "Ücretler adresinize, siparişinize ve teslimat saat aralığına göre değişir. Doğrudan teklifinizde belirtilir." },
+      { "q": "Minimum sipariş miktarı var mı?", "a": "Sipariş koşulları ve varsa minimum sipariş miktarı teklifinizde teyit edilir." }
+    ]
+  },
+  "quote": {
+    "title": "Teklif İsteyin – Toptan Helal Et Tedarikçisi | MEATELDA",
+    "description": "Toptan taze helal kuzu, dana, keçi ve hindi eti için teklif isteyin: ürünler, miktarlar, teslimat adresi ve tarihi, kesim ve ambalaj talepleriniz.",
+    "eyebrow": "Teklif isteyin",
+    "title1": "Bize *ihtiyacınızı anlatın.*",
+    "lead": "Genel fiyat listesi yayımlamıyoruz — her teklif ürünlerinize, miktarlarınıza ve teslimat adresinize göre hazırlanır.",
+    "steps": ["Ürünler", "İşletme", "Teslimat", "Kesim ve paketleme"],
+    "products": {
+      "t": "Ürünler",
+      "empty": "Teklif listeniz boş. Aşağıdan ürün ekleyin ya da ürün yelpazemize göz atın.",
+      "browse": "Ürün yelpazesine göz atın",
+      "add": "Ürün ekle",
+      "species": "Et türü",
+      "product": "Ürün",
+      "qty": "Miktar",
+      "unit": "Birim",
+      "portion": "Porsiyon ağırlığı",
+      "portionPh": "ör. 250 g",
+      "pack": "Paket boyutu",
+      "packPh": "ör. pakette 4 adet",
+      "notes": "Notlar",
+      "notesPh": "ör. Fransız usulü, üst yağı alınmış",
+      "addBtn": "Listeye ekle",
+      "choose": "Seçiniz…"
+    },
+    "business": {
+      "t": "İşletmeniz",
+      "company": "Firma adı",
+      "type": "İşletme türü",
+      "types": ["Restoran", "Kasap", "Perakendeci", "Distribütör", "Diğer"],
+      "name": "Yetkili kişi",
+      "email": "E-posta",
+      "phone": "Telefon / WhatsApp",
+      "contactPref": "Tercih edilen iletişim yolu",
+      "contactPrefs": ["E-posta", "Telefon", "WhatsApp"]
+    },
+    "delivery": {
+      "t": "Teslimat",
+      "country": "Ülke",
+      "city": "Şehir",
+      "postcode": "Posta kodu",
+      "date": "Tercih edilen teslimat tarihi",
+      "time": "Tercih edilen teslimat saati",
+      "times": ["06:00'dan önce", "06:00–09:00", "09:00–12:00", "12:00–17:00", "Esnek"],
+      "frequency": "Teslimat sıklığı",
+      "frequencies": ["Tek seferlik sipariş", "Haftalık", "Haftada birkaç kez", "İki haftada bir", "Aylık"]
+    },
+    "requirements": {
+      "t": "Kesim ve ambalaj",
+      "cutting": "Kesim talepleri",
+      "cuttingPh": "ör. but kemiksiz rulo, kol 3 cm kuşbaşı, pirzola 2 cm kalınlıkta",
+      "packaging": "Ambalaj",
+      "packagingO": ["Vakum paketler", "Etiketli perakende tabakları", "Toptan satış kolileri"],
+      "privateLabel": "Özel marka",
+      "privateLabelO": ["Gerekmiyor", "Etiketinizde bizim logomuz", "Kendi marka etiketimiz", "Markamıza özel ambalaj"],
+      "specRef": "Onaylı spesifikasyon referansı",
+      "specRefHelp": "Tekrar siparişler için: daha önce onaylanan kesim ve paketleme spesifikasyonunuzu belirtin.",
+      "message": "Eklemek istediğiniz başka bir şey var mı?",
+      "messagePh": "Teslimat noktasına erişim, ihtiyaç duyduğunuz sertifikalar, sorularınız…"
+    },
+    "submit": "Teklif talebini gönder",
+    "sending": "Gönderiliyor…",
+    "privacy": "Bilgilerinizi yalnızca teklifinizi hazırlamak ve size iletmek için kullanırız. Ayrıntılar için {link} okuyun.",
+    "privacyLink": "gizlilik bildirimimizi",
+    "aside": {
+      "t": "Sonraki adımlar",
+      "items": ["Ürünlerinizi, miktarlarınızı ve taleplerinizi inceleriz.", "Adresiniz için teslimat uygunluğunu ve teslimat saat aralığını teyit ederiz.", "Fiyatlar, teslimat ücretleri ve sipariş koşulları teklifinizle size iletilir."],
+      "talk": "Konuşmayı mı tercih edersiniz?",
+      "talkLead": "Bizi arayın ya da WhatsApp'tan yazın — talebinizi telefonda da alabiliriz."
+    },
+    "success": {
+      "t": "Teşekkürler — talebiniz bize ulaştı.",
+      "d": "Tercih ettiğiniz iletişim yoluyla size dönüş yapacağız: fiyatlar, adresiniz için teslimat uygunluğu, teslimat saat aralığı, ücretler ve sipariş koşulları.",
+      "ref": "Talep numarası",
+      "again": "Yeni bir talep oluştur"
+    },
+    "fallback": {
+      "t": "Talebiniz gönderilmeye hazır",
+      "d": "Talebinizi bu sayfadan otomatik olarak gönderemedik. Gönderim yöntemini seçin — tüm bilgiler zaten dolduruldu.",
+      "email": "E-postayla gönder",
+      "whatsapp": "WhatsApp ile gönder",
+      "copy": "Talebi kopyala",
+      "copied": "Kopyalandı"
+    },
+    "errors": {
+      "required": "Lütfen bu alanı doldurun.",
+      "email": "Lütfen geçerli bir e-posta adresi girin.",
+      "summary": "Lütfen işaretli alanları kontrol edin.",
+      "items": "En az bir ürün ekleyin ya da ihtiyacınızı kesim talepleri alanında açıklayın."
+    },
+    "summaryTitle": "Teklif talebi",
+    "fromPage": "Gönderildiği sayfa"
+  },
+  "contact": {
+    "title": "MEATELDA ile İletişim – Toptan Helal Et Tedarikçisi",
+    "description": "Taze helal kuzu, dana, keçi ve hindi eti için MEATELDA'yı arayın, WhatsApp'tan ya da e-postayla yazın veya fiyat ve teslimat koşulları için teklif isteyin.",
+    "eyebrow": "İletişim",
+    "title1": "Bizimle konuşun. *Sizi dinliyoruz.*",
+    "lead": "Arayın, WhatsApp'tan ya da e-postayla yazın — veya bir teklif talebi gönderin; adresinize özel fiyatlar ve teslimat koşullarıyla size dönelim.",
+    "cards": {
+      "phone": "Telefon",
+      "whatsapp": "WhatsApp",
+      "email": "E-posta",
+      "quote": "Teklif talebi"
+    },
+    "quoteLead": "Fiyat almanın en hızlı yolu: ürünler, miktarlar ve teslimat adresiniz tek bir formda.",
+    "company": "Firma bilgileri"
+  },
+  "privacy": {
+    "title": "Gizlilik Bildirimi | MEATELDA",
+    "description": "MEATELDA'nın bu web sitesi, e-posta veya WhatsApp üzerinden ilettiğiniz kişisel verileri nasıl işlediğine dair bilgiler.",
+    "eyebrow": "Yasal bilgiler",
+    "title1": "Gizlilik bildirimi",
+    "updated": "Son güncelleme: {date}",
+    "sections": [
+      { "h": "Biz kimiz", "p": "Bu web sitesi {controller} (“MEATELDA”, “biz”) tarafından işletilmektedir. Kişisel verilerinizle ilgili her türlü sorunuz için bize {email} adresinden veya {phone} numarasından ulaşabilirsiniz." },
+      { "h": "Hangi verileri topluyoruz", "p": "Teklif istediğinizde veya bizimle iletişime geçtiğinizde, bize ilettiğiniz bilgileri alırız: firma adınız, yetkili kişinin adı, e-posta adresiniz, telefon numaranız, teslimat ülkesi, şehri ve posta kodu, tercih ettiğiniz teslimat tarihi ve saati ile ürün, kesim ve ambalaj talepleriniz." },
+      { "h": "Verileri neden kullanıyoruz", "p": "Bu bilgileri yalnızca teklifinizi hazırlayıp göndermek ve talebiniz ile bundan doğabilecek siparişler hakkında sizinle iletişim kurmak için kullanırız. Hukuki dayanak, sözleşme kurulmadan önce talebiniz üzerine gerekli adımların atılması (GDPR md. 6(1)(b)) ve ticari taleplere yanıt verme konusundaki meşru menfaatimizdir (GDPR md. 6(1)(f))." },
+      { "h": "Verileri kimler alır", "p": "Talebiniz, verileri bizim adımıza işleyen web sitesi barındırma ve form hizmeti sağlayıcımız aracılığıyla bize ulaşır. Bizimle WhatsApp üzerinden iletişime geçerseniz, mesajlarınız WhatsApp (Meta) tarafından kendi koşulları çerçevesinde işlenir. Verilerinizi satmayız ve reklam amacıyla kullanmayız." },
+      { "h": "Verileri ne kadar süre saklıyoruz", "p": "Teklif taleplerini, talebinizi ve sonrasında doğabilecek ticari ilişkiyi yürütmek için gerektiği sürece ve yasaların ticari kayıtların saklanmasını zorunlu kıldığı süre boyunca saklarız." },
+      { "h": "Haklarınız", "p": "Verilerinize erişim, verilerinizin düzeltilmesi veya silinmesi, işlenmesinin kısıtlanması ya da işlenmesine itiraz ile veri taşınabilirliği talep edebilirsiniz. Ayrıca bir veri koruma otoritesine şikâyette bulunabilirsiniz — Çek Cumhuriyeti'nde bu kurum Kişisel Verileri Koruma Ofisidir (ÚOOÚ, www.uoou.cz)." },
+      { "h": "Çerezler ve yerel depolama", "p": "Bu web sitesi izleme veya reklam çerezleri kullanmaz. Dil tercihinizi ve teklif listenizi, geri döndüğünüzde kaybolmamaları için tarayıcınızın yerel depolama alanında saklar; bunları dilediğiniz zaman tarayıcı ayarlarınızdan silebilirsiniz." },
+      { "h": "Yazı tipleri", "p": "Bu web sitesi, yazı tiplerimizi görüntülemek için bunları Google Fonts'tan yükler; bu da tarayıcınızın Google sunucularına bağlandığı ve IP adresinizi Google ile paylaştığı anlamına gelir." }
+    ]
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı | MEATELDA",
+    "eyebrow": "404",
+    "title1": "Bu parça *listemizde yok.*",
+    "lead": "Aradığınız sayfa mevcut değil ya da taşınmış. Bunun yerine şunlardan birini deneyin:"
+  },
+  "chooser": {
+    "title": "MEATELDA – Premium Helal Et · Dilinizi seçin",
+    "prompt": "Dilinizi seçin"
+  },
+  "cta": {
+    "title": "Bize *ihtiyacınızı anlatın.*",
+    "lead": "Bir teklif talebi gönderin; adresiniz için fiyatlar, uygunluk durumu ve teslimat koşullarıyla size dönüş yapalım.",
+    "or": "ya da bize doğrudan ulaşın"
+  },
+  "drawer": {
+    "title": "Teklif listeniz",
+    "empty": "Listeniz henüz boş. Ürünlerimiz arasından seçim yapın — ardından miktarları belirleyip talebinizi gönderin.",
+    "items": "{n} ürün",
+    "item": "1 ürün",
+    "qty": "Miktar",
+    "send": "Teklif talebine devam et",
+    "clear": "Listeyi temizle"
+  },
+  "footer": {
+    "about": "Restoranlar, kasaplar, perakendeciler ve distribütörler için taze helal kuzu, dana, keçi ve hindi eti — isteğinize göre kesilir, Avrupa geneline soğuk zincirle teslim edilir.",
+    "products": "Ürünler",
+    "services": "Hizmetler",
+    "company": "Kurumsal",
+    "contact": "İletişim",
+    "privacy": "Gizlilik",
+    "rights": "Tüm hakları saklıdır.",
+    "ico": "Şirket kimlik no. (IČO)",
+    "vat": "KDV numarası",
+    "follow": "Bizi takip edin"
+  },
+  "pack": {
+    "vacuum": "Vakum paketler",
+    "tray": "Etiketli perakende tabakları",
+    "case": "Toptan satış kolileri",
+    "vacuumD": "Her parça ayrı ayrı vakumlanır ve etiketlenir.",
+    "trayD": "Soğuk reyona hazır; ürün ve ağırlık bilgisiyle etiketlenir.",
+    "caseD": "Toptan siparişler için kolilenmiş parça etler ve karkas bölümleri."
+  },
+  "a11y": {
+    "cutMap": "{species} kesim şeması",
+    "openMenu": "Menüyü aç",
+    "quoteCount": "Teklif listenizde {n} ürün var",
+    "removeItem": "Teklif listesinden kaldır: {name}",
+    "currentLanguage": "Seçili dil: {lang}",
+    "whatsappFab": "WhatsApp'tan MEATELDA'ya yazın",
+    "newTab": "yeni sekmede açılır"
+  },
+  "countries": {
+    "AT": "Avusturya", "BE": "Belçika", "BG": "Bulgaristan", "HR": "Hırvatistan", "CY": "Kıbrıs", "CZ": "Çek Cumhuriyeti",
+    "DK": "Danimarka", "EE": "Estonya", "FI": "Finlandiya", "FR": "Fransa", "DE": "Almanya", "GR": "Yunanistan",
+    "HU": "Macaristan", "IE": "İrlanda", "IT": "İtalya", "LV": "Letonya", "LT": "Litvanya", "LU": "Lüksemburg",
+    "MT": "Malta", "NL": "Hollanda", "PL": "Polonya", "PT": "Portekiz", "RO": "Romanya", "SK": "Slovakya",
+    "SI": "Slovenya", "ES": "İspanya", "SE": "İsveç", "NO": "Norveç", "CH": "İsviçre", "GB": "Birleşik Krallık",
+    "OTHER": "Diğer ülke"
+  }
+}

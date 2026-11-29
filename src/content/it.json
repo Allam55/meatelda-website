@@ -21,7 +21,7 @@
     "privateLabel": "Private label",
     "delivery": "Consegna",
     "contact": "Contatti",
-    "quote": "Richiesta preventivo",
+    "quote": "Preventivo",
     "quoteShort": "Preventivo",
     "menu": "Menu",
     "closeMenu": "Chiudi il menu",
@@ -46,10 +46,10 @@
     "explore": "Scoprite la gamma di {name}",
     "productsCount": "{n} prodotti",
     "addToQuote": "Aggiungi al preventivo",
-    "addedToQuote": "Aggiunto al preventivo",
+    "addedToQuote": "Aggiunto",
     "inQuote": "Nel preventivo",
     "remove": "Rimuovi",
-    "viewQuoteList": "Visualizza la lista preventivo",
+    "viewQuoteList": "Vedi la lista",
     "continueToQuote": "Procedi al preventivo",
     "close": "Chiudi",
     "illustrative": "A titolo illustrativo",
@@ -104,8 +104,8 @@
     "lamb-whole-carcass": { "name": "Carcassa intera", "note": "Carcassa intera di agnello halal, da sezionare in proprio o tagliata secondo le vostre specifiche." },
     "lamb-half-carcass": { "name": "Mezzena", "note": "Divisa longitudinalmente, lato destro o sinistro." },
     "lamb-chops": { "name": "Costolette", "note": "Di lombata o di carré, tagliate allo spessore richiesto." },
-    "lamb-rack": { "name": "Carré con osso", "note": "Intero o rifilato alla francese, con o senza grasso di copertura." },
-    "lamb-tenderloin": { "name": "Filetto", "note": "Filetto mondato, prelevato sotto la lombata." },
+    "lamb-rack": { "name": "Carré con osso", "note": "Intero o alla francese, con o senza grasso di copertura." },
+    "lamb-tenderloin": { "name": "Filetto", "note": "Filetto rifilato, ricavato sotto la lombata." },
     "lamb-leg": { "name": "Cosciotto", "note": "Intero con osso, disossato e arrotolato, o aperto a farfalla." },
     "lamb-shoulder": { "name": "Spalla", "note": "Con osso, oppure disossata e arrotolata." },
     "lamb-shank": { "name": "Stinco", "note": "Stinchi anteriori o posteriori, interi o tagliati a rondelle." },
@@ -122,11 +122,11 @@
     "beef-half-carcass": { "name": "Mezzena", "note": "Mezza carcassa, divisa lungo la colonna vertebrale." },
     "beef-quarters": { "name": "Quarti", "note": "Quarto anteriore o posteriore." },
     "beef-tenderloin": { "name": "Filetto", "note": "Intero, con o senza catena, oppure porzionato." },
-    "beef-ribeye": { "name": "Costata (ribeye)", "note": "Rotolo disossato o bistecche tagliate al peso richiesto." },
-    "beef-striploin": { "name": "Controfiletto", "note": "Intero, oppure bistecche tagliate allo spessore richiesto." },
+    "beef-ribeye": { "name": "Occhio di costata", "note": "Pezzo intero disossato o in bistecche tagliate al peso richiesto." },
+    "beef-striploin": { "name": "Controfiletto", "note": "Intero, oppure in bistecche tagliate allo spessore richiesto." },
     "beef-round": { "name": "Coscia", "note": "Fesa, sottofesa o noce." },
     "beef-shoulder": { "name": "Spalla", "note": "Tagli di sottospalla e spalla, con o senza osso." },
-    "beef-brisket": { "name": "Punta di petto", "note": "Intera, oppure point o flat." },
+    "beef-brisket": { "name": "Punta di petto", "note": "Intera, oppure solo la punta o la parte magra." },
     "beef-ribs": { "name": "Costine", "note": "Biancostato o costine dorsali, tagliati alla lunghezza richiesta." },
     "beef-shank": { "name": "Stinco", "note": "Intero o tagliato a ossobuco." },
     "beef-diced": { "name": "Spezzatino di manzo", "note": "A cubetti, nella pezzatura e con la rifilatura richieste." },
@@ -135,7 +135,7 @@
     "beef-tongue": { "name": "Lingua", "note": "Fresca, intera." },
     "beef-heart": { "name": "Cuore", "note": "Fresco, intero." },
     "beef-kidneys": { "name": "Rognoni", "note": "Freschi, interi." },
-    "beef-marrow-bones": { "name": "Ossa con midollo", "note": "Tagliate a misura, oppure aperte per il lungo." },
+    "beef-marrow-bones": { "name": "Ossa con midollo", "note": "Tagliate alla lunghezza richiesta, oppure aperte per il lungo." },
 
     "goat-whole-carcass": { "name": "Carcassa intera", "note": "Carcassa intera di capra halal, da sezionare in proprio o tagliata secondo le vostre specifiche." },
     "goat-half-carcass": { "name": "Mezzena", "note": "Divisa longitudinalmente, lato destro o sinistro." },
@@ -152,7 +152,7 @@
     "goat-heart": { "name": "Cuore", "note": "Fresco, intero." },
     "goat-bones": { "name": "Ossa", "note": "Per fondi e brodi." },
 
-    "turkey-whole": { "name": "Tacchino intero", "note": "Intero, pronto da cuocere, nella fascia di peso richiesta." },
+    "turkey-whole": { "name": "Tacchino intero", "note": "Pronto cuoci, nella fascia di peso richiesta." },
     "turkey-half": { "name": "Mezzo tacchino", "note": "Diviso longitudinalmente." },
     "turkey-breast": { "name": "Petto", "note": "Petto intero con osso, oppure fesa disossata." },
     "turkey-thighs": { "name": "Sovracosce", "note": "Con o senza osso, con o senza pelle." },
@@ -167,11 +167,11 @@
   },
   "home": {
     "title": "MEATELDA – Carne halal fresca all'ingrosso, tagliata su misura",
-    "description": "Agnello, manzo, capra e tacchino halal freschi per ristoranti, macellai, negozi e distributori: carcasse, tagli, private label e consegna refrigerata in Europa.",
+    "description": "Agnello, manzo, capra e tacchino halal freschi per ristoranti, macellerie, dettaglianti e distributori: carcasse, tagli, private label e consegna refrigerata.",
     "hero": {
       "eyebrow": "Carni halal: agnello · manzo · capra · tacchino",
       "titleA": "Carne halal fresca.",
-      "titleB": "Tagliata secondo le vostre specifiche.",
+      "titleB": "Tagliata su misura.",
       "lead": "Carcasse intere, tagli singoli e confezionamento private label per ristoranti, macellerie e dettaglianti. Consegna refrigerata in tutta Europa.",
       "facts": ["Carcasse intere e mezzene", "Tagli singoli e frattaglie", "Confezionamento private label", "Consegna prima delle 06:00 su richiesta"]
     },
@@ -184,13 +184,13 @@
     "feature": {
       "index": "02",
       "eyebrow": "Servizio di punta",
-      "title": "Agnello intero, *tagliato secondo le vostre specifiche.*",
-      "lead": "Richiedete un agnello halal intero, scegliete esattamente come tagliarlo e confezionarlo e aggiungete l'etichetta con il vostro marchio.",
+      "title": "Agnello intero, *tagliato su misura.*",
+      "lead": "Richiedete un agnello halal intero, scegliete esattamente come tagliarlo e confezionarlo, e aggiungete l'etichetta con il vostro marchio.",
       "points": [
         { "t": "Scegliete ogni taglio", "d": "Cosciotto, spalla, carré, lombata, collo, petto e stinchi — tagliati come serve alla vostra cucina o al vostro banco." },
         { "t": "Scegliete il confezionamento", "d": "Sottovuoto per singolo taglio, vaschette etichettate per la vendita o cartoni per l'ingrosso — con la nostra etichetta o con la vostra." },
         { "t": "Ricevete la scheda pesi", "d": "Peso iniziale della carcassa, peso netto per taglio e peso di ossa e ritagli." },
-        { "t": "Ripetete l'ordine, identico", "d": "Indicate la specifica di taglio e confezionamento concordata a ogni riordino." }
+        { "t": "Ripetete l'ordine identico", "d": "A ogni riordino, indicate la specifica di taglio e confezionamento concordata." }
       ],
       "cta": "Preventivo per agnello intero",
       "secondary": "Come funziona"
@@ -211,7 +211,7 @@
       "eyebrow": "Confezionamento e private label",
       "title": "Confezionato come volete. *Etichettato con il vostro nome.*",
       "lead": "Ogni ordine viene confezionato nel formato più adatto alla vostra attività — e può portare il vostro marchio.",
-      "cta": "Scoprite il servizio private label"
+      "cta": "Scoprite la private label"
     },
     "delivery": {
       "index": "05",
@@ -220,15 +220,15 @@
       "points": [
         { "t": "Consegna refrigerata", "d": "Carne halal fresca consegnata refrigerata direttamente alla vostra sede, in tutta Europa." },
         { "t": "Prima delle 06:00", "d": "Richiedete una consegna di primo mattino, che arrivi prima dell'apertura della vostra cucina o del vostro negozio." },
-        { "t": "Confermato nel preventivo", "d": "Disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine — confermati direttamente nel vostro preventivo." }
+        { "t": "Tutto confermato nel preventivo", "d": "Disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine — confermati direttamente nel vostro preventivo." }
       ],
-      "cta": "Verificate la consegna al vostro indirizzo"
+      "cta": "Verificate la consegna"
     },
     "halal": {
       "index": "06",
       "eyebrow": "Halal",
       "title": "Halal. *Dichiarato con chiarezza, documentato a dovere.*",
-      "body": "Tutti i prodotti che forniamo sono halal — agnello, manzo, capra e tacchino. La documentazione halal applicabile è disponibile con il vostro ordine.",
+      "body": "Tutti i prodotti che forniamo sono halal — agnello, manzo, capra e tacchino. La documentazione halal pertinente è disponibile con il vostro ordine.",
       "points": ["Tutti i prodotti sono halal", "Documentazione disponibile con l'ordine", "Etichettatura chiara dei prodotti"]
     },
     "process": {
@@ -239,35 +239,35 @@
         { "t": "Richiedete un preventivo", "d": "Indicateci prodotti, quantità, indirizzo di consegna ed eventuali esigenze di taglio o confezionamento." },
         { "t": "Ricevete il preventivo", "d": "Confermiamo prezzi, disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine." },
         { "t": "Taglio e confezionamento", "d": "Il vostro ordine viene tagliato, porzionato e confezionato secondo le vostre specifiche." },
-        { "t": "Consegna refrigerata", "d": "Consegnato refrigerato direttamente alla vostra sede — prima delle 06:00, se richiesto." }
+        { "t": "Consegna refrigerata", "d": "Arriva refrigerato direttamente alla vostra sede — prima delle 06:00, se richiesto." }
       ]
     }
   },
   "speciesPage": {
     "lamb": {
-      "title": "Agnello halal – Carcasse, tagli e frattaglie | MEATELDA",
-      "description": "Agnello halal fresco per ristoranti e macellerie: carcasse, carré, cosciotti, spalle, costolette e frattaglie, su misura, con consegna refrigerata in Europa.",
+      "title": "Agnello halal all'ingrosso – Carcasse e tagli | MEATELDA",
+      "description": "Agnello halal fresco all'ingrosso per ristoranti e macellerie: carcasse, carré, cosciotti, spalle, costolette e frattaglie, con consegna refrigerata in Europa.",
       "eyebrow": "Agnello halal",
       "title1": "Agnello, intero *o tagliato su ordinazione.*",
       "lead": "Carcasse intere e mezzene, tagli primari, porzioni, frattaglie e ossa — tagliati, porzionati e confezionati secondo le vostre specifiche."
     },
     "beef": {
-      "title": "Manzo halal – Carcasse, quarti e tagli | MEATELDA",
-      "description": "Manzo halal fresco per ristoranti e macellerie: carcasse, quarti, filetto, costata, controfiletto e frattaglie, su misura, con consegna refrigerata in Europa.",
+      "title": "Manzo halal all'ingrosso – Carcasse, quarti e tagli | MEATELDA",
+      "description": "Manzo halal fresco all'ingrosso per ristoranti e macellerie: carcasse, quarti, filetto, costata, controfiletto e frattaglie, con consegna refrigerata in Europa.",
       "eyebrow": "Manzo halal",
       "title1": "Manzo, dai quarti *alle porzioni.*",
       "lead": "Carcasse intere e mezzene, quarti, tagli pregiati, pezzi da arrosto, frattaglie e ossa con midollo — preparati secondo le vostre specifiche."
     },
     "goat": {
-      "title": "Capra halal – Carcasse, tagli e frattaglie | MEATELDA",
-      "description": "Capra halal fresca per ristoranti e macellerie: carcasse, cosciotto, spalla, costolette, spezzatino e frattaglie, su misura, con consegna refrigerata in Europa.",
+      "title": "Capra halal all'ingrosso – Carcasse e tagli | MEATELDA",
+      "description": "Capra halal fresca all'ingrosso per ristoranti e macellerie: carcasse, cosciotto, spalla, costolette, spezzatino e frattaglie, con consegna refrigerata.",
       "eyebrow": "Capra halal",
       "title1": "Capra, intera *o al taglio.*",
       "lead": "Carcasse intere e mezzene, costolette, cosciotti, spalle, costine e spezzatino di capra, oltre a frattaglie e ossa — tagliati e confezionati secondo le vostre specifiche."
     },
     "turkey": {
-      "title": "Tacchino halal – Intero e in porzioni | MEATELDA",
-      "description": "Tacchino halal fresco per ristoranti e macellerie: interi, petto, sovracosce, fuselli, ali, filetti, macinato e rigaglie, con consegna refrigerata in Europa.",
+      "title": "Tacchino halal all'ingrosso – Intero e in porzioni | MEATELDA",
+      "description": "Tacchino halal fresco all'ingrosso per ristoranti e macellerie: interi, petto, sovracosce, fuselli, ali, filetti e rigaglie, con consegna refrigerata in Europa.",
       "eyebrow": "Tacchino halal",
       "title1": "Tacchino, intero *o in porzioni.*",
       "lead": "Tacchini interi e mezzi tacchini, petto, sovracosce, fuselli, ali e filetti, oltre a spezzatino, macinato e rigaglie — porzionati e confezionati secondo le vostre specifiche."
@@ -284,16 +284,16 @@
     "customName": "Richiesta personalizzata",
     "specTitle": "Definite le vostre specifiche",
     "specItems": ["Peso della porzione", "Formato della confezione", "Grado di rifilatura", "Con o senza osso", "Sottovuoto, vaschetta o cartone"],
-    "wholeLambTitle": "Agnello intero, tagliato secondo le vostre specifiche",
-    "wholeLambLead": "Un agnello halal intero, tagliato e confezionato come volete — con la scheda pesi di ogni taglio.",
+    "wholeLambTitle": "Agnello intero, tagliato su misura",
+    "wholeLambLead": "Un agnello halal intero, tagliato e confezionato come volete — con la scheda pesi di tutti i tagli.",
     "otherSpecies": "Altro dalla nostra gamma"
   },
   "wholeLamb": {
     "title": "Agnello halal intero, tagliato su misura | MEATELDA",
-    "description": "Ordinate un agnello halal intero, tagliato e confezionato su misura, con il vostro marchio e scheda pesi completa: carcassa, netto per taglio, ossa e ritagli.",
+    "description": "Agnello halal intero tagliato e confezionato su misura, con il vostro marchio e una scheda pesi completa: carcassa, peso netto per taglio, ossa e ritagli.",
     "eyebrow": "Servizio di punta",
-    "title1": "Agnello intero, *tagliato secondo le vostre specifiche.*",
-    "lead": "Richiedete un agnello halal intero, scegliete come tagliarlo e confezionarlo e aggiungete l'etichetta con il vostro marchio. Ogni ordine è accompagnato dalla scheda pesi.",
+    "title1": "Agnello intero, *tagliato su misura.*",
+    "lead": "Richiedete un agnello halal intero, scegliete come tagliarlo e confezionarlo, e aggiungete l'etichetta con il vostro marchio. Ogni ordine è accompagnato dalla scheda pesi.",
     "cta": "Preventivo per agnello intero",
     "build": "Definite la vostra specifica",
     "how": {
@@ -313,7 +313,7 @@
       "parts": {
         "leg": { "t": "Cosciotto", "o": ["Intero, con osso", "Disossato e arrotolato", "Aperto a farfalla", "Bistecche", "A cubetti"] },
         "shoulder": { "t": "Spalla", "o": ["Intera, con osso", "Disossata e arrotolata", "A cubetti", "Macinata"] },
-        "rack": { "t": "Carré", "o": ["Carré intero", "Rifilato alla francese", "Costolette"] },
+        "rack": { "t": "Carré", "o": ["Carré intero", "Alla francese", "Costolette"] },
         "loin": { "t": "Lombata", "o": ["Costolette di lombata", "Lombata disossata", "Sella intera"] },
         "neck": { "t": "Collo", "o": ["Intero", "A fette", "A cubetti"] },
         "breast": { "t": "Petto", "o": ["Costine", "Petto arrotolato", "Macinato"] },
@@ -321,14 +321,14 @@
       },
       "extras": {
         "t": "Frattaglie, ossa e ritagli",
-        "offal": "Includere le frattaglie",
+        "offal": "Frattaglie da includere",
         "offalItems": ["Fegato", "Rognoni", "Cuore"],
         "bones": "Ossa",
         "bonesO": ["Confezionate a parte", "Non richieste"],
         "trim": "Ritagli",
         "trimO": ["Trasformati in macinato", "Confezionati a parte", "Non richiesti"]
       },
-      "pack": { "t": "Confezionamento", "o": ["Sottovuoto per singolo taglio", "Vaschette etichettate per la vendita", "Cartone per l'ingrosso"] },
+      "pack": { "t": "Confezione", "o": ["Sottovuoto per singolo taglio", "Vaschette etichettate per la vendita", "Cartone per l'ingrosso"] },
       "label": { "t": "Etichetta", "o": ["Etichetta MEATELDA", "Etichetta con il vostro marchio", "Etichetta neutra"] },
       "order": {
         "t": "Il vostro ordine",
@@ -340,7 +340,7 @@
         "refHelp": "È un riordino? Indicate la specifica di taglio e confezionamento concordata: taglieremo e confezioneremo l'agnello allo stesso modo."
       },
       "summary": "La vostra specifica",
-      "add": "Aggiungi la specifica al preventivo",
+      "add": "Aggiungi al preventivo",
       "added": "Specifica aggiunta alla lista preventivo",
       "itemName": "Agnello intero – tagliato su specifica",
       "reset": "Reimposta"
@@ -360,8 +360,8 @@
       { "q": "Che cosa riporta la scheda pesi?", "a": "Il peso iniziale della carcassa, il peso netto di ogni taglio del vostro ordine e il peso di ossa e ritagli — così vedete esattamente cosa avete ricevuto." },
       { "q": "È possibile avere il proprio marchio sull'etichetta?", "a": "Sì. Possiamo confezionare con il vostro logo o con l'etichetta del vostro marchio, oppure in packaging personalizzato. Trovate le opzioni nella pagina Private label." },
       { "q": "È possibile ordinare mezzo agnello?", "a": "Questo servizio è pensato per agnelli interi. Le mezzene sono disponibili nella nostra gamma di agnello — basta indicarlo nella richiesta di preventivo." },
-      { "q": "È disponibile la documentazione halal?", "a": "Sì. La documentazione halal applicabile è disponibile con il vostro ordine." },
-      { "q": "Come avviene la consegna?", "a": "Refrigerata, in tutta Europa, con consegna prima delle 06:00 su richiesta. Il preventivo conferma disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine." }
+      { "q": "È disponibile la documentazione halal?", "a": "Sì. La documentazione halal pertinente è disponibile con il vostro ordine." },
+      { "q": "Come avviene la consegna?", "a": "Refrigerata, in tutta Europa, e su richiesta prima delle 06:00. Nel preventivo confermiamo disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine." }
     ]
   },
   "record": {
@@ -383,7 +383,7 @@
     "rows": {
       "legBoneless": "Cosciotto, disossato e arrotolato",
       "shoulderDiced": "Spalla, a cubetti",
-      "rackFrenched": "Carré, rifilato alla francese",
+      "rackFrenched": "Carré, alla francese",
       "loinChops": "Costolette di lombata",
       "neckSliced": "Collo, a fette",
       "shanksWhole": "Stinchi, interi",
@@ -392,7 +392,7 @@
   },
   "privateLabel": {
     "title": "Carne halal private label e packaging personalizzato | MEATELDA",
-    "description": "Agnello, manzo, capra e tacchino halal a vostro marchio: sottovuoto, vaschette etichettate e cartoni, con logo, etichetta o packaging personalizzati.",
+    "description": "Agnello, manzo, capra e tacchino halal a vostro marchio: sottovuoto, vaschette e cartoni con il vostro logo, la vostra etichetta o packaging personalizzato.",
     "eyebrow": "Confezionamento e private label",
     "title1": "Il vostro marchio. *Il nostro taglio.*",
     "lead": "Confezioni sottovuoto, vaschette etichettate per la vendita e cartoni per l'ingrosso — con il vostro logo in etichetta o in packaging interamente personalizzato.",
@@ -406,11 +406,11 @@
     },
     "options": {
       "eyebrow": "Opzioni di personalizzazione",
-      "title": "Tre modi *per renderlo vostro.*",
+      "title": "Tre modi *per farlo vostro.*",
       "items": [
         { "t": "Il vostro logo sulla nostra etichetta", "d": "Il vostro logo o marchio stampato sull'etichetta del prodotto." },
         { "t": "Etichetta con il vostro marchio", "d": "La grafica completa della vostra etichetta, applicata su ogni confezione." },
-        { "t": "Packaging personalizzato", "d": "Packaging progettato attorno al vostro marchio — chiedeteci cosa è possibile per i vostri volumi." }
+        { "t": "Packaging personalizzato", "d": "Packaging studiato sul vostro marchio — chiedeteci cosa è possibile realizzare per i vostri volumi." }
       ]
     },
     "preview": {
@@ -435,7 +435,7 @@
       "steps": [
         { "t": "Inviateci il brief", "d": "Condividete il vostro logo o la grafica dell'etichetta e i prodotti che vi servono." },
         { "t": "Ricevete il preventivo", "d": "Confermiamo formati, opzioni di etichetta, quantità e condizioni." },
-        { "t": "Approvate l'etichetta", "d": "Approvate l'etichetta prima che venga confezionato qualsiasi prodotto." },
+        { "t": "Approvate l'etichetta", "d": "Nessun prodotto viene confezionato prima della vostra approvazione." },
         { "t": "Confezionato con il vostro marchio", "d": "I vostri prodotti arrivano tagliati, confezionati ed etichettati come concordato." }
       ]
     }
@@ -444,22 +444,22 @@
     "title": "Consegna refrigerata di carne halal in tutta Europa | MEATELDA",
     "description": "Carne halal fresca con consegna refrigerata in tutta Europa e, su richiesta, prima delle 06:00. Disponibilità, fascia oraria e costi confermati nel preventivo.",
     "eyebrow": "Consegna",
-    "title1": "Consegna refrigerata in tutta Europa. *Prima delle sei, su richiesta.*",
+    "title1": "Refrigerata in tutta Europa. *Prima delle sei, su richiesta.*",
     "lead": "Carne halal fresca consegnata refrigerata a ristoranti, macellerie, dettaglianti e distributori in tutta Europa — con consegna di primo mattino, prima delle 06:00, quando vi serve.",
     "pillars": [
       { "t": "Catena del freddo, dall'inizio alla fine", "d": "Il vostro ordine viaggia refrigerato dal confezionamento fino alla vostra sede." },
       { "t": "Prima delle 06:00", "d": "Richiedete una consegna di primo mattino, prima dell'apertura della vostra cucina o del vostro negozio." },
-      { "t": "Confermato nel preventivo", "d": "Disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine vengono confermati direttamente nel vostro preventivo." }
+      { "t": "Tutto confermato nel preventivo", "d": "Disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine vengono confermati direttamente nel vostro preventivo." }
     ],
     "check": {
       "eyebrow": "Il vostro indirizzo",
       "title": "Verificate la consegna *al vostro indirizzo.*",
-      "lead": "Iniziate indicando paese e codice postale. Disponibilità, fascia di consegna e costi verranno confermati nel preventivo.",
+      "lead": "Iniziate indicando paese e codice postale: vi confermeremo disponibilità, fascia di consegna e costi nel preventivo.",
       "button": "Procedi al preventivo"
     },
     "include": {
       "title": "Per il preventivo di consegna ci servono",
-      "items": ["Paese, città e codice postale di consegna", "Data e orario di consegna preferiti", "Con quale frequenza desiderate le consegne", "Eventuali note di accesso — banchina di carico, scarico di primo mattino, referente con le chiavi"]
+      "items": ["Paese, città e codice postale di consegna", "Data e orario di consegna preferiti", "Frequenza di consegna desiderata", "Eventuali note di accesso — banchina di carico, scarico di primo mattino, referente con le chiavi"]
     },
     "faq": [
       { "q": "Dove consegnate?", "a": "In tutta Europa. Indicate l'indirizzo di consegna nella richiesta di preventivo e vi confermeremo la disponibilità." },
@@ -469,7 +469,7 @@
     ]
   },
   "quote": {
-    "title": "Richiesta preventivo – Fornitore di carne halal | MEATELDA",
+    "title": "Richiesta di preventivo – Fornitore di carne halal | MEATELDA",
     "description": "Richiedete un preventivo per agnello, manzo, capra e tacchino halal freschi: prodotti, quantità, indirizzo e data di consegna, taglio e confezionamento.",
     "eyebrow": "Richiesta di preventivo",
     "title1": "Diteci *di cosa avete bisogno.*",
@@ -478,7 +478,7 @@
     "products": {
       "t": "Prodotti",
       "empty": "La vostra lista preventivo è vuota. Aggiungete i prodotti qui sotto o sfogliate la gamma.",
-      "browse": "Sfoglia la gamma",
+      "browse": "Sfogliate la gamma",
       "add": "Aggiungi un prodotto",
       "species": "Specie",
       "product": "Prodotto",
@@ -489,7 +489,7 @@
       "pack": "Formato della confezione",
       "packPh": "es. 4 per confezione",
       "notes": "Note",
-      "notesPh": "es. rifilato alla francese, senza grasso di copertura",
+      "notesPh": "es. alla francese, senza grasso di copertura",
       "addBtn": "Aggiungi alla lista",
       "choose": "Seleziona…"
     },
@@ -501,7 +501,7 @@
       "name": "Nome del referente",
       "email": "Email",
       "phone": "Telefono / WhatsApp",
-      "contactPref": "Contatto preferito",
+      "contactPref": "Canale di contatto preferito",
       "contactPrefs": ["Email", "Telefono", "WhatsApp"]
     },
     "delivery": {
@@ -513,7 +513,7 @@
       "time": "Orario di consegna preferito",
       "times": ["Prima delle 06:00", "06:00–09:00", "09:00–12:00", "12:00–17:00", "Flessibile"],
       "frequency": "Frequenza di consegna",
-      "frequencies": ["Ordine singolo", "Settimanale", "Più volte a settimana", "Ogni due settimane", "Mensile"]
+      "frequencies": ["Ordine una tantum", "Settimanale", "Più volte a settimana", "Ogni due settimane", "Mensile"]
     },
     "requirements": {
       "t": "Taglio e confezionamento",
@@ -528,14 +528,14 @@
       "message": "Altro da aggiungere?",
       "messagePh": "Accesso per la consegna, certificati necessari, domande…"
     },
-    "submit": "Invia la richiesta di preventivo",
+    "submit": "Invia la richiesta",
     "sending": "Invio in corso…",
     "privacy": "Utilizziamo i vostri dati solo per preparare e inviare il preventivo. Leggete la nostra {link}.",
     "privacyLink": "informativa sulla privacy",
     "aside": {
       "t": "Cosa succede dopo",
       "items": ["Esaminiamo prodotti, quantità ed esigenze.", "Confermiamo la disponibilità per il vostro indirizzo e la fascia di consegna.", "Ricevete prezzi, costi di consegna e condizioni d'ordine nel preventivo."],
-      "talk": "Preferite parlarne?",
+      "talk": "Preferite parlarne a voce?",
       "talkLead": "Chiamateci o scriveteci su WhatsApp — possiamo raccogliere la vostra richiesta anche per telefono."
     },
     "success": {
@@ -547,7 +547,7 @@
     "fallback": {
       "t": "La vostra richiesta è pronta per l'invio",
       "d": "Non è stato possibile inviarla automaticamente da questa pagina. Scegliete come inviarla — è già tutto compilato.",
-      "email": "Invia per email",
+      "email": "Invia via email",
       "whatsapp": "Invia via WhatsApp",
       "copy": "Copia la richiesta",
       "copied": "Copiato"
@@ -562,8 +562,8 @@
     "fromPage": "Inviata da"
   },
   "contact": {
-    "title": "Contatti MEATELDA – Fornitore di carne halal",
-    "description": "Contattate MEATELDA per telefono, WhatsApp o email per agnello, manzo, capra e tacchino halal freschi, o richiedete un preventivo con prezzi e consegna.",
+    "title": "Contatti MEATELDA – Fornitore di carne halal all'ingrosso",
+    "description": "Agnello, manzo, capra e tacchino halal freschi: contattateci per telefono, WhatsApp o email, o richiedete un preventivo con prezzi e condizioni di consegna.",
     "eyebrow": "Contatti",
     "title1": "Parliamone. *Vi ascoltiamo.*",
     "lead": "Chiamateci, scriveteci su WhatsApp o via email — oppure inviate una richiesta di preventivo e vi risponderemo con prezzi e condizioni di consegna per il vostro indirizzo.",
@@ -588,7 +588,7 @@
       { "h": "Perché li utilizziamo", "p": "Utilizziamo questi dati esclusivamente per preparare e inviare il preventivo e per comunicare con voi in merito alla vostra richiesta e all'eventuale ordine che ne consegue. La base giuridica è costituita dall'esecuzione di misure precontrattuali adottate su vostra richiesta, ai sensi dell'art. 6, par. 1, lett. b) del GDPR, e dal nostro legittimo interesse a rispondere alle richieste commerciali, ai sensi dell'art. 6, par. 1, lett. f) del GDPR." },
       { "h": "Chi riceve i dati", "p": "La vostra richiesta ci viene recapitata tramite il nostro fornitore di hosting del sito e di gestione dei moduli, che la tratta per nostro conto. Se ci contattate tramite WhatsApp, WhatsApp (Meta) tratta i vostri messaggi secondo i propri termini. Non vendiamo i vostri dati né li utilizziamo a fini pubblicitari." },
       { "h": "Per quanto tempo li conserviamo", "p": "Conserviamo le richieste di preventivo per il tempo necessario a gestire la vostra richiesta e l'eventuale rapporto commerciale che ne segue, nonché per il periodo in cui la legge ci impone di conservare la documentazione aziendale." },
-      { "h": "I vostri diritti", "p": "Potete chiedere l'accesso ai vostri dati, la loro rettifica o cancellazione, la limitazione del trattamento od opporvi allo stesso, nonché la portabilità dei dati. Potete inoltre proporre reclamo a un'autorità di controllo per la protezione dei dati — nella Repubblica Ceca, l'Ufficio per la protezione dei dati personali (ÚOOÚ, www.uoou.cz)." },
+      { "h": "I vostri diritti", "p": "Potete chiedere l'accesso ai vostri dati, la loro rettifica o cancellazione, la limitazione del trattamento e la portabilità dei dati, nonché opporvi al trattamento. Potete inoltre proporre reclamo a un'autorità di controllo per la protezione dei dati — nella Repubblica Ceca, l'Ufficio per la protezione dei dati personali (ÚOOÚ, www.uoou.cz)." },
       { "h": "Cookie e memoria locale", "p": "Questo sito non utilizza cookie di tracciamento o pubblicitari. Salva la lingua scelta e la vostra lista preventivo nella memoria locale del browser, così da ritrovarle quando tornate; potete cancellarle in qualsiasi momento dalle impostazioni del browser." },
       { "h": "Font", "p": "Per visualizzare i nostri caratteri tipografici, questo sito carica i font da Google Fonts: il vostro browser si collega quindi ai server di Google e condivide con Google il vostro indirizzo IP." }
     ]
@@ -614,7 +614,7 @@
     "items": "{n} articoli",
     "item": "1 articolo",
     "qty": "Q.tà",
-    "send": "Procedi alla richiesta di preventivo",
+    "send": "Procedi alla richiesta",
     "clear": "Svuota la lista"
   },
   "footer": {

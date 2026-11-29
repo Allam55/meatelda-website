@@ -102,6 +102,8 @@ export function inlineSvg(svgs, name, { cls = '', label = '', quiet = false } = 
 
 /* ---------------- Small components ---------------- */
 export function halalChip(ctx, extra = '') {
+  // In Arabic the localized word already is حلال, so pair it with the Latin "HALAL" instead of repeating it.
+  if (ctx.lang === 'ar') return `<span class="halal ${extra}"><span class="halal__ar">حلال</span><span class="halal__dot" aria-hidden="true"></span><span lang="en" dir="ltr">HALAL</span></span>`;
   return `<span class="halal ${extra}"><span>${ctx.t('common.halal')}</span><span class="halal__dot" aria-hidden="true"></span><span class="halal__ar" lang="ar">حلال</span></span>`;
 }
 
