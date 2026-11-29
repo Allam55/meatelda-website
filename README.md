@@ -14,6 +14,10 @@ and distributors. No frameworks, no build dependencies: Node.js 18+ is the only 
 | Preview locally | `python -m http.server 8080 --directory dist` → http://localhost:8080 |
 | Publish to GitHub Pages | `node tools/deploy.mjs` |
 | Check a translation | `node tools/check-i18n.mjs de` (or `all`) |
+| Check every language version (links, hreflang, leftovers) | `node tools/verify-site.mjs` |
+| Check layout in every language and width (overlaps, cut-off text, overflow) | `node tools/layout-check.mjs` (serve `dist/` on port 8091 first) |
+| Rebuild the vector logo set (ME monogram, lockups, favicon) | `node tools/logo-build.mjs --preview` |
+| Make web versions of the photos in `design/photos/` | `python tools/photo-build.py` (needs Pillow) |
 | Regenerate icons + share images | `node tools/brand-assets.mjs` |
 | Audit a page (same tool used for competitors) | `node tools/audit.mjs --url <url> --out research/x` |
 
@@ -30,6 +34,15 @@ and distributors. No frameworks, no build dependencies: Node.js 18+ is the only 
 | Behaviour (quote list, cut maps, spec builder, label preview, quote form) | `src/assets/js/site.js` |
 | Page templates | `src/templates/*.mjs` |
 | Illustrations (cut maps, packaging, Europe map) | `src/assets/img/**.svg` |
+| Logo (gold, ink and bone versions of every lockup) | `src/assets/img/brand/*.svg` — traced vector, no font needed |
+| Photos: originals / web versions | `design/photos/` (not published) / `src/assets/img/photo/` |
+
+### Logo
+The ME monogram follows the packaging logo: Roman capitals (Cinzel, OFL) where the M's right leg is the E's
+upright. `tools/logo-build.mjs` renders the lettering in Chrome, traces it to vector paths and writes every lockup
+(`horizontal` for the desktop header, `compact` for phones, `stacked` with the حلال seal for the footer,
+`monogram`, `wordmark`, `seal`) plus `src/static/favicon.svg`. Run `node tools/brand-assets.mjs` afterwards for the
+PNG icons and share images.
 
 A language is published only when its file exists in `src/content/`; add the code to `languages` in
 `src/data/site.json` and run `node tools/check-i18n.mjs <code>` until it reports 0 errors.

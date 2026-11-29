@@ -1,6 +1,8 @@
 /* MEATELDA — site behaviour (vanilla JS, no dependencies) */
 (() => {
   'use strict';
+  // Never run inside someone else's frame (clickjacking guard; GitHub Pages cannot send X-Frame-Options)
+  if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.self.location.href; } catch (e) { /* cross-origin frame: stay hidden */ } return; }
   const D = document;
   const root = D.documentElement;
   const $ = (s, c = D) => c.querySelector(s);
@@ -83,7 +85,7 @@
   const KEY = 'mel.quote.v1';
   const uid = () => Math.random().toString(36).slice(2, 9);
   const Q = {
-    all: () => LS.get(KEY, []),
+    all: () => { const v = LS.get(KEY, []); return Array.isArray(v) ? v.filter((x) => x && typeof x === 'object' && typeof x.uid === 'string') : []; },
     save(list) { LS.set(KEY, list); renderAll(); },
     has: (id) => Q.all().some((x) => x.kind === 'product' && x.id === id),
     add(item) { const list = Q.all(); list.push({ uid: uid(), qty: '', unit: item.unit || 'kg', portion: '', pack: '', notes: '', ...item }); Q.save(list); },
@@ -337,7 +339,7 @@
     const spSel = $('#q-species', qform);
     const prSel = $('#q-product', qform);
     const fillProducts = () => { prSel.innerHTML = Object.entries(I.products || {}).filter(([, p]) => p.s === spSel.value).map(([id, p]) => `<option value="${id}">${esc(p.n)}</option>`).join(''); };
-    if (params.get('species') && $(`option[value="${params.get('species')}"]`, spSel)) spSel.value = params.get('species');
+    const spParam = params.get('species'); if (spParam && [...spSel.options].some((o) => o.value === spParam)) spSel.value = spParam;
     spSel.addEventListener('change', fillProducts);
     fillProducts();
     $('[data-qadd]', qform).addEventListener('click', () => { const id = prSel.value; if (!id) return; const p = I.products[id]; Q.add({ kind: 'product', id, unit: p.u === 'carcass' ? 'carcass' : (p.u || 'kg') }); });
@@ -453,6 +455,19 @@
   if ('IntersectionObserver' in window && !reduced) {
     const io2 = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-live', e.isIntersecting)), { threshold: 0.2 });
     $$('.dotmap').forEach((m) => io2.observe(m));
+  }
+
+  /* ---------- Floating WhatsApp (desktop) and action bar (phones): shown when the hero's own buttons are off screen ---------- */
+  {
+    const fab = $('.wa-fab'), bar = $('.actionbar'), heroActions = $('.hero .actions, .phero .actions');
+    const dock = (on) => { if (fab) fab.classList.toggle('is-on', on); if (bar) bar.classList.toggle('is-on', on); };
+    if (heroActions && 'IntersectionObserver' in window) {
+      // on once the hero buttons have scrolled away above the screen (not while they are still below it)
+      new IntersectionObserver(([e]) => dock(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 }).observe(heroActions);
+    } else if (fab || bar) {
+      const onScroll = () => dock(scrollY > Math.min(160, innerHeight * 0.2));
+      addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    }
   }
 
   /* ---------- Hero sparks (embers) ---------- */

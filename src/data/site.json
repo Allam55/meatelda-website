@@ -30,6 +30,17 @@
   "features": {
     "qrRecords": false
   },
-  "languages": ["cs", "de", "en", "ar", "it", "fr", "es", "tr"],
-  "defaultLanguage": "en"
+  "languages": [
+    "cs",
+    "de",
+    "en",
+    "ar",
+    "it",
+    "fr",
+    "es",
+    "tr"
+  ],
+  "defaultLanguage": "en",
+  "host": "github-pages",
+  "privacyUpdated": "2026-11-30"
 }

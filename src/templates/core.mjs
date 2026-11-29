@@ -1,4 +1,4 @@
-import { icons, mark } from './icons.mjs';
+import { icons } from './icons.mjs';
 
 export const PAGES = [
   { key: 'home', slug: '' },
@@ -14,7 +14,7 @@ export const PAGES = [
   { key: 'privacy', slug: 'privacy' },
 ];
 
-export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 // *emphasis* → <em>, after escaping
 export const em = (v) => esc(v).replace(/\*(.+?)\*/g, '<em>$1</em>');
 export const strip = (v) => String(v ?? '').replace(/\*/g, '');
@@ -122,19 +122,27 @@ export function btnWa(ctx, { label, cls = 'btn--ghost' } = {}) {
   return `<a class="btn ${cls} btn--wa" href="${waHref(ctx)}" target="_blank" rel="noopener">${icons.whatsapp}<span>${label || ctx.t('common.whatsappUs')}</span><span class="sr-only"> (${ctx.t('a11y.newTab')})</span></a>`;
 }
 
+// Logo file from src/assets/img/brand (traced vector, see tools/logo-build.mjs).
+// name: horizontal | compact | stacked | stacked-plain | monogram | wordmark | seal (+ -ink / -bone)
+export function logo(ctx, name, alt = 'MEATELDA', cls = '') {
+  const key = name.replace(/-(ink|bone)$/, '').replace(/-([a-z])/g, (m, c) => c.toUpperCase());
+  const S = ctx.site.logo.sizes[key];
+  return `<img${cls ? ` class="${cls}"` : ''} src="${ctx.rootFile(`assets/img/brand/${name}.svg`)}" width="${S.w}" height="${S.h}" alt="${esc(alt)}">`;
+}
+
 export function recordCard(ctx, { mini = false } = {}) {
   const R = ctx.record;
   const net = R.cuts.reduce((a, r) => a + r.kg, 0);
   const accounted = net + R.bonesKg + R.trimKg;
   const loss = Math.max(0, R.carcassKg - accounted);
   const share = (kg) => kg / R.carcassKg;
-  const rows = mini ? R.cuts.slice(0, 4) : R.cuts;
+  const rows = mini ? R.cuts.slice(0, 3) : R.cuts;
   const kg = ctx.t('common.kg');
   const bar = `<div class="record__bar" aria-hidden="true"><i class="b-cuts" style="width:${(share(net) * 100).toFixed(1)}%"></i><i class="b-bones" style="width:${(share(R.bonesKg) * 100).toFixed(1)}%"></i><i class="b-trim" style="width:${(share(R.trimKg) * 100).toFixed(1)}%"></i><i class="b-loss" style="width:${Math.max(0.6, share(loss) * 100).toFixed(1)}%"></i></div>`;
   const legend = `<div class="record__legend" aria-hidden="true"><span style="--c:var(--ember)">${ctx.t('record.netTotal')}</span><span style="--c:var(--brass)">${ctx.t('record.bones')}</span><span style="--c:var(--sage)">${ctx.t('record.trim')}</span></div>`;
   return `<figure class="record ${mini ? 'ticket' : ''}${R.illustrative ? ' record--illus' : ''}" aria-label="${ctx.t('record.title')}">
   <div class="record__head">
-    <div class="record__brand">${mark()}<b>MEATELDA</b></div>
+    <div class="record__brand">${logo(ctx, 'compact-ink', 'MEATELDA')}</div>
     <div class="record__title"><strong>${ctx.t('record.title')}</strong><span class="record__ref">${ctx.t('record.ref')} ${esc(R.reference)}</span></div>
   </div>
   <div class="record__carcass"><span>${ctx.t('record.carcass')}</span><strong>${ctx.num(R.carcassKg)}<small>${kg}</small></strong></div>
@@ -209,8 +217,7 @@ export function header(ctx) {
   return `<header class="hdr" data-hdr>
   <div class="wrap hdr__in">
     <a class="brand" href="${ctx.url('home')}" aria-label="MEATELDA – ${ctx.t('meta.brandSub')}, ${ctx.t('nav.home')}">
-      ${mark({ cls: 'brand__mark' })}
-      <span class="brand__text" aria-hidden="true"><span class="brand__word">MEATELDA</span><span class="brand__sub">${ctx.t('meta.brandSub')}</span></span>
+      <picture><source media="(max-width: 640px)" srcset="${ctx.rootFile('assets/img/brand/compact.svg')}" width="${ctx.site.logo.sizes.compact.w}" height="${ctx.site.logo.sizes.compact.h}">${logo(ctx, 'horizontal', '', 'brand__logo')}</picture>
     </a>
     <nav class="nav" aria-label="${ctx.t('nav.primary')}">
       <ul class="nav__list">${n('lamb')}${n('beef')}${n('goat')}${n('turkey')}<li class="nav__sep" aria-hidden="true"></li>${n('wholeLamb')}${n('privateLabel')}${n('delivery')}</ul>
@@ -254,7 +261,7 @@ export function footer(ctx) {
   <div class="wrap">
     <div class="ftr__grid">
       <div class="ftr__about">
-        <a class="brand" href="${ctx.url('home')}" aria-label="MEATELDA">${mark({ cls: 'brand__mark' })}<span class="brand__text" aria-hidden="true"><span class="brand__word">MEATELDA</span><span class="brand__sub">${ctx.t('meta.brandSub')}</span></span></a>
+        <a class="ftr__brand" href="${ctx.url('home')}" aria-label="MEATELDA – ${ctx.t('meta.brandSub')}">${logo(ctx, 'stacked', '')}</a>
         <p class="ftr__tag">${ctx.t('meta.tagline')}</p>
         <p>${ctx.t('footer.about')}</p>
         ${social ? `<div class="social" aria-label="${ctx.t('footer.follow')}">${social}</div>` : ''}
@@ -272,7 +279,7 @@ export function footer(ctx) {
         <div class="ftr__langs">${s.languages.map((l) => `<a href="${ctx.url(ctx.page.key, l)}" hreflang="${l}" lang="${l}" data-setlang="${l}"${l === ctx.lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div>
       </div>
     </div>
-    <p class="ftr__word" aria-hidden="true">MEATELDA</p>
+    <svg class="ftr__word" viewBox="${ctx.site.logo.wordmark.viewBox}" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${ctx.site.logo.wordmark.d}"/></svg>
     <div class="ftr__legal">
       <span>© ${year} MEATELDA. ${ctx.t('footer.rights')} ${legalLine ? ' · ' + legalLine : ''}</span>
       <span>${halalChip(ctx)}&nbsp; ${ctx.t('common.allHalal')}</span>
@@ -337,7 +344,7 @@ export function layout(ctx, { title, description, body, jsonld = [], bodyClass =
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com https://formspree.io; form-action 'self' https://api.web3forms.com https://formspree.io; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com https://formspree.io; form-action 'self' https://api.web3forms.com https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -358,6 +365,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="icon" href="${ctx.rootFile('favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${ctx.rootFile('apple-touch-icon.png')}">
 <link rel="manifest" href="${ctx.rootFile('site.webmanifest')}">
+<noscript><style>.wa-fab,.actionbar{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}</style></noscript>
 ${fontLinks(ctx)}
 <link rel="stylesheet" href="${ctx.asset('assets/css/site.css')}">
 ${ld}

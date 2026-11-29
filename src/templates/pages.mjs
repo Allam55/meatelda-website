@@ -1,7 +1,21 @@
-import { icons, mark } from './icons.mjs';
-import { esc, em, strip, halalChip, eyebrow, btnQuote, btnWa, waHref, recordCard, ctaBand, faqBlock, stepsList, crumbs, orgLd, breadcrumbLd, faqLd } from './core.mjs';
+import { icons } from './icons.mjs';
+import { esc, em, strip, logo, halalChip, eyebrow, btnQuote, btnWa, waHref, recordCard, ctaBand, faqBlock, stepsList, crumbs, orgLd, breadcrumbLd, faqLd } from './core.mjs';
 
 const SPECIES = ['lamb', 'beef', 'goat', 'turkey'];
+
+/* Responsive photo from src/assets/img/photo (tools/photo-build.py): AVIF, then WebP, then JPEG */
+const HERO_SIZES = '(min-width: 1024px) 56vw, 100vw';
+function photo(ctx, name, { cls = '', sizes = '100vw', alt = '', priority = false } = {}) {
+  const p = (ctx.site.photos || {})[name];
+  if (!p) return '';
+  const set = (ext) => p.widths.map((w) => `${ctx.rootFile(`assets/img/photo/${name}-${w}.${ext}`)} ${w}w`).join(', ');
+  const fallback = p.widths.includes(1280) ? 1280 : p.widths[p.widths.length - 1];
+  return `<picture>
+      <source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">
+      <source type="image/webp" srcset="${set('webp')}" sizes="${sizes}">
+      <img${cls ? ` class="${cls}"` : ''} src="${ctx.rootFile(`assets/img/photo/${name}-${fallback}.jpg`)}" srcset="${set('jpg')}" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${priority ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">
+    </picture>`;
+}
 
 /* ======================= HOME ======================= */
 export function home(ctx) {
@@ -19,9 +33,8 @@ export function home(ctx) {
       <p class="lead">${ctx.t('home.hero.lead')}</p>
       <div class="actions">${btnQuote(ctx)}${btnWa(ctx)}</div>
     </div>
-    <div class="hero__art" aria-hidden="true">
-      ${ctx.svg('lamb', { cls: 'cutmap--hero' })}
-      <div class="hero__ticket">${recordCard(ctx, { mini: true })}</div>
+    <div class="hero__media" style="background-image:url(${(ctx.site.photos['hero-trays'] || {}).lqip || ''})">
+      ${photo(ctx, 'hero-trays', { cls: 'hero__photo', sizes: HERO_SIZES, alt: ctx.raw('home.hero.photoAlt'), priority: true })}
     </div>
   </div>
   <div class="wrap"><ul class="hero__facts">${facts.map((f, i) => `<li><b>0${i + 1}</b><span>${esc(f)}</span></li>`).join('')}</ul></div>
@@ -79,7 +92,7 @@ export function home(ctx) {
     <div class="grid-4">
       ${['vacuum', 'tray', 'case'].map((k, i) => `<article class="pcard rv rv-d${i}"><div class="pcard__art">${ctx.svg('pack-' + k)}</div><div class="pcard__body"><h3 class="h3">${ctx.t('pack.' + k)}</h3><p>${ctx.t('pack.' + k + 'D')}</p></div></article>`).join('')}
       <article class="pcard pcard--cta rv rv-d3">
-        <div>${mark({ cls: 'brand__mark' })}<h3 class="h3 mt-2">${ctx.t('privateLabel.options.items.0.t')}</h3><p class="mt-1">${ctx.t('privateLabel.lead')}</p></div>
+        <div>${logo(ctx, 'monogram', '', 'pcard__mono')}<h3 class="h3 mt-2">${ctx.t('privateLabel.options.items.0.t')}</h3><p class="mt-1">${ctx.t('privateLabel.lead')}</p></div>
         <a class="btn mt-2" href="${ctx.url('privateLabel')}">${ctx.t('home.packaging.cta')}${icons.arrow}</a>
       </article>
     </div>
@@ -512,12 +525,12 @@ export function quote(ctx) {
   <div class="wrap quote-layout">
     <div>
       <div data-quote-result hidden></div>
-      <form class="form" name="quote" method="POST" action="${ctx.url('quote')}" data-netlify="true" netlify-honeypot="bot-field" data-quote novalidate>
+      <form class="form" name="quote" method="POST" action="${ctx.url('quote')}" data-quote novalidate>
         <input type="hidden" name="form-name" value="quote">
         <input type="hidden" name="lang" value="${ctx.lang}">
         <input type="hidden" name="items_json" value="">
         <input type="hidden" name="summary" value="">
-        <p class="hp"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form__errsum" role="alert" data-errsum hidden></div>
 
         <fieldset class="fset" id="f-products">
@@ -630,7 +643,7 @@ export function privacy(ctx) {
   const s = ctx.site;
   const controller = s.legal?.companyName ? `${s.legal.companyName}${s.legal.address ? ', ' + s.legal.address : ''}${s.legal.ico ? ', IČO ' + s.legal.ico : ''}` : 'MEATELDA';
   const secs = (ctx.raw('privacy.sections') || []).filter((x, i, arr) => !(i === arr.length - 1 && s.fonts?.provider === 'self'));
-  const date = new Intl.DateTimeFormat(ctx.lang === 'ar' ? 'ar-u-nu-latn' : ctx.lang, { dateStyle: 'long' }).format(new Date());
+  const date = new Intl.DateTimeFormat(ctx.lang === 'ar' ? 'ar-u-nu-latn' : ctx.lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date((ctx.site.privacyUpdated || '2026-11-30') + 'T00:00:00Z'));
   const body = `
 <section class="phero" aria-labelledby="ph-title" style="padding-bottom:3rem">
   <div class="wrap">
