@@ -16,14 +16,23 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BRAND = path.join(ROOT, 'src/assets/img/brand');
+const arg = (name, d) => { const i = process.argv.indexOf('--' + name); return i > 0 ? process.argv[i + 1] : d; };
+const TRY = arg('out', '');                                     // --out DIR: write a trial set there instead of the site
+const BRAND = TRY ? path.resolve(TRY) : path.join(ROOT, 'src/assets/img/brand');
 const PREVIEW = process.argv.includes('--preview');
 const CHROME = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].filter(Boolean).find(existsSync);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---- design constants (units: the MEATELDA cap height is 100) ----
 const CFG = {
-  weightMono: 680, weightWord: 600, weightTag: 700,
+  weightMono: +arg('mono-weight', 850), weightWord: 600, weightTag: 700,
+  // ME monogram geometry, measured from the packaging label (fractions of the cap height)
+  monoAngle: +arg('mono-angle', 55),         // both V strokes, degrees from horizontal
+  monoThick: +arg('mono-thick', 0.22),       // thick down-stroke weight
+  monoThin: +arg('mono-thin', 0.082),        // thin up-stroke weight
+  monoStart: +arg('mono-start', -0.035),     // thick stroke's left edge at the top, relative to the leg
+  monoJoin: +arg('mono-join', 0.18),         // thin stroke meets the E's upright this far below the top
+  monoOvershoot: 0.012, monoSerif: 0.16, monoFoot: 0.12,   // V point below the baseline; leg foot-serif reach and height
   wordSpacing: 0.07, tagSpacing: 0.42,       // letter-spacing in em
   monoH: 173,                                // stacked lockup: ME height (packaging ratio ≈ 1.73 × cap height)
   tagH: 31,                                  // PREMIUM MEAT cap height
@@ -47,50 +56,57 @@ window.build = async (CFG) => {
   // ---------- ME ligature ----------
   const F = 1000, BASE = 1150;
   const font = (wt, size, fam = 'Cinzel') => wt + ' ' + size + 'px ' + fam;
-  // Construction (matches the packaging monogram): Cinzel's M is sheared so its thin left leg stands upright,
-  // its own thin diagonal and right leg are cut away along the thick diagonal, a new thin diagonal is drawn as
-  // the mirror image of the thick one, and the E's upright becomes the M's right leg.
-  const W1 = 2600, H1 = 1400;
-  const fit = (pts) => { const n = pts.length, sy = pts.reduce((s, p) => s + p[0], 0), sx = pts.reduce((s, p) => s + p[1], 0), syy = pts.reduce((s, p) => s + p[0] * p[0], 0), syx = pts.reduce((s, p) => s + p[0] * p[1], 0); const b = (n * syx - sy * sx) / (n * syy - sy * sy); return { a: (sx - b * sy) / n, b, n }; };
+  // Construction measured from the packaging monogram (proportions in units of cap height):
+  // a thin upright left leg with serifs (Cinzel's M leg, straightened), a V of two straight strokes at the same angle
+  // (thick down-stroke, thin up-stroke) whose point sits on the baseline, and the E whose upright is the M's
+  // right leg; the thin stroke runs into the E's upright a little below the top, as on the label.
+  const W1 = 2800, H1 = 1400, NX = 300;
   const at = (L, y) => L.a + L.b * y;
   const cross = (L1, L2) => (L2.a - L1.a) / (L1.b - L2.b);
-  // 1. slope of the M's left leg (centre of the first run, away from the serifs)
-  const [cm, xm] = canvas(W1, H1); xm.font = font(CFG.weightMono, F); xm.fillText('M', 300, BASE);
-  const [mTop, mBot] = inkRows(xm, W1, H1);
-  const capH = mBot - mTop;
-  const legPts = [];
-  for (let y = Math.round(mTop + capH * 0.25); y < mTop + capH * 0.75; y += 3) { const r = runs(xm, W1, y); if (r.length >= 3) legPts.push([y, (r[0][0] + r[0][1]) / 2]); }
-  const k = -fit(legPts).b;                       // shear that makes the leg vertical
-  // 2. draw the sheared M and measure its strokes
-  const [cs, xs] = canvas(W1, H1); xs.setTransform(1, 0, k, 1, -k * mTop, 0); xs.font = font(CFG.weightMono, F); xs.fillText('M', 300, BASE); xs.setTransform(1, 0, 0, 1, 0, 0);
-  const thickL = [], thickR = [], thinR = [], thinW = [];
-  for (let y = Math.round(mTop + capH * 0.24); y < mTop + capH * 0.7; y += 2) { const r = runs(xs, W1, y); if (r.length === 4) { thickL.push([y, r[1][0]]); thickR.push([y, r[1][1]]); thinR.push([y, r[2][1]]); thinW.push(r[2][1] - r[2][0]); } }
-  const L0 = fit(thickL), L1 = fit(thickR), Lt = fit(thinR);
-  const yTip = cross(L0, Lt), tipX = at(L0, yTip);                  // V tip of the sheared M
-  const thinH = thinW.reduce((s, v) => s + v, 0) / thinW.length;     // horizontal width of the original thin stroke
-  const wPerp = thinH * Math.sin(Math.atan2(1, Math.abs(Lt.b)));     // its true (perpendicular) weight
-  const wNew = wPerp / Math.sin(Math.atan2(1, Math.abs(L0.b)));      // same weight at the mirrored angle
-  // 3. the E (same size and baseline): its top and the left edge of its upright
+  const avg = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+  // 1. the E: cap height and the left edge of its upright
   const [ce, xe] = canvas(1400, H1); xe.font = font(CFG.weightMono, F); xe.fillText('E', 100, BASE);
   const [eTop, eBot] = inkRows(xe, 1400, H1);
-  const eStem = Math.min(runs(xe, 1400, Math.round(eTop + (eBot - eTop) * 0.3))[0][0], runs(xe, 1400, Math.round(eTop + (eBot - eTop) * 0.72))[0][0]) - 100;
-  // 4. compose
-  const R = { a: tipX + L0.b * yTip, b: -L0.b };                     // right edge of the new thin diagonal (mirror of L0 through the tip)
-  const Lq = { a: R.a - wNew, b: R.b };                              // its left edge
-  const Lc = { a: (L0.a + L1.a) / 2, b: (L0.b + L1.b) / 2 };          // centre line of the thick stroke
-  const yQ = cross(Lq, Lc);
-  const overlap = F * 0.02;
+  const capH = eBot - eTop;
+  const eStem = Math.min(runs(xe, 1400, Math.round(eTop + capH * 0.3))[0][0], runs(xe, 1400, Math.round(eTop + capH * 0.72))[0][0]) - 100;
+  // 2. the thin left leg of Cinzel's M, sheared upright (its natural splay removed)
+  const [cm, xm] = canvas(W1, H1); xm.font = font(CFG.weightMono, F); xm.fillText('M', NX, BASE);
+  const legPts = [];
+  for (let y = Math.round(eTop + capH * 0.62); y < eTop + capH * 0.82; y += 2) { const r = runs(xm, W1, y); if (r.length >= 3) legPts.push([y, (r[0][0] + r[0][1]) / 2]); }
+  const n = legPts.length, sy = legPts.reduce((t, q) => t + q[0], 0), sxs = legPts.reduce((t, q) => t + q[1], 0), syy = legPts.reduce((t, q) => t + q[0] * q[0], 0), syx = legPts.reduce((t, q) => t + q[0] * q[1], 0);
+  const k = -((n * syx - sy * sxs) / (n * syy - sy * sy));                     // shear that makes the leg vertical
+  const shear = (c) => c.setTransform(1, 0, k, 1, -k * eTop, 0);
+  const [cn, xn] = canvas(W1, H1); shear(xn); xn.font = font(CFG.weightMono, F); xn.fillText('M', NX, BASE); xn.setTransform(1, 0, 0, 1, 0, 0);
+  const legL = [], legR = [];
+  for (let y = Math.round(eTop + capH * 0.62); y < eTop + capH * 0.82; y += 2) { const r = runs(xn, W1, y); if (r.length >= 2) { legL.push(r[0][0]); legR.push(r[0][1]); } }
+  const stemL = avg(legL), stemR = avg(legR);
+  // 3. the V
+  const th = CFG.monoAngle * Math.PI / 180, slope = 1 / Math.tan(th);
+  const thickH = CFG.monoThick * capH / Math.sin(th), thinH = CFG.monoThin * capH / Math.sin(th);
+  const L0 = { a: stemL + CFG.monoStart * capH - slope * eTop, b: slope };   // left edge of the thick stroke
+  const L1 = { a: L0.a + thickH, b: slope };                                   // its right edge
+  const yP = eBot + CFG.monoOvershoot * capH, Px = at(L0, yP);                 // point of the V
+  const Rt = { a: Px + slope * yP, b: -slope };                                // right edge of the thin stroke
+  const Lt = { a: Rt.a - thinH, b: -slope };                                   // its left edge
+  const yQ = cross(Lt, L1);                                                    // inside corner of the V
+  // 4. compose: leg (the N, clipped to its left leg and serifs), the V, then the E
   const [c1, x1] = canvas(W1, H1);
-  x1.save(); x1.beginPath(); x1.moveTo(0, 0); x1.lineTo(at(L1, 0) + 0.6, 0); x1.lineTo(at(L1, H1) + 0.6, H1); x1.lineTo(0, H1); x1.closePath(); x1.clip();
-  x1.setTransform(1, 0, k, 1, -k * mTop, 0); x1.font = font(CFG.weightMono, F); x1.fillText('M', 300, BASE); x1.restore();
-  x1.beginPath(); x1.moveTo(tipX, yTip); x1.lineTo(at(R, eTop), eTop); x1.lineTo(at(Lq, eTop), eTop); x1.lineTo(at(Lq, yQ), yQ); x1.closePath(); x1.fill();
-  // bracketed serif where the thin diagonal meets the top of the E (instead of a sharp corner)
-  { const Kx = at(Lq, eTop), sl = F * 0.045, h = F * 0.085, t = F * 0.014, Ay = eTop + h;
-    x1.beginPath(); x1.moveTo(at(Lq, Ay), Ay); x1.quadraticCurveTo(Kx - sl * 0.12, eTop + t * 1.1, Kx - sl, eTop + t);
-    x1.lineTo(Kx - sl, eTop); x1.lineTo(at(R, eTop) + 2, eTop); x1.lineTo(at(R, Ay), Ay); x1.closePath(); x1.fill(); }
-  const eX = at(R, eTop) - eStem - overlap;
+  x1.save();
+  const footY = eBot - CFG.monoFoot * capH;                                    // keep only the leg (and its foot serif)
+  x1.beginPath(); x1.moveTo(0, 0); x1.lineTo(stemR + 1, 0); x1.lineTo(stemR + 1, footY); x1.lineTo(stemR + CFG.monoSerif * capH, footY);
+  x1.lineTo(stemR + CFG.monoSerif * capH, H1); x1.lineTo(0, H1); x1.closePath(); x1.clip();
+  shear(x1); x1.font = font(CFG.weightMono, F); x1.fillText('M', NX, BASE);
+  x1.restore();
+  // the thin stroke stops where its left edge reaches the E's upright, so nothing pokes out above the join
+  const joinY = eTop + CFG.monoJoin * capH;                                    // where the thin stroke meets the E
+  const yT = joinY - thinH / slope;
+  x1.beginPath();
+  x1.moveTo(at(L0, eTop), eTop); x1.lineTo(Px, yP); x1.lineTo(at(Rt, yT), yT);
+  x1.lineTo(at(Lt, yT), yT); x1.lineTo(at(Lt, yQ), yQ); x1.lineTo(at(L1, eTop), eTop);
+  x1.closePath(); x1.fill();
+  const eX = at(Rt, joinY) - eStem - 2;
   x1.font = font(CFG.weightMono, F); x1.fillText('E', eX, BASE);
-  const dbg = { shear: +k.toFixed(4), thickDeg: +(Math.atan2(1, Math.abs(L0.b)) * 180 / Math.PI).toFixed(1), origThinDeg: +(Math.atan2(1, Math.abs(Lt.b)) * 180 / Math.PI).toFixed(1), thinPx: +wNew.toFixed(1), rows: thinW.length };
+  const dbg = { capH, shear: +k.toFixed(4), stemW: +(stemR - stemL).toFixed(1), vertexFromStem: +((Px - stemL) / capH).toFixed(3), eStemFromStem: +((at(Rt, joinY) - stemL) / capH).toFixed(3), legRows: legL.length };
 
   // ---------- word, tagline, seal text ----------
   const textPart = (txt, wt, size, spacing, fam = 'Cinzel', rtl = false) => {
@@ -258,11 +274,11 @@ for (const [name, lk] of Object.entries(L)) for (const fill of ['gold', 'ink', '
   const m = L.monogram, S = 64, inner = S * 0.8, s = inner / m.w, h = m.h * s;
   const cs = m.parts[0].cs.map((c) => c.map(([x, y]) => [x * s + (S - inner) / 2, y * s + (S - h) / 2]));
   const fav = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">${GOLD.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient></defs><rect width="64" height="64" rx="13" fill="#3a1216"/><path fill="url(#g)" fill-rule="evenodd" d="${d(cs)}"/></svg>\n`;
-  writeFileSync(path.join(ROOT, 'src/static/favicon.svg'), fav);
+  writeFileSync(TRY ? path.join(BRAND, 'favicon.svg') : path.join(ROOT, 'src/static/favicon.svg'), fav);
 }
 // data for inline use in templates (monogram + wordmark outlines, sizes of every lockup)
 const data = { sizes: Object.fromEntries(Object.entries(L).map(([k, v]) => [k, { w: Math.round(v.w + 4), h: Math.round(v.h + 4) }])), monogram: { viewBox: `0 0 ${num(L.monogram.w)} ${num(L.monogram.h)}`, d: d(L.monogram.parts[0].cs) }, wordmark: { viewBox: `0 0 ${num(L.wordmark.w)} ${num(L.wordmark.h)}`, d: d(L.wordmark.parts[0].cs) }, gold: GOLD };
-writeFileSync(path.join(ROOT, 'src/data/logo.json'), JSON.stringify(data) + '\n');
+writeFileSync(TRY ? path.join(BRAND, 'logo.json') : path.join(ROOT, 'src/data/logo.json'), JSON.stringify(data) + '\n');
 console.log('wrote', files.length, 'SVGs + src/static/favicon.svg + src/data/logo.json;', 'sizes', JSON.stringify(data.sizes));
 
 if (PREVIEW) {

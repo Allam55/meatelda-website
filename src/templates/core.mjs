@@ -127,7 +127,7 @@ export function btnWa(ctx, { label, cls = 'btn--ghost' } = {}) {
 export function logo(ctx, name, alt = 'MEATELDA', cls = '') {
   const key = name.replace(/-(ink|bone)$/, '').replace(/-([a-z])/g, (m, c) => c.toUpperCase());
   const S = ctx.site.logo.sizes[key];
-  return `<img${cls ? ` class="${cls}"` : ''} src="${ctx.rootFile(`assets/img/brand/${name}.svg`)}" width="${S.w}" height="${S.h}" alt="${esc(alt)}">`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="${ctx.rootFile(`assets/img/brand/${name}.svg`)}?v=${ctx.site.logo.v}" width="${S.w}" height="${S.h}" alt="${esc(alt)}">`;
 }
 
 export function recordCard(ctx, { mini = false } = {}) {
@@ -217,7 +217,7 @@ export function header(ctx) {
   return `<header class="hdr" data-hdr>
   <div class="wrap hdr__in">
     <a class="brand" href="${ctx.url('home')}" aria-label="MEATELDA – ${ctx.t('meta.brandSub')}, ${ctx.t('nav.home')}">
-      <picture><source media="(max-width: 640px)" srcset="${ctx.rootFile('assets/img/brand/compact.svg')}" width="${ctx.site.logo.sizes.compact.w}" height="${ctx.site.logo.sizes.compact.h}">${logo(ctx, 'horizontal', '', 'brand__logo')}</picture>
+      <picture><source media="(max-width: 640px)" srcset="${ctx.rootFile('assets/img/brand/compact.svg')}?v=${ctx.site.logo.v}" width="${ctx.site.logo.sizes.compact.w}" height="${ctx.site.logo.sizes.compact.h}">${logo(ctx, 'horizontal', '', 'brand__logo')}</picture>
     </a>
     <nav class="nav" aria-label="${ctx.t('nav.primary')}">
       <ul class="nav__list">${n('lamb')}${n('beef')}${n('goat')}${n('turkey')}<li class="nav__sep" aria-hidden="true"></li>${n('wholeLamb')}${n('privateLabel')}${n('delivery')}</ul>

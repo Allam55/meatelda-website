@@ -39,7 +39,9 @@ and distributors. No frameworks, no build dependencies: Node.js 18+ is the only 
 
 ### Logo
 The ME monogram follows the packaging logo: Roman capitals (Cinzel, OFL) where the M's right leg is the E's
-upright. `tools/logo-build.mjs` renders the lettering in Chrome, traces it to vector paths and writes every lockup
+upright. Its geometry was measured from the label (thin upright left leg, a wide V of two 55° strokes, heavy E);
+adjust with `--mono-angle`, `--mono-thick`, `--mono-thin`, `--mono-weight` and preview into a scratch folder with
+`--out .scratch/logo-try/x` before writing the site's files. `tools/logo-build.mjs` renders the lettering in Chrome, traces it to vector paths and writes every lockup
 (`horizontal` for the desktop header, `compact` for phones, `stacked` with the حلال seal for the footer,
 `monogram`, `wordmark`, `seal`) plus `src/static/favicon.svg`. Run `node tools/brand-assets.mjs` afterwards for the
 PNG icons and share images.

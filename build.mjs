@@ -34,6 +34,7 @@ if (pending.length) console.log('Not yet translated (skipped):', pending.join(',
 const products = readJSON('src/data/products.json');
 const record = readJSON('src/data/weight-record.json');
 site.logo = readJSON('src/data/logo.json');                                   // traced logo (tools/logo-build.mjs)
+site.logo.v = crypto.createHash('sha1').update(JSON.stringify(site.logo)).digest('hex').slice(0, 8); // cache-buster for logo files
 site.photos = exists('src/data/photos.json') ? readJSON('src/data/photos.json') : {}; // web photos (tools/photo-build.py)
 const en = readJSON('src/content/en.json');
 const content = {};
@@ -106,7 +107,7 @@ ${alts}
 <body data-chooser data-langs="${site.languages.join(',')}" data-mode="${mode}">
 <main class="chooser">
   <div class="chooser__in">
-    <h1 class="chooser__h"><img class="chooser__logo" src="${rel('assets/img/brand/stacked.svg')}" width="${site.logo.sizes.stacked.w}" height="${site.logo.sizes.stacked.h}" alt="MEATELDA – Premium Meat"></h1>
+    <h1 class="chooser__h"><img class="chooser__logo" src="${rel('assets/img/brand/stacked.svg')}?v=${site.logo.v}" width="${site.logo.sizes.stacked.w}" height="${site.logo.sizes.stacked.h}" alt="MEATELDA – Premium Meat"></h1>
     <p class="chooser__tag">${esc(en.meta.tagline)}</p>
     <p class="eyebrow" style="justify-content:center;margin:0">${site.languages.map((l) => esc((content[l].chooser && content[l].meta.lang === l ? content[l].chooser.prompt : null) || en.chooser.prompt)).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</p>
     <ul class="chooser__langs">${site.languages.map((l) => `<li><a href="${link(l)}" hreflang="${l}" lang="${l}" data-setlang="${l}">${esc(langNames[l])}</a></li>`).join('')}</ul>
