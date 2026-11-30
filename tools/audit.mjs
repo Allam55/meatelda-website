@@ -102,8 +102,8 @@ async function launchChrome() {
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--hide-scrollbars',
     '--mute-audio', '--disable-background-networking', '--disable-sync', '--disable-default-apps',
     '--disable-features=Translate,MediaRouter,OptimizationHints', '--lang=en-US',
-    '--window-size=1440,900', 'about:blank',
-  ], { stdio: 'ignore' });
+    '--window-size=1440,900', ...(process.env.CHROME_EXTRA_ARGS ? process.env.CHROME_EXTRA_ARGS.split('|') : []), 'about:blank',
+  ], { stdio: 'ignore' }); // e.g. CHROME_EXTRA_ARGS='--host-resolver-rules=MAP example.com 1.2.3.4'
   for (let i = 0; i < 150; i++) {
     try {
       const r = await fetch(`http://127.0.0.1:${port}/json/version`);

@@ -61,21 +61,33 @@ GitHub Pages cannot process forms, so the form uses **Web3Forms** (free):
 Until a key is set, the form still works: it prepares the full request and lets the customer send it by
 email or WhatsApp with one click.
 
-## Hosting: GitHub Pages + Namecheap
+## Hosting: GitHub Pages behind Cloudflare
 
 * Repository: https://github.com/Allam55/meatelda-website — source on `main`, built site on `gh-pages`
-  (published by `tools/deploy.mjs`).
-* Custom domain: `src/static/CNAME` (`meatelda.com`).
-* Namecheap → Domain List → meatelda.com → **Advanced DNS** → remove the parking records (keep all mail
-  records for Private Email), then add:
+  (published by `tools/deploy.mjs`). Custom domain: `src/static/CNAME` (`meatelda.com`).
+* Domain registered at **Namecheap**; its nameservers point to **Cloudflare** (Free plan):
+  `ada.ns.cloudflare.com`, `leonidas.ns.cloudflare.com`. All DNS records are edited in Cloudflare → DNS.
+* Cloudflare DNS (orange = proxied through Cloudflare, grey = DNS only):
 
-| Type | Host | Value |
-|---|---|---|
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | `allam55.github.io.` |
+| Type | Host | Value | Proxy |
+|---|---|---|---|
+| A | @ | 185.199.108.153 / .109.153 / .110.153 / .111.153 (GitHub Pages) | proxied |
+| CNAME | www | `allam55.github.io` | proxied |
+| MX | @ | `mx1.privateemail.com`, `mx2.privateemail.com` (priority 10) | DNS only |
+| TXT | @ | `v=spf1 include:spf.privateemail.com ~all` | DNS only |
+| TXT | privateemail._domainkey | DKIM key from Namecheap Private Email | DNS only |
+| TXT | _dmarc | `v=DMARC1; p=quarantine; rua=mailto:info@meatelda.com; adkim=r; aspf=r` | DNS only |
+| TXT | _github-pages-challenge-Allam55 | GitHub domain verification (keep it) | DNS only |
+| CNAME | autodiscover, autoconfig | `privateemail.com` (mail-app setup) | DNS only |
+| SRV | _autodiscover._tcp | `0 0 443 autodiscover.privateemail.com` | DNS only |
 
-* GitHub → repository → Settings → Pages → tick **Enforce HTTPS** once the certificate is issued.
+* Cloudflare settings: SSL/TLS mode **Full** (not strict: GitHub cannot renew its own certificate behind the
+  proxy, Full keeps working regardless), Always Use HTTPS, minimum TLS 1.2, HSTS 6 months (no subdomains, no
+  preload) with nosniff, Email Address Obfuscation off, Rocket Loader off, Real User Monitoring disabled.
+* Security headers come from the Cloudflare rule **Rules → Transform Rules → Response Header → "Security headers"**
+  (Content-Security-Policy incl. `frame-ancestors`, X-Frame-Options, Referrer-Policy, Permissions-Policy,
+  Cross-Origin-Opener-Policy). Keep its CSP in step with the meta CSP in `src/templates/core.mjs`.
+  securityheaders.com grade: **A+** (30 Nov 2026).
+* GitHub → Settings → Pages will report the DNS check as unsuccessful because the domain resolves to Cloudflare;
+  that is expected. Enforce HTTPS stays on.
 * Email: `info@meatelda.com` runs on Namecheap Private Email (https://privateemail.com).
