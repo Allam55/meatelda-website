@@ -575,7 +575,13 @@
       "quote": "Poptávka"
     },
     "quoteLead": "Nejrychlejší cesta k ceně: produkty, množství a doručovací adresa v jednom formuláři.",
-    "company": "Firemní údaje"
+    "company": "Firemní údaje",
+    "byCountry": {
+      "title": "Kontakty podle země",
+      "lead": "Zákazníci v těchto zemích nás zastihnou na místním čísle. Pro ostatní Evropu použijte naše hlavní číslo.",
+      "europe": "Celá Evropa",
+      "phoneWa": "Telefon a WhatsApp"
+    }
   },
   "privacy": {
     "title": "Zásady ochrany osobních údajů | MEATELDA",

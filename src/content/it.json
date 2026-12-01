@@ -575,7 +575,13 @@
       "quote": "Richiesta di preventivo"
     },
     "quoteLead": "Il modo più rapido per avere un prezzo: prodotti, quantità e indirizzo di consegna in un unico modulo.",
-    "company": "Dati aziendali"
+    "company": "Dati aziendali",
+    "byCountry": {
+      "title": "Contatti per paese",
+      "lead": "I clienti di questi paesi hanno un numero dedicato. Per il resto d’Europa usate il nostro numero principale.",
+      "europe": "Tutta Europa",
+      "phoneWa": "Telefono e WhatsApp"
+    }
   },
   "privacy": {
     "title": "Informativa sulla privacy | MEATELDA",

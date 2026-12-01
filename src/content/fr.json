@@ -1033,7 +1033,13 @@
       "quote": "Demande de devis"
     },
     "quoteLead": "Le moyen le plus rapide d'obtenir un prix : produits, quantités et adresse de livraison dans un seul formulaire.",
-    "company": "Coordonnées de l'entreprise"
+    "company": "Coordonnées de l'entreprise",
+    "byCountry": {
+      "title": "Contacts par pays",
+      "lead": "Les clients de ces pays disposent d’un numéro dédié. Pour le reste de l’Europe, utilisez notre numéro principal.",
+      "europe": "Toute l’Europe",
+      "phoneWa": "Téléphone et WhatsApp"
+    }
   },
   "privacy": {
     "title": "Politique de confidentialité | MEATELDA",

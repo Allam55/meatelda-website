@@ -575,7 +575,13 @@
       "quote": "Teklif talebi"
     },
     "quoteLead": "Fiyat almanın en hızlı yolu: ürünler, miktarlar ve teslimat adresiniz tek bir formda.",
-    "company": "Firma bilgileri"
+    "company": "Firma bilgileri",
+    "byCountry": {
+      "title": "Ülkeye göre iletişim",
+      "lead": "Bu ülkelerdeki müşterilerimiz bize yerel bir numaradan ulaşabilir. Avrupa’nın geri kalanı için ana numaramızı kullanın.",
+      "europe": "Tüm Avrupa",
+      "phoneWa": "Telefon ve WhatsApp"
+    }
   },
   "privacy": {
     "title": "Gizlilik Bildirimi | MEATELDA",

@@ -42,5 +42,17 @@
   ],
   "defaultLanguage": "en",
   "host": "github-pages",
-  "privacyUpdated": "2026-11-30"
+  "privacyUpdated": "2026-11-30",
+  "countryContacts": [
+    {
+      "country": "CZ",
+      "channel": "whatsapp",
+      "number": "+420 725 776 443"
+    },
+    {
+      "country": "DE",
+      "channel": "phone",
+      "number": "+420 727 926 798"
+    }
+  ]
 }

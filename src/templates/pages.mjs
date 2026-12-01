@@ -1,5 +1,5 @@
 import { icons } from './icons.mjs';
-import { esc, em, strip, logo, halalChip, eyebrow, btnQuote, btnWa, waHref, recordCard, ctaBand, faqBlock, stepsList, crumbs, orgLd, breadcrumbLd, faqLd } from './core.mjs';
+import { esc, em, strip, logo, countryContacts, halalChip, eyebrow, btnQuote, btnWa, waHref, recordCard, ctaBand, faqBlock, stepsList, crumbs, orgLd, breadcrumbLd, faqLd } from './core.mjs';
 
 const SPECIES = ['lamb', 'beef', 'goat', 'turkey'];
 
@@ -627,6 +627,14 @@ export function contact(ctx) {
       <a class="ccard" href="${waHref(ctx)}" target="_blank" rel="noopener">${icons.whatsapp}<h2>${ctx.t(C + '.cards.whatsapp')}</h2><b class="ltr">${esc(s.phone)}</b></a>
       <a class="ccard" href="mailto:${s.email}">${icons.mail}<h2>${ctx.t(C + '.cards.email')}</h2><b>${esc(s.email)}</b></a>
       <a class="ccard ccard--dark" href="${ctx.url('quote')}">${icons.list}<h2>${ctx.t(C + '.cards.quote')}</h2><b>${ctx.t('common.requestQuote')}</b><span class="muted" style="font-size:.9rem">${ctx.t(C + '.quoteLead')}</span></a>
+    </div>
+    <div class="bycountry" id="by-country">
+      <h2 class="h3">${ctx.t(C + '.byCountry.title')}</h2>
+      <p>${ctx.t(C + '.byCountry.lead')}</p>
+      <ul class="bycountry__list">
+        ${[...countryContacts(ctx), { countryName: ctx.t(C + '.byCountry.europe'), channelLabel: ctx.t(C + '.byCountry.phoneWa'), number: s.phone, href: 'tel:' + s.phoneHref, external: false }]
+          .map((c) => `<li><span class="bycountry__c">${c.countryName}</span><span class="bycountry__ch">${c.channelLabel}</span><a href="${c.href}"${c.external ? ' target="_blank" rel="noopener"' : ''}><span class="ltr">${esc(c.number)}</span></a></li>`).join('')}
+      </ul>
     </div>
     ${hasLegal ? `<div class="legalbox"><h2 class="h3">${ctx.t(C + '.company')}</h2>${L.companyName ? `<p><b>${esc(L.companyName)}</b></p>` : ''}${L.address ? `<p>${esc(L.address)}</p>` : ''}${L.ico ? `<p>${ctx.t('footer.ico')}: ${esc(L.ico)}</p>` : ''}${L.vat ? `<p>${ctx.t('footer.vat')}: ${esc(L.vat)}</p>` : ''}${L.registry ? `<p>${esc(L.registry)}</p>` : ''}</div>` : ''}
   </div>

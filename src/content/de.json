@@ -575,7 +575,13 @@
       "quote": "Angebotsanfrage"
     },
     "quoteLead": "Der schnellste Weg zum Preis: Produkte, Mengen und Lieferadresse in einem Formular.",
-    "company": "Firmenangaben"
+    "company": "Firmenangaben",
+    "byCountry": {
+      "title": "Kontakte nach Land",
+      "lead": "Kunden in diesen Ländern erreichen uns unter einer eigenen Nummer. Für das übrige Europa nutzen Sie bitte unsere Hauptnummer.",
+      "europe": "Ganz Europa",
+      "phoneWa": "Telefon & WhatsApp"
+    }
   },
   "privacy": {
     "title": "Datenschutzerklärung | MEATELDA",

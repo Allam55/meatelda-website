@@ -575,7 +575,13 @@
       "quote": "Quote request"
     },
     "quoteLead": "The fastest way to a price: products, quantities and your delivery address in one form.",
-    "company": "Company details"
+    "company": "Company details",
+    "byCountry": {
+      "title": "Contacts by country",
+      "lead": "Customers in these countries can reach us on a local number. For the rest of Europe, use our main number.",
+      "europe": "All of Europe",
+      "phoneWa": "Phone & WhatsApp"
+    }
   },
   "privacy": {
     "title": "Privacy Notice | MEATELDA",

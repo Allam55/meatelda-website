@@ -575,7 +575,13 @@
       "quote": "Solicitud de presupuesto"
     },
     "quoteLead": "La forma más rápida de obtener un precio: productos, cantidades y dirección de entrega en un solo formulario.",
-    "company": "Datos de la empresa"
+    "company": "Datos de la empresa",
+    "byCountry": {
+      "title": "Contactos por país",
+      "lead": "Los clientes de estos países tienen un número propio. Para el resto de Europa, utilice nuestro número principal.",
+      "europe": "Toda Europa",
+      "phoneWa": "Teléfono y WhatsApp"
+    }
   },
   "privacy": {
     "title": "Política de privacidad | MEATELDA",

@@ -270,10 +270,11 @@ export function footer(ctx) {
       <div><h2>${ctx.t('footer.services')}</h2><ul>${['wholeLamb', 'privateLabel', 'delivery', 'quote'].map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('nav.' + k)}</a></li>`).join('')}</ul></div>
       <div><h2>${ctx.t('footer.company')}</h2><ul><li><a href="${ctx.url('contact')}">${ctx.t('nav.contact')}</a></li><li><a href="${ctx.url('privacy')}">${ctx.t('footer.privacy')}</a></li></ul></div>
       <div><h2>${ctx.t('footer.contact')}</h2>
-        <ul>
-          <li><a href="tel:${s.phoneHref}"><span class="ltr">${esc(s.phone)}</span></a></li>
+        <ul class="ftr__contact">
+          <li><small>${ctx.t('contact.byCountry.europe')}</small><a href="tel:${s.phoneHref}"><span class="ltr">${esc(s.phone)}</span></a></li>
           <li><a href="${waHref(ctx)}" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="mailto:${s.email}">${esc(s.email)}</a></li>
+          ${countryContacts(ctx).map((c) => `<li><small>${c.countryName} · ${c.channelLabel}</small><a href="${c.href}"${c.external ? ' target="_blank" rel="noopener"' : ''}><span class="ltr">${esc(c.number)}</span></a></li>`).join('')}
         </ul>
         <h2 class="mt-2">${ctx.t('nav.language')}</h2>
         <div class="ftr__langs">${s.languages.map((l) => `<a href="${ctx.url(ctx.page.key, l)}" hreflang="${l}" lang="${l}" data-setlang="${l}"${l === ctx.lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div>
@@ -384,6 +385,15 @@ ${chrome(ctx)}
 </html>`;
 }
 
+// Local numbers per country (src/data/site.json → countryContacts); the main number serves all of Europe.
+export function countryContacts(ctx) {
+  return (ctx.site.countryContacts || []).filter((c) => c.number).map((c) => {
+    const digits = c.number.replace(/\D/g, '');
+    const wa = c.channel === 'whatsapp';
+    return { ...c, countryName: ctx.t('countries.' + c.country), channelLabel: ctx.t(wa ? 'contact.cards.whatsapp' : 'contact.cards.phone'), href: wa ? `https://wa.me/${digits}` : `tel:+${digits}`, external: wa };
+  });
+}
+
 export function orgLd(ctx) {
   const s = ctx.site;
   const sameAs = [s.social?.instagram, s.social?.facebook].filter(Boolean);
@@ -398,7 +408,8 @@ export function orgLd(ctx) {
     ...(L.vat ? { vatID: L.vat } : {}),
     ...(L.address ? { address: L.address } : {}),
     areaServed: { '@type': 'Place', name: 'Europe' },
-    contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: s.phoneHref, email: s.email, areaServed: 'Europe' }],
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: s.phoneHref, email: s.email, areaServed: 'Europe' },
+      ...(s.countryContacts || []).filter((c) => c.number).map((c) => ({ '@type': 'ContactPoint', contactType: 'sales', telephone: '+' + c.number.replace(/\D/g, ''), areaServed: c.country }))],
     knowsAbout: ['Halal lamb', 'Halal beef', 'Halal goat', 'Halal turkey', 'Meat cutting to specification', 'Private label meat packaging'],
     ...(sameAs.length ? { sameAs } : {}),
   };
