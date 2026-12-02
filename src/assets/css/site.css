@@ -674,7 +674,7 @@ body.menu-open { overflow: hidden; }
 .direct a:hover { color: #fff; }
 .direct__or { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(239, 231, 220, 0.7); margin-bottom: 0.75rem; }
 [lang='ar'] .direct a small, [lang='ar'] .direct__or { font-family: var(--f-body); letter-spacing: 0; }
-.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; }
 
 /* ---------- Footer ---------- */
 .ftr { background: var(--soot); color: var(--on-dark); padding-block: clamp(3.5rem, 2rem + 4vw, 6rem) 7rem; position: relative; overflow: hidden; }
@@ -695,6 +695,12 @@ body.menu-open { overflow: hidden; }
 .ftr ul a:hover { opacity: 1; text-decoration: underline; }
 .ftr__contact small { display: block; font-family: var(--f-mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-2); margin-bottom: 0.15rem; }
 [lang='ar'] .ftr__contact small { font-family: var(--f-body); letter-spacing: 0; text-transform: none; font-size: 0.78rem; }
+.ftr__acts { display: inline-flex; align-items: center; gap: 0.6rem; }
+.ftr .ftr__wa { width: 28px; height: 28px; border: 1px solid var(--line-d2); color: #3ccf7f; opacity: 0.92; }
+.ftr .ftr__wa:hover { background: #1f9e55; border-color: #1f9e55; color: #fff; opacity: 1; text-decoration: none; }
+.ftr__wa svg { width: 15px; height: 15px; }
+/* on phones the contact column takes the full width, so each number stays on one line beside its WhatsApp button */
+@media (max-width: 559px) { .ftr__reach { grid-column: 1 / -1; } }
 .ftr__langs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .ftr__langs a { padding: 0.35rem 0.65rem; border: 1px solid var(--line-d2); border-radius: 999px; font-size: 0.8rem; text-decoration: none; }
 .ftr__langs a[aria-current='true'] { border-color: var(--ember); color: var(--ember); }
@@ -935,10 +941,15 @@ body.menu-open { overflow: hidden; }
 .bycountry__list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 1.5rem; row-gap: 0.2rem; padding: 1rem 0; border-top: 1px solid var(--line); }
 .bycountry__c { grid-column: 1; font-family: var(--f-display); font-size: 1.2rem; line-height: 1.25; }
 .bycountry__ch { grid-column: 1; font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
-.bycountry__list a { grid-column: 2; grid-row: 1 / span 2; font-family: var(--f-display); font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem); text-decoration: none; white-space: nowrap; }
-.bycountry__list a:hover { color: var(--ember-ink); }
+.bycountry__acts { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 0.85rem; }
+.bycountry__num { font-family: var(--f-display); font-size: clamp(1.15rem, 1rem + 0.5vw, 1.45rem); text-decoration: none; white-space: nowrap; }
+.bycountry__num:hover { color: var(--ember-ink); }
+.bycountry__wa, .ftr__wa { display: inline-grid; place-items: center; flex: none; border-radius: 50%; text-decoration: none; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.bycountry__wa { width: 42px; height: 42px; border: 1px solid var(--line-2); color: #1f9e55; }
+.bycountry__wa:hover { background: #1f9e55; border-color: #1f9e55; color: #fff; }
+.bycountry__wa svg { width: 20px; height: 20px; }
 [lang='ar'] .bycountry__ch { font-family: var(--f-body); letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
-@media (max-width: 520px) { .bycountry__list li { grid-template-columns: 1fr; } .bycountry__list a { grid-column: 1; grid-row: auto; margin-top: 0.3rem; } }
+@media (max-width: 520px) { .bycountry__list li { grid-template-columns: 1fr; } .bycountry__acts { grid-column: 1; grid-row: auto; margin-top: 0.45rem; } }
 .legalbox { margin-top: 3rem; padding: 1.75rem; border: 1px solid var(--line); border-radius: var(--radius); display: grid; gap: 0.4rem; font-size: 0.95rem; }
 
 /* ---------- Prose ---------- */

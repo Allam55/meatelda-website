@@ -46,12 +46,18 @@
   "countryContacts": [
     {
       "country": "CZ",
-      "channel": "whatsapp",
+      "channels": [
+        "phone",
+        "whatsapp"
+      ],
       "number": "+420 725 776 443"
     },
     {
       "country": "DE",
-      "channel": "phone",
+      "channels": [
+        "phone",
+        "whatsapp"
+      ],
       "number": "+420 727 926 798"
     }
   ]

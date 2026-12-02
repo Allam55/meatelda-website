@@ -1,5 +1,5 @@
 import { icons } from './icons.mjs';
-import { esc, em, strip, logo, countryContacts, halalChip, eyebrow, btnQuote, btnWa, waHref, recordCard, ctaBand, faqBlock, stepsList, crumbs, orgLd, breadcrumbLd, faqLd } from './core.mjs';
+import { esc, em, strip, logo, countryContacts, contactLine, contactActions, halalChip, eyebrow, btnQuote, btnWa, waHref, recordCard, ctaBand, faqBlock, stepsList, crumbs, orgLd, breadcrumbLd, faqLd } from './core.mjs';
 
 const SPECIES = ['lamb', 'beef', 'goat', 'turkey'];
 
@@ -632,8 +632,8 @@ export function contact(ctx) {
       <h2 class="h3">${ctx.t(C + '.byCountry.title')}</h2>
       <p>${ctx.t(C + '.byCountry.lead')}</p>
       <ul class="bycountry__list">
-        ${[...countryContacts(ctx), { countryName: ctx.t(C + '.byCountry.europe'), channelLabel: ctx.t(C + '.byCountry.phoneWa'), number: s.phone, href: 'tel:' + s.phoneHref, external: false }]
-          .map((c) => `<li><span class="bycountry__c">${c.countryName}</span><span class="bycountry__ch">${c.channelLabel}</span><a href="${c.href}"${c.external ? ' target="_blank" rel="noopener"' : ''}><span class="ltr">${esc(c.number)}</span></a></li>`).join('')}
+        ${[...countryContacts(ctx), contactLine(ctx, ctx.t(C + '.byCountry.europe'), s.phone)]
+          .map((c) => `<li><span class="bycountry__c">${c.name}</span><span class="bycountry__ch">${c.channelLabel}</span>${contactActions(ctx, c, 'bycountry')}</li>`).join('')}
       </ul>
     </div>
     ${hasLegal ? `<div class="legalbox"><h2 class="h3">${ctx.t(C + '.company')}</h2>${L.companyName ? `<p><b>${esc(L.companyName)}</b></p>` : ''}${L.address ? `<p>${esc(L.address)}</p>` : ''}${L.ico ? `<p>${ctx.t('footer.ico')}: ${esc(L.ico)}</p>` : ''}${L.vat ? `<p>${ctx.t('footer.vat')}: ${esc(L.vat)}</p>` : ''}${L.registry ? `<p>${esc(L.registry)}</p>` : ''}</div>` : ''}

@@ -269,12 +269,10 @@ export function footer(ctx) {
       <div><h2>${ctx.t('footer.products')}</h2><ul>${['lamb', 'beef', 'goat', 'turkey'].map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('species.' + k + '.halalName')}</a></li>`).join('')}</ul></div>
       <div><h2>${ctx.t('footer.services')}</h2><ul>${['wholeLamb', 'privateLabel', 'delivery', 'quote'].map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('nav.' + k)}</a></li>`).join('')}</ul></div>
       <div><h2>${ctx.t('footer.company')}</h2><ul><li><a href="${ctx.url('contact')}">${ctx.t('nav.contact')}</a></li><li><a href="${ctx.url('privacy')}">${ctx.t('footer.privacy')}</a></li></ul></div>
-      <div><h2>${ctx.t('footer.contact')}</h2>
+      <div class="ftr__reach"><h2>${ctx.t('footer.contact')}</h2>
         <ul class="ftr__contact">
-          <li><small>${ctx.t('contact.byCountry.europe')}</small><a href="tel:${s.phoneHref}"><span class="ltr">${esc(s.phone)}</span></a></li>
-          <li><a href="${waHref(ctx)}" target="_blank" rel="noopener">WhatsApp</a></li>
+          ${[contactLine(ctx, ctx.t('contact.byCountry.europe'), s.phone), ...countryContacts(ctx)].map((c) => `<li><small>${c.name}</small>${contactActions(ctx, c, 'ftr')}</li>`).join('')}
           <li><a href="mailto:${s.email}">${esc(s.email)}</a></li>
-          ${countryContacts(ctx).map((c) => `<li><small>${c.countryName} · ${c.channelLabel}</small><a href="${c.href}"${c.external ? ' target="_blank" rel="noopener"' : ''}><span class="ltr">${esc(c.number)}</span></a></li>`).join('')}
         </ul>
         <h2 class="mt-2">${ctx.t('nav.language')}</h2>
         <div class="ftr__langs">${s.languages.map((l) => `<a href="${ctx.url(ctx.page.key, l)}" hreflang="${l}" lang="${l}" data-setlang="${l}"${l === ctx.lang ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`).join('')}</div>
@@ -387,11 +385,23 @@ ${chrome(ctx)}
 
 // Local numbers per country (src/data/site.json → countryContacts); the main number serves all of Europe.
 export function countryContacts(ctx) {
-  return (ctx.site.countryContacts || []).filter((c) => c.number).map((c) => {
-    const digits = c.number.replace(/\D/g, '');
-    const wa = c.channel === 'whatsapp';
-    return { ...c, countryName: ctx.t('countries.' + c.country), channelLabel: ctx.t(wa ? 'contact.cards.whatsapp' : 'contact.cards.phone'), href: wa ? `https://wa.me/${digits}` : `tel:+${digits}`, external: wa };
-  });
+  return (ctx.site.countryContacts || []).filter((c) => c.number).map((c) => contactLine(ctx, ctx.t('countries.' + c.country), c.number, c.channels || [c.channel || 'phone']));
+}
+
+// One number with its call link and WhatsApp link (channels: 'phone', 'whatsapp')
+export function contactLine(ctx, name, number, channels = ['phone', 'whatsapp']) {
+  const digits = number.replace(/\D/g, '');
+  const tel = channels.includes('phone'), wa = channels.includes('whatsapp');
+  const channelLabel = tel && wa ? ctx.t('contact.byCountry.phoneWa') : ctx.t(wa ? 'contact.cards.whatsapp' : 'contact.cards.phone');
+  return { name, number, channelLabel, tel: tel ? `tel:+${digits}` : '', wa: wa ? `https://wa.me/${digits}` : '' };
+}
+
+// The number (tap to call) followed by a WhatsApp button; cls prefixes the class names
+export function contactActions(ctx, c, cls) {
+  const num = `<span class="ltr">${esc(c.number)}</span>`;
+  const main = c.tel ? `<a class="${cls}__num" href="${c.tel}">${num}</a>` : `<a class="${cls}__num" href="${c.wa}" target="_blank" rel="noopener">${num}</a>`;
+  const waBtn = c.tel && c.wa ? `<a class="${cls}__wa" href="${c.wa}" target="_blank" rel="noopener" aria-label="WhatsApp ${esc(c.number)} (${ctx.t('a11y.newTab')})" title="WhatsApp">${icons.whatsapp}</a>` : '';
+  return `<span class="${cls}__acts">${main}${waBtn}</span>`;
 }
 
 export function orgLd(ctx) {

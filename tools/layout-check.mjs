@@ -4,6 +4,7 @@
 //   - text cut off inside its own box
 //   - two pieces of text drawn on top of each other
 //   - lines of a heading packed so tightly that glyphs/diacritics collide
+//   - a phone number or e-mail address broken over two lines
 //
 //   node tools/layout-check.mjs [--base http://127.0.0.1:8091] [--langs ar,de] [--pages home,quote] [--widths 390,1440] [--json out.json]
 // Needs the built site served over HTTP (python -m http.server 8091 --directory dist).
@@ -124,6 +125,15 @@ const PROBE = () => {
       const w = Math.min(x.r, d.right) - Math.max(x.l, d.left), h = Math.min(bot, d.bottom) - Math.max(top, d.top);
       if (w > 4 && h > 4) { out.push({ k: 'dock-covers', d: `${desc(dock)} covers ${desc(x.el)} "${txt(x.el)}" on the first screen` }); break; }
     }
+  }
+  // 8. a phone number or e-mail address broken over two lines
+  for (const el of document.querySelectorAll('.ltr, a[href^="tel:"], a[href^="mailto:"]')) {
+    if (el.children.length && !el.classList.contains('ltr')) continue;
+    if (hidden(el) || srOnly(el) || inSvg(el)) continue;
+    range.selectNodeContents(el);
+    const tops = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2).map((r) => r.top);
+    const lines = tops.filter((t, i) => tops.findIndex((u) => Math.abs(u - t) < 4) === i).length;
+    if (lines > 1) out.push({ k: 'number-wrapped', d: `${desc(el)} "${txt(el)}" breaks over ${lines} lines` });
   }
   // 5. lines too tight for the script (diacritics / descenders colliding)
   for (const el of document.querySelectorAll('h1,h2,h3,.display,.h1,.h2,.h3')) {
