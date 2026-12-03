@@ -4,9 +4,13 @@
 //   - text cut off inside its own box
 //   - two pieces of text drawn on top of each other
 //   - lines of a heading packed so tightly that glyphs/diacritics collide
-//   - a phone number or e-mail address broken over two lines
+//   - a phone number, e-mail address or quote reference broken over two lines
+//   - text whose colour is too close to its background to read (e.g. dark button text on a dark card)
+//   - the floating WhatsApp button / phone action bar sitting on text at the end of a page, where it can't scroll away
+// The quote page is also checked with each result card shown (what a customer sees after sending the form),
+// the way site.js shows it and with a sample reference number.
 //
-//   node tools/layout-check.mjs [--base http://127.0.0.1:8091] [--langs ar,de] [--pages home,quote] [--widths 390,1440] [--json out.json]
+//   node tools/layout-check.mjs [--base http://127.0.0.1:8091] [--langs ar,de] [--pages home,quote] [--widths 390,1440] [--contrast 3] [--json out.json]
 // Needs the built site served over HTTP (python -m http.server 8091 --directory dist).
 
 import { spawn } from 'node:child_process';
@@ -25,11 +29,12 @@ const BASE = opt.base || 'http://127.0.0.1:8091';
 const LANGS = opt.langs ? opt.langs.split(',') : site.languages;
 const PGS = PAGES.filter((p) => !opt.pages || opt.pages.split(',').includes(p.key));
 const WIDTHS = (opt.widths || '360,390,768,1024,1280,1366,1440,1536,1825,1920').split(',').map(Number);
+const MIN_CONTRAST = +opt.contrast || 3; // below this the text is treated as unreadable (WCAG's floor for large text)
 const CHROME = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean).find(existsSync);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Runs inside the page.
-const PROBE = () => {
+// Runs inside the page. mode 'end': only the check for the docked buttons at the end of the page.
+const PROBE = (mode) => {
   const vw = document.documentElement.clientWidth;
   const out = [];
   const desc = (el) => { const c = (el.className && el.className.baseVal !== undefined ? el.className.baseVal : el.className) || ''; return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (c ? '.' + String(c).trim().split(/\s+/).slice(0, 3).join('.') : ''); };
@@ -39,6 +44,25 @@ const PROBE = () => {
   const fixedAnc = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const p = styleOf(e).position; if (p === 'fixed' || p === 'sticky') return e; } return null; };
   const srOnly = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const s = styleOf(e); if (s.position === 'absolute' && (parseFloat(s.width) <= 2 || s.clip !== 'auto' || s.clipPath !== 'none')) return true; } return false; };
   const inSvg = (el) => !!el.closest('svg');
+  // 10. scrolled to the very end: the floating WhatsApp button / phone action bar must not sit on text, which could
+  //     not scroll out from under it any more (e.g. the footer's last line)
+  if (mode === 'end') {
+    if (Math.abs(scrollY + innerHeight - document.documentElement.scrollHeight) > 4) return out; // the page cannot scroll to its end
+    const range = document.createRange();
+    for (const dock of document.querySelectorAll('.wa-fab, .actionbar')) {
+      const st = styleOf(dock); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity < 0.05) continue;
+      const d = dock.getBoundingClientRect(); if (d.width < 2 || d.height < 2) continue;
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const el = n.parentElement;
+        if (!n.nodeValue.trim() || !el || dock.contains(el) || inSvg(el) || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|OPTION)$/.test(el.tagName) || hidden(el) || srOnly(el) || fixedAnc(el)) continue;
+        range.selectNodeContents(n);
+        const hit = [...range.getClientRects()].find((r) => Math.min(r.right, d.right) - Math.max(r.left, d.left) > 2 && Math.min(r.bottom, d.bottom) - Math.max(r.top, d.top) > 2);
+        if (hit) out.push({ k: 'dock-covers-end', d: `${desc(dock)} covers ${desc(el)} "${txt(el)}" at the end of the page` });
+      }
+    }
+    return out;
+  }
   // 1. page wider than viewport
   const sw = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
   if (sw > vw + 1) out.push({ k: 'page-wider', d: `scrollWidth ${sw} > ${vw}` });
@@ -126,14 +150,51 @@ const PROBE = () => {
       if (w > 4 && h > 4) { out.push({ k: 'dock-covers', d: `${desc(dock)} covers ${desc(x.el)} "${txt(x.el)}" on the first screen` }); break; }
     }
   }
-  // 8. a phone number or e-mail address broken over two lines
-  for (const el of document.querySelectorAll('.ltr, a[href^="tel:"], a[href^="mailto:"]')) {
+  // 8. a phone number, e-mail address or quote reference broken over two lines
+  for (const el of document.querySelectorAll('.ltr, a[href^="tel:"], a[href^="mailto:"], [data-ref]')) {
     if (el.children.length && !el.classList.contains('ltr')) continue;
     if (hidden(el) || srOnly(el) || inSvg(el)) continue;
     range.selectNodeContents(el);
     const tops = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2).map((r) => r.top);
     const lines = tops.filter((t, i) => tops.findIndex((u) => Math.abs(u - t) < 4) === i).length;
     if (lines > 1) out.push({ k: 'number-wrapped', d: `${desc(el)} "${txt(el)}" breaks over ${lines} lines` });
+  }
+  // 9. text too close to its background colour to read (e.g. dark button text on a dark card)
+  {
+    const MIN = Number('__MIN_CONTRAST__') || 3;
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    const memo = new Map();
+    const rgba = (c) => { if (memo.has(c)) return memo.get(c); cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = c; cx.fillRect(0, 0, 1, 1); const p = cx.getImageData(0, 0, 1, 1).data; const v = [p[0], p[1], p[2], p[3] / 255]; memo.set(c, v); return v; };
+    const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+    // the colour behind an element: its own and its ancestors' background colours, stacked; unknown (null) over a picture or gradient
+    const behind = (el) => {
+      const layers = [];
+      for (let e = el; e; e = e.parentElement) {
+        const s = styleOf(e);
+        if (s.backgroundImage && s.backgroundImage !== 'none') return null;
+        const c = rgba(s.backgroundColor);
+        if (c[3] > 0) { layers.push(c); if (c[3] >= 0.99) break; }
+      }
+      let base = [255, 255, 255];
+      for (let i = layers.length - 1; i >= 0; i--) { const c = layers[i]; base = [0, 1, 2].map((j) => c[3] * c[j] + (1 - c[3]) * base[j]); }
+      return base;
+    };
+    const seenC = new Set();
+    for (const x of boxes) {
+      const el = x.el; if (seenC.has(el)) continue; seenC.add(el);
+      if (el.closest('input, select, textarea, :disabled, [aria-disabled="true"]')) continue;
+      const s = styleOf(el);
+      if (s.backgroundClip === 'text' || s.webkitBackgroundClip === 'text') continue;
+      const fill = s.webkitTextFillColor || s.color; const fg = rgba(fill); if (fg[3] < 0.05) continue;
+      // a photo under the text (not an ancestor's background) makes the colour behind it unknown
+      if (imgs.some((q) => Math.min(x.r, q.r) - Math.max(x.l, q.l) > 2 && Math.min(x.b, q.b) - Math.max(x.t, q.t) > 2)) continue;
+      const bg = behind(el); if (!bg) continue;
+      let a = fg[3]; for (let e = el; e && e !== document.documentElement; e = e.parentElement) a *= +styleOf(e).opacity;
+      const eff = [0, 1, 2].map((j) => a * fg[j] + (1 - a) * bg[j]);
+      const L1 = lum(eff), L2 = lum(bg), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+      if (ratio < MIN) out.push({ k: 'low-contrast', d: `${desc(el)} "${txt(el)}" ${ratio.toFixed(2)}:1 (${fill} on rgb(${bg.map(Math.round).join(', ')}))` });
+    }
   }
   // 5. lines too tight for the script (diacritics / descenders colliding)
   for (const el of document.querySelectorAll('h1,h2,h3,.display,.h1,.h2,.h3')) {
@@ -155,26 +216,45 @@ async function main() {
   let id = 0; const pending = new Map();
   ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.rej(new Error(m.error.message)) : p.res(m.result); } });
   const send = (method, params = {}, sessionId) => new Promise((res, rej) => { const i = ++id; pending.set(i, { res, rej }); ws.send(JSON.stringify({ id: i, method, params, ...(sessionId ? { sessionId } : {}) })); });
-  const problems = []; let checked = 0;
+  const problems = []; let checked = 0, extra = 0;
+  const probe = (mode) => `(${PROBE.toString().replace('__MIN_CONTRAST__', String(MIN_CONTRAST))})(${mode ? JSON.stringify(mode) : ''})`;
   try {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const S = (m, p) => send(m, p, sessionId);
     await S('Page.enable');
+    const resize = (w) => S('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 700 });
+    // let fade-ins and other finite transitions finish, so colours and positions are measured at rest (endless loops are ignored)
+    const settle = (cap = 1500) => S('Runtime.evaluate', { awaitPromise: true, expression: `(() => { document.documentElement.getBoundingClientRect(); const run = document.getAnimations().filter((a) => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime) && a.playState === 'running'; }); return Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, ${cap}))]).then(() => run.length); })()` });
+    const run = async (l, page, w, mode) => {
+      const r = await S('Runtime.evaluate', { expression: probe(mode), returnByValue: true });
+      if (r.exceptionDetails) { problems.push({ l, page, w, k: 'probe-error', d: (r.exceptionDetails.exception && r.exceptionDetails.exception.description) || r.exceptionDetails.text }); return; }
+      for (const x of r.result.value || []) problems.push({ l, page, w, ...x });
+    };
     for (const l of LANGS) for (const p of PGS) {
       const url = `${BASE}/${l}/${p.slug ? p.slug + '/' : ''}`;
-      await S('Emulation.setDeviceMetricsOverride', { width: WIDTHS[0], height: 900, deviceScaleFactor: 1, mobile: WIDTHS[0] < 700 });
+      await resize(WIDTHS[0]);
       await S('Page.navigate', { url });
       for (let t = 0; t < 200; t++) { const r = await S('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true }); if (r.result.value === 'complete') break; await sleep(50); }
       await S('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => true)', awaitPromise: true });
       await S('Runtime.evaluate', { expression: 'document.querySelectorAll(".rv").forEach(e => e.classList.add("is-in")); document.querySelectorAll("details").forEach(d => d.open = true); true' });
+      await settle(4000);
+      for (const w of WIDTHS) { await resize(w); await sleep(100); await settle(); await run(l, p.key, w); checked++; }
+      // what a customer sees after sending the quote form: each result card in turn, shown the way site.js shows it
+      // (with a sample reference number; the "ready to send" card keeps the form below it, a successful send hides the form)
+      for (const tpl of p.key === 'quote' ? ['fallback', 'success'] : []) {
+        const shown = await S('Runtime.evaluate', { expression: `(() => { const box = document.querySelector('[data-quote-result]'), t = document.getElementById('tpl-${tpl}'), form = document.querySelector('form[data-quote]'); if (!box || !t) return false; box.innerHTML = t.innerHTML; box.hidden = false; const ref = box.querySelector('[data-ref]'); if (ref) ref.textContent = 'MEL-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-K7QX'; if (form) form.hidden = ${tpl === 'success'}; return true; })()`, returnByValue: true });
+        if (!shown.result.value) { problems.push({ l, page: p.key, w: 0, k: 'probe-error', d: `result card tpl-${tpl} not found` }); continue; }
+        for (const w of WIDTHS) { await resize(w); await sleep(100); await settle(); await run(l, `${p.key}+${tpl}-card`, w); extra++; }
+      }
+      if (p.key === 'quote') await S('Runtime.evaluate', { expression: `(() => { const box = document.querySelector('[data-quote-result]'), form = document.querySelector('form[data-quote]'); if (box) { box.innerHTML = ''; box.hidden = true; } if (form) form.hidden = false; return true; })()` }); // back to the form for the end-of-page check
+      // the end of the page, after the floating WhatsApp button / phone action bar have appeared
       for (const w of WIDTHS) {
-        await S('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 700 });
-        await sleep(140);
-        const r = await S('Runtime.evaluate', { expression: `(${PROBE.toString()})()`, returnByValue: true });
-        checked++;
-        if (r.exceptionDetails) { problems.push({ l, page: p.key, w, k: 'probe-error', d: r.exceptionDetails.text }); continue; }
-        for (const x of r.result.value || []) problems.push({ l, page: p.key, w, ...x });
+        await resize(w);
+        await S('Runtime.evaluate', { expression: 'scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); true' });
+        await sleep(150); // the button / bar appear on the next observer callback, then fade in
+        await settle();
+        await run(l, `${p.key}@end`, w, 'end'); extra++;
       }
     }
   } finally { ws.close(); proc.kill(); await sleep(300); try { rmSync(userDir, { recursive: true, force: true }); } catch {} }
@@ -184,7 +264,7 @@ async function main() {
   const list = [...groups.values()];
   if (opt.json) writeFileSync(opt.json, JSON.stringify(list, null, 1));
   const byKind = {}; for (const g of list) byKind[g.k] = (byKind[g.k] || 0) + 1;
-  console.log(`checked ${checked} views (${LANGS.length} languages × ${PGS.length} pages × ${WIDTHS.length} widths)`);
+  console.log(`checked ${checked} views (${LANGS.length} languages × ${PGS.length} pages × ${WIDTHS.length} widths) + ${extra} end-of-page and quote-result views`);
   console.log(Object.keys(byKind).length ? Object.entries(byKind).map(([k, n]) => `${k}: ${n}`).join(' · ') : 'no layout problems found');
   for (const g of list.slice(0, +opt.max || 120)) console.log(`  [${g.l}/${g.page} @${g.widths.join(',')}] ${g.k}: ${g.d}`);
   if (list.length) process.exit(1);

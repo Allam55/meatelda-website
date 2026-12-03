@@ -105,7 +105,7 @@ html { overflow-x: clip; }
 .sec--linen { background: var(--linen); }
 .sec--dark { background: var(--soot); color: var(--on-dark); }
 .sec--char { background: var(--char); color: var(--on-dark); }
-.sec--dark, .sec--char, .hero, .phero, .cta-band, .ftr { --line: var(--line-d); --line-2: var(--line-d2); }
+.sec--dark, .sec--char, .hero, .phero, .cta-band, .ftr, .result { --line: var(--line-d); --line-2: var(--line-d2); }
 .grain::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; background-image: var(--grain);
   opacity: 0.07; mix-blend-mode: overlay;
@@ -137,7 +137,7 @@ html { overflow-x: clip; }
 .lead { font-size: var(--t-lead); line-height: 1.55; color: var(--ink-2); max-width: 46ch; }
 .sec--dark .lead, .sec--char .lead, .hero .lead, .phero .lead, .cta-band .lead { color: var(--on-dark-2); }
 .muted { color: var(--ink-2); }
-.sec--dark .muted, .sec--char .muted { color: var(--on-dark-2); }
+.sec--dark .muted, .sec--char .muted, .ccard--dark .muted { color: var(--on-dark-2); }
 .mono { font-family: var(--f-mono); font-feature-settings: 'zero' 0; }
 
 .eyebrow {
@@ -180,8 +180,8 @@ html { overflow-x: clip; }
 .btn svg { width: 1.15em; height: 1.15em; flex: none; }
 .btn--ghost { --b-bg: transparent; --b-fg: var(--ink); --b-bd: var(--line-2); }
 .btn--ghost:hover { --b-bg: var(--ink); --b-fg: var(--bone); --b-bd: var(--ink); box-shadow: none; }
-.sec--dark .btn--ghost, .sec--char .btn--ghost, .hero .btn--ghost, .phero .btn--ghost, .cta-band .btn--ghost, .ftr .btn--ghost { --b-fg: var(--on-dark); --b-bd: var(--line-d2); }
-.sec--dark .btn--ghost:hover, .sec--char .btn--ghost:hover, .hero .btn--ghost:hover, .phero .btn--ghost:hover, .cta-band .btn--ghost:hover, .ftr .btn--ghost:hover { --b-bg: var(--on-dark); --b-fg: var(--soot); --b-bd: var(--on-dark); }
+.sec--dark .btn--ghost, .sec--char .btn--ghost, .hero .btn--ghost, .phero .btn--ghost, .cta-band .btn--ghost, .ftr .btn--ghost, .result .btn--ghost, .promo .btn--ghost { --b-fg: var(--on-dark); --b-bd: var(--line-d2); }
+.sec--dark .btn--ghost:hover, .sec--char .btn--ghost:hover, .hero .btn--ghost:hover, .phero .btn--ghost:hover, .cta-band .btn--ghost:hover, .ftr .btn--ghost:hover, .result .btn--ghost:hover, .promo .btn--ghost:hover { --b-bg: var(--on-dark); --b-fg: var(--soot); --b-bd: var(--on-dark); }
 .btn--wa svg { color: #25d366; }
 .btn--wa:hover svg { color: currentColor; }
 .btn--sm { min-height: 42px; padding: 0.6rem 1.05rem; font-size: 0.9375rem; }
@@ -679,6 +679,8 @@ body.menu-open { overflow: hidden; }
 /* ---------- Footer ---------- */
 .ftr { background: var(--soot); color: var(--on-dark); padding-block: clamp(3.5rem, 2rem + 4vw, 6rem) 7rem; position: relative; overflow: hidden; }
 @media (min-width: 900px) { .ftr { padding-bottom: 2.5rem; } }
+/* desktop screens: leave room below the last line for the floating WhatsApp button, so at the end of the page it rests under the text, not on it (print has no button) */
+@media screen and (min-width: 900px) { .ftr { padding-bottom: calc(var(--fab-gap) + var(--fab-h) + 1.25rem); } }
 .ftr__grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr 1fr; }
 @media (min-width: 900px) { .ftr__grid { grid-template-columns: 1.6fr repeat(3, 1fr) 1.3fr; } }
 .ftr__about { grid-column: 1 / -1; max-width: 38ch; }
@@ -717,9 +719,10 @@ body.menu-open { overflow: hidden; }
 .social svg { width: 18px; height: 18px; }
 
 /* ---------- WhatsApp & mobile action bar ---------- */
+:root { --fab-gap: 22px; --fab-h: 56px; } /* the footer's desktop bottom padding is derived from these */
 .wa-fab {
-  position: fixed; z-index: 90; inset-inline-end: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 0.6rem;
-  height: 56px; padding: 0 1.25rem 0 1rem; border-radius: 999px; background: #1f9e55; color: #fff; text-decoration: none; font-weight: 600;
+  position: fixed; z-index: 90; inset-inline-end: var(--fab-gap); bottom: var(--fab-gap); display: inline-flex; align-items: center; gap: 0.6rem;
+  height: var(--fab-h); padding: 0 1.25rem 0 1rem; border-radius: 999px; background: #1f9e55; color: #fff; text-decoration: none; font-weight: 600;
   box-shadow: 0 16px 34px -14px rgba(18, 140, 75, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
   transition: transform 0.3s var(--ease), background 0.3s, opacity 0.3s var(--ease), visibility 0s linear 0s;
 }
@@ -840,8 +843,9 @@ body.menu-open { overflow: hidden; }
 .result { padding: clamp(1.75rem, 1rem + 3vw, 3rem); border-radius: var(--radius-lg); background: var(--soot); color: var(--on-dark); display: grid; gap: 1rem; }
 .result h2 { font-family: var(--f-display); font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); font-weight: 330; }
 .result p { color: var(--on-dark-2); max-width: 56ch; }
-.result__ref { font-family: var(--f-mono); color: var(--ember); letter-spacing: 0.08em; }
+.result__ref { display: inline-block; font-family: var(--f-mono); color: var(--ember); letter-spacing: 0.08em; } /* the reference moves to its own line in one piece; it only wraps if even a whole line is too narrow */
 .result .actions { margin-top: 0.5rem; }
+[data-quote-result]:not([hidden]) + .form { margin-top: 2.5rem; } /* the "ready to send" card keeps the form below it: same spacing as the form's own sections */
 
 /* ---------- Spec builder ---------- */
 .builder { display: grid; gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: start; }
