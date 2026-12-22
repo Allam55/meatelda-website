@@ -12,7 +12,10 @@
 // The quote page is also checked with kilograms filled in (the estimate, and the trial-order note), and with each result
 // card shown (what a customer sees after sending the form), the way site.js shows it and with a sample reference number.
 //
-//   node tools/layout-check.mjs [--base http://127.0.0.1:8091] [--langs ar,de] [--pages home,quote] [--widths 390,1440] [--contrast 3] [--json out.json]
+//   node tools/layout-check.mjs [--base http://127.0.0.1:8091] [--langs ar,de] [--pages home,quote] [--widths 390,1440] [--contrast 3] [--fonts android|apple|brand] [--json out.json]
+// --fonts: check with other letters than this computer's. A visitor whose browser does not get the site's own fonts sees the fonts of
+//   their device, and those are wider on phones than on Windows: android = Noto Serif, Roboto, Roboto Mono; apple = stand-ins at least as
+//   wide as Iowan Old Style, San Francisco and SF Mono; brand = the site's own Fraunces, Instrument Sans, DM Mono. Needs internet.
 // Needs the built site served over HTTP (python -m http.server 8091 --directory dist).
 
 import { spawn } from 'node:child_process';
@@ -33,6 +36,13 @@ const PGS = PAGES.filter((p) => !opt.pages || opt.pages.split(',').includes(p.ke
 const WIDTHS = (opt.widths || '320,360,390,768,1024,1280,1366,1440,1536,1825,1920').split(',').map(Number); // 320: the narrowest phones, and a desktop zoomed to 400%
 const MIN_CONTRAST = +opt.contrast || 3; // below this the text is treated as unreadable (WCAG's floor for large text)
 const CHROME = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean).find(existsSync);
+const FONT_SETS = {
+  android: { css: 'family=Noto+Serif:ital,wght@0,300..600;1,300..500&family=Roboto:wght@400..700&family=Roboto+Mono:wght@400;500', display: 'Noto Serif', body: 'Roboto', mono: 'Roboto Mono' },
+  apple: { css: 'family=Gelasio:ital,wght@0,400..600;1,400..500&family=Inter:wght@400..700&family=Roboto+Mono:wght@400;500', display: 'Gelasio', body: 'Inter', mono: 'Roboto Mono' },
+  brand: { css: 'family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..500,0..100,0..1&family=Instrument+Sans:wght@400..700&family=DM+Mono:wght@400;500', display: 'Fraunces', body: 'Instrument Sans', mono: 'DM Mono' },
+};
+const FONTS = opt.fonts ? FONT_SETS[opt.fonts] : null;
+if (opt.fonts && !FONTS) { console.error(`--fonts must be one of: ${Object.keys(FONT_SETS).join(', ')}`); process.exit(2); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Runs inside the page. mode 'end': only the check for the docked buttons at the end of the page.
@@ -296,6 +306,14 @@ async function main() {
         await sleep(300);
       }
       await S('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => true)', awaitPromise: true });
+      if (FONTS && l !== 'ar') { // the Arabic pages always get all their fonts
+        const set = await S('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: `(async () => { const F = ${JSON.stringify(FONTS)};
+          await new Promise((ok) => { const k = document.createElement('link'); k.rel = 'stylesheet'; k.href = 'https://fonts.googleapis.com/css2?' + F.css + '&display=block'; k.onload = k.onerror = ok; document.head.append(k); });
+          const st = document.createElement('style'); st.textContent = ':root { --f-display: "' + F.display + '", serif; --f-body: "' + F.body + '", sans-serif; --f-mono: "' + F.mono + '", monospace; }'; document.head.append(st);
+          document.documentElement.getBoundingClientRect(); await new Promise((r) => setTimeout(r, 60)); await document.fonts.ready;
+          const got = new Set([...document.fonts].filter((x) => x.status === 'loaded').map((x) => x.family.replace(/["']/g, ''))); return [F.display, F.body, F.mono].filter((x) => !got.has(x)).join(', '); })()` });
+        if (set.exceptionDetails || set.result.value) problems.push({ l, page: p.key, w: 0, k: 'not-loaded', d: `test fonts missing (${set.result.value || 'error'}), so this result does not count` });
+      }
       await S('Runtime.evaluate', { expression: 'document.querySelectorAll(".rv").forEach(e => e.classList.add("is-in")); document.querySelectorAll("details").forEach(d => d.open = true); true' });
       await settle(4000);
       for (const w of WIDTHS) { await resize(w); await sleep(100); await settle(); await run(l, p.key, w); checked++; }
