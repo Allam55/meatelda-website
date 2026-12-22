@@ -12,3 +12,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Business papers (bank confirmation, contracts, supplier orders) — this repository is public, never commit them
+/private/
+/*.pdf
+/*.docx
+/*.xlsx
