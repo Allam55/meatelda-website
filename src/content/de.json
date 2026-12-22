@@ -369,23 +369,23 @@
     "title": "Gewichts\u00adprotokoll",
     "species": "Halal-Lamm · ganzer Schlachtkörper",
     "ref": "Nr.",
-    "carcass": "Ausgangsgewicht Schlachtkörper",
+    "carcass": "Ausgangs\u00adgewicht Schlacht\u00adkörper",
     "cut": "Teilstück",
     "count": "Stk.",
-    "weight": "Nettogewicht",
+    "weight": "Netto\u00adgewicht",
     "share": "Anteil",
-    "netTotal": "Nettogewicht Teilstücke",
+    "netTotal": "Netto\u00adgewicht Teilstücke",
     "bones": "Knochen",
     "trim": "Abschnitte",
     "accounted": "Gesamt erfasst",
-    "loss": "Zerlegeverlust",
+    "loss": "Zerlege\u00adverlust",
     "stamp": "Muster",
     "note": "Beispielhafte Darstellung. Die Werte variieren je nach Schlachtgewicht, Spezifikation und Parierung.",
     "rows": {
       "legBoneless": "Keule, entbeint & gerollt",
       "shoulderDiced": "Schulter, gewürfelt",
       "rackFrenched": "Karree, Knochen geputzt",
-      "loinChops": "Lendenkoteletts",
+      "loinChops": "Lenden\u00adkoteletts",
       "neckSliced": "Hals, in Scheiben",
       "shanksWhole": "Haxen, ganz",
       "minceBreastTrim": "Hackfleisch aus Brust & Abschnitten"
@@ -401,9 +401,9 @@
     "formats": {
       "eyebrow": "Formate",
       "title": "Drei Formate. *Ein Standard.*",
-      "vacuum": { "t": "Vakuumpackungen", "d": "Einzelne Teilstücke, eng anliegend vakuumverpackt – saubere Präsentation, einfache Handhabung, klar etikettiert." },
+      "vacuum": { "t": "Vakuum\u00adpackungen", "d": "Einzelne Teilstücke, eng anliegend vakuumverpackt – saubere Präsentation, einfache Handhabung, klar etikettiert." },
       "tray": { "t": "Etikettierte Verkaufsschalen", "d": "Portionen in Schalen angerichtet und für das Kühlregal etikettiert – verkaufsfertig." },
-      "case": { "t": "Großhandelskartons", "d": "Teilstücke und Schlachtkörperteile in Kartons, verpackt für Großhandels- und Gastronomiebestellungen." }
+      "case": { "t": "Großhandels\u00adkartons", "d": "Teilstücke und Schlachtkörperteile in Kartons, verpackt für Großhandels- und Gastronomie\u00adbestellungen." }
     },
     "options": {
       "eyebrow": "Branding-Optionen",
@@ -587,7 +587,7 @@
     "title": "Datenschutzerklärung | MEATELDA",
     "description": "Wie MEATELDA mit den personenbezogenen Daten umgeht, die Sie über diese Website, per E-Mail oder per WhatsApp übermitteln.",
     "eyebrow": "Rechtliches",
-    "title1": "Datenschutzerklärung",
+    "title1": "Datenschutz\u00aderklärung",
     "updated": "Stand: {date}",
     "sections": [
       { "h": "Wer wir sind", "p": "Diese Website wird von {controller} („MEATELDA“, „wir“) betrieben. Bei Fragen zu Ihren personenbezogenen Daten erreichen Sie uns unter {email} oder {phone}." },
@@ -637,9 +637,9 @@
     "follow": "Folgen Sie uns"
   },
   "pack": {
-    "vacuum": "Vakuumpackungen",
+    "vacuum": "Vakuum\u00adpackungen",
     "tray": "Etikettierte Verkaufsschalen",
-    "case": "Großhandelskartons",
+    "case": "Großhandels\u00adkartons",
     "vacuumD": "Einzelne Teilstücke, vakuumverpackt und etikettiert.",
     "trayD": "Fertig für das Kühlregal, mit Produkt und Gewicht etikettiert.",
     "caseD": "Teilstücke und Schlachtkörperteile in Kartons für Großhandelsbestellungen."

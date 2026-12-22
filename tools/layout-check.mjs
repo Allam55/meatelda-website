@@ -5,6 +5,8 @@
 //   - two pieces of text drawn on top of each other
 //   - lines of a heading packed so tightly that glyphs/diacritics collide
 //   - a phone number, e-mail address or quote reference broken over two lines
+//   - a word broken in the middle over two lines (a soft-hyphen break is fine)
+//   - text running past the edge of a box that cuts it off (overflow hidden, or a mask like the weight record's torn edge)
 //   - text whose colour is too close to its background to read (e.g. dark button text on a dark card)
 //   - the floating WhatsApp button / phone action bar sitting on text at the end of a page, where it can't scroll away
 // The quote page is also checked with each result card shown (what a customer sees after sending the form),
@@ -28,7 +30,7 @@ const site = JSON.parse(readFileSync(path.join(ROOT, 'src/data/site.json'), 'utf
 const BASE = opt.base || 'http://127.0.0.1:8091';
 const LANGS = opt.langs ? opt.langs.split(',') : site.languages;
 const PGS = PAGES.filter((p) => !opt.pages || opt.pages.split(',').includes(p.key));
-const WIDTHS = (opt.widths || '360,390,768,1024,1280,1366,1440,1536,1825,1920').split(',').map(Number);
+const WIDTHS = (opt.widths || '320,360,390,768,1024,1280,1366,1440,1536,1825,1920').split(',').map(Number); // 320: the narrowest phones, and a desktop zoomed to 400%
 const MIN_CONTRAST = +opt.contrast || 3; // below this the text is treated as unreadable (WCAG's floor for large text)
 const CHROME = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean).find(existsSync);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -158,6 +160,56 @@ const PROBE = (mode) => {
     const tops = [...range.getClientRects()].filter((r) => r.width > 2 && r.height > 2).map((r) => r.top);
     const lines = tops.filter((t, i) => tops.findIndex((u) => Math.abs(u - t) < 4) === i).length;
     if (lines > 1) out.push({ k: 'number-wrapped', d: `${desc(el)} "${txt(el)}" breaks over ${lines} lines` });
+  }
+  // 11. a word broken in the middle over two lines ("Datenschutzerkl|ärung"); a break at a soft hyphen is proper hyphenation.
+  //     Text marked aria-hidden is still on screen, so it is checked here too.
+  // 12. text running past the edge of a box that cuts it off: overflow hidden/clip, or a CSS mask such as the weight
+  //     record's torn-paper edge (a whole column of the table could vanish there without the page getting any wider)
+  {
+    const SHY = String.fromCharCode(0xad);
+    const shown = (el) => { for (let e = el; e && e !== document.documentElement; e = e.parentElement) { const s = styleOf(e); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0 || e.hasAttribute('hidden')) return false; } return true; };
+    const clips = new Map();
+    const clipOf = (e) => {
+      if (clips.has(e)) return clips.get(e);
+      const s = styleOf(e); let c = null;
+      const masked = (s.maskImage && s.maskImage !== 'none') || (s.webkitMaskImage && s.webkitMaskImage !== 'none');
+      if ((masked || /hidden|clip/.test(s.overflowX)) && s.textOverflow !== 'ellipsis') {
+        const q = e.getBoundingClientRect();
+        c = masked ? { l: q.left, r: q.right } : { l: q.left + parseFloat(s.borderLeftWidth), r: q.right - parseFloat(s.borderRightWidth) };
+      }
+      clips.set(e, c); return c;
+    };
+    const wordRe = new RegExp('[\\p{L}\\p{M}\\p{N}' + SHY + ']{2,}', 'gu');
+    const lineOf = (n, i) => { range.setStart(n, i); range.setEnd(n, i + 1); const r = [...range.getClientRects()].filter((q) => q.width > 0.3).pop(); return r ? r.top : null; };
+    const seenW = new Set(), seenK = new Set();
+    const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      const el = n.parentElement;
+      if (!n.nodeValue.trim() || !el || inSvg(el) || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|OPTION|TEXTAREA)$/.test(el.tagName) || srOnly(el) || !shown(el)) continue;
+      wordRe.lastIndex = 0; let m;
+      while ((m = wordRe.exec(n.nodeValue))) {
+        range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+        if (new Set([...range.getClientRects()].filter((q) => q.width > 0.5).map((q) => Math.round(q.top))).size < 2) continue; // on one line
+        let prev = null, afterShy = false, broken = false;
+        for (let i = m.index; i < m.index + m[0].length && !broken; i++) {
+          if (n.nodeValue[i] === SHY) { afterShy = true; continue; }
+          const top = lineOf(n, i); if (top === null) continue;
+          if (prev !== null && Math.abs(top - prev) > 2 && !afterShy) broken = true;
+          prev = top; afterShy = false;
+        }
+        const word = m[0].split(SHY).join('');
+        if (broken && !seenW.has(desc(el) + '|' + word)) { seenW.add(desc(el) + '|' + word); out.push({ k: 'word-broken', d: `${desc(el)} "${word}" breaks mid-word${styleOf(el).hyphens === 'auto' ? ' (hyphens: auto, but no hyphenation happened)' : ''}` }); }
+      }
+      range.selectNodeContents(n);
+      for (const q of range.getClientRects()) {
+        if (q.width < 2 || q.height < 2) continue;
+        for (let a = el; a && a !== document.body; a = a.parentElement) {
+          const c = clipOf(a); if (!c) continue;
+          const by = Math.max(c.l - q.left, q.right - c.r);
+          if (by > 1.5) { const key = desc(a) + '|' + desc(el); if (!seenK.has(key)) { seenK.add(key); out.push({ k: 'text-clipped', d: `${desc(el)} "${txt(el)}" runs ${Math.round(by)}px past the edge of ${desc(a)}, which cuts it off` }); } break; }
+        }
+      }
+    }
   }
   // 9. text too close to its background colour to read (e.g. dark button text on a dark card)
   {

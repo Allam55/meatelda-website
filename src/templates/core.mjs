@@ -140,10 +140,10 @@ export function recordCard(ctx, { mini = false } = {}) {
   const kg = ctx.t('common.kg');
   const bar = `<div class="record__bar" aria-hidden="true"><i class="b-cuts" style="width:${(share(net) * 100).toFixed(1)}%"></i><i class="b-bones" style="width:${(share(R.bonesKg) * 100).toFixed(1)}%"></i><i class="b-trim" style="width:${(share(R.trimKg) * 100).toFixed(1)}%"></i><i class="b-loss" style="width:${Math.max(0.6, share(loss) * 100).toFixed(1)}%"></i></div>`;
   const legend = `<div class="record__legend" aria-hidden="true"><span style="--c:var(--ember)">${ctx.t('record.netTotal')}</span><span style="--c:var(--brass)">${ctx.t('record.bones')}</span><span style="--c:var(--sage)">${ctx.t('record.trim')}</span></div>`;
-  return `<figure class="record ${mini ? 'ticket' : ''}${R.illustrative ? ' record--illus' : ''}" aria-label="${ctx.t('record.title')}">
+  return `<figure class="record ${mini ? 'ticket' : ''}${R.illustrative ? ' record--illus' : ''}" aria-label="${ctx.t('record.title').replace(/\xad/g, '')}">
   <div class="record__head">
     <div class="record__brand">${logo(ctx, 'compact-ink', 'MEATELDA')}</div>
-    <div class="record__title"><strong>${ctx.t('record.title')}</strong><span class="record__ref">${ctx.t('record.ref')} ${esc(R.reference)}</span></div>
+    <div class="record__title"><strong>${ctx.t('record.title')}</strong><span class="record__ref">${ctx.t('record.ref')} <span class="nowrap">${esc(R.reference)}</span></span></div>
   </div>
   <div class="record__carcass"><span>${ctx.t('record.carcass')}</span><strong>${ctx.num(R.carcassKg)}<small>${kg}</small></strong></div>
   ${bar}${mini ? '' : legend}

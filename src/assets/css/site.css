@@ -302,7 +302,20 @@ body.menu-open { overflow: hidden; }
   .lang__btn { padding: 0 0.55rem; height: 40px; }
   .qbtn, .burger { height: 40px; width: 40px; }
 }
-@media (max-width: 380px) { .brand__logo { height: 20px; } .lang__btn .i-globe { display: none; } }
+/* narrow phones: the language button drops its globe, then its arrow (leaving a square like the two buttons beside it),
+   and the logo steps down, so the logo and all three 40px buttons fit side by side at their full size, down to 320px */
+.lang__btn svg { flex: none; } /* icons keep their size */
+@media (max-width: 419px) { .lang__btn .i-globe { display: none; } }
+@media (max-width: 399px) {
+  .lang__btn { width: 40px; padding: 0; justify-content: center; }
+  .lang__btn .i-chev { display: none; }
+  .lang { position: static; } .hdr__tools { position: relative; } /* the language list opens at the header's edge, on screen */
+}
+@media (max-width: 380px) { .brand__logo { height: 20px; } }
+@media (max-width: 359px) {
+  .hdr__in { gap: 0.5rem; }
+  .brand__logo { height: clamp(16px, (100vw - 185px) / 8.463, 20px); } /* as large as fits beside the buttons (8.463 = the compact logo's width ÷ height) */
+}
 
 /* ---------- Home hero ---------- */
 .hero {
@@ -451,7 +464,7 @@ body.menu-open { overflow: hidden; }
   -webkit-mask: var(--tear) top / 12px 51% repeat-x, radial-gradient(circle at 6px 100%, transparent 5px, #000 5.5px) bottom / 12px 51% repeat-x;
   mask: var(--tear) top / 12px 51% repeat-x, radial-gradient(circle at 6px 100%, transparent 5px, #000 5.5px) bottom / 12px 51% repeat-x;
 }
-.record__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
+.record__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.6rem 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--ink); }
 .record__brand { display: flex; align-items: center; min-width: 0; }
 .record__brand img { display: block; height: 19px; width: auto; max-width: 100%; }
 .ticket .record__brand img { height: 15px; }
@@ -475,6 +488,10 @@ body.menu-open { overflow: hidden; }
 .record th:first-child { text-align: start; }
 .record td { padding: 0.5rem 0; border-bottom: 1px solid var(--line); text-align: end; font-family: var(--f-mono); font-size: 0.8rem; white-space: nowrap; }
 .record td:first-child { text-align: start; font-family: var(--f-body); font-size: 0.86rem; white-space: normal; padding-inline-end: 0.75rem; }
+.record th + th, .record td + td { padding-inline-start: 0.6rem; } /* columns never run together ("Qty" + "Net weight", "19.60" + "100.0%") */
+/* long German words in the record carry soft hyphens for the narrowest phones; from 360px the rows and labels break only between words */
+@media (min-width: 360px) { .record td, .record__carcass span, .record__legend { hyphens: none; } }
+@media (min-width: 1100px) { .record th { hyphens: none; } } /* desktop: column headings on one line */
 .record td.c-share { color: var(--ink-2); width: 4.2rem; position: relative; }
 .record td .bar { display: block; height: 2px; background: var(--ember); margin-top: 0.3rem; opacity: 0.7; }
 .record tr.r-sub td { font-weight: 600; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
@@ -493,10 +510,12 @@ body.menu-open { overflow: hidden; }
 .ticket { font-size: 0.8rem; padding: 1.25rem 1.2rem 3.2rem; }
 .ticket .record__head { align-items: center; }
 .ticket .record__ref { display: none; }
-.ticket .record__title { letter-spacing: 0.08em; font-size: 0.6rem; min-width: 0; overflow-wrap: anywhere; }
+.ticket .record__title { letter-spacing: 0.08em; font-size: 0.6rem; }
 [lang='ar'] .ticket .record__title { font-size: 0.72rem; white-space: nowrap; overflow-wrap: normal; }
 [lang='ar'] .record th { font-size: 0.72rem; white-space: nowrap; }
 .record__head > * { min-width: 0; }
+/* the title sits beside the logo while its longest word fits there; otherwise it moves under the logo (still aligned to the end) instead of breaking mid-word */
+.record__head > .record__title { flex: 1 1 0%; min-width: min-content; }
 .ticket .record__carcass { display: grid; gap: 0.35rem; }
 .ticket .record__carcass strong { font-size: 1.9rem; }
 .ticket td { padding: 0.35rem 0; font-size: 0.74rem; }
@@ -654,6 +673,9 @@ body.menu-open { overflow: hidden; }
   text-align: center; letter-spacing: 0; position: relative; padding-block: 0.1em 0.2em;
 }
 .halalblock__ar small { display: block; font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.4em; color: var(--ink-2); margin-top: -0.5rem; }
+/* side by side (from 960px) the word has under half the width: sized to that column (the word is 1.9 × its font size wide),
+   it keeps 30px+ to spare instead of losing its last letter to a second line between 960 and 1030px */
+@media (min-width: 960px) { .halalblock__ar { font-size: clamp(7rem, 20vw - 1rem, 16rem); } }
 .checks { list-style: none; display: grid; gap: 0.75rem; margin-top: 2rem; }
 .checks li { display: flex; gap: 0.75rem; align-items: center; font-weight: 500; }
 .checks svg { width: 20px; height: 20px; color: var(--moss); flex: none; }
@@ -908,6 +930,12 @@ body.menu-open { overflow: hidden; }
 .lbl__bars { height: 2.1rem; background: repeating-linear-gradient(90deg, var(--lt) 0 2px, transparent 2px 4px, var(--lt) 4px 5px, transparent 5px 8px, var(--lt) 8px 11px, transparent 11px 13px); opacity: 0.85; }
 .lbl__foot { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.68rem; opacity: 0.8; border-top: 1px solid color-mix(in srgb, var(--lt) 25%, transparent); padding-top: 0.45rem; }
 [lang='ar'] .lbl__k { font-family: var(--f-body); letter-spacing: 0; }
+/* narrow labels: the barcode moves to its own row at the end, so the weight and use-by fields get the width their words need
+   (up to 449px: in between, the three columns would squeeze German "Zu verbrauchen bis" onto three lines) */
+@media (max-width: 449px) {
+  .lbl__grid { grid-template-columns: 1fr 1fr; }
+  .lbl__bars { grid-column: 1 / -1; justify-self: end; width: min(100%, 8.5rem); height: 1.75rem; }
+}
 .lp__tray { width: min(100%, 440px); color: var(--ink); }
 .lp__tray svg { width: 100%; height: auto; }
 .aud--3 { }
@@ -928,7 +956,7 @@ body.menu-open { overflow: hidden; }
 /* ---------- Contact ---------- */
 .ccards { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .ccards { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1120px) { .ccards { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1280px) { .ccards { grid-template-columns: repeat(4, 1fr); } } /* four in a row only where the e-mail address fits on one line (below 1210px it broke as "info@meatelda.co / m") */
 .ccard { display: flex; flex-direction: column; gap: 1rem; padding: 1.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; min-height: 220px; transition: transform 0.35s var(--ease), border-color 0.3s; }
 .ccard:hover { transform: translateY(-3px); border-color: var(--ink); }
 .ccard svg { width: 28px; height: 28px; color: var(--ember-ink); }
@@ -1019,7 +1047,7 @@ input, select, textarea { max-width: 100%; min-width: 0; }
   .btn { white-space: normal; text-align: center; max-width: 100%; }
   .actions { flex-wrap: wrap; }
   .actions > .btn { flex: 1 1 100%; }
-  .record { padding-inline: 1.1rem; }
+  .record { padding-inline: 1.1rem; margin-inline: 0; } /* the card is a <figure>: on phones it drops the default 40px side margins and uses the full width */
   .record td { white-space: normal; }
   .record td.c-share { width: auto; }
   .record th { letter-spacing: 0.06em; }
