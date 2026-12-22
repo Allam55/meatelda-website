@@ -19,7 +19,7 @@
 // Needs the built site served over HTTP (python -m http.server 8091 --directory dist).
 
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -268,6 +268,8 @@ const PROBE = (mode) => {
 };
 
 async function main() {
+  // under load Windows can hold a test browser's folder for a while after it has stopped: folders of earlier checks (over an hour old) go now
+  for (const n of readdirSync(tmpdir())) if (/^mel-(layout|audit|render|logo)-[A-Za-z0-9]{6}$/.test(n)) { const d = path.join(tmpdir(), n); try { if (Date.now() - statSync(d).mtimeMs > 3600e3) rmSync(d, { recursive: true, force: true }); } catch {} }
   // port 0: Chrome takes a free one and writes it into its profile folder, so several checks can run side by side
   const userDir = mkdtempSync(path.join(tmpdir(), 'mel-layout-'));
   const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${userDir}`, '--no-first-run', '--disable-extensions', 'about:blank'], { stdio: 'ignore' });
