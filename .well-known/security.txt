@@ -1,0 +1,4 @@
+Contact: mailto:info@meatelda.com
+Expires: 2027-11-01T00:00:00Z
+Preferred-Languages: en, cs, de
+Canonical: https://meatelda.com/.well-known/security.txt
