@@ -9,7 +9,7 @@
 //   node tools/logo-build.mjs            → src/assets/img/brand/*.svg + src/data/logo.json + favicon.svg
 //   node tools/logo-build.mjs --preview  → also writes .scratch/logo-sheet.html (all lockups, dark + light)
 
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -186,7 +186,7 @@ async function renderParts() {
     const r = await S('Runtime.evaluate', { expression: `build(${JSON.stringify(CFG)})`, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails));
     return r.result.value;
-  } finally { ws.close(); proc.kill(); await sleep(300); try { rmSync(userDir, { recursive: true, force: true }); } catch {} }
+  } finally { ws.close(); if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(proc.pid), '/T', '/F'], { stdio: 'ignore' }); else proc.kill(); for (let i = 0; i < 60 && existsSync(userDir); i++) { try { rmSync(userDir, { recursive: true, force: true }); } catch {} if (existsSync(userDir)) await sleep(200); } }
 }
 
 // ---- geometry helpers ----

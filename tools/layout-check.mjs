@@ -18,7 +18,7 @@
 //   wide as Iowan Old Style, San Francisco and SF Mono; brand = the site's own Fraunces, Instrument Sans, DM Mono. Needs internet.
 // Needs the built site served over HTTP (python -m http.server 8091 --directory dist).
 
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -286,8 +286,12 @@ async function main() {
     const S = (m, p) => send(m, p, sessionId);
     await S('Page.enable');
     const resize = (w) => S('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: w < 700 });
-    // let fade-ins and other finite transitions finish, so colours and positions are measured at rest (endless loops are ignored)
-    const settle = (cap = 1500) => S('Runtime.evaluate', { awaitPromise: true, expression: `(() => { document.documentElement.getBoundingClientRect(); const run = document.getAnimations().filter((a) => { const t = a.effect && a.effect.getComputedTiming(); return t && Number.isFinite(t.endTime) && a.playState === 'running'; }); return Promise.race([Promise.all(run.map((a) => a.finished.catch(() => {}))), new Promise((r) => setTimeout(r, ${cap}))]).then(() => run.length); })()` });
+    // Wait until the page is at rest: at least three drawn frames, so that everything that reacts to a new size or scroll position has done so.
+    // Fade-ins and other finite transitions are put straight to their end; endless decorations are paused (they only cost computing time).
+    const settle = () => S('Runtime.evaluate', { awaitPromise: true, expression: `(async () => { const frame = () => new Promise((r) => { const k = setTimeout(r, 150); requestAnimationFrame(() => { clearTimeout(k); r(); }); });
+      for (let i = 0; i < 9; i++) { document.documentElement.getBoundingClientRect(); let open = 0;
+        for (const a of document.getAnimations()) { const t = a.effect && a.effect.getComputedTiming(); if (!t) continue; if (!Number.isFinite(t.endTime)) { if (a.playState === 'running') a.pause(); } else if (a.playState !== 'finished') { open++; try { a.finish(); } catch {} } }
+        if (i > 2 && !open) break; await frame(); } })()` });
     const run = async (l, page, w, mode) => {
       const r = await S('Runtime.evaluate', { expression: probe(mode), returnByValue: true });
       if (r.exceptionDetails) { problems.push({ l, page, w, k: 'probe-error', d: (r.exceptionDetails.exception && r.exceptionDetails.exception.description) || r.exceptionDetails.text }); return; }
@@ -314,33 +318,32 @@ async function main() {
           const got = new Set([...document.fonts].filter((x) => x.status === 'loaded').map((x) => x.family.replace(/["']/g, ''))); return [F.display, F.body, F.mono].filter((x) => !got.has(x)).join(', '); })()` });
         if (set.exceptionDetails || set.result.value) problems.push({ l, page: p.key, w: 0, k: 'not-loaded', d: `test fonts missing (${set.result.value || 'error'}), so this result does not count` });
       }
-      await S('Runtime.evaluate', { expression: 'document.querySelectorAll(".rv").forEach(e => e.classList.add("is-in")); document.querySelectorAll("details").forEach(d => d.open = true); true' });
-      await settle(4000);
-      for (const w of WIDTHS) { await resize(w); await sleep(100); await settle(); await run(l, p.key, w); checked++; }
+      await S('Runtime.evaluate', { expression: 'document.querySelectorAll(".rv").forEach(e => e.classList.add("is-in")); document.querySelectorAll("details").forEach(d => d.open = true); document.querySelectorAll("canvas").forEach((c) => c.remove()); true' }); // canvas: the sparks behind the headline, no text in them
+      await settle();
+      for (const w of WIDTHS) { await resize(w); await settle(); await run(l, p.key, w); checked++; }
       // the estimate with kilograms filled in: a large order of everything on sale, then a trial order below the minimum
       if (p.key === 'quote') for (const [state, kg] of [['large-order', 12750.5], ['trial-order', 400]]) {
         const filled = await S('Runtime.evaluate', { expression: `(() => { const f = [...document.querySelectorAll('[data-kg]')]; f.forEach((i) => { i.value = '${kg}'; i.dispatchEvent(new Event('input', { bubbles: true })); }); return f.length; })()`, returnByValue: true });
         if (!filled.result.value) break; // the whole range is on sale: no kilogram fields
-        for (const w of WIDTHS) { await resize(w); await sleep(60); await settle(); await run(l, `${p.key}+${state}`, w); extra++; }
+        for (const w of WIDTHS) { await resize(w); await settle(); await run(l, `${p.key}+${state}`, w); extra++; }
       }
       // what a customer sees after sending the quote form: each result card in turn, shown the way site.js shows it
       // (with a sample reference number; the "ready to send" card keeps the form below it, a successful send hides the form)
       for (const tpl of p.key === 'quote' ? ['fallback', 'success'] : []) {
         const shown = await S('Runtime.evaluate', { expression: `(() => { const box = document.querySelector('[data-quote-result]'), t = document.getElementById('tpl-${tpl}'), form = document.querySelector('form[data-quote]'); if (!box || !t) return false; box.innerHTML = t.innerHTML; box.hidden = false; const ref = box.querySelector('[data-ref]'); if (ref) ref.textContent = 'MEL-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-K7QX'; if (form) form.hidden = ${tpl === 'success'}; return true; })()`, returnByValue: true });
         if (!shown.result.value) { problems.push({ l, page: p.key, w: 0, k: 'probe-error', d: `result card tpl-${tpl} not found` }); continue; }
-        for (const w of WIDTHS) { await resize(w); await sleep(100); await settle(); await run(l, `${p.key}+${tpl}-card`, w); extra++; }
+        for (const w of WIDTHS) { await resize(w); await settle(); await run(l, `${p.key}+${tpl}-card`, w); extra++; }
       }
       if (p.key === 'quote') await S('Runtime.evaluate', { expression: `(() => { const box = document.querySelector('[data-quote-result]'), form = document.querySelector('form[data-quote]'); if (box) { box.innerHTML = ''; box.hidden = true; } if (form) form.hidden = false; return true; })()` }); // back to the form for the end-of-page check
       // the end of the page, after the floating WhatsApp button / phone action bar have appeared
       for (const w of WIDTHS) {
         await resize(w);
         await S('Runtime.evaluate', { expression: 'scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }); true' });
-        await sleep(150); // the button / bar appear on the next observer callback, then fade in
-        await settle();
+        await settle(); // the button / bar appear on the next observer callback, then fade in
         await run(l, `${p.key}@end`, w, 'end'); extra++;
       }
     }
-  } finally { ws.close(); proc.kill(); await sleep(300); try { rmSync(userDir, { recursive: true, force: true }); } catch {} }
+  } finally { ws.close(); if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(proc.pid), '/T', '/F'], { stdio: 'ignore' }); else proc.kill(); for (let i = 0; i < 60 && existsSync(userDir); i++) { try { rmSync(userDir, { recursive: true, force: true }); } catch {} if (existsSync(userDir)) await sleep(200); } } // Windows lets go of the files only when the browser has really stopped
   // group identical findings across widths
   const groups = new Map();
   for (const x of problems) { const key = `${x.l}|${x.page}|${x.k}|${x.d.replace(/-?\d+(\.\d+)?/g, '#')}`; if (!groups.has(key)) groups.set(key, { ...x, widths: [] }); groups.get(key).widths.push(x.w); }

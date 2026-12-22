@@ -12,7 +12,7 @@
 //   desktop-fold.jpg, desktop-01.jpg ...          (viewport + full-page segments)
 //   mobile-fold.jpg,  mobile-01.jpg ...
 
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -111,7 +111,7 @@ async function launchChrome() {
     } catch {}
     await sleep(100);
   }
-  proc.kill();
+  if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(proc.pid), '/T', '/F'], { stdio: 'ignore' }); else proc.kill();
   throw new Error('Chrome did not start');
 }
 
@@ -313,8 +313,8 @@ async function auditOne(cdp, url, profileName, outDir, opts) {
     process.exitCode = 1;
   } finally {
     try { ws.close(); } catch {}
-    proc.kill();
+    if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(proc.pid), '/T', '/F'], { stdio: 'ignore' }); else proc.kill();
     await sleep(400);
-    try { rmSync(userDir, { recursive: true, force: true }); } catch {}
+    for (let i = 0; i < 60 && existsSync(userDir); i++) { try { rmSync(userDir, { recursive: true, force: true }); } catch {} if (existsSync(userDir)) await sleep(200); }
   }
 })();

@@ -5,7 +5,7 @@
 //   node tools/render.mjs --in page.html --out shot.png --w 1080 --h 1350 [--dpr 1] [--selector .post] [--full] [--wait 300]
 //   node tools/render.mjs --batch jobs.json     (jobs: [{in,out,w,h,dpr,selector,full}])
 
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync, rmSync, existsSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -62,7 +62,7 @@ async function main() {
       await send('Target.closeTarget', { targetId });
     }
   } finally {
-    ws.close(); proc.kill(); await sleep(300); try { rmSync(userDir, { recursive: true, force: true }); } catch {}
+    ws.close(); if (process.platform === 'win32') spawnSync('taskkill', ['/PID', String(proc.pid), '/T', '/F'], { stdio: 'ignore' }); else proc.kill(); for (let i = 0; i < 60 && existsSync(userDir); i++) { try { rmSync(userDir, { recursive: true, force: true }); } catch {} if (existsSync(userDir)) await sleep(200); }
   }
 }
 main().catch((e) => { console.error(e); process.exit(1); });
