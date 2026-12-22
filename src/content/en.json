@@ -61,6 +61,73 @@
     "required": "required",
     "optional": "optional"
   },
+  "offer": {
+    "strip": "Available now: whole halal lamb and goat carcasses. All other products are currently sold out.",
+    "stripCta": "See prices",
+    "on": "Available now",
+    "off": "Sold out",
+    "eyebrow": "Current offer",
+    "title": "Halal lamb and goat, *as whole carcasses.*",
+    "lead": "We are currently selling whole halal lamb and goat carcasses. All our other products are sold out at the moment.",
+    "perKg": "per kg of carcass",
+    "lambNote": "For orders of 3 tonnes or more.",
+    "onRequest": "Price on request",
+    "goatNote": "The price depends on how many kilograms you order.",
+    "terms": [
+      { "t": "Minimum order: 3 tonnes", "d": "Want to start with a smaller trial order? Ask us for a price." },
+      { "t": "{deposit} now, {rest} on delivery", "d": "You pay {deposit} of the amount when you order and the remaining {rest} on delivery." },
+      { "t": "Transport by country", "d": "Calculated for your delivery country and added to your invoice. Free for orders over 5 tonnes." },
+      { "t": "Certificates and videos", "d": "We send them to you on request." }
+    ],
+    "hero": {
+      "eyebrow": "Available now",
+      "titleA": "Fresh Halal Meat.",
+      "titleB": "Lamb and Goat Carcasses.",
+      "lead": "Whole halal carcasses for butchers, restaurants, retailers and distributors. Chilled delivery across Europe.",
+      "facts": ["Lamb carcass: {price} per kg", "Goat carcass: price on request", "Minimum order: 3 tonnes", "Free transport over 5 tonnes"]
+    },
+    "meta": { "title": "MEATELDA – Halal Lamb and Goat Carcasses, Wholesale", "description": "Whole halal lamb carcasses at {price} per kg, goat on request. Minimum order 3 tonnes, chilled delivery across Europe, free transport over 5 tonnes." },
+    "rangeLead": "Lamb, beef, goat and turkey, as carcasses and as cuts. Right now you can order whole lamb and goat carcasses; everything else is sold out.",
+    "audience": ["Whole carcasses for kitchens that do their own cutting, with delivery before 06:00 on request.", "Whole carcasses for your own cutting and your counter.", "Whole carcasses for shops with their own meat counter.", "Carcasses by the tonne, with chilled delivery across Europe."],
+    "lamb": {
+      "title": "Halal Lamb Carcasses, Wholesale | MEATELDA",
+      "description": "Whole halal lamb carcasses at {price} per kg, from 3 tonnes. Trial orders on request. Chilled delivery across Europe, free transport over 5 tonnes.",
+      "title1": "Halal lamb, *as whole carcasses.*",
+      "lead": "Whole lamb carcasses are available now at {price} per kg. Half carcasses, cuts, offal and bones are currently sold out."
+    },
+    "goat": {
+      "title": "Halal Goat Carcasses, Wholesale | MEATELDA",
+      "description": "Whole halal goat carcasses, priced by the quantity you order. Minimum order 3 tonnes, chilled delivery across Europe, free transport over 5 tonnes.",
+      "title1": "Halal goat, *as whole carcasses.*",
+      "lead": "Whole goat carcasses are available now. The price depends on how many kilograms you order. Half carcasses, cuts, offal and bones are currently sold out."
+    },
+    "listLead": "You can order the whole carcass now. Everything marked “Sold out” is currently unavailable.",
+    "gone": { "d": "We are currently selling whole halal lamb and goat carcasses.", "meta": "{name}: sold out.", "cta": "See what's available" },
+    "quoteLead": "Lamb costs {price} per kg; for goat, the price depends on the quantity. Tell us how many kilograms you need and where to deliver them.",
+    "quoteDescription": "Request whole halal lamb and goat carcasses: enter the kilograms and your delivery address and receive the price with transport to your country.",
+    "kg": "Quantity in kg",
+    "kgPh": "e.g. 3000",
+    "calc": {
+      "t": "Estimate",
+      "empty": "Enter the kilograms to see an estimate.",
+      "total": "Total quantity",
+      "goods": "Lamb, excluding transport",
+      "goat": "Goat",
+      "goatV": "Price in your quote",
+      "transport": "Transport",
+      "free": "Free (over 5 tonnes)",
+      "country": "Calculated for your country and added to the invoice",
+      "now": "Of which {deposit} when you order",
+      "trial": "Below 3 tonnes this is a trial order: your quote will tell you the price.",
+      "note": "Estimate only. Your quote confirms the final price."
+    },
+    "extras": "Documents & message",
+    "docs": "Please send me",
+    "docsO": ["Certificates", "Videos"],
+    "errItems": "Please enter how many kilograms you need.",
+    "removed": "We removed sold-out products from your list.",
+    "code": "Order code"
+  },
   "species": {
     "lamb": { "name": "Lamb", "halalName": "Halal lamb", "lower": "lamb" },
     "beef": { "name": "Beef", "halalName": "Halal beef", "lower": "beef" },
@@ -221,7 +288,7 @@
       "points": [
         { "t": "Chilled delivery", "d": "Fresh halal meat delivered chilled to your door, across Europe." },
         { "t": "Before 06:00", "d": "Request an early delivery that arrives before your kitchen or shop opens." },
-        { "t": "Confirmed in your quote", "d": "Availability for your address, the delivery window, fees and order terms — confirmed directly in your quote." }
+        { "t": "Transport by country", "d": "Transport is calculated for your delivery country and added to your invoice. For orders over 5 tonnes it is free." }
       ],
       "cta": "Check delivery to your address"
     },
@@ -229,18 +296,18 @@
       "index": "06",
       "eyebrow": "Halal",
       "title": "Halal. *Clearly stated, properly documented.*",
-      "body": "Every product we supply is halal — lamb, beef, goat and turkey. Applicable halal documentation is available with your order.",
-      "points": ["All products halal", "Documentation available with your order", "Clear product labelling"]
+      "body": "Every product we supply is halal — lamb, beef, goat and turkey. Halal certificates are available on request.",
+      "points": ["All products halal", "Certificates on request", "Clear product labelling"]
     },
     "process": {
       "index": "07",
       "eyebrow": "How ordering works",
       "title": "From request to delivery, *in four steps.*",
       "steps": [
-        { "t": "Request a quote", "d": "Tell us the products, quantities, delivery address and any cutting or packing requirements." },
-        { "t": "Receive your quote", "d": "We confirm prices, availability for your address, the delivery window, fees and order terms." },
-        { "t": "Cut & packed", "d": "Your order is cut, portioned and packed to your specification." },
-        { "t": "Delivered chilled", "d": "Delivered chilled to your door — before 06:00 if you requested it." }
+        { "t": "Request a quote", "d": "Tell us how many kilograms you need and where to deliver them." },
+        { "t": "Receive your quote", "d": "We confirm the price, the transport cost for your country and the delivery date." },
+        { "t": "Pay {deposit}", "d": "Your order is confirmed once {deposit} of the amount is paid." },
+        { "t": "Delivered chilled", "d": "Your order arrives chilled. You pay the remaining {rest} on delivery." }
       ]
     }
   },
@@ -360,8 +427,8 @@
     "faq": [
       { "q": "What does the weight record show?", "a": "The starting carcass weight, the net weight of every cut in your order, and the weights of bones and trim — so you can see exactly what you received." },
       { "q": "Can my own brand be on the label?", "a": "Yes. We can pack with your logo or brand label, or in custom-branded packaging. See Private Label for the options." },
-      { "q": "Can I order half a lamb?", "a": "This service is built around whole lambs. Half carcasses are available in our lamb range — just mention it in your quote." },
-      { "q": "Is halal documentation available?", "a": "Yes. Applicable halal documentation is available with your order." },
+      { "q": "Can I order half a lamb?", "a": "This service is built around whole lambs. Half carcasses are part of our lamb range; the lamb page shows whether they are available." },
+      { "q": "Is halal documentation available?", "a": "Yes. We send you the halal certificates on request." },
       { "q": "How is delivery arranged?", "a": "Chilled, across Europe, with delivery before 06:00 on request. Your quote confirms availability for your address, the delivery window, fees and order terms." }
     ]
   },
@@ -443,14 +510,14 @@
   },
   "delivery": {
     "title": "Chilled Halal Meat Delivery Across Europe | MEATELDA",
-    "description": "Fresh halal meat delivered chilled across Europe, with delivery before 06:00 on request. Availability for your address, delivery window, fees and order terms are confirmed in your quote.",
+    "description": "Fresh halal meat delivered chilled across Europe. Transport is calculated for your country and added to your invoice; it is free for orders over 5 tonnes.",
     "eyebrow": "Delivery",
     "title1": "Chilled across Europe. *Before six, on request.*",
     "lead": "Fresh halal meat delivered chilled to restaurants, butchers, retailers and distributors across Europe — with early delivery before 06:00 when you need it.",
     "pillars": [
       { "t": "Chilled, start to finish", "d": "Your order travels chilled from packing to your door." },
       { "t": "Before 06:00", "d": "Request an early delivery before your kitchen or shop opens." },
-      { "t": "Confirmed in your quote", "d": "Availability for your address, the delivery window, fees and order terms are confirmed directly in your quote." }
+      { "t": "Transport by country", "d": "Transport is calculated for your delivery country and added to your invoice. For orders over 5 tonnes it is free." }
     ],
     "check": {
       "eyebrow": "Your address",
@@ -465,8 +532,9 @@
     "faq": [
       { "q": "Where do you deliver?", "a": "Across Europe. Send your delivery address in a quote request and we'll confirm availability." },
       { "q": "Can you deliver before 06:00?", "a": "Yes, on request. Choose “Before 06:00” as your preferred time in the quote form." },
-      { "q": "What are the delivery fees?", "a": "Fees depend on your address, order and delivery window. They are confirmed directly in your quote." },
-      { "q": "Is there a minimum order?", "a": "Order terms, including any minimum order, are confirmed in your quote." }
+      { "q": "What are the delivery fees?", "a": "Transport is calculated for your delivery country and added to your invoice. For orders over 5 tonnes it is free." },
+      { "q": "Is there a minimum order?", "a": "Yes, 3 tonnes. For a smaller trial order, ask us for a price." },
+      { "q": "How do I pay?", "a": "You pay {deposit} when you order and the remaining {rest} on delivery." }
     ]
   },
   "quote": {
@@ -474,7 +542,7 @@
     "description": "Request a quote for fresh halal lamb, beef, goat and turkey: products, quantities, delivery address and date, and your cutting and packaging requirements.",
     "eyebrow": "Request a quote",
     "title1": "Tell us *what you need.*",
-    "lead": "No public price lists — every quote is prepared for your products, quantities and delivery address.",
+    "lead": "Every quote is prepared for your products, quantities and delivery address.",
     "steps": ["Products", "Business", "Delivery", "Cutting & packing"],
     "products": {
       "t": "Products",
@@ -535,13 +603,13 @@
     "privacyLink": "privacy notice",
     "aside": {
       "t": "What happens next",
-      "items": ["We review your products, quantities and requirements.", "We confirm availability for your address and the delivery window.", "You receive prices, delivery fees and order terms in your quote."],
+      "items": ["We check your request and delivery to your address.", "You receive a quote with the price and the transport cost for your country.", "You pay {deposit} to confirm the order and {rest} on delivery."],
       "talk": "Prefer to talk?",
       "talkLead": "Call or WhatsApp us — we can take your request by phone."
     },
     "success": {
       "t": "Thank you — your request is in.",
-      "d": "We'll reply by your preferred contact method with prices, availability for your address, the delivery window, fees and order terms.",
+      "d": "We'll reply by your preferred contact method with the price, the transport cost for your country and the delivery date.",
       "ref": "Request reference",
       "again": "Start a new request"
     },
@@ -564,7 +632,7 @@
   },
   "contact": {
     "title": "Contact MEATELDA – Halal Meat Supplier",
-    "description": "Call, WhatsApp or email MEATELDA for fresh halal lamb, beef, goat and turkey — or send a quote request for prices and delivery terms to your address.",
+    "description": "Call, WhatsApp or email MEATELDA for fresh halal meat — or send a quote request for prices and delivery terms to your address.",
     "eyebrow": "Contact",
     "title1": "Talk to us. *We're listening.*",
     "lead": "Call, WhatsApp or email — or send a quote request and we'll come back with prices and delivery terms for your address.",
@@ -578,7 +646,7 @@
     "company": "Company details",
     "byCountry": {
       "title": "Contacts by country",
-      "lead": "Customers in these countries can reach us on a local number. For the rest of Europe, use our main number.",
+      "lead": "We have a separate number for customers in each of these countries. For the rest of Europe, use our main number.",
       "europe": "All of Europe",
       "phoneWa": "Phone & WhatsApp"
     }
@@ -591,9 +659,9 @@
     "updated": "Last updated: {date}",
     "sections": [
       { "h": "Who we are", "p": "This website is operated by {controller} (“MEATELDA”, “we”). For any question about your personal data, contact us at {email} or {phone}." },
-      { "h": "What we collect", "p": "When you request a quote or contact us, we receive the details you provide: your company name, contact name, email address, phone number, delivery country, city and postcode, preferred delivery date and time, and your product, cutting and packaging requirements." },
+      { "h": "What we collect", "p": "When you request a quote or contact us, we receive the details you provide: your company name and business type, contact name, email address, phone number and preferred contact method, delivery country, city and postcode, preferred delivery date, time and frequency, the products and quantities you need, your other requirements and your message." },
       { "h": "Why we use it", "p": "We use these details only to prepare and send your quote and to communicate with you about your request and any resulting order. The legal basis is taking steps at your request before entering into a contract (Art. 6(1)(b) GDPR) and our legitimate interest in answering business enquiries (Art. 6(1)(f) GDPR)." },
-      { "h": "Who receives it", "p": "Your request is delivered to us through our website hosting and form provider, which processes it on our behalf. If you contact us via WhatsApp, WhatsApp (Meta) processes your messages under its own terms. We do not sell your data or use it for advertising." },
+      { "h": "Who receives it", "p": "Your request is delivered to us through our website hosting and form provider, which processes it on our behalf. If you contact us via WhatsApp, WhatsApp (Meta) processes your messages under its own terms. For an order, we give our meat suppliers and the carrier only the delivery details they need. We do not sell your data or use it for advertising." },
       { "h": "How long we keep it", "p": "We keep quote requests for as long as needed to handle your enquiry and any business relationship that follows, and for as long as the law requires us to keep business records." },
       { "h": "Your rights", "p": "You can ask for access to, correction or deletion of your data, restriction of or objection to its processing, and data portability. You can also complain to a data protection authority — in the Czech Republic, the Office for Personal Data Protection (ÚOOÚ, www.uoou.cz)." },
       { "h": "Cookies and local storage", "p": "This website does not use tracking or advertising cookies. It stores your language choice and your quote list in your browser's local storage so they are still there when you come back; you can clear them at any time in your browser settings." },
@@ -634,6 +702,7 @@
     "rights": "All rights reserved.",
     "ico": "Company ID (IČO)",
     "vat": "VAT ID",
+    "operator": "Operated by",
     "follow": "Follow us"
   },
   "pack": {

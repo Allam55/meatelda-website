@@ -9,8 +9,8 @@
 //   - text running past the edge of a box that cuts it off (overflow hidden, or a mask like the weight record's torn edge)
 //   - text whose colour is too close to its background to read (e.g. dark button text on a dark card)
 //   - the floating WhatsApp button / phone action bar sitting on text at the end of a page, where it can't scroll away
-// The quote page is also checked with each result card shown (what a customer sees after sending the form),
-// the way site.js shows it and with a sample reference number.
+// The quote page is also checked with kilograms filled in (the estimate, and the trial-order note), and with each result
+// card shown (what a customer sees after sending the form), the way site.js shows it and with a sample reference number.
 //
 //   node tools/layout-check.mjs [--base http://127.0.0.1:8091] [--langs ar,de] [--pages home,quote] [--widths 390,1440] [--contrast 3] [--json out.json]
 // Needs the built site served over HTTP (python -m http.server 8091 --directory dist).
@@ -258,11 +258,11 @@ const PROBE = (mode) => {
 };
 
 async function main() {
-  const port = 9700 + Math.floor(Math.random() * 90);
+  // port 0: Chrome takes a free one and writes it into its profile folder, so several checks can run side by side
   const userDir = mkdtempSync(path.join(tmpdir(), 'mel-layout-'));
-  const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${userDir}`, '--no-first-run', '--disable-extensions', 'about:blank'], { stdio: 'ignore' });
+  const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${userDir}`, '--no-first-run', '--disable-extensions', 'about:blank'], { stdio: 'ignore' });
   let info;
-  for (let i = 0; i < 150 && !info; i++) { try { const r = await fetch(`http://127.0.0.1:${port}/json/version`); if (r.ok) info = await r.json(); } catch {} if (!info) await sleep(100); }
+  for (let i = 0; i < 150 && !info; i++) { try { const [port] = readFileSync(path.join(userDir, 'DevToolsActivePort'), 'utf8').split('\n'); const r = await fetch(`http://127.0.0.1:${port}/json/version`); if (r.ok) info = await r.json(); } catch {} if (!info) await sleep(100); }
   const ws = new WebSocket(info.webSocketDebuggerUrl);
   await new Promise((r) => ws.addEventListener('open', r));
   let id = 0; const pending = new Map();
@@ -286,12 +286,25 @@ async function main() {
     for (const l of LANGS) for (const p of PGS) {
       const url = `${BASE}/${l}/${p.slug ? p.slug + '/' : ''}`;
       await resize(WIDTHS[0]);
-      await S('Page.navigate', { url });
-      for (let t = 0; t < 200; t++) { const r = await S('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true }); if (r.result.value === 'complete') break; await sleep(50); }
+      // load the page; again if the local server dropped the stylesheet, the script or a picture (it can, when several checks run at once)
+      for (let attempt = 0; ; attempt++) {
+        await S('Page.navigate', { url });
+        for (let t = 0; t < 200; t++) { const r = await S('Runtime.evaluate', { expression: 'document.readyState', returnByValue: true }); if (r.result.value === 'complete') break; await sleep(50); }
+        const loaded = await S('Runtime.evaluate', { expression: 'getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() !== "" && performance.getEntriesByType("resource").every((e) => !e.name.startsWith(location.origin) || (e.responseStatus >= 200 && e.responseStatus < 400))', returnByValue: true });
+        if (loaded.result.value) break;
+        if (attempt === 7) { problems.push({ l, page: p.key, w: 0, k: 'not-loaded', d: 'the page never loaded completely, so its result does not count' }); break; }
+        await sleep(300);
+      }
       await S('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => true)', awaitPromise: true });
       await S('Runtime.evaluate', { expression: 'document.querySelectorAll(".rv").forEach(e => e.classList.add("is-in")); document.querySelectorAll("details").forEach(d => d.open = true); true' });
       await settle(4000);
       for (const w of WIDTHS) { await resize(w); await sleep(100); await settle(); await run(l, p.key, w); checked++; }
+      // the estimate with kilograms filled in: a large order of everything on sale, then a trial order below the minimum
+      if (p.key === 'quote') for (const [state, kg] of [['large-order', 12750.5], ['trial-order', 400]]) {
+        const filled = await S('Runtime.evaluate', { expression: `(() => { const f = [...document.querySelectorAll('[data-kg]')]; f.forEach((i) => { i.value = '${kg}'; i.dispatchEvent(new Event('input', { bubbles: true })); }); return f.length; })()`, returnByValue: true });
+        if (!filled.result.value) break; // the whole range is on sale: no kilogram fields
+        for (const w of WIDTHS) { await resize(w); await sleep(60); await settle(); await run(l, `${p.key}+${state}`, w); extra++; }
+      }
       // what a customer sees after sending the quote form: each result card in turn, shown the way site.js shows it
       // (with a sample reference number; the "ready to send" card keeps the form below it, a successful send hides the form)
       for (const tpl of p.key === 'quote' ? ['fallback', 'success'] : []) {

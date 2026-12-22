@@ -61,6 +61,73 @@
     "required": "erforderlich",
     "optional": "optional"
   },
+  "offer": {
+    "strip": "Jetzt verfügbar: ganze Halal-Schlachtkörper von Lamm und Ziege. Alle anderen Produkte sind derzeit ausverkauft.",
+    "stripCta": "Preise ansehen",
+    "on": "Verfügbar",
+    "off": "Ausverkauft",
+    "eyebrow": "Aktuelles Angebot",
+    "title": "Halal-Lamm und Halal-\u2060Ziege, *im Ganzen.*",
+    "lead": "Derzeit verkaufen wir ganze Halal-Schlachtkörper von Lamm und Ziege. Alle anderen Produkte sind momentan ausverkauft.",
+    "perKg": "pro kg Schlachtkörper",
+    "lambNote": "Bei Bestellungen ab 3 Tonnen.",
+    "onRequest": "Preis auf Anfrage",
+    "goatNote": "Der Preis richtet sich danach, wie viele Kilogramm Sie bestellen.",
+    "terms": [
+      { "t": "Mindestens 3 Tonnen", "d": "Sie möchten mit einer kleineren Probebestellung beginnen? Fragen Sie den Preis bei uns an." },
+      { "t": "{deposit} vorab, {rest} bei Lieferung", "d": "{deposit} des Betrags zahlen Sie bei der Bestellung, die restlichen {rest} bei der Lieferung." },
+      { "t": "Transport je nach Land", "d": "Wir berechnen ihn nach Ihrem Lieferland und setzen ihn mit auf die Rechnung. Bei Bestellungen über 5 Tonnen ist er kostenlos." },
+      { "t": "Zertifikate und Videos", "d": "Senden wir Ihnen auf Anfrage." }
+    ],
+    "hero": {
+      "eyebrow": "Jetzt verfügbar",
+      "titleA": "Frisches Halal-Fleisch.",
+      "titleB": "Lamm und Ziege im Ganzen.",
+      "lead": "Ganze Halal-Schlachtkörper für Metzgereien, Gastronomie, Einzel- und Großhandel. Gekühlte Lieferung in ganz Europa.",
+      "facts": ["Lamm: {price} pro kg", "Ziege: Preis auf Anfrage", "Bestellung ab 3 Tonnen", "Über 5 Tonnen Transport kostenlos"]
+    },
+    "meta": { "title": "MEATELDA – Halal-Schlachtkörper von Lamm und Ziege", "description": "Ganze Halal-Lämmer für {price} pro kg, ganze Ziegen auf Anfrage. Ab 3 Tonnen, gekühlte Lieferung in ganz Europa, über 5 Tonnen ohne Transportkosten." },
+    "rangeLead": "Lamm, Rind, Ziege und Pute, im Ganzen und in Teilstücken. Zurzeit können Sie ganze Lämmer und Ziegen bestellen, alles andere ist ausverkauft.",
+    "audience": ["Ganze Schlachtkörper für Küchen, die selbst zerlegen, auf Wunsch mit Lieferung vor 06:00 Uhr.", "Ganze Schlachtkörper für die eigene Zerlegung und Ihre Theke.", "Ganze Schlachtkörper für Geschäfte mit eigener Fleischtheke.", "Schlachtkörper tonnenweise, gekühlt geliefert in ganz Europa."],
+    "lamb": {
+      "title": "Halal-Lamm im Ganzen, Großhandel | MEATELDA",
+      "description": "Ganze Halal-Lämmer für {price} pro kg bei Bestellungen ab 3 Tonnen. Probebestellungen auf Anfrage. Gekühlte Lieferung in Europa, über 5 Tonnen frachtfrei.",
+      "title1": "Halal-Lamm, *im Ganzen.*",
+      "lead": "Ganze Lämmer sind jetzt für {price} pro kg verfügbar. Lammhälften, Teilstücke, Innereien und Knochen sind derzeit ausverkauft."
+    },
+    "goat": {
+      "title": "Halal-Ziege im Ganzen, Großhandel | MEATELDA",
+      "description": "Ganze Halal-Ziegen, Preis je nach Bestellmenge. Ab 3 Tonnen, gekühlte Lieferung in ganz Europa, über 5 Tonnen ohne Transportkosten.",
+      "title1": "Halal-Ziege, *im Ganzen.*",
+      "lead": "Ganze Ziegen sind jetzt verfügbar. Der Preis richtet sich danach, wie viele Kilogramm Sie bestellen. Hälften, Teilstücke, Innereien und Knochen sind derzeit ausverkauft."
+    },
+    "listLead": "Ganze Schlachtkörper können Sie jetzt bestellen. Alles mit dem Hinweis „Ausverkauft“ ist derzeit nicht erhältlich.",
+    "gone": { "d": "Derzeit verkaufen wir ganze Halal-Schlachtkörper von Lamm und Ziege.", "meta": "{name}: ausverkauft.", "cta": "Aktuelles Angebot ansehen" },
+    "quoteLead": "Lamm kostet {price} pro kg, bei Ziege richtet sich der Preis nach der Menge. Sagen Sie uns, wie viele Kilogramm Sie brauchen und wohin wir liefern sollen.",
+    "quoteDescription": "Ganze Halal-Schlachtkörper von Lamm und Ziege anfragen: Kilogramm und Lieferadresse angeben, Preis mit Transport in Ihr Land erhalten.",
+    "kg": "Menge in kg",
+    "kgPh": "z. B. 3000",
+    "calc": {
+      "t": "Überschlag",
+      "empty": "Geben Sie die Kilogramm ein, dann sehen Sie hier einen Überschlag.",
+      "total": "Gesamtmenge",
+      "goods": "Lamm ohne Transport",
+      "goat": "Ziege",
+      "goatV": "Preis im Angebot",
+      "transport": "Transport",
+      "free": "Kostenlos (über 5 Tonnen)",
+      "country": "Nach Ihrem Land berechnet, kommt auf die Rechnung",
+      "now": "Davon {deposit} bei der Bestellung",
+      "trial": "Unter 3 Tonnen ist es eine Probebestellung: Den Preis nennen wir Ihnen im Angebot.",
+      "note": "Nur ein Überschlag. Den endgültigen Preis bestätigt Ihr Angebot."
+    },
+    "extras": "Dokumente & Nachricht",
+    "docs": "Bitte senden Sie mir",
+    "docsO": ["Zertifikate", "Videos"],
+    "errItems": "Bitte geben Sie an, wie viele Kilogramm Sie benötigen.",
+    "removed": "Ausverkaufte Produkte haben wir von Ihrer Liste entfernt.",
+    "code": "Bestellcode"
+  },
   "species": {
     "lamb": { "name": "Lamm", "halalName": "Halal-Lamm", "lower": "Lamm" },
     "beef": { "name": "Rind", "halalName": "Halal-Rind", "lower": "Rind" },
@@ -221,7 +288,7 @@
       "points": [
         { "t": "Gekühlte Lieferung", "d": "Frisches Halal-Fleisch, gekühlt bis vor Ihre Tür geliefert – in ganz Europa." },
         { "t": "Vor 06:00 Uhr", "d": "Fordern Sie eine Frühlieferung an – sie trifft ein, bevor Ihre Küche oder Ihr Geschäft öffnet." },
-        { "t": "In Ihrem Angebot bestätigt", "d": "Verfügbarkeit für Ihre Adresse, Lieferzeitfenster, Gebühren und Bestellbedingungen – direkt in Ihrem Angebot bestätigt." }
+        { "t": "Transport je nach Land", "d": "Der Transport wird nach Ihrem Lieferland berechnet und kommt mit auf die Rechnung. Bei Bestellungen über 5 Tonnen ist er kostenlos." }
       ],
       "cta": "Lieferung an Ihre Adresse prüfen"
     },
@@ -229,18 +296,18 @@
       "index": "06",
       "eyebrow": "Halal",
       "title": "Halal. *Klar ausgewiesen, ordnungsgemäß dokumentiert.*",
-      "body": "Jedes Produkt, das wir liefern, ist halal – Lamm, Rind, Ziege und Pute. Die entsprechende Halal-Dokumentation steht zu Ihrer Bestellung zur Verfügung.",
-      "points": ["Alle Produkte halal", "Dokumentation zu Ihrer Bestellung verfügbar", "Klare Produktkennzeichnung"]
+      "body": "Jedes Produkt, das wir liefern, ist halal – Lamm, Rind, Ziege und Pute. Halal-Zertifikate erhalten Sie auf Anfrage.",
+      "points": ["Alle Produkte halal", "Zertifikate auf Anfrage", "Klare Produktkennzeichnung"]
     },
     "process": {
       "index": "07",
       "eyebrow": "So bestellen Sie",
       "title": "Von der Anfrage bis zur Lieferung *in vier Schritten.*",
       "steps": [
-        { "t": "Angebot anfragen", "d": "Nennen Sie uns Produkte, Mengen, Lieferadresse und etwaige Wünsche zu Zuschnitt oder Verpackung." },
-        { "t": "Angebot erhalten", "d": "Wir bestätigen Preise, Verfügbarkeit für Ihre Adresse, Lieferzeitfenster, Gebühren und Bestellbedingungen." },
-        { "t": "Zerlegt & verpackt", "d": "Ihre Bestellung wird nach Ihren Vorgaben zerlegt, portioniert und verpackt." },
-        { "t": "Gekühlt geliefert", "d": "Gekühlt bis vor Ihre Tür – auf Wunsch vor 06:00 Uhr." }
+        { "t": "Angebot anfragen", "d": "Sagen Sie uns, wie viele Kilogramm Sie brauchen und wohin wir liefern sollen." },
+        { "t": "Angebot erhalten", "d": "Wir bestätigen den Preis, die Transportkosten für Ihr Land und den Liefertermin." },
+        { "t": "{deposit} anzahlen", "d": "Ihre Bestellung ist bestätigt, sobald {deposit} des Betrags bezahlt sind." },
+        { "t": "Gekühlt geliefert", "d": "Ihre Ware kommt gekühlt an. Die restlichen {rest} zahlen Sie bei der Lieferung." }
       ]
     }
   },
@@ -360,8 +427,8 @@
     "faq": [
       { "q": "Was zeigt das Gewichtsprotokoll?", "a": "Das Ausgangsgewicht des Schlachtkörpers, das Nettogewicht jedes Teilstücks Ihrer Bestellung sowie das Gewicht von Knochen und Abschnitten – so sehen Sie genau, was Sie erhalten haben." },
       { "q": "Kann meine eigene Marke auf dem Etikett stehen?", "a": "Ja. Wir verpacken auf Wunsch mit Ihrem Logo oder Markenetikett – oder in individueller Markenverpackung. Die Optionen finden Sie unter „Eigenmarke“." },
-      { "q": "Kann ich ein halbes Lamm bestellen?", "a": "Diese Leistung ist auf ganze Lämmer ausgelegt. Lammhälften finden Sie in unserem Lammsortiment – vermerken Sie es einfach in Ihrer Anfrage." },
-      { "q": "Ist eine Halal-Dokumentation verfügbar?", "a": "Ja. Die entsprechende Halal-Dokumentation steht zu Ihrer Bestellung zur Verfügung." },
+      { "q": "Kann ich ein halbes Lamm bestellen?", "a": "Diese Leistung ist auf ganze Lämmer ausgelegt. Lammhälften gehören zu unserem Lammsortiment – ob sie gerade verfügbar sind, sehen Sie auf der Lamm-Seite." },
+      { "q": "Ist eine Halal-Dokumentation verfügbar?", "a": "Ja. Halal-Zertifikate senden wir Ihnen auf Anfrage." },
       { "q": "Wie erfolgt die Lieferung?", "a": "Gekühlt, in ganz Europa, auf Wunsch vor 06:00 Uhr. Ihr Angebot bestätigt die Verfügbarkeit für Ihre Adresse, das Lieferzeitfenster, die Gebühren und die Bestellbedingungen." }
     ]
   },
@@ -443,14 +510,14 @@
   },
   "delivery": {
     "title": "Gekühlte Lieferung von Halal-Fleisch in ganz Europa | MEATELDA",
-    "description": "Frisches Halal-Fleisch, gekühlt in ganz Europa geliefert – auf Wunsch vor 06:00 Uhr. Verfügbarkeit, Zeitfenster, Gebühren und Konditionen bestätigt Ihr Angebot.",
+    "description": "Frisches Halal-Fleisch, gekühlt in ganz Europa geliefert. Der Transport wird nach Land berechnet und kommt auf die Rechnung, über 5 Tonnen ist er kostenlos.",
     "eyebrow": "Lieferung",
     "title1": "Gekühlt in ganz Europa. *Auf Wunsch vor sechs Uhr.*",
     "lead": "Frisches Halal-Fleisch, gekühlt geliefert an Gastronomie, Metzgereien, Einzel- und Großhandel in ganz Europa – mit Frühlieferung vor 06:00 Uhr, wenn Sie sie brauchen.",
     "pillars": [
       { "t": "Durchgehend gekühlt", "d": "Ihre Bestellung bleibt von der Verpackung bis zu Ihrer Tür gekühlt." },
       { "t": "Vor 06:00 Uhr", "d": "Frühlieferung auf Wunsch – noch bevor Ihre Küche oder Ihr Geschäft öffnet." },
-      { "t": "In Ihrem Angebot bestätigt", "d": "Verfügbarkeit für Ihre Adresse, Lieferzeitfenster, Gebühren und Bestellbedingungen werden direkt in Ihrem Angebot bestätigt." }
+      { "t": "Transport je nach Land", "d": "Der Transport wird nach Ihrem Lieferland berechnet und kommt mit auf die Rechnung. Bei Bestellungen über 5 Tonnen ist er kostenlos." }
     ],
     "check": {
       "eyebrow": "Ihre Adresse",
@@ -465,8 +532,9 @@
     "faq": [
       { "q": "Wohin liefern Sie?", "a": "In ganz Europa. Senden Sie uns Ihre Lieferadresse mit einer Angebotsanfrage – wir bestätigen die Verfügbarkeit." },
       { "q": "Können Sie vor 06:00 Uhr liefern?", "a": "Ja, auf Wunsch. Wählen Sie im Anfrageformular „Vor 06:00 Uhr“ als gewünschte Lieferzeit." },
-      { "q": "Wie hoch sind die Liefergebühren?", "a": "Die Gebühren richten sich nach Ihrer Adresse, Ihrer Bestellung und dem Lieferzeitfenster. Sie werden direkt in Ihrem Angebot bestätigt." },
-      { "q": "Gibt es eine Mindestbestellung?", "a": "Die Bestellbedingungen, einschließlich einer etwaigen Mindestbestellung, werden in Ihrem Angebot bestätigt." }
+      { "q": "Wie hoch sind die Liefergebühren?", "a": "Der Transport wird nach Ihrem Lieferland berechnet und kommt mit auf die Rechnung. Bei Bestellungen über 5 Tonnen ist er kostenlos." },
+      { "q": "Gibt es eine Mindestbestellung?", "a": "Ja, 3 Tonnen. Für eine kleinere Probebestellung fragen Sie den Preis bei uns an." },
+      { "q": "Wie bezahle ich?", "a": "{deposit} zahlen Sie bei der Bestellung, die restlichen {rest} bei der Lieferung." }
     ]
   },
   "quote": {
@@ -474,7 +542,7 @@
     "description": "Angebot für frisches Halal-Fleisch von Lamm, Rind, Ziege und Pute anfragen: Produkte, Mengen, Lieferadresse und -termin, Zuschnitt- und Verpackungswünsche.",
     "eyebrow": "Angebot anfragen",
     "title1": "Sagen Sie uns, *was Sie brauchen.*",
-    "lead": "Keine öffentlichen Preislisten – jedes Angebot erstellen wir individuell für Ihre Produkte, Mengen und Lieferadresse.",
+    "lead": "Jedes Angebot erstellen wir individuell für Ihre Produkte, Mengen und Lieferadresse.",
     "steps": ["Produkte", "Unternehmen", "Lieferung", "Zuschnitt & Verpackung"],
     "products": {
       "t": "Produkte",
@@ -535,13 +603,13 @@
     "privacyLink": "Datenschutzerklärung",
     "aside": {
       "t": "So geht es weiter",
-      "items": ["Wir prüfen Ihre Produkte, Mengen und Anforderungen.", "Wir bestätigen die Verfügbarkeit für Ihre Adresse und das Lieferzeitfenster.", "Sie erhalten Preise, Liefergebühren und Bestellbedingungen in Ihrem Angebot."],
+      "items": ["Wir prüfen Ihre Anfrage und die Lieferung an Ihre Adresse.", "Sie erhalten ein Angebot mit dem Preis und den Transportkosten für Ihr Land.", "{deposit} zahlen Sie bei der Bestellung, {rest} bei der Lieferung."],
       "talk": "Lieber direkt sprechen?",
       "talkLead": "Rufen Sie uns an oder schreiben Sie per WhatsApp – wir nehmen Ihre Anfrage auch telefonisch auf."
     },
     "success": {
       "t": "Vielen Dank – Ihre Anfrage ist eingegangen.",
-      "d": "Wir antworten Ihnen auf dem gewünschten Kontaktweg mit Preisen, Verfügbarkeit für Ihre Adresse, Lieferzeitfenster, Gebühren und Bestellbedingungen.",
+      "d": "Wir antworten Ihnen auf dem gewünschten Kontaktweg mit dem Preis, den Transportkosten für Ihr Land und dem Liefertermin.",
       "ref": "Anfragenummer",
       "again": "Neue Anfrage starten"
     },
@@ -564,7 +632,7 @@
   },
   "contact": {
     "title": "MEATELDA kontaktieren – Lieferant für Halal-Fleisch",
-    "description": "MEATELDA per Telefon, WhatsApp oder E-Mail erreichen – für frisches Halal-Fleisch von Lamm, Rind, Ziege und Pute. Oder Preise und Lieferkonditionen anfragen.",
+    "description": "Frisches Halal-Fleisch: Erreichen Sie MEATELDA per Telefon, WhatsApp oder E-Mail, oder fragen Sie Preise und Lieferkonditionen für Ihre Adresse an.",
     "eyebrow": "Kontakt",
     "title1": "Sprechen Sie mit uns. *Wir hören zu.*",
     "lead": "Rufen Sie an, schreiben Sie per WhatsApp oder E-Mail – oder senden Sie eine Angebotsanfrage, und wir melden uns mit Preisen und Lieferkonditionen für Ihre Adresse.",
@@ -591,9 +659,9 @@
     "updated": "Stand: {date}",
     "sections": [
       { "h": "Wer wir sind", "p": "Diese Website wird von {controller} („MEATELDA“, „wir“) betrieben. Bei Fragen zu Ihren personenbezogenen Daten erreichen Sie uns unter {email} oder {phone}." },
-      { "h": "Welche Daten wir erheben", "p": "Wenn Sie ein Angebot anfragen oder uns kontaktieren, erhalten wir die Angaben, die Sie uns machen: Firmenname, Name der Ansprechperson, E-Mail-Adresse, Telefonnummer, Lieferland, Ort und Postleitzahl, gewünschtes Lieferdatum und gewünschte Lieferzeit sowie Ihre Anforderungen an Produkte, Zuschnitt und Verpackung." },
+      { "h": "Welche Daten wir erheben", "p": "Wenn Sie ein Angebot anfragen oder uns kontaktieren, erhalten wir die Angaben, die Sie uns machen: Firmenname und Art des Betriebs, Name der Ansprechperson, E-Mail-Adresse, Telefonnummer und bevorzugter Kontaktweg, Lieferland, Ort und Postleitzahl, gewünschtes Lieferdatum, gewünschte Lieferzeit und Lieferhäufigkeit, die benötigten Produkte und Mengen, Ihre weiteren Anforderungen und Ihre Nachricht." },
       { "h": "Wozu wir die Daten verwenden", "p": "Wir verwenden diese Angaben ausschließlich, um Ihr Angebot zu erstellen und zu übermitteln und um mit Ihnen über Ihre Anfrage und eine daraus entstehende Bestellung zu kommunizieren. Rechtsgrundlagen sind die Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse an der Beantwortung geschäftlicher Anfragen (Art. 6 Abs. 1 lit. f DSGVO)." },
-      { "h": "Wer die Daten erhält", "p": "Ihre Anfrage wird uns über unseren Anbieter für Website-Hosting und Formulare übermittelt, der sie in unserem Auftrag verarbeitet. Wenn Sie uns über WhatsApp kontaktieren, verarbeitet WhatsApp (Meta) Ihre Nachrichten nach seinen eigenen Bedingungen. Wir verkaufen Ihre Daten nicht und verwenden sie nicht für Werbung." },
+      { "h": "Wer die Daten erhält", "p": "Ihre Anfrage wird uns über unseren Anbieter für Website-Hosting und Formulare übermittelt, der sie in unserem Auftrag verarbeitet. Wenn Sie uns über WhatsApp kontaktieren, verarbeitet WhatsApp (Meta) Ihre Nachrichten nach seinen eigenen Bedingungen. Bei einer Bestellung geben wir nur die für die Lieferung nötigen Angaben an unsere Fleischlieferanten und das Transportunternehmen weiter. Wir verkaufen Ihre Daten nicht und verwenden sie nicht für Werbung." },
       { "h": "Wie lange wir die Daten speichern", "p": "Wir speichern Angebotsanfragen so lange, wie es für die Bearbeitung Ihrer Anfrage und eine sich daraus ergebende Geschäftsbeziehung erforderlich ist, und so lange, wie wir gesetzlich zur Aufbewahrung von Geschäftsunterlagen verpflichtet sind." },
       { "h": "Ihre Rechte", "p": "Sie haben das Recht auf Auskunft über Ihre Daten, auf deren Berichtigung oder Löschung, auf Einschränkung der Verarbeitung, auf Widerspruch gegen die Verarbeitung sowie auf Datenübertragbarkeit. Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren – in der Tschechischen Republik beim Amt für den Schutz personenbezogener Daten (ÚOOÚ, www.uoou.cz)." },
       { "h": "Cookies und lokaler Speicher", "p": "Diese Website verwendet keine Tracking- oder Werbe-Cookies. Ihre Sprachwahl und Ihre Anfrageliste werden im lokalen Speicher Ihres Browsers abgelegt, damit sie bei Ihrem nächsten Besuch noch vorhanden sind; Sie können sie jederzeit in den Einstellungen Ihres Browsers löschen." },
@@ -634,6 +702,7 @@
     "rights": "Alle Rechte vorbehalten.",
     "ico": "Identifikationsnummer (IČO)",
     "vat": "USt-IdNr.",
+    "operator": "Betreiber",
     "follow": "Folgen Sie uns"
   },
   "pack": {

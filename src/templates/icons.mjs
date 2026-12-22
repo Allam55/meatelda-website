@@ -19,6 +19,7 @@ export const icons = {
   knife: s('<path d="M3 20.5L14.5 9l2.5 2.5L6 21z"/><path d="M14.5 9l4-4.5a2 2 0 0 1 2.8 2.8L17 11.5"/>'),
   tag: s('<path d="M3 12.2V4.5A1.5 1.5 0 0 1 4.5 3h7.7l8.8 8.8a1.5 1.5 0 0 1 0 2.1l-7.1 7.1a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.4"/>'),
   scale: s('<path d="M12 4v16M5 20h14M7 7h10"/><path d="M7 7l-3 6a3 3 0 0 0 6 0zM17 7l-3 6a3 3 0 0 0 6 0z"/>'),
+  euro: s('<circle cx="12" cy="12" r="9"/><path d="M15.4 8.7a4.3 4.3 0 1 0 0 6.6M7.2 10.9h5.6M7.2 13.1h5.6"/>'),
   repeat: s('<path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/>'),
   instagram: s('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/>'),
   facebook: s('<path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H9.2v3h2.5V21"/>'),

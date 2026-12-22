@@ -27,9 +27,31 @@ export function fill(str, vars = {}) {
   return String(str ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 }
 
+/* What is on sale (src/data/offer.json). While everythingElse is "sold-out", only the listed products can be ordered
+   and the pages use the texts under "offer" in src/content/*.json; set it to "available" to bring the full range back. */
+export const isLimited = (site) => (site.offer || {}).everythingElse === 'sold-out';
+const locale = (lang) => (lang === 'ar' ? 'ar-u-nu-latn' : lang);
+export function money(lang, n, digits = 2) {
+  const o = { minimumFractionDigits: digits, maximumFractionDigits: digits };
+  if (lang === 'ar') return `${new Intl.NumberFormat(locale(lang), o).format(n)} يورو`; // "10.50 يورو" keeps the reading order in Arabic sentences
+  return new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', ...o }).format(n);
+}
+// {price}, {deposit} and {rest} can be used in any text; they come from src/data/offer.json
+export function offerVars(site, lang) {
+  const o = site.offer || {};
+  const pct = (n) => (lang === 'ar' ? `\u200e${n}%\u200e` : new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 0 }).format(n / 100));
+  const lamb = ((o.products || {})['lamb-whole-carcass'] || {}).pricePerKg;
+  const deposit = o.depositPercent ?? 50;
+  return { ...(lamb == null ? {} : { price: money(lang, lamb) }), deposit: pct(deposit), rest: pct(100 - deposit) };
+}
+
 export function makeCtx({ lang, content, en, site, products, record, svgs, mode, assetVersion, page, langNames }) {
   const c = content;
   const dir = c.meta.dir || 'ltr';
+  const O = site.offer || { products: {} };
+  const limited = isLimited(site);
+  const base = offerVars(site, lang);
+  const fillDeep = (v) => (typeof v === 'string' ? fill(v, base) : Array.isArray(v) ? v.map(fillDeep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillDeep(x)])) : v);
   const pageDir = (key, l = lang) => {
     const p = PAGES.find((x) => x.key === key);
     return `/${l}/${p.slug ? p.slug + '/' : ''}`;
@@ -47,17 +69,21 @@ export function makeCtx({ lang, content, en, site, products, record, svgs, mode,
     return out || '.';
   };
   const ctx = {
-    lang, dir, c, en, site, products, record, svgs, mode, page,
+    lang, dir, c, en, site, products, record, svgs, mode, page, limited,
+    onSale: (id) => !limited || id in O.products,
+    speciesOnSale: (key) => products.species.find((s) => s.key === key).items.filter((it) => !limited || it.id in O.products),
+    serviceOn: (key) => !limited || !!(O.services || {})[key],
+    pricePerKg: (id) => { const p = (O.products[id] || {}).pricePerKg; return p == null ? '' : money(lang, p); },
     t: (path, vars) => {
       const v = get(c, path) ?? get(en, path);
       if (v == null) { console.warn(`[i18n] missing ${lang}:${path}`); return ''; }
-      return esc(fill(v, vars));
+      return esc(fill(v, { ...base, ...vars }));
     },
     tm: (path, vars) => {
       const v = get(c, path) ?? get(en, path);
-      return em(fill(v ?? '', vars));
+      return em(fill(v ?? '', { ...base, ...vars }));
     },
-    raw: (path) => get(c, path) ?? get(en, path),
+    raw: (path) => fillDeep(get(c, path) ?? get(en, path)),
     url: (key, l = lang, hash = '') => {
       const d = pageDir(key, l);
       if (mode === 'prod' || mode === 'abs') return d + hash;
@@ -107,8 +133,43 @@ export function halalChip(ctx, extra = '') {
   return `<span class="halal ${extra}"><span>${ctx.t('common.halal')}</span><span class="halal__dot" aria-hidden="true"></span><span class="halal__ar" lang="ar">حلال</span></span>`;
 }
 
-export function eyebrow(idx, text, { rule = true } = {}) {
-  return `<p class="eyebrow">${idx ? `<span class="eyebrow__idx">${esc(idx)}</span>` : ''}${rule ? '<span class="eyebrow__rule" aria-hidden="true"></span>' : ''}<span>${text}</span></p>`;
+export function eyebrow(idx, text, { rule = true, after = '' } = {}) {
+  return `<p class="eyebrow">${idx ? `<span class="eyebrow__idx">${esc(idx)}</span>` : ''}${rule ? '<span class="eyebrow__rule" aria-hidden="true"></span>' : ''}<span>${text}</span>${after}</p>`;
+}
+
+// Colon after a label: French puts a no-break space before it
+export const colon = (ctx) => (ctx.lang === 'fr' ? '\u00a0: ' : ': ');
+
+/* ---------------- What is on sale now ---------------- */
+export function saleTag(ctx, on) {
+  return `<span class="tag tag--${on ? 'on' : 'off'}">${ctx.t(on ? 'offer.on' : 'offer.off')}</span>`;
+}
+
+// Thin notice above the header on every page
+export function offerStrip(ctx) {
+  if (!ctx.limited) return '';
+  const href = ctx.page.key === 'home' && ctx.mode !== 'abs' ? '#offer' : ctx.url('home', ctx.lang, '#offer');
+  return `<aside class="strip" aria-label="${ctx.t('offer.eyebrow')}"><div class="wrap strip__in"><p>${ctx.t('offer.strip')}</p><a href="${href}">${ctx.t('offer.stripCta')}</a></div></aside>`;
+}
+
+// Minimum order, payment, transport, certificates
+export function offerTerms(ctx, { heading = 'h3' } = {}) {
+  return `<ul class="pillars pillars--4">${(ctx.raw('offer.terms') || []).map((p, i) => `<li class="rv rv-d${i}">${[icons.scale, icons.euro, icons.truck, icons.doc][i] || icons.check}<${heading} class="h3">${esc(p.t)}</${heading}><p>${esc(p.d)}</p></li>`).join('')}</ul>`;
+}
+
+// "€10.50 per kg of carcass", or "Price on request"
+export function priceLine(ctx, id, cls = 'price') {
+  const p = ctx.pricePerKg(id);
+  return p ? `<span class="${cls}"><b>${esc(p)}</b> <span>${ctx.t('offer.perKg')}</span></span>` : `<span class="${cls} ${cls}--ask"><b>${ctx.t('offer.onRequest')}</b></span>`;
+}
+
+// Search and share description of a page whose products are sold out right now ("Halal beef – Sold out. We are currently selling …")
+export const goneDescription = (ctx, nameKey) => `${ctx.raw('offer.gone.meta').replace('{name}', strip(ctx.raw(nameKey)))} ${ctx.raw('offer.gone.d')}`;
+
+// In the page hero of something that is sold out: what can be ordered instead
+export function soldOutNote(ctx) {
+  return `<p class="gone">${saleTag(ctx, false)}<span>${ctx.t('offer.gone.d')}</span></p>
+        <div class="actions"><a class="btn" href="${ctx.url('home', ctx.lang, '#offer')}">${ctx.t('offer.gone.cta')}${icons.arrow}</a>${btnWa(ctx)}</div>`;
 }
 
 export function waHref(ctx, text = '') {
@@ -254,7 +315,10 @@ export function header(ctx) {
 export function footer(ctx) {
   const s = ctx.site;
   const L = s.legal || {};
-  const legalLine = [L.companyName, L.address, L.ico ? `${ctx.t('footer.ico')}: ${L.ico}` : '', L.vat ? `${ctx.t('footer.vat')}: ${L.vat}` : '', L.registry].filter(Boolean).map(esc).join(' · ');
+  const legalLine = [
+    L.companyName ? `${ctx.t('footer.operator')}${colon(ctx)}<bdi>${esc(L.companyName)}</bdi>` : '', legalAddress(ctx, { html: true }),
+    L.ico ? `<span class="nowrap">${ctx.t('footer.ico')}${colon(ctx)}<bdi>${esc(L.ico)}</bdi></span>` : '', L.vat ? `<span class="nowrap">${ctx.t('footer.vat')}${colon(ctx)}<bdi>${esc(L.vat)}</bdi></span>` : '', esc(L.registry || ''),
+  ].filter(Boolean).join('&nbsp;· ');
   const social = [s.social?.instagram && `<a href="${esc(s.social.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${icons.instagram}</a>`, s.social?.facebook && `<a href="${esc(s.social.facebook)}" target="_blank" rel="noopener" aria-label="Facebook">${icons.facebook}</a>`].filter(Boolean).join('');
   const year = new Date().getFullYear();
   return `<footer class="ftr">
@@ -263,7 +327,7 @@ export function footer(ctx) {
       <div class="ftr__about">
         <a class="ftr__brand" href="${ctx.url('home')}" aria-label="MEATELDA – ${ctx.t('meta.brandSub')}">${logo(ctx, 'stacked', '')}</a>
         <p class="ftr__tag">${ctx.t('meta.tagline')}</p>
-        <p>${ctx.t('footer.about')}</p>
+        <p>${ctx.t(ctx.limited ? 'offer.hero.lead' : 'footer.about')}</p>
         ${social ? `<div class="social" aria-label="${ctx.t('footer.follow')}">${social}</div>` : ''}
       </div>
       <div><h2>${ctx.t('footer.products')}</h2><ul>${['lamb', 'beef', 'goat', 'turkey'].map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('species.' + k + '.halalName')}</a></li>`).join('')}</ul></div>
@@ -280,7 +344,7 @@ export function footer(ctx) {
     </div>
     <svg class="ftr__word" viewBox="${ctx.site.logo.wordmark.viewBox}" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${ctx.site.logo.wordmark.d}"/></svg>
     <div class="ftr__legal">
-      <span>© ${year} MEATELDA. ${ctx.t('footer.rights')} ${legalLine ? ' · ' + legalLine : ''}</span>
+      <span>© ${year} MEATELDA. ${ctx.t('footer.rights')}${legalLine ? `<span class="ftr__firm">${legalLine}</span>` : ''}</span>
       <span>${halalChip(ctx)}&nbsp; ${ctx.t('common.allHalal')}</span>
     </div>
   </div>
@@ -306,8 +370,11 @@ function chrome(ctx) {
 export function i18nPayload(ctx) {
   const P = {};
   for (const sp of ctx.products.species) for (const it of sp.items) P[it.id] = { n: strip(ctx.raw('products.' + it.id + '.name')), s: sp.key, u: it.unit };
+  const O = ctx.site.offer || {};
   return {
     lang: ctx.lang, dir: ctx.dir,
+    // only while the rest of the range is sold out: what can be ordered, its price per kg and the order terms
+    offer: ctx.limited ? { products: Object.fromEntries(Object.entries(O.products).map(([id, p]) => [id, p.pricePerKg ?? null])), min: O.minOrderKg, free: O.freeTransportOverKg, deposit: O.depositPercent, t: { ...ctx.raw('offer.calc'), docs: ctx.raw('offer.docs'), kg: ctx.raw('offer.kg'), removed: ctx.raw('offer.removed'), code: ctx.raw('offer.code'), errItems: ctx.raw('offer.errItems') } } : null,
     urls: { quote: ctx.url('quote'), privacy: ctx.url('privacy'), wholeLamb: ctx.url('wholeLamb') },
     site: { email: ctx.site.email, wa: ctx.site.whatsappNumber, phone: ctx.site.phone },
     form: { provider: ctx.site.form.provider, endpoint: ctx.site.form.endpoint, accessKey: ctx.site.form.accessKey },
@@ -333,10 +400,13 @@ export function i18nPayload(ctx) {
   };
 }
 
+// Picture shown when a link is shared: the current offer while only part of the range is on sale (both sets come from tools/brand-assets.mjs)
+export const shareImage = (site, lang) => `${site.baseUrl}/assets/img/og/og-${isLimited(site) ? 'offer-' : ''}${lang}.jpg`;
+
 export function layout(ctx, { title, description, body, jsonld = [], bodyClass = '', noindex = false, ogImage }) {
   const s = ctx.site;
   const alts = s.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${ctx.absUrl(ctx.page.key, l)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${ctx.page.key === 'home' ? s.baseUrl + '/' : ctx.absUrl(ctx.page.key, s.defaultLanguage)}">`;
-  const og = ogImage || `${s.baseUrl}/assets/img/og/og-${ctx.lang}.jpg`;
+  const og = ogImage || shareImage(s, ctx.lang);
   const ld = jsonld.filter(Boolean).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n');
   return `<!doctype html>
 <html lang="${ctx.lang}" dir="${ctx.dir}">
@@ -371,6 +441,7 @@ ${ld}
 </head>
 <body class="${bodyClass}">
 <a class="skip-link" href="#main">${ctx.t('nav.skip')}</a>
+${offerStrip(ctx)}
 ${header(ctx)}
 <main id="main" tabindex="-1">
 ${body}
@@ -381,6 +452,17 @@ ${chrome(ctx)}
 <script src="${ctx.asset('assets/js/site.js')}" defer></script>
 </body>
 </html>`;
+}
+
+// Address of the company behind the website (src/data/site.json → legal.address), with the country in the page's language
+export function legalAddress(ctx, { html = false } = {}) {
+  const a = (ctx.site.legal || {}).address;
+  if (!a) return '';
+  const lines = typeof a === 'string' ? [a] : [a.street, [a.postalCode, a.city].filter(Boolean).join(' ')].filter(Boolean);
+  const country = typeof a === 'object' && a.country ? strip(ctx.raw('countries.' + a.country)) : '';
+  // the street and town are Latin text: isolated, so an Arabic page keeps them in reading order
+  if (html) return [`<bdi dir="ltr">${lines.map(esc).join(', ')}</bdi>`, esc(country)].filter(Boolean).join(ctx.lang === 'ar' ? '، ' : ', ');
+  return [...lines, country].filter(Boolean).join(ctx.lang === 'ar' ? '، ' : ', ');
 }
 
 // Local numbers per country (src/data/site.json → countryContacts); the main number serves all of Europe.
@@ -411,12 +493,12 @@ export function orgLd(ctx) {
   return {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': `${s.baseUrl}/#organization`,
     name: 'MEATELDA', alternateName: 'MEATELDA – Premium Meat', url: `${s.baseUrl}/`,
-    logo: `${s.baseUrl}/assets/img/brand/logo-512.png`, image: `${s.baseUrl}/assets/img/og/og-en.jpg`,
+    logo: `${s.baseUrl}/assets/img/brand/logo-512.png`, image: shareImage(s, 'en'),
     slogan: 'Rooted in Nature. Inspired by Fire.', email: s.email, telephone: s.phoneHref,
     ...(L.companyName ? { legalName: L.companyName } : {}),
     ...(L.ico ? { identifier: { '@type': 'PropertyValue', propertyID: 'IČO', value: L.ico } } : {}),
     ...(L.vat ? { vatID: L.vat } : {}),
-    ...(L.address ? { address: L.address } : {}),
+    ...(L.address ? { address: typeof L.address === 'string' ? L.address : { '@type': 'PostalAddress', streetAddress: L.address.street, postalCode: L.address.postalCode, addressLocality: L.address.city, addressCountry: L.address.country } } : {}),
     areaServed: { '@type': 'Place', name: 'Europe' },
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: s.phoneHref, email: s.email, areaServed: 'Europe' },
       ...(s.countryContacts || []).filter((c) => c.number).map((c) => ({ '@type': 'ContactPoint', contactType: 'sales', telephone: '+' + c.number.replace(/\D/g, ''), areaServed: c.country }))],

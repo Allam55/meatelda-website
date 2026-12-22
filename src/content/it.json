@@ -61,6 +61,73 @@
     "required": "obbligatorio",
     "optional": "facoltativo"
   },
+  "offer": {
+    "strip": "Disponibili ora: carcasse intere di agnello e capra halal. Tutti gli altri prodotti sono al momento esauriti.",
+    "stripCta": "Vedi i prezzi",
+    "on": "Disponibile ora",
+    "off": "Esaurito",
+    "eyebrow": "Offerta attuale",
+    "title": "Agnello e capra halal, *in carcasse intere.*",
+    "lead": "Al momento vendiamo carcasse intere di agnello e capra halal. Tutti gli altri prodotti sono esauriti.",
+    "perKg": "al kg di carcassa",
+    "lambNote": "Per ordini a partire da 3 tonnellate.",
+    "onRequest": "Prezzo su richiesta",
+    "goatNote": "Il prezzo dipende da quanti chilogrammi ordinate.",
+    "terms": [
+      { "t": "Ordine minimo: 3 tonnellate", "d": "Volete iniziare con un ordine di prova più piccolo? Chiedeteci il prezzo." },
+      { "t": "{deposit} subito, {rest} alla consegna", "d": "Pagate il {deposit} dell'importo al momento dell'ordine e il restante {rest} alla consegna." },
+      { "t": "Trasporto in base al paese", "d": "Lo calcoliamo per il paese di consegna e lo aggiungiamo in fattura. Per ordini oltre 5 tonnellate è gratuito." },
+      { "t": "Certificati e video", "d": "Ve li inviamo su richiesta." }
+    ],
+    "hero": {
+      "eyebrow": "Disponibili ora",
+      "titleA": "Carne halal fresca.",
+      "titleB": "Carcasse di agnello e capra.",
+      "lead": "Carcasse halal intere per macellerie, ristoranti, dettaglianti e distributori. Consegna refrigerata in tutta Europa.",
+      "facts": ["Carcassa di agnello: {price} al kg", "Carcassa di capra: prezzo su richiesta", "Ordine minimo: 3 tonnellate", "Trasporto gratuito oltre 5 tonnellate"]
+    },
+    "meta": { "title": "MEATELDA – Carcasse di agnello e capra halal all'ingrosso", "description": "Carcasse intere di agnello halal a {price} al kg, capra su richiesta. Ordine minimo 3 tonnellate, consegna refrigerata in Europa, gratuita oltre 5 tonnellate." },
+    "rangeLead": "Agnello, manzo, capra e tacchino, in carcasse e in tagli. Ora potete ordinare carcasse intere di agnello e capra; tutto il resto è esaurito.",
+    "audience": ["Carcasse intere per cucine che sezionano in proprio, con consegna prima delle 06:00 su richiesta.", "Carcasse intere da sezionare in proprio, per il vostro banco.", "Carcasse intere per negozi con un proprio banco macelleria.", "Carcasse per ordini di più tonnellate, con consegna refrigerata in tutta Europa."],
+    "lamb": {
+      "title": "Carcasse di agnello halal all'ingrosso | MEATELDA",
+      "description": "Carcasse intere di agnello halal a {price} al kg, da 3 tonnellate. Ordini di prova su richiesta. Consegna refrigerata in Europa, gratuita oltre 5 tonnellate.",
+      "title1": "Agnello halal, *in carcasse intere.*",
+      "lead": "Le carcasse intere di agnello sono disponibili ora a {price} al kg. Mezzene, tagli, frattaglie e ossa sono al momento esauriti."
+    },
+    "goat": {
+      "title": "Carcasse di capra halal all'ingrosso | MEATELDA",
+      "description": "Carcasse intere di capra halal, con prezzo in base alla quantità. Ordine minimo 3 tonnellate, consegna refrigerata in Europa, gratuita oltre 5 tonnellate.",
+      "title1": "Capra halal, *in carcasse intere.*",
+      "lead": "Le carcasse intere di capra sono disponibili ora. Il prezzo dipende da quanti chilogrammi ordinate. Mezzene, tagli, frattaglie e ossa sono al momento esauriti."
+    },
+    "listLead": "Ora potete ordinare la carcassa intera. Tutto ciò che è indicato come “Esaurito” al momento non è disponibile.",
+    "gone": { "d": "Al momento vendiamo carcasse intere di agnello e capra halal.", "meta": "{name}: esaurito.", "cta": "Vedi l'offerta attuale" },
+    "quoteLead": "L'agnello costa {price} al kg; per la capra il prezzo dipende dalla quantità. Diteci quanti chilogrammi vi servono e dove consegnarli.",
+    "quoteDescription": "Richiedete carcasse intere di agnello e capra halal: indicate i chilogrammi e l'indirizzo di consegna e riceverete il prezzo con il trasporto verso il vostro paese.",
+    "kg": "Quantità in kg",
+    "kgPh": "es. 3000",
+    "calc": {
+      "t": "Calcolo indicativo",
+      "empty": "Inserite i chilogrammi per vedere un calcolo indicativo.",
+      "total": "Quantità totale",
+      "goods": "Agnello, trasporto escluso",
+      "goat": "Capra",
+      "goatV": "Prezzo nel preventivo",
+      "transport": "Trasporto",
+      "free": "Gratuito (oltre 5 tonnellate)",
+      "country": "Calcolato per il vostro paese e aggiunto in fattura",
+      "now": "Di cui {deposit} all'ordine",
+      "trial": "Sotto le 3 tonnellate è un ordine di prova: troverete il prezzo nel preventivo.",
+      "note": "Calcolo solo indicativo. Il prezzo finale è confermato nel preventivo."
+    },
+    "extras": "Documenti e messaggio",
+    "docs": "Desidero ricevere",
+    "docsO": ["Certificati", "Video"],
+    "errItems": "Indicate quanti chilogrammi vi servono.",
+    "removed": "Abbiamo tolto dalla vostra lista i prodotti esauriti.",
+    "code": "Codice ordine"
+  },
   "species": {
     "lamb": { "name": "Agnello", "halalName": "Agnello halal", "lower": "agnello" },
     "beef": { "name": "Manzo", "halalName": "Manzo halal", "lower": "manzo" },
@@ -221,7 +288,7 @@
       "points": [
         { "t": "Consegna refrigerata", "d": "Carne halal fresca consegnata refrigerata direttamente alla vostra sede, in tutta Europa." },
         { "t": "Prima delle 06:00", "d": "Richiedete una consegna di primo mattino, che arrivi prima dell'apertura della vostra cucina o del vostro negozio." },
-        { "t": "Tutto confermato nel preventivo", "d": "Disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine — confermati direttamente nel vostro preventivo." }
+        { "t": "Trasporto in base al paese", "d": "Il trasporto viene calcolato per il paese di consegna e aggiunto in fattura. Per ordini oltre 5 tonnellate è gratuito." }
       ],
       "cta": "Verificate la consegna"
     },
@@ -229,18 +296,18 @@
       "index": "06",
       "eyebrow": "Halal",
       "title": "Halal. *Dichiarato con chiarezza, documentato a dovere.*",
-      "body": "Tutti i prodotti che forniamo sono halal — agnello, manzo, capra e tacchino. La documentazione halal pertinente è disponibile con il vostro ordine.",
-      "points": ["Tutti i prodotti sono halal", "Documentazione disponibile con l'ordine", "Etichettatura chiara dei prodotti"]
+      "body": "Tutti i prodotti che forniamo sono halal — agnello, manzo, capra e tacchino. I certificati halal sono disponibili su richiesta.",
+      "points": ["Tutti i prodotti sono halal", "Certificati su richiesta", "Etichettatura chiara dei prodotti"]
     },
     "process": {
       "index": "07",
       "eyebrow": "Come ordinare",
       "title": "Dalla richiesta alla consegna, *in quattro passaggi.*",
       "steps": [
-        { "t": "Richiedete un preventivo", "d": "Indicateci prodotti, quantità, indirizzo di consegna ed eventuali esigenze di taglio o confezionamento." },
-        { "t": "Ricevete il preventivo", "d": "Confermiamo prezzi, disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine." },
-        { "t": "Taglio e confezionamento", "d": "Il vostro ordine viene tagliato, porzionato e confezionato secondo le vostre specifiche." },
-        { "t": "Consegna refrigerata", "d": "Arriva refrigerato direttamente alla vostra sede — prima delle 06:00, se richiesto." }
+        { "t": "Richiedete un preventivo", "d": "Diteci quanti chilogrammi vi servono e dove consegnarli." },
+        { "t": "Ricevete il preventivo", "d": "Confermiamo il prezzo, il costo del trasporto per il vostro paese e la data di consegna." },
+        { "t": "Pagate il {deposit}", "d": "L'ordine è confermato quando è stato pagato il {deposit} dell'importo." },
+        { "t": "Consegna refrigerata", "d": "La merce arriva refrigerata. Pagate il restante {rest} alla consegna." }
       ]
     }
   },
@@ -360,8 +427,8 @@
     "faq": [
       { "q": "Che cosa riporta la scheda pesi?", "a": "Il peso iniziale della carcassa, il peso netto di ogni taglio del vostro ordine e il peso di ossa e ritagli — così vedete esattamente cosa avete ricevuto." },
       { "q": "È possibile avere il proprio marchio sull'etichetta?", "a": "Sì. Possiamo confezionare con il vostro logo o con l'etichetta del vostro marchio, oppure in packaging personalizzato. Trovate le opzioni nella pagina Private label." },
-      { "q": "È possibile ordinare mezzo agnello?", "a": "Questo servizio è pensato per agnelli interi. Le mezzene sono disponibili nella nostra gamma di agnello — basta indicarlo nella richiesta di preventivo." },
-      { "q": "È disponibile la documentazione halal?", "a": "Sì. La documentazione halal pertinente è disponibile con il vostro ordine." },
+      { "q": "È possibile ordinare mezzo agnello?", "a": "Questo servizio è pensato per agnelli interi. Le mezzene fanno parte della nostra gamma di agnello: nella pagina dell'agnello vedete se sono disponibili." },
+      { "q": "È disponibile la documentazione halal?", "a": "Sì. Vi inviamo i certificati halal su richiesta." },
       { "q": "Come avviene la consegna?", "a": "Refrigerata, in tutta Europa, e su richiesta prima delle 06:00. Nel preventivo confermiamo disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine." }
     ]
   },
@@ -443,14 +510,14 @@
   },
   "delivery": {
     "title": "Consegna refrigerata di carne halal in tutta Europa | MEATELDA",
-    "description": "Carne halal fresca con consegna refrigerata in tutta Europa e, su richiesta, prima delle 06:00. Disponibilità, fascia oraria e costi confermati nel preventivo.",
+    "description": "Carne halal fresca con consegna refrigerata in tutta Europa. Il trasporto è calcolato per paese e aggiunto in fattura, gratuito oltre 5 tonnellate.",
     "eyebrow": "Consegna",
     "title1": "Refrigerata in tutta Europa. *Prima delle sei, su richiesta.*",
     "lead": "Carne halal fresca consegnata refrigerata a ristoranti, macellerie, dettaglianti e distributori in tutta Europa — con consegna di primo mattino, prima delle 06:00, quando vi serve.",
     "pillars": [
       { "t": "Catena del freddo, dall'inizio alla fine", "d": "Il vostro ordine viaggia refrigerato dal confezionamento fino alla vostra sede." },
       { "t": "Prima delle 06:00", "d": "Richiedete una consegna di primo mattino, prima dell'apertura della vostra cucina o del vostro negozio." },
-      { "t": "Tutto confermato nel preventivo", "d": "Disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine vengono confermati direttamente nel vostro preventivo." }
+      { "t": "Trasporto in base al paese", "d": "Il trasporto viene calcolato per il paese di consegna e aggiunto in fattura. Per ordini oltre 5 tonnellate è gratuito." }
     ],
     "check": {
       "eyebrow": "Il vostro indirizzo",
@@ -465,8 +532,9 @@
     "faq": [
       { "q": "Dove consegnate?", "a": "In tutta Europa. Indicate l'indirizzo di consegna nella richiesta di preventivo e vi confermeremo la disponibilità." },
       { "q": "Potete consegnare prima delle 06:00?", "a": "Sì, su richiesta. Nel modulo di preventivo scegliete “Prima delle 06:00” come orario preferito." },
-      { "q": "Quali sono i costi di consegna?", "a": "I costi dipendono da indirizzo, ordine e fascia di consegna, e vengono confermati direttamente nel preventivo." },
-      { "q": "È previsto un ordine minimo?", "a": "Le condizioni d'ordine, compreso un eventuale ordine minimo, vengono confermate nel preventivo." }
+      { "q": "Quali sono i costi di consegna?", "a": "Il trasporto viene calcolato per il paese di consegna e aggiunto in fattura. Per ordini oltre 5 tonnellate è gratuito." },
+      { "q": "È previsto un ordine minimo?", "a": "Sì, 3 tonnellate. Per un ordine di prova più piccolo, chiedeteci il prezzo." },
+      { "q": "Come si paga?", "a": "Il {deposit} all'ordine e il restante {rest} alla consegna." }
     ]
   },
   "quote": {
@@ -474,7 +542,7 @@
     "description": "Richiedete un preventivo per agnello, manzo, capra e tacchino halal freschi: prodotti, quantità, indirizzo e data di consegna, taglio e confezionamento.",
     "eyebrow": "Richiesta di preventivo",
     "title1": "Diteci *di cosa avete bisogno.*",
-    "lead": "Nessun listino pubblico — ogni preventivo viene preparato in base ai vostri prodotti, alle quantità e all'indirizzo di consegna.",
+    "lead": "Ogni preventivo viene preparato in base ai vostri prodotti, alle quantità e all'indirizzo di consegna.",
     "steps": ["Prodotti", "Azienda", "Consegna", "Taglio e confezionamento"],
     "products": {
       "t": "Prodotti",
@@ -535,13 +603,13 @@
     "privacyLink": "informativa sulla privacy",
     "aside": {
       "t": "Cosa succede dopo",
-      "items": ["Esaminiamo prodotti, quantità ed esigenze.", "Confermiamo la disponibilità per il vostro indirizzo e la fascia di consegna.", "Ricevete prezzi, costi di consegna e condizioni d'ordine nel preventivo."],
+      "items": ["Esaminiamo la richiesta e la consegna al vostro indirizzo.", "Ricevete un preventivo con il prezzo e il costo del trasporto per il vostro paese.", "Pagate il {deposit} per confermare l'ordine e il {rest} alla consegna."],
       "talk": "Preferite parlarne a voce?",
       "talkLead": "Chiamateci o scriveteci su WhatsApp — possiamo raccogliere la vostra richiesta anche per telefono."
     },
     "success": {
       "t": "Grazie — abbiamo ricevuto la vostra richiesta.",
-      "d": "Vi risponderemo tramite il canale di contatto che preferite, con prezzi, disponibilità per il vostro indirizzo, fascia di consegna, costi e condizioni d'ordine.",
+      "d": "Vi risponderemo tramite il canale di contatto che preferite, con il prezzo, il costo del trasporto per il vostro paese e la data di consegna.",
       "ref": "Riferimento richiesta",
       "again": "Nuova richiesta"
     },
@@ -564,7 +632,7 @@
   },
   "contact": {
     "title": "Contatti MEATELDA – Fornitore di carne halal all'ingrosso",
-    "description": "Agnello, manzo, capra e tacchino halal freschi: contattateci per telefono, WhatsApp o email, o richiedete un preventivo con prezzi e condizioni di consegna.",
+    "description": "Carne halal fresca: contattateci per telefono, WhatsApp o email, o richiedete un preventivo con prezzi e condizioni di consegna.",
     "eyebrow": "Contatti",
     "title1": "Parliamone. *Vi ascoltiamo.*",
     "lead": "Chiamateci, scriveteci su WhatsApp o via email — oppure inviate una richiesta di preventivo e vi risponderemo con prezzi e condizioni di consegna per il vostro indirizzo.",
@@ -591,9 +659,9 @@
     "updated": "Ultimo aggiornamento: {date}",
     "sections": [
       { "h": "Chi siamo", "p": "Questo sito è gestito da {controller} (“MEATELDA”, “noi”). Per qualsiasi domanda sui vostri dati personali potete contattarci all'indirizzo {email} o al numero {phone}." },
-      { "h": "Quali dati raccogliamo", "p": "Quando richiedete un preventivo o ci contattate, riceviamo i dati che ci fornite: ragione sociale, nome del referente, indirizzo email, numero di telefono, paese, città e codice postale di consegna, data e orario di consegna preferiti, nonché le vostre esigenze relative a prodotti, taglio e confezionamento." },
+      { "h": "Quali dati raccogliamo", "p": "Quando richiedete un preventivo o ci contattate, riceviamo i dati che ci fornite: ragione sociale e tipo di attività, nome del referente, indirizzo email, numero di telefono e modalità di contatto preferita, paese, città e codice postale di consegna, data, orario e frequenza di consegna preferiti, i prodotti e le quantità di cui avete bisogno, le vostre altre esigenze e il vostro messaggio." },
       { "h": "Perché li utilizziamo", "p": "Utilizziamo questi dati esclusivamente per preparare e inviare il preventivo e per comunicare con voi in merito alla vostra richiesta e all'eventuale ordine che ne consegue. La base giuridica è costituita dall'esecuzione di misure precontrattuali adottate su vostra richiesta, ai sensi dell'art. 6, par. 1, lett. b) del GDPR, e dal nostro legittimo interesse a rispondere alle richieste commerciali, ai sensi dell'art. 6, par. 1, lett. f) del GDPR." },
-      { "h": "Chi riceve i dati", "p": "La vostra richiesta ci viene recapitata tramite il nostro fornitore di hosting del sito e di gestione dei moduli, che la tratta per nostro conto. Se ci contattate tramite WhatsApp, WhatsApp (Meta) tratta i vostri messaggi secondo i propri termini. Non vendiamo i vostri dati né li utilizziamo a fini pubblicitari." },
+      { "h": "Chi riceve i dati", "p": "La vostra richiesta ci viene recapitata tramite il nostro fornitore di hosting del sito e di gestione dei moduli, che la tratta per nostro conto. Se ci contattate tramite WhatsApp, WhatsApp (Meta) tratta i vostri messaggi secondo i propri termini. In caso di ordine, comunichiamo ai nostri fornitori di carne e al trasportatore solo i dati necessari per la consegna. Non vendiamo i vostri dati né li utilizziamo a fini pubblicitari." },
       { "h": "Per quanto tempo li conserviamo", "p": "Conserviamo le richieste di preventivo per il tempo necessario a gestire la vostra richiesta e l'eventuale rapporto commerciale che ne segue, nonché per il periodo in cui la legge ci impone di conservare la documentazione aziendale." },
       { "h": "I vostri diritti", "p": "Potete chiedere l'accesso ai vostri dati, la loro rettifica o cancellazione, la limitazione del trattamento e la portabilità dei dati, nonché opporvi al trattamento. Potete inoltre proporre reclamo a un'autorità di controllo per la protezione dei dati — nella Repubblica Ceca, l'Ufficio per la protezione dei dati personali (ÚOOÚ, www.uoou.cz)." },
       { "h": "Cookie e memoria locale", "p": "Questo sito non utilizza cookie di tracciamento o pubblicitari. Salva la lingua scelta e la vostra lista preventivo nella memoria locale del browser, così da ritrovarle quando tornate; potete cancellarle in qualsiasi momento dalle impostazioni del browser." },
@@ -634,6 +702,7 @@
     "rights": "Tutti i diritti riservati.",
     "ico": "Numero identificativo (IČO)",
     "vat": "Partita IVA",
+    "operator": "Gestore",
     "follow": "Seguiteci"
   },
   "pack": {

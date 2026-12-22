@@ -61,6 +61,73 @@
     "required": "obligatoire",
     "optional": "facultatif"
   },
+  "offer": {
+    "strip": "Disponibles actuellement : carcasses entières d'agneau et de chèvre halal. Tous les autres produits sont momentanément épuisés.",
+    "stripCta": "Voir les prix",
+    "on": "Disponible",
+    "off": "Épuisé",
+    "eyebrow": "Offre actuelle",
+    "title": "Agneau et chèvre halal, *en carcasses entières.*",
+    "lead": "Nous vendons actuellement des carcasses entières d'agneau et de chèvre halal. Tous nos autres produits sont momentanément épuisés.",
+    "perKg": "par kg de carcasse",
+    "lambNote": "Pour les commandes à partir de 3 tonnes.",
+    "onRequest": "Prix sur demande",
+    "goatNote": "Le prix dépend du nombre de kilogrammes commandés.",
+    "terms": [
+      { "t": "Commande minimale : 3 tonnes", "d": "Vous souhaitez commencer par une commande d'essai plus petite ? Demandez-nous un prix." },
+      { "t": "{deposit} à la commande, {rest} à la livraison", "d": "Vous réglez {deposit} du montant à la commande et les {rest} restants à la livraison." },
+      { "t": "Transport selon le pays", "d": "Il est calculé selon votre pays de livraison et ajouté à la facture. Il est gratuit pour les commandes de plus de 5 tonnes." },
+      { "t": "Certificats et vidéos", "d": "Nous vous les envoyons sur demande." }
+    ],
+    "hero": {
+      "eyebrow": "Disponible actuellement",
+      "titleA": "Viande halal fraîche.",
+      "titleB": "Carcasses d'agneau et de chèvre.",
+      "lead": "Des carcasses halal entières pour les bouchers, restaurateurs, détaillants et distributeurs. Livraison réfrigérée dans toute l'Europe.",
+      "facts": ["Carcasse d'agneau : {price} le kg", "Carcasse de chèvre : prix sur demande", "Commande minimale : 3 tonnes", "Transport gratuit au-delà de 5 tonnes"]
+    },
+    "meta": { "title": "MEATELDA – Carcasses d'agneau et de chèvre halal en gros", "description": "Carcasses entières d'agneau halal à {price} le kg, chèvre sur demande. Minimum 3 tonnes, livraison réfrigérée en Europe, transport gratuit au-delà de 5 tonnes." },
+    "rangeLead": "Agneau, bœuf, chèvre et dinde, en carcasses et à la découpe. Vous pouvez commander dès maintenant des carcasses entières d'agneau et de chèvre ; tout le reste est épuisé.",
+    "audience": ["Des carcasses entières pour les cuisines qui découpent elles-mêmes, avec livraison avant 06:00 sur demande.", "Des carcasses entières pour votre propre découpe et votre étal.", "Des carcasses entières pour les magasins qui ont leur propre rayon boucherie.", "Des carcasses à la tonne, avec livraison réfrigérée dans toute l'Europe."],
+    "lamb": {
+      "title": "Carcasses d'agneau halal en gros | MEATELDA",
+      "description": "Carcasses entières d'agneau halal à {price} le kg, à partir de 3 tonnes. Commandes d'essai sur demande. Livraison réfrigérée, transport gratuit au-delà de 5 tonnes.",
+      "title1": "L'agneau halal, *en carcasses entières.*",
+      "lead": "Les carcasses entières d'agneau sont disponibles à {price} le kg. Les demi-carcasses, les morceaux de découpe, les abats et les os sont momentanément épuisés."
+    },
+    "goat": {
+      "title": "Carcasses de chèvre halal en gros | MEATELDA",
+      "description": "Carcasses entières de chèvre halal, prix selon la quantité. Commande minimale de 3 tonnes, livraison réfrigérée en Europe, transport gratuit au-delà de 5 tonnes.",
+      "title1": "La chèvre halal, *en carcasses entières.*",
+      "lead": "Les carcasses entières de chèvre sont disponibles. Le prix dépend du nombre de kilogrammes commandés. Les demi-carcasses, les morceaux de découpe, les abats et les os sont momentanément épuisés."
+    },
+    "listLead": "Vous pouvez commander la carcasse entière. Tout ce qui porte la mention « Épuisé » est momentanément indisponible.",
+    "gone": { "d": "Nous vendons actuellement des carcasses entières d'agneau et de chèvre halal.", "meta": "{name} : en rupture de stock.", "cta": "Voir l'offre actuelle" },
+    "quoteLead": "L'agneau coûte {price} le kg ; pour la chèvre, le prix dépend de la quantité. Dites-nous combien de kilogrammes il vous faut et où les livrer.",
+    "quoteDescription": "Demandez un devis pour des carcasses entières d'agneau et de chèvre halal : indiquez les kilogrammes et l'adresse, recevez le prix avec le transport.",
+    "kg": "Quantité en kg",
+    "kgPh": "Ex. : 3000",
+    "calc": {
+      "t": "Calcul indicatif",
+      "empty": "Indiquez les kilogrammes pour voir un calcul indicatif.",
+      "total": "Quantité totale",
+      "goods": "Agneau, hors transport",
+      "goat": "Chèvre",
+      "goatV": "Prix dans votre devis",
+      "transport": "Transport",
+      "free": "Gratuit (plus de 5 tonnes)",
+      "country": "Calculé selon votre pays et ajouté à la facture",
+      "now": "Dont {deposit} à la commande",
+      "trial": "En dessous de 3 tonnes, c'est une commande d'essai : vous trouverez le prix dans votre devis.",
+      "note": "Calcul indicatif. Le prix final est confirmé dans votre devis."
+    },
+    "extras": "Documents & message",
+    "docs": "Je souhaite recevoir",
+    "docsO": ["Certificats", "Vidéos"],
+    "errItems": "Indiquez combien de kilogrammes il vous faut.",
+    "removed": "Nous avons retiré les produits épuisés de votre liste.",
+    "code": "Code de commande"
+  },
   "species": {
     "lamb": {
       "name": "Agneau",
@@ -450,10 +517,7 @@
           "t": "Avant 06:00",
           "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce."
         },
-        {
-          "t": "Confirmé dans votre devis",
-          "d": "Disponibilité à votre adresse, créneau de livraison, frais et conditions de commande — confirmés directement dans votre devis."
-        }
+        { "t": "Transport selon le pays", "d": "Le transport est calculé selon votre pays de livraison et ajouté à la facture. Pour les commandes de plus de 5 tonnes, il est gratuit." }
       ],
       "cta": "Vérifier la livraison à votre adresse"
     },
@@ -461,10 +525,10 @@
       "index": "06",
       "eyebrow": "Halal",
       "title": "Halal. *Clairement affiché, dûment documenté.*",
-      "body": "Tous les produits que nous fournissons sont halal — agneau, bœuf, chèvre et dinde. La documentation halal applicable est disponible avec votre commande.",
+      "body": "Tous les produits que nous fournissons sont halal — agneau, bœuf, chèvre et dinde. Les certificats halal sont disponibles sur demande.",
       "points": [
         "Tous nos produits sont halal",
-        "Documentation disponible avec votre commande",
+        "Certificats sur demande",
         "Étiquetage clair des produits"
       ]
     },
@@ -473,22 +537,10 @@
       "eyebrow": "Comment commander",
       "title": "De la demande à la livraison, *en quatre étapes.*",
       "steps": [
-        {
-          "t": "Demandez un devis",
-          "d": "Indiquez-nous les produits, les quantités, l'adresse de livraison et vos éventuelles exigences de découpe ou de conditionnement."
-        },
-        {
-          "t": "Recevez votre devis",
-          "d": "Nous confirmons les prix, la disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande."
-        },
-        {
-          "t": "Découpe & conditionnement",
-          "d": "Votre commande est découpée, portionnée et conditionnée selon votre cahier des charges."
-        },
-        {
-          "t": "Livraison réfrigérée",
-          "d": "Votre commande vous est livrée réfrigérée — avant 06:00 si vous l'avez demandé."
-        }
+        { "t": "Demandez un devis", "d": "Dites-nous combien de kilogrammes il vous faut et où les livrer." },
+        { "t": "Recevez votre devis", "d": "Nous confirmons le prix, le coût du transport vers votre pays et la date de livraison." },
+        { "t": "Réglez {deposit}", "d": "Votre commande est confirmée dès que {deposit} du montant sont réglés." },
+        { "t": "Livraison réfrigérée", "d": "Votre commande arrive réfrigérée. Vous réglez les {rest} restants à la livraison." }
       ]
     }
   },
@@ -715,11 +767,11 @@
       },
       {
         "q": "Puis-je commander un demi-agneau ?",
-        "a": "Ce service est conçu pour les agneaux entiers. Les demi-carcasses sont disponibles dans notre gamme agneau — il suffit de le préciser dans votre demande de devis."
+        "a": "Ce service est conçu pour les agneaux entiers. Les demi-carcasses font partie de notre gamme agneau : la page agneau indique si elles sont disponibles."
       },
       {
         "q": "La documentation halal est-elle disponible ?",
-        "a": "Oui. La documentation halal applicable est disponible avec votre commande."
+        "a": "Oui. Nous vous envoyons les certificats halal sur demande."
       },
       {
         "q": "Comment la livraison est-elle organisée ?",
@@ -835,7 +887,7 @@
   },
   "delivery": {
     "title": "Livraison de viande halal réfrigérée en Europe | MEATELDA",
-    "description": "Viande halal fraîche livrée réfrigérée dans toute l'Europe, avant 06:00 sur demande. Disponibilité, créneau, frais et conditions confirmés dans votre devis.",
+    "description": "Viande halal fraîche livrée réfrigérée dans toute l'Europe. Transport calculé selon le pays et ajouté à la facture, gratuit au-delà de 5 tonnes.",
     "eyebrow": "Livraison",
     "title1": "Livraison réfrigérée dans toute l'Europe. *Avant six heures, sur demande.*",
     "lead": "Viande halal fraîche livrée réfrigérée aux restaurateurs, bouchers, détaillants et distributeurs dans toute l'Europe — avec une livraison matinale avant 06:00 si vous en avez besoin.",
@@ -848,10 +900,7 @@
         "t": "Avant 06:00",
         "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce."
       },
-      {
-        "t": "Confirmé dans votre devis",
-        "d": "La disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande sont confirmés directement dans votre devis."
-      }
+      { "t": "Transport selon le pays", "d": "Le transport est calculé selon votre pays de livraison et ajouté à la facture. Pour les commandes de plus de 5 tonnes, il est gratuit." }
     ],
     "check": {
       "eyebrow": "Votre adresse",
@@ -869,22 +918,11 @@
       ]
     },
     "faq": [
-      {
-        "q": "Où livrez-vous ?",
-        "a": "Dans toute l'Europe. Indiquez votre adresse de livraison dans une demande de devis et nous vous confirmerons la disponibilité."
-      },
-      {
-        "q": "Pouvez-vous livrer avant 06:00 ?",
-        "a": "Oui, sur demande. Choisissez « Avant 06:00 » comme horaire souhaité dans le formulaire de devis."
-      },
-      {
-        "q": "Quels sont les frais de livraison ?",
-        "a": "Les frais dépendent de votre adresse, de votre commande et du créneau de livraison. Ils sont confirmés directement dans votre devis."
-      },
-      {
-        "q": "Y a-t-il un minimum de commande ?",
-        "a": "Les conditions de commande, y compris un éventuel minimum, sont confirmées dans votre devis."
-      }
+      { "q": "Où livrez-vous ?", "a": "Dans toute l'Europe. Indiquez votre adresse de livraison dans une demande de devis et nous vous confirmerons la disponibilité." },
+      { "q": "Pouvez-vous livrer avant 06:00 ?", "a": "Oui, sur demande. Choisissez « Avant 06:00 » comme horaire souhaité dans le formulaire de devis." },
+      { "q": "Quels sont les frais de livraison ?", "a": "Le transport est calculé selon votre pays de livraison et ajouté à la facture. Pour les commandes de plus de 5 tonnes, il est gratuit." },
+      { "q": "Y a-t-il un minimum de commande ?", "a": "Oui, 3 tonnes. Pour une commande d'essai plus petite, demandez-nous un prix." },
+      { "q": "Comment régler ma commande ?", "a": "Vous réglez {deposit} à la commande et les {rest} restants à la livraison." }
     ]
   },
   "quote": {
@@ -892,7 +930,7 @@
     "description": "Demandez votre devis : agneau, bœuf, chèvre et dinde halal frais. Indiquez produits, quantités, adresse et date de livraison, découpe et conditionnement.",
     "eyebrow": "Demande de devis",
     "title1": "Dites-nous *ce dont vous avez besoin.*",
-    "lead": "Pas de grille tarifaire publique — chaque devis est établi en fonction de vos produits, de vos quantités et de votre adresse de livraison.",
+    "lead": "Chaque devis est établi en fonction de vos produits, de vos quantités et de votre adresse de livraison.",
     "steps": [
       "Produits",
       "Entreprise",
@@ -989,17 +1027,13 @@
     "privacyLink": "politique de confidentialité",
     "aside": {
       "t": "Prochaines étapes",
-      "items": [
-        "Nous étudions vos produits, vos quantités et vos exigences.",
-        "Nous confirmons la disponibilité à votre adresse et le créneau de livraison.",
-        "Vous recevez les prix, les frais de livraison et les conditions de commande dans votre devis."
-      ],
+      "items": ["Nous étudions votre demande et la livraison à votre adresse.", "Vous recevez un devis avec le prix et le coût du transport vers votre pays.", "Vous réglez {deposit} pour confirmer la commande et {rest} à la livraison."],
       "talk": "Vous préférez en parler ?",
       "talkLead": "Appelez-nous ou écrivez-nous sur WhatsApp — nous pouvons prendre votre demande par téléphone."
     },
     "success": {
       "t": "Merci — votre demande a bien été reçue.",
-      "d": "Nous vous répondrons via le mode de contact choisi, avec les prix, la disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande.",
+      "d": "Nous vous répondrons via le mode de contact choisi, avec le prix, le coût du transport vers votre pays et la date de livraison.",
       "ref": "Référence de la demande",
       "again": "Faire une nouvelle demande"
     },
@@ -1022,7 +1056,7 @@
   },
   "contact": {
     "title": "Contacter MEATELDA – fournisseur de viande halal",
-    "description": "Contactez MEATELDA par téléphone, WhatsApp ou e-mail pour vos viandes halal fraîches — agneau, bœuf, chèvre, dinde — ou demandez un devis pour votre adresse.",
+    "description": "Contactez MEATELDA par téléphone, WhatsApp ou e-mail pour vos viandes halal fraîches, ou demandez un devis pour votre adresse.",
     "eyebrow": "Contact",
     "title1": "Parlons-en. *Nous sommes à votre écoute.*",
     "lead": "Appelez-nous, écrivez-nous sur WhatsApp ou par e-mail — ou envoyez une demande de devis et nous reviendrons vers vous avec les prix et les conditions de livraison pour votre adresse.",
@@ -1054,7 +1088,7 @@
       },
       {
         "h": "Données collectées",
-        "p": "Lorsque vous demandez un devis ou nous contactez, nous recevons les informations que vous nous communiquez : nom de l'entreprise, nom du contact, adresse e-mail, numéro de téléphone, pays, ville et code postal de livraison, date et horaire de livraison souhaités, ainsi que vos exigences concernant les produits, la découpe et le conditionnement."
+        "p": "Lorsque vous demandez un devis ou nous contactez, nous recevons les informations que vous nous communiquez : nom et type de l'entreprise, nom du contact, adresse e-mail, numéro de téléphone et moyen de contact préféré, pays, ville et code postal de livraison, date, horaire et fréquence de livraison souhaités, les produits et quantités dont vous avez besoin, vos autres exigences et votre message."
       },
       {
         "h": "Finalités et bases légales",
@@ -1062,7 +1096,7 @@
       },
       {
         "h": "Destinataires",
-        "p": "Votre demande nous est transmise par l'intermédiaire de notre prestataire d'hébergement et de formulaires, qui la traite pour notre compte. Si vous nous contactez via WhatsApp, WhatsApp (Meta) traite vos messages selon ses propres conditions. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires."
+        "p": "Votre demande nous est transmise par l'intermédiaire de notre prestataire d'hébergement et de formulaires, qui la traite pour notre compte. Si vous nous contactez via WhatsApp, WhatsApp (Meta) traite vos messages selon ses propres conditions. En cas de commande, nous ne transmettons à nos fournisseurs de viande et au transporteur que les informations nécessaires à la livraison. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires."
       },
       {
         "h": "Durée de conservation",
@@ -1116,6 +1150,7 @@
     "rights": "Tous droits réservés.",
     "ico": "N° d'identification (IČO)",
     "vat": "N° de TVA",
+    "operator": "Exploitant",
     "follow": "Suivez-nous"
   },
   "pack": {

@@ -1,0 +1,13 @@
+{
+  "comment": "What is on sale right now, for the whole site in every language. Products listed here can be ordered; everything else is shown as sold out while everythingElse is 'sold-out'. To put a product back on sale, add its id from products.json (pricePerKg null = price on request). To put the whole range back on sale, set everythingElse to 'available'. The words 'tonnes' in src/content/*.json (offer) match these numbers: check them if minOrderKg or freeTransportOverKg changes.",
+  "everythingElse": "sold-out",
+  "currency": "EUR",
+  "products": {
+    "lamb-whole-carcass": { "pricePerKg": 10.5 },
+    "goat-whole-carcass": { "pricePerKg": null }
+  },
+  "services": { "wholeLamb": false, "privateLabel": false },
+  "minOrderKg": 3000,
+  "freeTransportOverKg": 5000,
+  "depositPercent": 50
+}

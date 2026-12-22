@@ -61,6 +61,73 @@
     "required": "obligatorio",
     "optional": "opcional"
   },
+  "offer": {
+    "strip": "Disponibles ahora: canales enteras de cordero y caprino halal. Todos los demás productos están agotados por el momento.",
+    "stripCta": "Ver precios",
+    "on": "Disponible ahora",
+    "off": "Agotado",
+    "eyebrow": "Oferta actual",
+    "title": "Cordero y caprino halal, *en canales enteras.*",
+    "lead": "En este momento vendemos canales enteras de cordero y caprino halal. Todos los demás productos están agotados.",
+    "perKg": "por kg de canal",
+    "lambNote": "Para pedidos a partir de 3 toneladas.",
+    "onRequest": "Precio a consultar",
+    "goatNote": "El precio depende de cuántos kilogramos pida.",
+    "terms": [
+      { "t": "Pedido mínimo: 3 toneladas", "d": "¿Prefiere empezar con un pedido de prueba más pequeño? Pídanos precio." },
+      { "t": "{deposit} al pedir, {rest} a la entrega", "d": "Usted paga el {deposit} del importe al hacer el pedido y el {rest} restante a la entrega." },
+      { "t": "Transporte según el país", "d": "Lo calculamos según el país de entrega y lo añadimos a la factura. En pedidos de más de 5 toneladas es gratuito." },
+      { "t": "Certificados y vídeos", "d": "Se los enviamos a petición." }
+    ],
+    "hero": {
+      "eyebrow": "Disponible ahora",
+      "titleA": "Carne halal fresca.",
+      "titleB": "Canales de cordero y caprino.",
+      "lead": "Canales halal enteras para carnicerías, restaurantes, minoristas y distribuidores. Entrega refrigerada en toda Europa.",
+      "facts": ["Canal de cordero: {price} por kg", "Canal de caprino: precio a consultar", "Pedido mínimo: 3 toneladas", "Más de 5 toneladas: transporte gratis"]
+    },
+    "meta": { "title": "MEATELDA – Canales halal de cordero y caprino al por mayor", "description": "Canales enteras de cordero halal a {price} por kg, caprino a consultar. Mínimo 3 toneladas, entrega refrigerada en Europa, gratis en pedidos de más de 5 toneladas." },
+    "rangeLead": "Cordero, vacuno, caprino y pavo, en canal y en cortes. Ahora puede pedir canales enteras de cordero y caprino; todo lo demás está agotado.",
+    "audience": ["Canales enteras para cocinas que hacen su propio despiece, con entrega antes de las 06:00 a petición.", "Canales enteras para su propio despiece y su mostrador.", "Canales enteras para tiendas con mostrador de carne propio.", "Canales por toneladas, con entrega refrigerada en toda Europa."],
+    "lamb": {
+      "title": "Canales de cordero halal al por mayor | MEATELDA",
+      "description": "Canales enteras de cordero halal a {price} por kg desde 3 toneladas. Pedidos de prueba a consultar. Entrega refrigerada, gratis en pedidos de más de 5 toneladas.",
+      "title1": "Cordero halal, *en canales enteras.*",
+      "lead": "Las canales enteras de cordero están disponibles ahora a {price} por kg. Las medias canales, los cortes, la casquería y los huesos están agotados por el momento."
+    },
+    "goat": {
+      "title": "Canales de caprino halal al por mayor | MEATELDA",
+      "description": "Canales enteras de caprino halal, precio según la cantidad. Mínimo 3 toneladas, entrega refrigerada en Europa, gratis en pedidos de más de 5 toneladas.",
+      "title1": "Caprino halal, *en canales enteras.*",
+      "lead": "Las canales enteras de caprino están disponibles ahora. El precio depende de cuántos kilogramos pida. Las medias canales, los cortes, la casquería y los huesos están agotados por el momento."
+    },
+    "listLead": "Ahora puede pedir la canal entera. Todo lo que aparece como «Agotado» no está disponible por el momento.",
+    "gone": { "d": "En este momento vendemos canales enteras de cordero y caprino halal.", "meta": "{name}: sin existencias.", "cta": "Ver la oferta actual" },
+    "quoteLead": "El cordero cuesta {price} por kg; en el caprino, el precio depende de la cantidad. Díganos cuántos kilogramos necesita y dónde entregarlos.",
+    "quoteDescription": "Solicite canales enteras de cordero y caprino halal: indique los kilogramos y la dirección de entrega y recibirá el precio con el transporte a su país.",
+    "kg": "Cantidad en kg",
+    "kgPh": "p. ej., 3000",
+    "calc": {
+      "t": "Cálculo orientativo",
+      "empty": "Indique los kilogramos para ver un cálculo orientativo.",
+      "total": "Cantidad total",
+      "goods": "Cordero, sin transporte",
+      "goat": "Caprino",
+      "goatV": "Precio en su presupuesto",
+      "transport": "Transporte",
+      "free": "Gratis (más de 5 toneladas)",
+      "country": "Calculado para su país y añadido a la factura",
+      "now": "De ello, el {deposit} al hacer el pedido",
+      "trial": "Por debajo de 3 toneladas es un pedido de prueba: encontrará el precio en su presupuesto.",
+      "note": "Solo orientativo. El precio final se confirma en su presupuesto."
+    },
+    "extras": "Documentos y mensaje",
+    "docs": "Deseo recibir",
+    "docsO": ["Certificados", "Vídeos"],
+    "errItems": "Indique cuántos kilogramos necesita.",
+    "removed": "Hemos quitado de su lista los productos agotados.",
+    "code": "Código de pedido"
+  },
   "species": {
     "lamb": { "name": "Cordero", "halalName": "Cordero halal", "lower": "cordero" },
     "beef": { "name": "Vacuno", "halalName": "Vacuno halal", "lower": "vacuno" },
@@ -221,7 +288,7 @@
       "points": [
         { "t": "Entrega refrigerada", "d": "Carne halal fresca, entregada en frío hasta su puerta en toda Europa." },
         { "t": "Antes de las 06:00", "d": "Solicite una entrega a primera hora que llegue antes de que abra su cocina o su tienda." },
-        { "t": "Confirmado en su presupuesto", "d": "Disponibilidad para su dirección, franja de entrega, costes y condiciones del pedido, confirmados directamente en su presupuesto." }
+        { "t": "Transporte según el país", "d": "El transporte se calcula según el país de entrega y se añade a la factura. En pedidos de más de 5 toneladas es gratuito." }
       ],
       "cta": "Comprobar la entrega en su dirección"
     },
@@ -229,18 +296,18 @@
       "index": "06",
       "eyebrow": "Halal",
       "title": "Halal. *Claramente indicado, debidamente documentado.*",
-      "body": "Todos los productos que suministramos son halal: cordero, vacuno, caprino y pavo. La documentación halal correspondiente está disponible con su pedido.",
-      "points": ["Todos los productos son halal", "Documentación disponible con su pedido", "Etiquetado claro de los productos"]
+      "body": "Todos los productos que suministramos son halal: cordero, vacuno, caprino y pavo. Los certificados halal están disponibles a petición.",
+      "points": ["Todos los productos son halal", "Certificados a petición", "Etiquetado claro de los productos"]
     },
     "process": {
       "index": "07",
       "eyebrow": "Cómo hacer un pedido",
       "title": "De la solicitud a la entrega, *en cuatro pasos.*",
       "steps": [
-        { "t": "Solicite un presupuesto", "d": "Indíquenos los productos, las cantidades, la dirección de entrega y cualquier requisito de corte o envasado." },
-        { "t": "Reciba su presupuesto", "d": "Confirmamos precios, disponibilidad para su dirección, franja de entrega, costes y condiciones del pedido." },
-        { "t": "Cortado y envasado", "d": "Su pedido se corta, se porciona y se envasa según sus especificaciones." },
-        { "t": "Entregado en frío", "d": "Entregado en frío hasta su puerta; antes de las 06:00, si lo ha solicitado." }
+        { "t": "Solicite un presupuesto", "d": "Díganos cuántos kilogramos necesita y dónde entregarlos." },
+        { "t": "Reciba su presupuesto", "d": "Confirmamos el precio, el coste del transporte a su país y la fecha de entrega." },
+        { "t": "Pague el {deposit}", "d": "El pedido queda confirmado cuando se paga el {deposit} del importe." },
+        { "t": "Entregado en frío", "d": "Su pedido llega refrigerado. El {rest} restante se paga a la entrega." }
       ]
     }
   },
@@ -360,8 +427,8 @@
     "faq": [
       { "q": "¿Qué muestra el registro de pesos?", "a": "El peso inicial de la canal, el peso neto de cada corte de su pedido y los pesos de huesos y recortes, para que vea exactamente qué ha recibido." },
       { "q": "¿Puede figurar mi propia marca en la etiqueta?", "a": "Sí. Podemos envasar con su logotipo o con la etiqueta de su marca, o en envases personalizados con su marca. Consulte las opciones en la sección «Marca blanca»." },
-      { "q": "¿Puedo pedir medio cordero?", "a": "Este servicio está pensado para corderos enteros. Las medias canales están disponibles en nuestra gama de cordero: basta con indicarlo en su solicitud de presupuesto." },
-      { "q": "¿Hay documentación halal disponible?", "a": "Sí. La documentación halal correspondiente está disponible con su pedido." },
+      { "q": "¿Puedo pedir medio cordero?", "a": "Este servicio está pensado para corderos enteros. Las medias canales forman parte de nuestra gama de cordero: en la página de cordero se indica si están disponibles." },
+      { "q": "¿Hay documentación halal disponible?", "a": "Sí. Le enviamos los certificados halal a petición." },
       { "q": "¿Cómo se organiza la entrega?", "a": "En frío, en toda Europa, con entrega antes de las 06:00 a petición. Su presupuesto confirma la disponibilidad para su dirección, la franja de entrega, los costes y las condiciones del pedido." }
     ]
   },
@@ -443,14 +510,14 @@
   },
   "delivery": {
     "title": "Entrega refrigerada de carne halal en toda Europa | MEATELDA",
-    "description": "Carne halal fresca entregada en frío en toda Europa, antes de las 06:00 a petición. Su presupuesto confirma disponibilidad, horario, costes y condiciones.",
+    "description": "Carne halal fresca entregada en frío en toda Europa. Transporte calculado según el país y añadido a la factura; gratis en pedidos de más de 5 toneladas.",
     "eyebrow": "Entrega",
     "title1": "En frío, por toda Europa. *Antes de las seis, a petición.*",
     "lead": "Carne halal fresca entregada en frío a restaurantes, carnicerías, minoristas y distribuidores de toda Europa, con entrega antes de las 06:00 cuando la necesite.",
     "pillars": [
       { "t": "En frío, de principio a fin", "d": "Su pedido viaja refrigerado desde el envasado hasta su puerta." },
       { "t": "Antes de las 06:00", "d": "Solicite una entrega a primera hora, antes de que abra su cocina o su tienda." },
-      { "t": "Confirmado en su presupuesto", "d": "La disponibilidad para su dirección, la franja de entrega, los costes y las condiciones del pedido se confirman directamente en su presupuesto." }
+      { "t": "Transporte según el país", "d": "El transporte se calcula según el país de entrega y se añade a la factura. En pedidos de más de 5 toneladas es gratuito." }
     ],
     "check": {
       "eyebrow": "Su dirección",
@@ -465,8 +532,9 @@
     "faq": [
       { "q": "¿Dónde entregan?", "a": "En toda Europa. Envíe su dirección de entrega en una solicitud de presupuesto y le confirmaremos la disponibilidad." },
       { "q": "¿Pueden entregar antes de las 06:00?", "a": "Sí, a petición. Elija «Antes de las 06:00» como hora preferida en el formulario de presupuesto." },
-      { "q": "¿Cuáles son los costes de entrega?", "a": "Los costes dependen de su dirección, del pedido y de la franja de entrega. Se confirman directamente en su presupuesto." },
-      { "q": "¿Hay un pedido mínimo?", "a": "Las condiciones del pedido, incluido el pedido mínimo si lo hubiera, se confirman en su presupuesto." }
+      { "q": "¿Cuáles son los costes de entrega?", "a": "El transporte se calcula según el país de entrega y se añade a la factura. En pedidos de más de 5 toneladas es gratuito." },
+      { "q": "¿Hay un pedido mínimo?", "a": "Sí, 3 toneladas. Para un pedido de prueba más pequeño, pídanos precio." },
+      { "q": "¿Cómo se paga?", "a": "El {deposit} al hacer el pedido y el {rest} restante a la entrega." }
     ]
   },
   "quote": {
@@ -474,7 +542,7 @@
     "description": "Solicite presupuesto de cordero, vacuno, caprino y pavo halal frescos: productos, cantidades, dirección y fecha de entrega, y requisitos de corte y envasado.",
     "eyebrow": "Solicitar presupuesto",
     "title1": "Cuéntenos *qué necesita.*",
-    "lead": "Sin listas de precios públicas: cada presupuesto se elabora para sus productos, cantidades y dirección de entrega.",
+    "lead": "Cada presupuesto se elabora para sus productos, cantidades y dirección de entrega.",
     "steps": ["Productos", "Empresa", "Entrega", "Corte y envasado"],
     "products": {
       "t": "Productos",
@@ -535,13 +603,13 @@
     "privacyLink": "política de privacidad",
     "aside": {
       "t": "Próximos pasos",
-      "items": ["Revisamos sus productos, cantidades y requisitos.", "Confirmamos la disponibilidad para su dirección y la franja de entrega.", "En su presupuesto recibirá los precios, los costes de entrega y las condiciones del pedido."],
+      "items": ["Revisamos su solicitud y la entrega en su dirección.", "Recibirá un presupuesto con el precio y el coste del transporte a su país.", "Usted paga el {deposit} para confirmar el pedido y el {rest} a la entrega."],
       "talk": "¿Prefiere hablar con nosotros?",
       "talkLead": "Llámenos o escríbanos por WhatsApp: podemos tomar nota de su solicitud por teléfono."
     },
     "success": {
       "t": "Gracias. Hemos recibido su solicitud.",
-      "d": "Le responderemos por su medio de contacto preferido con los precios, la disponibilidad para su dirección, la franja de entrega, los costes y las condiciones del pedido.",
+      "d": "Le responderemos por su medio de contacto preferido con el precio, el coste del transporte a su país y la fecha de entrega.",
       "ref": "Referencia de la solicitud",
       "again": "Iniciar una nueva solicitud"
     },
@@ -564,7 +632,7 @@
   },
   "contact": {
     "title": "Contactar con MEATELDA – Proveedor de carne halal",
-    "description": "Teléfono, WhatsApp o correo: contacte con MEATELDA para cordero, vacuno, caprino y pavo halal frescos, o pida presupuesto con precios y condiciones de entrega.",
+    "description": "Teléfono, WhatsApp o correo: contacte con MEATELDA para carne halal fresca, o pida presupuesto con precios y condiciones de entrega.",
     "eyebrow": "Contacto",
     "title1": "Hable con nosotros. *Le escuchamos.*",
     "lead": "Llámenos, escríbanos por WhatsApp o envíenos un correo; o bien envíe una solicitud de presupuesto y le responderemos con precios y condiciones de entrega para su dirección.",
@@ -591,9 +659,9 @@
     "updated": "Última actualización: {date}",
     "sections": [
       { "h": "Quiénes somos", "p": "Este sitio web está gestionado por {controller} («MEATELDA», «nosotros»). Para cualquier consulta sobre sus datos personales, puede escribirnos a {email} o llamarnos al {phone}." },
-      { "h": "Qué datos recogemos", "p": "Cuando solicita un presupuesto o se pone en contacto con nosotros, recibimos los datos que nos facilita: nombre de la empresa, persona de contacto, dirección de correo electrónico, número de teléfono, país, ciudad y código postal de entrega, fecha y hora de entrega preferidas, y sus requisitos de producto, corte y envasado." },
+      { "h": "Qué datos recogemos", "p": "Cuando solicita un presupuesto o se pone en contacto con nosotros, recibimos los datos que nos facilita: nombre y tipo de empresa, persona de contacto, dirección de correo electrónico, número de teléfono y medio de contacto preferido, país, ciudad y código postal de entrega, fecha, hora y frecuencia de entrega preferidas, los productos y las cantidades que necesita, sus demás requisitos y su mensaje." },
       { "h": "Para qué los utilizamos", "p": "Utilizamos estos datos únicamente para preparar y enviarle su presupuesto, y para comunicarnos con usted sobre su solicitud y cualquier pedido que se derive de ella. La base jurídica es la aplicación, a petición suya, de medidas precontractuales (art. 6.1.b del RGPD) y nuestro interés legítimo en responder a consultas comerciales (art. 6.1.f del RGPD)." },
-      { "h": "Quién los recibe", "p": "Su solicitud nos llega a través de nuestro proveedor de alojamiento web y de formularios, que la trata por cuenta nuestra. Si contacta con nosotros por WhatsApp, WhatsApp (Meta) trata sus mensajes conforme a sus propias condiciones. No vendemos sus datos ni los utilizamos con fines publicitarios." },
+      { "h": "Quién los recibe", "p": "Su solicitud nos llega a través de nuestro proveedor de alojamiento web y de formularios, que la trata por cuenta nuestra. Si contacta con nosotros por WhatsApp, WhatsApp (Meta) trata sus mensajes conforme a sus propias condiciones. En caso de pedido, solo facilitamos a nuestros proveedores de carne y al transportista los datos necesarios para la entrega. No vendemos sus datos ni los utilizamos con fines publicitarios." },
       { "h": "Cuánto tiempo los conservamos", "p": "Conservamos las solicitudes de presupuesto durante el tiempo necesario para atender su consulta y cualquier relación comercial posterior, y mientras la ley nos obligue a conservar la documentación comercial." },
       { "h": "Sus derechos", "p": "Puede solicitar el acceso a sus datos, su rectificación o supresión, la limitación de su tratamiento o su oposición a él, así como la portabilidad de los datos. También puede presentar una reclamación ante una autoridad de protección de datos; en la República Checa, la Oficina para la Protección de Datos Personales (ÚOOÚ, www.uoou.cz)." },
       { "h": "Cookies y almacenamiento local", "p": "Este sitio web no utiliza cookies de seguimiento ni de publicidad. Guarda su elección de idioma y su lista de presupuesto en el almacenamiento local de su navegador para que sigan ahí cuando vuelva; puede borrarlas en cualquier momento desde la configuración del navegador." },
@@ -634,6 +702,7 @@
     "rights": "Todos los derechos reservados.",
     "ico": "N.º de identificación (IČO)",
     "vat": "NIF-IVA",
+    "operator": "Titular",
     "follow": "Síganos"
   },
   "pack": {

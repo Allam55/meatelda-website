@@ -7,10 +7,15 @@
   "whatsappNumber": "420795534796",
   "email": "info@meatelda.com",
   "legal": {
-    "companyName": "",
-    "address": "",
-    "ico": "",
-    "vat": "",
+    "companyName": "Süleyman Cicek",
+    "address": {
+      "street": "V Kopečku 78/6",
+      "postalCode": "500 03",
+      "city": "Hradec Králové",
+      "country": "CZ"
+    },
+    "ico": "03844137",
+    "vat": "CZ683624154",
     "registry": ""
   },
   "social": {
@@ -42,7 +47,7 @@
   ],
   "defaultLanguage": "en",
   "host": "github-pages",
-  "privacyUpdated": "2026-11-30",
+  "privacyUpdated": "2026-12-22",
   "countryContacts": [
     {
       "country": "CZ",

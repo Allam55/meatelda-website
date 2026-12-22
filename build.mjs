@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { PAGES, makeCtx, layout, esc, strip } from './src/templates/core.mjs';
+import { PAGES, makeCtx, layout, esc, strip, fill, isLimited, offerVars, shareImage } from './src/templates/core.mjs';
 import { RENDERERS, notFound } from './src/templates/pages.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -21,6 +21,7 @@ const write = (rel, data) => { const f = path.join(OUT, rel); fs.mkdirSync(path.
 const copyDir = (from, to) => {
   if (!fs.existsSync(from)) return;
   for (const e of fs.readdirSync(from, { withFileTypes: true })) {
+    if (/^(desktop\.ini|thumbs\.db|\.ds_store)$/i.test(e.name)) continue; // folder settings written by Google Drive, Windows or macOS
     const a = path.join(from, e.name), b = path.join(to, e.name);
     if (e.isDirectory()) copyDir(a, b); else { fs.mkdirSync(to, { recursive: true }); fs.copyFileSync(a, b); }
   }
@@ -36,9 +37,11 @@ const record = readJSON('src/data/weight-record.json');
 site.logo = readJSON('src/data/logo.json');                                   // traced logo (tools/logo-build.mjs)
 site.logo.v = crypto.createHash('sha1').update(JSON.stringify(site.logo)).digest('hex').slice(0, 8); // cache-buster for logo files
 site.photos = exists('src/data/photos.json') ? readJSON('src/data/photos.json') : {}; // web photos (tools/photo-build.py)
+site.offer = readJSON('src/data/offer.json'); // what is on sale now, prices and order terms
 const en = readJSON('src/content/en.json');
 const content = {};
 for (const l of site.languages) content[l] = exists(`src/content/${l}.json`) ? readJSON(`src/content/${l}.json`) : en;
+checkOffer();
 const langNames = Object.fromEntries(site.languages.map((l) => [l, (content[l].meta && content[l].meta.lang === l ? content[l].meta.nativeName : null) || { cs: 'Čeština', de: 'Deutsch', en: 'English', ar: 'العربية', it: 'Italiano', fr: 'Français', es: 'Español', tr: 'Türkçe' }[l]]));
 const untranslated = site.languages.filter((l) => !(content[l].meta && content[l].meta.lang === l));
 
@@ -81,6 +84,7 @@ for (const lang of site.languages) {
   const alts = site.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.baseUrl}/${l}/">`).join('\n');
   const rel = (p) => (mode === 'prod' ? '/' + p : p);
   const link = (l) => (mode === 'prod' ? `/${l}/` : `${l}/index.html`);
+  const intro = isLimited(site) ? { title: en.offer.meta.title, description: fill(en.offer.meta.description, offerVars(site, 'en')) } : en.home;
   const html = `<!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -89,13 +93,13 @@ for (const lang of site.languages) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(en.chooser.title)}</title>
-<meta name="description" content="${esc(en.home.description)}">
+<meta name="description" content="${esc(intro.description)}">
 <link rel="canonical" href="${site.baseUrl}/">
 ${alts}
 <link rel="alternate" hreflang="x-default" href="${site.baseUrl}/">
-<meta property="og:title" content="${esc(strip(en.home.title))}">
-<meta property="og:description" content="${esc(en.home.description)}">
-<meta property="og:image" content="${site.baseUrl}/assets/img/og/og-en.jpg">
+<meta property="og:title" content="${esc(strip(intro.title))}">
+<meta property="og:description" content="${esc(intro.description)}">
+<meta property="og:image" content="${shareImage(site, 'en')}">
 <meta name="theme-color" content="#110e0c">
 <link rel="icon" href="${rel('favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${rel('favicon-32.png')}" sizes="32x32" type="image/png">
@@ -168,6 +172,26 @@ if (headerHost) write('_headers', `/*
   Cache-Control: public, max-age=604800
 `);
 if (headerHost) write('_redirects', `# Language-less shortcuts\n/quote   /en/quote/   301\n/contact /en/contact/ 301\n`);
+
+// src/data/offer.json and the texts that quote it must agree: stop the build rather than publish a wrong price or minimum
+function checkOffer() {
+  const o = site.offer, bad = [];
+  const ids = new Set(products.species.flatMap((s) => s.items.map((it) => it.id)));
+  if (!['sold-out', 'available'].includes(o.everythingElse)) bad.push('everythingElse must be "sold-out" or "available"');
+  for (const [id, p] of Object.entries(o.products || {})) {
+    if (!ids.has(id)) bad.push(`unknown product "${id}"`);
+    if (p.pricePerKg !== null && !(typeof p.pricePerKg === 'number' && p.pricePerKg > 0)) bad.push(`${id}: pricePerKg must be a number, or null for "price on request"`);
+  }
+  for (const k of ['minOrderKg', 'freeTransportOverKg', 'depositPercent']) if (!(o[k] > 0)) bad.push(`${k} is missing`);
+  if (isLimited(site) && offerVars(site, 'en').price == null) bad.push('the texts quote the lamb carcass price: set lamb-whole-carcass.pricePerKg');
+  const t = (kg) => new RegExp(`(^|\\D)${String(kg / 1000).replace('.', '[.,]')}(\\D|$)`);
+  for (const l of site.languages) {
+    const c = content[l].offer ? content[l] : en;
+    const want = { [o.minOrderKg]: [c.offer.terms[0].t, c.offer.hero.facts[2], c.offer.lambNote, c.offer.calc.trial, c.delivery.faq[3].a], [o.freeTransportOverKg]: [c.offer.terms[2].d, c.offer.hero.facts[3], c.offer.calc.free, c.delivery.faq[2].a, c.home.delivery.points[2].d, c.delivery.pillars[2].d] };
+    for (const [kg, texts] of Object.entries(want)) for (const s of texts) if (!t(+kg).test(s)) bad.push(`${l}.json says "${s}", offer.json says ${kg} kg`);
+  }
+  if (bad.length) { console.error('src/data/offer.json and the site texts do not match:\n  - ' + bad.join('\n  - ')); process.exit(1); }
+}
 
 console.log(`Built ${count} pages (${site.languages.length} languages × ${PAGES.length}) + chooser + 404 → ${path.relative(ROOT, OUT)}  [assets v${assetVersion}]`);
 if (Object.keys(svgs).length < Object.keys(SVG_FILES).length) console.log('Missing illustrations:', Object.keys(SVG_FILES).filter((k) => !svgs[k]).join(', '));

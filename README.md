@@ -12,13 +12,13 @@ and distributors. No frameworks, no build dependencies: Node.js 18+ is the only 
 |---|---|
 | Build the site into `dist/` | `node build.mjs` |
 | Preview locally | `python -m http.server 8080 --directory dist` → http://localhost:8080 |
-| Publish to GitHub Pages | `node tools/deploy.mjs` |
+| Publish to GitHub Pages | `node tools/deploy.mjs` (`--dry-run` lists the files and publishes nothing) |
 | Check a translation | `node tools/check-i18n.mjs de` (or `all`) |
 | Check every language version (links, hreflang, leftovers) | `node tools/verify-site.mjs` |
 | Check layout in every language and width (overlaps, cut-off text, overflow) | `node tools/layout-check.mjs` (serve `dist/` on port 8091 first) |
 | Rebuild the vector logo set (ME monogram, lockups, favicon) | `node tools/logo-build.mjs --preview` |
 | Make web versions of the photos in `design/photos/` | `python tools/photo-build.py` (needs Pillow) |
-| Regenerate icons + share images | `node tools/brand-assets.mjs` |
+| Regenerate icons + share images (full range and current offer) | `node tools/brand-assets.mjs` |
 | Audit a page (same tool used for competitors) | `node tools/audit.mjs --url <url> --out research/x` |
 
 ## Where things live
@@ -26,6 +26,7 @@ and distributors. No frameworks, no build dependencies: Node.js 18+ is the only 
 | What | File |
 |---|---|
 | Phone, WhatsApp, email, **company legal details (IČO, VAT, address)**, social links, form settings | `src/data/site.json` |
+| **What is on sale now**: products, price per kg, minimum order, free transport, deposit | `src/data/offer.json` |
 | All English copy (master) | `src/content/en.json` |
 | Translations | `src/content/{cs,de,ar,it,fr,es,tr}.json` |
 | Product catalogue (species → cuts → map regions) | `src/data/products.json` |
@@ -49,9 +50,24 @@ PNG icons and share images.
 A language is published only when its file exists in `src/content/`; add the code to `languages` in
 `src/data/site.json` and run `node tools/check-i18n.mjs <code>` until it reports 0 errors.
 
-### Adding the registered company details
-Fill `legal` in `src/data/site.json` (`companyName`, `address`, `ico`, `vat`, `registry`), then build and deploy.
-They appear in the footer, on the Contact page, in the privacy notice and in the structured data.
+### Changing what is on sale
+`src/data/offer.json` drives the whole site in every language. While `everythingElse` is `"sold-out"`, only the listed
+products can be ordered and every other product and service is marked as sold out.
+* New price: change `pricePerKg` (`null` = price on request).
+* One more product on sale: add its id from `src/data/products.json`.
+* The whole range back on sale: set `everythingElse` to `"available"`. The original texts, forms and share images return.
+* If `minOrderKg` or `freeTransportOverKg` changes, also change the tonnes in the `offer` texts of `src/content/*.json`;
+  the build stops and says so when they do not match.
+
+### Order code
+Every request from the quote form carries one line that reads the same in all languages:
+`[MEL1|reference|L3500+G500|country|postcode|town|date|time|frequency|documents|language]`
+(L = lamb and G = goat carcass in kg; time 1–5 and frequency 1–5 follow the order of the choices in the form;
+documents: C = certificates, V = videos). Its second part, `MEL-…`, is the reference shown to the customer.
+
+### Company details
+`legal` in `src/data/site.json`: `companyName`, `address` (`street`, `postalCode`, `city`, `country` as a two-letter code),
+`ico`, `vat`, `registry`. They appear in the footer, on the Contact page, in the privacy notice and in the structured data.
 
 ### Quote form delivery
 GitHub Pages cannot process forms, so the form uses **Web3Forms** (free):

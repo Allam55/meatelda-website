@@ -44,7 +44,9 @@ const lock = (name, file) => page(name, 1200, 300, `<div class="l"><img src="${B
 jobs.push({ in: lock('lock-dark', 'horizontal.svg'), out: out('src/assets/img/brand/logo-horizontal-on-dark.png'), w: 1200, h: 300 });
 jobs.push({ in: lock('lock-light', 'horizontal-ink.svg'), out: out('src/assets/img/brand/logo-horizontal-on-light.png'), w: 1200, h: 300 });
 
-// ---- Open Graph share images: copy + logo on the dark side, the tray photo on the other ----
+// ---- Open Graph share images: copy + logo on the dark side, the tray photo on the other (og-<lang>.jpg);
+//      while only whole carcasses are on sale: the offer headline with the lamb and goat drawings (og-offer-<lang>.jpg) ----
+const drawing = (f) => fs.readFileSync(path.join(ROOT, `src/assets/img/cuts/${f}.svg`), 'utf8').replace(/<g class="callouts">[\s\S]*?<\/g>\s*(?=<\/svg>)/, '').replace(/-clip/g, `-${f}-clip`);
 for (const l of site.languages) {
   let c = en;
   const f = path.join(ROOT, `src/content/${l}.json`);
@@ -52,11 +54,12 @@ for (const l of site.languages) {
   const rtl = c.meta.dir === 'rtl';
   const g = (p) => p.split('.').reduce((o, k) => o && o[k], c) ?? p.split('.').reduce((o, k) => o && o[k], en);
   const side = rtl ? 'left' : 'right', toCopy = rtl ? 'to right' : 'to left';
-  const body = `<div class="og" dir="${rtl ? 'rtl' : 'ltr'}">
-    <div class="photo"><img src="${PHOTO}" alt=""></div>
+  for (const [kind, texts] of [['og-', 'home.hero'], ['og-offer-', 'offer.hero']]) {
+  const body = `<div class="og${kind === 'og-' ? '' : ' og--offer'}" dir="${rtl ? 'rtl' : 'ltr'}">
+    ${kind === 'og-' ? `<div class="photo"><img src="${PHOTO}" alt=""></div>` : `<div class="animals">${drawing('lamb')}${drawing('goat')}</div>`}
     <div class="copy">
       <img class="logo" src="${BRAND('horizontal.svg')}" alt="">
-      <h1>${esc(g('home.hero.titleA'))}<br><em>${esc(g('home.hero.titleB'))}</em></h1>
+      <h1>${esc(g(texts + '.titleA'))}<br><em>${esc(g(texts + '.titleB'))}</em></h1>
       <div class="meta"><span class="halal"><span class="l">HALAL</span> • <b>حلال</b></span><span class="url">meatelda.com</span></div>
     </div>
   </div>`;
@@ -65,6 +68,10 @@ for (const l of site.languages) {
   .photo{position:absolute;top:0;bottom:0;${side}:0;width:640px;z-index:1}
   .photo img{width:100%;height:100%;object-fit:cover;object-position:${rtl ? '6%' : '94%'} 50%;display:block}
   .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(${toCopy},transparent 50%,rgba(17,14,12,.72) 80%,#110e0c 100%),linear-gradient(180deg,rgba(17,14,12,.35),transparent 18%,transparent 82%,rgba(17,14,12,.45))}
+  .og--offer h1{font-size:${{ de: 52, ar: 56 }[l] || 60}px}.og--offer h1 em{display:block;text-wrap:balance}
+  .animals{position:absolute;z-index:1;top:0;bottom:0;${side}:44px;width:440px;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#efe7dc}
+  .animals svg{width:100%;height:auto;display:block}.animals .outline{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+  .animals .detail{fill:none;stroke:currentColor;stroke-width:2;opacity:.6;stroke-linecap:round}.animals .cut,.animals .callouts{display:none}
   .copy{position:absolute;z-index:2;top:0;bottom:0;${rtl ? 'right' : 'left'}:0;width:580px;padding:54px ${rtl ? '60px' : '0'} 50px ${rtl ? '0' : '60px'};display:flex;flex-direction:column}
   .logo{height:46px;width:auto;align-self:flex-start;${rtl ? 'margin-right:auto;margin-left:0;' : ''}}
   h1{margin-top:auto;font-family:${rtl ? 'Amiri' : 'Fraunces'};font-weight:${rtl ? 700 : 330};font-size:${rtl ? 56 : 60}px;line-height:${rtl ? 1.45 : 1.0};letter-spacing:${rtl ? 0 : '-.01em'};font-optical-sizing:auto;font-variation-settings:'SOFT' 30,'WONK' 0}
@@ -72,7 +79,8 @@ for (const l of site.languages) {
   .meta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(239,231,220,.18)}
   .halal{border:1.5px solid #c9a46a;color:#c9a46a;border-radius:99px;padding:8px 18px;font:500 16px 'DM Mono';letter-spacing:.18em;white-space:nowrap}.halal b{font-family:Amiri;font-weight:700;font-size:21px;letter-spacing:0}
   .url{font:500 17px 'DM Mono';letter-spacing:.12em;color:#a89c90}`;
-  jobs.push({ in: page('og-' + l, 1200, 630, body, css), out: out(`src/assets/img/og/og-${l}.jpg`), w: 1200, h: 630, wait: 600 });
+  jobs.push({ in: page(kind + l, 1200, 630, body, css), out: out(`src/assets/img/og/${kind}${l}.jpg`), w: 1200, h: 630, wait: 600 });
+  }
 }
 const jf = path.join(GEN, 'jobs.json');
 fs.writeFileSync(jf, JSON.stringify(jobs.map((j) => ({ ...j, in: j.in.replace(/\\/g, '/') }))));
