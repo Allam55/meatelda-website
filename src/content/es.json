@@ -75,7 +75,7 @@
     "goatNote": "El precio depende de cuántos kilogramos pida.",
     "terms": [
       { "t": "Pedido mínimo: 3 toneladas", "d": "¿Prefiere empezar con un pedido de prueba más pequeño? Pídanos precio." },
-      { "t": "{deposit} al pedir, {rest} a la entrega", "d": "Usted paga el {deposit} del importe al hacer el pedido y el {rest} restante a la entrega." },
+      { "t": "{deposit} al pedir, {rest}\u00a0a la entrega", "d": "Usted paga el {deposit} del importe al hacer el pedido y el {rest} restante a la entrega." },
       { "t": "Transporte según el país", "d": "Lo calculamos según el país de entrega y lo añadimos a la factura. En pedidos de más de 5 toneladas es gratuito." },
       { "t": "Certificados y vídeos", "d": "Se los enviamos a petición." }
     ],

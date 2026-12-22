@@ -75,7 +75,7 @@
     "goatNote": "The price depends on how many kilograms you order.",
     "terms": [
       { "t": "Minimum order: 3 tonnes", "d": "Want to start with a smaller trial order? Ask us for a price." },
-      { "t": "{deposit} now, {rest} on delivery", "d": "You pay {deposit} of the amount when you order and the remaining {rest} on delivery." },
+      { "t": "{deposit} now, {rest}\u00a0on delivery", "d": "You pay {deposit} of the amount when you order and the remaining {rest} on delivery." },
       { "t": "Transport by country", "d": "Calculated for your delivery country and added to your invoice. Free for orders over 5 tonnes." },
       { "t": "Certificates and videos", "d": "We send them to you on request." }
     ],

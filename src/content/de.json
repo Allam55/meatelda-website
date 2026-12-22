@@ -75,7 +75,7 @@
     "goatNote": "Der Preis richtet sich danach, wie viele Kilogramm Sie bestellen.",
     "terms": [
       { "t": "Mindestens 3 Tonnen", "d": "Sie möchten mit einer kleineren Probebestellung beginnen? Fragen Sie den Preis bei uns an." },
-      { "t": "{deposit} vorab, {rest} bei Lieferung", "d": "{deposit} des Betrags zahlen Sie bei der Bestellung, die restlichen {rest} bei der Lieferung." },
+      { "t": "{deposit} vorab, {rest}\u00a0bei Lieferung", "d": "{deposit} des Betrags zahlen Sie bei der Bestellung, die restlichen {rest} bei der Lieferung." },
       { "t": "Transport je nach Land", "d": "Wir berechnen ihn nach Ihrem Lieferland und setzen ihn mit auf die Rechnung. Bei Bestellungen über 5 Tonnen ist er kostenlos." },
       { "t": "Zertifikate und Videos", "d": "Senden wir Ihnen auf Anfrage." }
     ],

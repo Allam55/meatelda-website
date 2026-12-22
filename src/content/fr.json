@@ -75,7 +75,7 @@
     "goatNote": "Le prix dépend du nombre de kilogrammes commandés.",
     "terms": [
       { "t": "Commande minimale : 3 tonnes", "d": "Vous souhaitez commencer par une commande d'essai plus petite ? Demandez-nous un prix." },
-      { "t": "{deposit} à la commande, {rest} à la livraison", "d": "Vous réglez {deposit} du montant à la commande et les {rest} restants à la livraison." },
+      { "t": "{deposit} à la commande, {rest} à la livraison", "d": "Vous réglez {deposit} du montant à la commande et les {rest} restants à la livraison." },
       { "t": "Transport selon le pays", "d": "Il est calculé selon votre pays de livraison et ajouté à la facture. Il est gratuit pour les commandes de plus de 5 tonnes." },
       { "t": "Certificats et vidéos", "d": "Nous vous les envoyons sur demande." }
     ],
@@ -84,7 +84,7 @@
       "titleA": "Viande halal fraîche.",
       "titleB": "Carcasses d'agneau et de chèvre.",
       "lead": "Des carcasses halal entières pour les bouchers, restaurateurs, détaillants et distributeurs. Livraison réfrigérée dans toute l'Europe.",
-      "facts": ["Carcasse d'agneau : {price} le kg", "Carcasse de chèvre : prix sur demande", "Commande minimale : 3 tonnes", "Transport gratuit au-delà de 5 tonnes"]
+      "facts": ["Carcasse d'agneau : {price} le kg", "Carcasse de chèvre : prix sur demande", "Commande minimale : 3 tonnes", "Transport gratuit au-\u2060delà de 5 tonnes"]
     },
     "meta": { "title": "MEATELDA – Carcasses d'agneau et de chèvre halal en gros", "description": "Carcasses entières d'agneau halal à {price} le kg, chèvre sur demande. Minimum 3 tonnes, livraison réfrigérée en Europe, transport gratuit au-delà de 5 tonnes." },
     "rangeLead": "Agneau, bœuf, chèvre et dinde, en carcasses et à la découpe. Vous pouvez commander dès maintenant des carcasses entières d'agneau et de chèvre ; tout le reste est épuisé.",

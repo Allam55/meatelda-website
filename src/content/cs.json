@@ -75,7 +75,7 @@
     "goatNote": "Cena závisí na tom, kolik kilogramů objednáte.",
     "terms": [
       { "t": "Minimální objednávka: 3 tuny", "d": "Chcete začít menší zkušební objednávkou? Vyžádejte si od nás cenu." },
-      { "t": "{deposit} předem, {rest} při dodání", "d": "{deposit} částky zaplatíte při objednávce, zbývajících {rest} při dodání." },
+      { "t": "{deposit} předem, {rest}\u00a0při dodání", "d": "{deposit} částky zaplatíte při objednávce, zbývajících {rest} při dodání." },
       { "t": "Doprava podle země", "d": "Vypočítáme ji podle země doručení a přičteme k faktuře. U objednávek nad 5 tun je zdarma." },
       { "t": "Certifikáty a videa", "d": "Zašleme Vám je na vyžádání." }
     ],

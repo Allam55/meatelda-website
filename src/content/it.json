@@ -75,7 +75,7 @@
     "goatNote": "Il prezzo dipende da quanti chilogrammi ordinate.",
     "terms": [
       { "t": "Ordine minimo: 3 tonnellate", "d": "Volete iniziare con un ordine di prova più piccolo? Chiedeteci il prezzo." },
-      { "t": "{deposit} subito, {rest} alla consegna", "d": "Pagate il {deposit} dell'importo al momento dell'ordine e il restante {rest} alla consegna." },
+      { "t": "{deposit} subito, {rest}\u00a0alla consegna", "d": "Pagate il {deposit} dell'importo al momento dell'ordine e il restante {rest} alla consegna." },
       { "t": "Trasporto in base al paese", "d": "Lo calcoliamo per il paese di consegna e lo aggiungiamo in fattura. Per ordini oltre 5 tonnellate è gratuito." },
       { "t": "Certificati e video", "d": "Ve li inviamo su richiesta." }
     ],

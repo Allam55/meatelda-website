@@ -23,8 +23,10 @@ export function get(obj, path) {
   return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
 }
 
+// A number and its unit stay on one line ("3 tonnes", "5 أطنان", "20 kg", "per kg", "06:00 Uhr"): the texts are written with a normal space, the pages get a fixed one
+export const UNIT_GAP = /(\d|(?<!\p{L})(?:per|pro|za|al|le|por|in|en|v)) (?=(?:kg|t|Uhr)(?!\p{L})|[Tt]on|tun|طن|أطنان|كغ|كيلوغرام|يورو)/gu;
 export function fill(str, vars = {}) {
-  return String(str ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  return String(str ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)).replace(UNIT_GAP, '$1\u00a0');
 }
 
 /* What is on sale (src/data/offer.json). While everythingElse is "sold-out", only the listed products can be ordered
@@ -33,7 +35,7 @@ export const isLimited = (site) => (site.offer || {}).everythingElse === 'sold-o
 const locale = (lang) => (lang === 'ar' ? 'ar-u-nu-latn' : lang);
 export function money(lang, n, digits = 2) {
   const o = { minimumFractionDigits: digits, maximumFractionDigits: digits };
-  if (lang === 'ar') return `${new Intl.NumberFormat(locale(lang), o).format(n)} يورو`; // "10.50 يورو" keeps the reading order in Arabic sentences
+  if (lang === 'ar') return `${new Intl.NumberFormat(locale(lang), o).format(n)}\u00a0يورو`; // "10.50 يورو" keeps the reading order in Arabic sentences
   return new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', ...o }).format(n);
 }
 // {price}, {deposit} and {rest} can be used in any text; they come from src/data/offer.json
@@ -458,7 +460,7 @@ ${chrome(ctx)}
 export function legalAddress(ctx, { html = false } = {}) {
   const a = (ctx.site.legal || {}).address;
   if (!a) return '';
-  const lines = typeof a === 'string' ? [a] : [a.street, [a.postalCode, a.city].filter(Boolean).join(' ')].filter(Boolean);
+  const lines = typeof a === 'string' ? [a] : [a.street, [(a.postalCode || '').replace(/ /g, '\u00a0'), a.city].filter(Boolean).join(' ')].filter(Boolean); // a postcode stays on one line
   const country = typeof a === 'object' && a.country ? strip(ctx.raw('countries.' + a.country)) : '';
   // the street and town are Latin text: isolated, so an Arabic page keeps them in reading order
   if (html) return [`<bdi dir="ltr">${lines.map(esc).join(', ')}</bdi>`, esc(country)].filter(Boolean).join(ctx.lang === 'ar' ? '، ' : ', ');

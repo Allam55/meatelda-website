@@ -62,7 +62,7 @@ export function home(ctx) {
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="eyebrow">${halalChip(ctx, 'halal--lg')}<span>${esc(hero.eyebrow)}</span></p>
-      <h1 class="display" id="hero-title">${esc(hero.titleA)}<br><em>${esc(hero.titleB)}</em></h1>
+      <h1 class="display" id="hero-title"><span>${esc(hero.titleA)}</span> <em>${esc(hero.titleB)}</em></h1>
       <p class="lead">${esc(hero.lead)}</p>
       <div class="actions">${btnQuote(ctx)}${btnWa(ctx)}</div>
     </div>

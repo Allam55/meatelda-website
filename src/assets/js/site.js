@@ -104,7 +104,7 @@
   const fmtNum = (n) => new Intl.NumberFormat(intl, { maximumFractionDigits: 2 }).format(n);
   const fmtMoney = (n) => {
     const o = Number.isInteger(n) ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
-    return I.lang === 'ar' ? `${new Intl.NumberFormat(intl, o).format(n)} يورو` : new Intl.NumberFormat(intl, { style: 'currency', currency: 'EUR', ...o }).format(n);
+    return I.lang === 'ar' ? `${new Intl.NumberFormat(intl, o).format(n)}\u00a0يورو` : new Intl.NumberFormat(intl, { style: 'currency', currency: 'EUR', ...o }).format(n);
   };
 
   /* ---------- Quote list store ---------- */
@@ -373,7 +373,7 @@
     const total = rows.reduce((a, r) => a + r.kg, 0), t = OFFER.t;
     if (!total) return { total, lines: [], trial: false };
     const unit = (I.units || {}).kg || 'kg';
-    const lines = [[t.total, `${fmtNum(total)} ${unit}`]];
+    const lines = [[t.total, `${fmtNum(total)}\u00a0${unit}`]];
     const trial = total < OFFER.min; // below the minimum order: the price comes with the quote
     if (!trial) {
       const priced = rows.filter((r) => r.price != null), sum = priced.reduce((a, r) => a + Math.round(r.kg * r.price * 100) / 100, 0);

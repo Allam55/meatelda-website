@@ -396,6 +396,7 @@ body.menu-open { overflow: hidden; }
 .hero__grid { position: relative; z-index: 2; display: grid; gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: center; }
 @media (min-width: 1024px) { .hero__grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); } }
 .hero__copy { padding-bottom: clamp(1rem, 4vw, 3rem); }
+.hero__copy .display > * { display: block; } /* two lines of thought, each balanced on its own (a <br> would switch balancing off) */
 .hero__copy .lead { margin-top: 1.75rem; max-width: 40ch; }
 /* Hero photo: full width above the copy on phones and tablets; on desktop its own column beside the copy,
    running to the screen edge with softly faded edges, so text and products never overlap. Mirrored for RTL. */

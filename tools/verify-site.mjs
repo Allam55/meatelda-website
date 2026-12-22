@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES } from '../src/templates/core.mjs';
+import { PAGES, UNIT_GAP } from '../src/templates/core.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -71,6 +71,11 @@ for (const l of langs) {
       if (p.key !== 'quote' && /href="[^"]*\?(add=whole-lamb|pl=1|species=)/.test(html)) errs.push('link that orders a sold-out product or service');
       if (p.key === 'home' && !text.includes(c.offer.off)) errs.push('nothing marked sold out');
     }
+    // "3 tonnes", "20 kg" and the postcode must not be torn apart at the end of a line
+    const torn = html.replace(/<(script|style)[\s\S]*?<\/\1>|<[^>]+>/g, '\n').match(new RegExp(`.{0,20}(?:${UNIT_GAP.source}).{0,12}`, 'u'));
+    if (torn) errs.push(`number and unit can be separated: "${torn[0].trim()}"`);
+    const pc = (site.legal.address || {}).postalCode || '';
+    if (/ /.test(pc) && text.includes(pc)) errs.push('postcode can be separated');
     if (/(^|\s)\*[^\s*][^*]{0,80}\*(\s|$)/.test(text)) errs.push('leaked *emphasis*');
     if (/\b(undefined|NaN)\b/.test(text)) errs.push('undefined/NaN in text');
     if (l !== 'en') for (const s of SENTINELS) if (text.includes(s)) errs.push(`English text "${s}"`);

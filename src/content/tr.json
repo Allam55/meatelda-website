@@ -75,7 +75,7 @@
     "goatNote": "Fiyat, kaç kilogram sipariş ettiğinize göre değişir.",
     "terms": [
       { "t": "Minimum sipariş: 3 ton", "d": "Önce daha küçük bir deneme siparişi mi vermek istiyorsunuz? Bizden fiyat isteyin." },
-      { "t": "{deposit} siparişte, {rest} teslimatta", "d": "Sipariş verirken {deposit}, teslimatta kalan {rest} ödenir." },
+      { "t": "{deposit} siparişte, {rest}\u00a0teslimatta", "d": "Sipariş verirken {deposit}, teslimatta kalan {rest} ödenir." },
       { "t": "Nakliye ülkeye göre", "d": "Ücreti teslimat ülkenize göre hesaplanır ve faturanıza eklenir. 5 tonun üzerindeki siparişlerde ücretsizdir." },
       { "t": "Sertifikalar ve videolar", "d": "Talep ettiğinizde size göndeririz." }
     ],
