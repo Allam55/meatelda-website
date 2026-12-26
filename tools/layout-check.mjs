@@ -323,10 +323,16 @@ async function main() {
       await S('Runtime.evaluate', { expression: 'document.querySelectorAll(".rv").forEach(e => e.classList.add("is-in")); document.querySelectorAll("details").forEach(d => d.open = true); document.querySelectorAll("canvas").forEach((c) => c.remove()); true' }); // canvas: the sparks behind the headline, no text in them
       await settle();
       for (const w of WIDTHS) { await resize(w); await settle(); await run(l, p.key, w); checked++; }
-      // the estimate with kilograms filled in: a large order of everything on sale, then a trial order below the minimum
-      if (p.key === 'quote') for (const [state, kg] of [['large-order', 12750.5], ['trial-order', 400]]) {
-        const filled = await S('Runtime.evaluate', { expression: `(() => { const f = [...document.querySelectorAll('[data-kg]')]; f.forEach((i) => { i.value = '${kg}'; i.dispatchEvent(new Event('input', { bubbles: true })); }); return f.length; })()`, returnByValue: true });
-        if (!filled.result.value) break; // the whole range is on sale: no kilogram fields
+      // the order form filled in: kid goat, a custom delivery quote, below the minimum, every error text at once, then a large order with its total
+      if (p.key === 'quote') for (const [state, product, kg, country] of [['kid-goat', 'goat', '800', 'AT'], ['delivery-quote', 'lamb', '3000', 'AT'], ['below-minimum', 'lamb', '400', 'DE'], ['all-errors', 'lamb', '400', 'DE'], ['large-order', 'lamb', '12750.5', 'DE']]) {
+        const filled = await S('Runtime.evaluate', { returnByValue: true, expression: `(() => { const f = document.querySelector('form[data-order]'); if (!f) return 'full range';
+          const r = f.querySelector('input[name="product"][value="${product}"]'); if (!r) return 'not on sale';
+          r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); f.elements.country.value = '${country}'; f.elements.kg.value = '${kg}'; f.elements.kg.dispatchEvent(new Event('input', { bubbles: true }));
+          const bad = ${state === 'all-errors'}; f.querySelectorAll('.field').forEach((x) => x.classList.toggle('is-invalid', bad && !!x.querySelector('.field__err'))); const sum = f.querySelector('[data-errsum]'); sum.hidden = !bad; if (bad) sum.textContent = f.querySelector('[data-calc-warn]').textContent;
+          return ''; })()` });
+        if (filled.result.value === 'full range') break; // that form has no kilogram field
+        if (filled.result.value) continue;
+        if (filled.exceptionDetails) { problems.push({ l, page: p.key, w: 0, k: 'probe-error', d: `order form could not be filled in (${state})` }); continue; }
         for (const w of WIDTHS) { await resize(w); await settle(); await run(l, `${p.key}+${state}`, w); extra++; }
       }
       // what a customer sees after sending the quote form: each result card in turn, shown the way site.js shows it

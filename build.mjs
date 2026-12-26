@@ -37,6 +37,7 @@ const record = readJSON('src/data/weight-record.json');
 site.logo = readJSON('src/data/logo.json');                                   // traced logo (tools/logo-build.mjs)
 site.logo.v = crypto.createHash('sha1').update(JSON.stringify(site.logo)).digest('hex').slice(0, 8); // cache-buster for logo files
 site.photos = exists('src/data/photos.json') ? readJSON('src/data/photos.json') : {}; // web photos (tools/photo-build.py)
+site.video = ['mp4', 'jpg'].every((x) => exists(`src/assets/video/cold-room.${x}`)); // the video in the gallery and its first picture
 site.offer = readJSON('src/data/offer.json'); // what is on sale now, prices and order terms
 const en = readJSON('src/content/en.json');
 const content = {};
@@ -129,6 +130,7 @@ write('assets/js/site.js', js);
 copyDir(path.join(ROOT, 'src/assets/img/brand'), path.join(OUT, 'assets/img/brand'));
 copyDir(path.join(ROOT, 'src/assets/img/og'), path.join(OUT, 'assets/img/og'));
 copyDir(path.join(ROOT, 'src/assets/img/photo'), path.join(OUT, 'assets/img/photo'));
+if (exists('src/assets/video')) copyDir(path.join(ROOT, 'src/assets/video'), path.join(OUT, 'assets/video'));
 copyDir(path.join(ROOT, 'src/assets/fonts'), path.join(OUT, 'assets/fonts'));
 copyDir(path.join(ROOT, 'src/static'), OUT);
 
@@ -176,19 +178,31 @@ if (headerHost) write('_redirects', `# Language-less shortcuts\n/quote   /en/quo
 // src/data/offer.json and the texts that quote it must agree: stop the build rather than publish a wrong price or minimum
 function checkOffer() {
   const o = site.offer, bad = [];
-  const ids = new Set(products.species.flatMap((s) => s.items.map((it) => it.id)));
+  const species = Object.fromEntries(products.species.flatMap((s) => s.items.map((it) => [it.id, s.key])));
+  const at = (c, p) => p.split('.').reduce((x, k) => (x == null ? x : x[k]), c);
   if (!['sold-out', 'available'].includes(o.everythingElse)) bad.push('everythingElse must be "sold-out" or "available"');
+  for (const k of ['minOrderKg', 'depositPercent']) if (!(o[k] > 0)) bad.push(`${k} is missing`);
+  if (!(o.deliveryIncluded || []).length) bad.push('deliveryIncluded needs at least one country');
+  for (const k of o.deliveryIncluded || []) if (!en.countries[k]) bad.push(`deliveryIncluded: unknown country "${k}"`);
+  if (o.sampleCertificate && !exists('src/static/' + o.sampleCertificate)) bad.push(`sampleCertificate: src/static/${o.sampleCertificate} does not exist`);
   for (const [id, p] of Object.entries(o.products || {})) {
-    if (!ids.has(id)) bad.push(`unknown product "${id}"`);
-    if (p.pricePerKg !== null && !(typeof p.pricePerKg === 'number' && p.pricePerKg > 0)) bad.push(`${id}: pricePerKg must be a number, or null for "price on request"`);
+    if (!species[id]) { bad.push(`unknown product "${id}"`); continue; }
+    if (p.pricePerKg !== null && !(typeof p.pricePerKg === 'number' && p.pricePerKg > 0)) bad.push(`${id}: pricePerKg must be a number, or null for "by quote"`);
+    for (const l of site.languages) for (const k of [`offer.names.${id}`, `offer.${species[id]}.title1`, `offer.form.${species[id]}.title1`]) if (!at(content[l], k)) bad.push(`${l}.json has no text ${k}`);
   }
-  for (const k of ['minOrderKg', 'freeTransportOverKg', 'depositPercent']) if (!(o[k] > 0)) bad.push(`${k} is missing`);
   if (isLimited(site) && offerVars(site, 'en').price == null) bad.push('the texts quote the lamb carcass price: set lamb-whole-carcass.pricePerKg');
-  const t = (kg) => new RegExp(`(^|\\D)${String(kg / 1000).replace('.', '[.,]')}(\\D|$)`);
+  // the order form knows one product per kind of animal and works out a total only for the lamb carcass
+  if (isLimited(site)) {
+    const ids = Object.keys(o.products || {}).filter((id) => species[id]);
+    for (const k of new Set(ids.map((id) => species[id]))) if (ids.filter((id) => species[id] === k).length > 1) bad.push(`the order form takes one ${k} product at a time`);
+    for (const id of ids) if (species[id] !== 'lamb' && o.products[id].pricePerKg != null) bad.push(`${id}: only lamb can have a price in the order form; use null (by quote)`);
+  }
+  // the texts take price and minimum from offer.json; a figure typed into a text would not follow a change
   for (const l of site.languages) {
-    const c = content[l].offer ? content[l] : en;
-    const want = { [o.minOrderKg]: [c.offer.terms[0].t, c.offer.hero.facts[2], c.offer.lambNote, c.offer.calc.trial, c.delivery.faq[3].a], [o.freeTransportOverKg]: [c.offer.terms[2].d, c.offer.hero.facts[3], c.offer.calc.free, c.delivery.faq[2].a, c.home.delivery.points[2].d, c.delivery.pillars[2].d] };
-    for (const [kg, texts] of Object.entries(want)) for (const s of texts) if (!t(+kg).test(s)) bad.push(`${l}.json says "${s}", offer.json says ${kg} kg`);
+    const c = content[l], texts = JSON.stringify([c.offer, c.delivery, c.quote.aside, c.home.process, c.home.delivery]).replace(/\u00a0/g, ' ');
+    for (const k of ['{price}', '{min}', '{deposit}', '{rest}', '{destinations}']) if (!texts.includes(k)) bad.push(`${l}.json never uses ${k}`);
+    const typed = texts.match(/\d+[.,]\d+ ?(€|EUR|euro|يورو)|€ ?\d|\b3[., ]?000\b/);
+    if (typed) bad.push(`${l}.json has a typed figure "${typed[0]}": use {price} or {min}`);
   }
   if (bad.length) { console.error('src/data/offer.json and the site texts do not match:\n  - ' + bad.join('\n  - ')); process.exit(1); }
 }

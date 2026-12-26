@@ -17,7 +17,7 @@
     "beef": "Bœuf",
     "goat": "Chèvre",
     "turkey": "Dinde",
-    "wholeLamb": "Agneau entier",
+    "wholeLamb": "Découpe",
     "privateLabel": "Marque blanche",
     "delivery": "Livraison",
     "contact": "Contact",
@@ -62,70 +62,99 @@
     "optional": "facultatif"
   },
   "offer": {
-    "strip": "Disponibles actuellement : carcasses entières d'agneau et de chèvre halal. Tous les autres produits sont momentanément épuisés.",
-    "stripCta": "Voir les prix",
+    "strip": "Disponibles actuellement\u00a0: carcasses entières d'agneau et de chevreau halal. Tous les autres produits sont momentanément épuisés.",
+    "stripCta": "Voir l'offre",
     "on": "Disponible",
     "off": "Épuisé",
+    "onQuote": "Sur devis",
     "eyebrow": "Offre actuelle",
-    "title": "Agneau et chèvre halal, *en carcasses entières.*",
-    "lead": "Nous vendons actuellement des carcasses entières d'agneau et de chèvre halal. Tous nos autres produits sont momentanément épuisés.",
-    "perKg": "par kg de carcasse",
-    "lambNote": "Pour les commandes à partir de 3 tonnes.",
-    "onRequest": "Prix sur demande",
-    "goatNote": "Le prix dépend du nombre de kilogrammes commandés.",
+    "names": { "lamb-whole-carcass": "Carcasses entières d'agneau halal", "goat-whole-carcass": "Carcasses entières de chevreau halal" },
+    "perKg": "le kg",
+    "min": "Minimum {min}",
+    "included": "Livraison réfrigérée incluse vers les destinations confirmées",
+    "check": { "lead": "Choisissez votre pays et indiquez votre code postal\u00a0: vous voyez aussitôt si la livraison est incluse dans le prix de l'agneau.", "button": "Vérifier la livraison" },
+    "vat": "Prix hors TVA éventuelle",
+    "byQuote": "Prix et disponibilité confirmés par devis",
+    "order": "Demande de commande",
+    "quote": "Demander un devis",
+    "live": { "t": "Vidéo en direct et certificat halal", "d": "Nous planifions avec vous un appel vidéo privé pour que vous puissiez suivre en direct l'abattage de votre lot, du début à la fin. Nous vous envoyons le certificat halal de votre lot juste après l'abattage." },
+    "cert": { "view": "Voir un exemple de certificat halal", "ask": "Demander un exemple de certificat halal", "msg": "Bonjour, pouvez-vous m'envoyer un exemple de votre certificat halal\u00a0?" },
     "terms": [
-      { "t": "Commande minimale : 3 tonnes", "d": "Vous souhaitez commencer par une commande d'essai plus petite ? Demandez-nous un prix." },
-      { "t": "{deposit} à la commande, {rest} à la livraison", "d": "Vous réglez {deposit} du montant à la commande et les {rest} restants à la livraison." },
-      { "t": "Transport selon le pays", "d": "Il est calculé selon votre pays de livraison et ajouté à la facture. Il est gratuit pour les commandes de plus de 5 tonnes." },
-      { "t": "Certificats et vidéos", "d": "Nous vous les envoyons sur demande." }
+      { "t": "Commande minimale\u00a0: {min}", "d": "Elle s'applique aux carcasses entières d'agneau. Pour le chevreau, indiquez-nous simplement la quantité souhaitée." },
+      { "t": "{deposit} d'avance, {rest}\u00a0à la livraison", "d": "Vous réglez l'acompte après avoir reçu le récapitulatif écrit de votre commande, et le solde à la livraison." },
+      { "t": "Livraison incluse", "d": "Le prix de l'agneau comprend la livraison réfrigérée vers les destinations confirmées. Pour toute autre adresse, nous préparons un devis de livraison sur mesure." }
     ],
     "hero": {
       "eyebrow": "Disponible actuellement",
-      "titleA": "Viande halal fraîche.",
-      "titleB": "Carcasses d'agneau et de chèvre.",
-      "lead": "Des carcasses halal entières pour les bouchers, restaurateurs, détaillants et distributeurs. Livraison réfrigérée dans toute l'Europe.",
-      "facts": ["Carcasse d'agneau : {price} le kg", "Carcasse de chèvre : prix sur demande", "Commande minimale : 3 tonnes", "Transport gratuit au-\u2060delà de 5 tonnes"]
+      "titleA": "Viande halal en gros.",
+      "titleB": "Carcasses d'agneau et de chevreau.",
+      "lead": "Livraison réfrigérée vers les destinations confirmées. Vidéo privée en direct pendant l'abattage et certificat halal pour votre lot.",
+      "see": "Voir les photos et la vidéo"
     },
-    "meta": { "title": "MEATELDA – Carcasses d'agneau et de chèvre halal en gros", "description": "Carcasses entières d'agneau halal à {price} le kg, chèvre sur demande. Minimum 3 tonnes, livraison réfrigérée en Europe, transport gratuit au-delà de 5 tonnes." },
-    "rangeLead": "Agneau, bœuf, chèvre et dinde, en carcasses et à la découpe. Vous pouvez commander dès maintenant des carcasses entières d'agneau et de chèvre ; tout le reste est épuisé.",
-    "audience": ["Des carcasses entières pour les cuisines qui découpent elles-mêmes, avec livraison avant 06:00 sur demande.", "Des carcasses entières pour votre propre découpe et votre étal.", "Des carcasses entières pour les magasins qui ont leur propre rayon boucherie.", "Des carcasses à la tonne, avec livraison réfrigérée dans toute l'Europe."],
-    "lamb": {
-      "title": "Carcasses d'agneau halal en gros | MEATELDA",
-      "description": "Carcasses entières d'agneau halal à {price} le kg, à partir de 3 tonnes. Commandes d'essai sur demande. Livraison réfrigérée, transport gratuit au-delà de 5 tonnes.",
-      "title1": "L'agneau halal, *en carcasses entières.*",
-      "lead": "Les carcasses entières d'agneau sont disponibles à {price} le kg. Les demi-carcasses, les morceaux de découpe, les abats et les os sont momentanément épuisés."
+    "gallery": {
+      "eyebrow": "Photos et vidéo",
+      "title": "Voyez la viande *avant de commander.*",
+      "lead": "De vraies photos et une courte vidéo\u00a0: des carcasses d'agneau dans la chambre froide de notre abattoir partenaire.",
+      "video": "Visite de la chambre froide",
+      "play": "Lire la vidéo",
+      "open": "Agrandir la photo",
+      "prev": "Précédente",
+      "next": "Suivante",
+      "shots": ["Carcasses d'agneau dans la chambre froide", "Rangées de carcasses suspendues", "Carcasses d'agneau de près", "Notre abattoir partenaire, vu de l'extérieur", "La cour de l'abattoir"]
     },
-    "goat": {
-      "title": "Carcasses de chèvre halal en gros | MEATELDA",
-      "description": "Carcasses entières de chèvre halal, prix selon la quantité. Commande minimale de 3 tonnes, livraison réfrigérée en Europe, transport gratuit au-delà de 5 tonnes.",
-      "title1": "La chèvre halal, *en carcasses entières.*",
-      "lead": "Les carcasses entières de chèvre sont disponibles. Le prix dépend du nombre de kilogrammes commandés. Les demi-carcasses, les morceaux de découpe, les abats et les os sont momentanément épuisés."
+    "meta": { "title": "Carcasses d'agneau et de chevreau halal en gros | MEATELDA", "description": "Carcasses entières d'agneau halal à {price} le kg, livraison réfrigérée incluse vers les destinations confirmées, minimum {min}. Chevreau sur devis." },
+    "rangeLead": "Agneau, bœuf, chèvre et dinde, en carcasses et à la découpe. Vous pouvez commander dès maintenant des carcasses entières d'agneau et de chevreau\u00a0; tout le reste est épuisé.",
+    "audience": ["Des carcasses entières pour les cuisines qui découpent elles-mêmes, avec livraison avant 06:00 sur demande.", "Des carcasses entières pour votre propre découpe et votre étal.", "Des carcasses entières pour les magasins qui ont leur propre rayon boucherie.", "Des carcasses à la tonne, avec livraison réfrigérée vers les destinations confirmées."],
+    "lamb": { "title": "Carcasses d'agneau halal en gros | MEATELDA", "description": "Carcasses entières d'agneau halal à {price} le kg hors TVA éventuelle, livraison réfrigérée incluse vers les destinations confirmées. Minimum {min}.", "title1": "L'agneau halal, *en carcasses entières.*", "lead": "{price} le kg hors TVA éventuelle, livraison réfrigérée incluse vers les destinations confirmées. Commande minimale\u00a0: {min}. Les demi-carcasses, les morceaux de découpe, les abats et les os sont momentanément épuisés." },
+    "goat": { "title": "Carcasses de chevreau halal en gros | MEATELDA", "description": "Carcasses entières de chevreau halal en gros. Indiquez la quantité, le code postal et la date\u00a0: nous confirmons le prix et la disponibilité par devis.", "title1": "Le chevreau halal, *en carcasses entières.*", "lead": "Nous confirmons le prix et la disponibilité par devis\u00a0: dites-nous combien il vous en faut et où. Les demi-carcasses, les morceaux de découpe, les abats et les os sont momentanément épuisés.", "listLead": "Vous pouvez demander un devis pour la carcasse entière. Tout ce qui porte la mention «\u00a0Épuisé\u00a0» est momentanément indisponible.", "terms": [{ "t": "La quantité qu'il vous faut", "d": "Dites-nous simplement combien de kilogrammes il vous faut, où et quand." }, { "t": "Prix sur devis", "d": "Nous confirmons le prix et la disponibilité dans votre devis. Vous ne payez rien avant de l'avoir accepté." }, { "t": "Livraison dans votre devis", "d": "Le coût de la livraison à votre adresse figure dans votre devis." }] },
+    "listLead": "Vous pouvez commander la carcasse entière. Tout ce qui porte la mention «\u00a0Épuisé\u00a0» est momentanément indisponible.",
+    "gone": { "d": "Nous vendons actuellement des carcasses entières d'agneau et de chevreau halal.", "meta": "{name}\u00a0: en rupture de stock.", "cta": "Voir l'offre actuelle" },
+    "contact": { "description": "Carcasses entières d'agneau et de chevreau halal\u00a0: contactez MEATELDA par téléphone, WhatsApp ou e-mail, ou envoyez une demande de commande ou de devis.", "lead": "Appelez-nous, écrivez-nous sur WhatsApp ou par e-mail — ou envoyez une demande de commande pour l'agneau ou une demande de devis pour le chevreau.", "card": "Commande ou devis", "cardLead": "Poids, adresse de livraison et date dans un seul formulaire\u00a0: demande de commande pour l'agneau, demande de devis pour le chevreau." },
+    "privacy": { "collect": "Lorsque vous nous envoyez une demande de commande ou de devis ou que vous nous contactez, nous recevons les informations que vous nous communiquez\u00a0: nom de l'entreprise et numéro de TVA (si vous les indiquez), nom du contact, adresse e-mail, numéro de téléphone et moyen de contact préféré, adresse de livraison, date de livraison souhaitée, produit et quantité, ainsi que votre message.", "sent": "Le formulaire de ce site prépare votre demande sur votre appareil\u00a0; vous nous l'envoyez vous-même par e-mail ou via WhatsApp. Nos prestataires d'hébergement et de messagerie traitent les données pour notre compte. Si vous nous contactez via WhatsApp, WhatsApp (Meta) traite vos messages selon ses propres conditions. En cas de commande, nous ne transmettons à nos fournisseurs de viande et au transporteur que les informations nécessaires à la livraison. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires.", "stored": "Ce site n'utilise aucun cookie de suivi ni cookie publicitaire. Il enregistre votre choix de langue dans le stockage local de votre navigateur, afin que vous le retrouviez lors de votre prochaine visite. Le pays et le code postal saisis dans la vérification de livraison ne sont conservés que jusqu'à la fermeture de l'onglet. Vous pouvez tout effacer à tout moment dans les paramètres de votre navigateur." },
+    "form": {
+      "title": "Demande de commande ou de devis | MEATELDA",
+      "description": "Commandez des carcasses entières d'agneau halal à partir de {min} ou demandez un devis pour du chevreau. Nous confirmons le total et la date par écrit.",
+      "pick": "De quoi avez-vous besoin\u00a0?",
+      "what": "Produit et quantité",
+      "lamb": {
+        "title1": "Demande *de commande.*",
+        "lead": "Carcasses entières d'agneau halal à {price} le kg. Vous ne payez rien maintenant\u00a0: l'acompte n'est dû qu'après réception du récapitulatif écrit de votre commande.",
+        "kg": "Poids en kg",
+        "submit": "Envoyer la demande de commande",
+        "sum": "Demande de commande",
+        "next": ["Vous envoyez votre demande et recevez un numéro de référence.", "Nous vérifions la disponibilité et la livraison, puis nous vous envoyons un récapitulatif écrit avec le total et la date.", "Vous réglez {deposit} d'avance. Nous confirmons la commande et vous envoyons le reçu.", "Vous suivez l'abattage en direct par appel vidéo et recevez le certificat halal.", "Votre commande arrive réfrigérée et vous réglez les {rest} restants."]
+      },
+      "goat": {
+        "title1": "Demande *de devis.*",
+        "lead": "Carcasses entières de chevreau halal. Dites-nous combien il vous en faut, où et quand, et nous vous envoyons un devis.",
+        "kg": "Quantité en kg",
+        "submit": "Envoyer la demande de devis",
+        "sum": "Demande de devis",
+        "next": ["Vous envoyez votre demande et recevez un numéro de référence.", "Nous confirmons le prix et la disponibilité et vous envoyons un devis.", "Vous décidez. Vous ne payez rien avant d'avoir accepté le devis."]
+      },
+      "errMin": "La commande minimale est de {min}. Indiquez au moins {min}.",
+      "errKg": "Indiquez la quantité en kilogrammes.",
+      "errDate": "Choisissez une date à partir d'aujourd'hui.",
+      "vat": "Numéro de TVA",
+      "ifAny": "le cas échéant",
+      "street": "Rue et numéro"
     },
-    "listLead": "Vous pouvez commander la carcasse entière. Tout ce qui porte la mention « Épuisé » est momentanément indisponible.",
-    "gone": { "d": "Nous vendons actuellement des carcasses entières d'agneau et de chèvre halal.", "meta": "{name} : en rupture de stock.", "cta": "Voir l'offre actuelle" },
-    "quoteLead": "L'agneau coûte {price} le kg ; pour la chèvre, le prix dépend de la quantité. Dites-nous combien de kilogrammes il vous faut et où les livrer.",
-    "quoteDescription": "Demandez un devis pour des carcasses entières d'agneau et de chèvre halal : indiquez les kilogrammes et l'adresse, recevez le prix avec le transport.",
-    "kg": "Quantité en kg",
-    "kgPh": "Ex. : 3000",
     "calc": {
-      "t": "Calcul indicatif",
-      "empty": "Indiquez les kilogrammes pour voir un calcul indicatif.",
-      "total": "Quantité totale",
-      "goods": "Agneau, hors transport",
-      "goat": "Chèvre",
-      "goatV": "Prix dans votre devis",
-      "transport": "Transport",
-      "free": "Gratuit (plus de 5 tonnes)",
-      "country": "Calculé selon votre pays et ajouté à la facture",
-      "now": "Dont {deposit} à la commande",
-      "trial": "En dessous de 3 tonnes, c'est une commande d'essai : vous trouverez le prix dans votre devis.",
-      "note": "Calcul indicatif. Le prix final est confirmé dans votre devis."
+      "t": "Votre commande en bref",
+      "empty": "Indiquez le poids et le pays de livraison pour voir le total.",
+      "weight": "Poids",
+      "price": "Prix au kg",
+      "delivery": "Livraison réfrigérée",
+      "included": "Incluse",
+      "total": "Total hors TVA éventuelle",
+      "now": "{deposit} d'avance",
+      "rest": "{rest} à la livraison",
+      "customV": "Devis sur mesure",
+      "custom": "Cette destination est en dehors de notre zone de livraison confirmée. Envoyez votre demande et nous vous préparerons un devis de livraison sur mesure.",
+      "note": "Nous vous confirmons par écrit le total, la TVA éventuelle et la date de livraison avant tout paiement.",
+      "net": "Si la facture finale est établie sur le poids net réel, votre acompte est déduit en totalité et nous vous indiquons le solde exact à régler à la livraison."
     },
-    "extras": "Documents & message",
-    "docs": "Je souhaite recevoir",
-    "docsO": ["Certificats", "Vidéos"],
-    "errItems": "Indiquez combien de kilogrammes il vous faut.",
-    "removed": "Nous avons retiré les produits épuisés de votre liste.",
+    "online": "Vous payez via un lien de paiement sécurisé.",
     "code": "Code de commande"
   },
   "species": {
@@ -443,13 +472,11 @@
       ]
     },
     "range": {
-      "index": "01",
       "eyebrow": "La gamme",
       "title": "Quatre espèces. *Une même exigence de découpe.*",
       "lead": "Carcasses entières et demi-carcasses, grosses pièces, portions, abats et os — le tout découpé, portionné et conditionné selon votre cahier des charges."
     },
     "feature": {
-      "index": "02",
       "eyebrow": "Service signature",
       "title": "Agneau entier, *découpé sur mesure.*",
       "lead": "Demandez un agneau halal entier, choisissez précisément sa découpe et son conditionnement, et apposez votre propre étiquette de marque.",
@@ -475,7 +502,6 @@
       "secondary": "Découvrir le principe"
     },
     "audience": {
-      "index": "03",
       "eyebrow": "Nos clients",
       "title": "Pensé pour les cuisines, *les étals et les chambres froides.*",
       "items": [
@@ -498,49 +524,35 @@
       ]
     },
     "packaging": {
-      "index": "04",
       "eyebrow": "Conditionnement & marque blanche",
       "title": "Conditionné à votre façon. *Étiqueté à votre nom.*",
-      "lead": "Chaque commande est conditionnée dans le format adapté à votre activité — et peut porter votre propre marque.",
+      "lead": "De la viande conditionnée dans le format adapté à votre activité, avec votre propre marque sur l'étiquette.",
       "cta": "Découvrir la marque blanche"
     },
     "delivery": {
-      "index": "05",
       "eyebrow": "Livraison",
-      "title": "Livraison réfrigérée dans toute l'Europe. *Avant six heures, si besoin.*",
+      "title": "Livraison réfrigérée jusqu'à votre porte. *Avant six heures, si besoin.*",
       "points": [
-        {
-          "t": "Livraison réfrigérée",
-          "d": "Viande halal fraîche livrée réfrigérée jusqu'à votre porte, partout en Europe."
-        },
-        {
-          "t": "Avant 06:00",
-          "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce."
-        },
-        { "t": "Transport selon le pays", "d": "Le transport est calculé selon votre pays de livraison et ajouté à la facture. Pour les commandes de plus de 5 tonnes, il est gratuit." }
+        { "t": "Livraison réfrigérée", "d": "Viande halal fraîche, livrée réfrigérée vers les destinations confirmées." },
+        { "t": "Avant 06:00", "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce." },
+        { "t": "Livraison incluse", "d": "Le prix de l'agneau comprend la livraison réfrigérée vers les destinations confirmées. Pour toute autre adresse, nous préparons un devis de livraison sur mesure." }
       ],
       "cta": "Vérifier la livraison à votre adresse"
     },
     "halal": {
-      "index": "06",
       "eyebrow": "Halal",
       "title": "Halal. *Clairement affiché, dûment documenté.*",
-      "body": "Tous les produits que nous fournissons sont halal — agneau, bœuf, chèvre et dinde. Les certificats halal sont disponibles sur demande.",
-      "points": [
-        "Tous nos produits sont halal",
-        "Certificats sur demande",
-        "Étiquetage clair des produits"
-      ]
+      "body": "Tous les produits que nous fournissons sont halal — agneau, bœuf, chèvre et dinde. Nous vous envoyons le certificat halal de votre lot juste après l'abattage.",
+      "points": ["Tous nos produits sont halal", "Certificat halal pour chaque lot", "Vidéo privée en direct pendant l'abattage"]
     },
     "process": {
-      "index": "07",
       "eyebrow": "Comment commander",
       "title": "De la demande à la livraison, *en quatre étapes.*",
       "steps": [
-        { "t": "Demandez un devis", "d": "Dites-nous combien de kilogrammes il vous faut et où les livrer." },
-        { "t": "Recevez votre devis", "d": "Nous confirmons le prix, le coût du transport vers votre pays et la date de livraison." },
-        { "t": "Réglez {deposit}", "d": "Votre commande est confirmée dès que {deposit} du montant sont réglés." },
-        { "t": "Livraison réfrigérée", "d": "Votre commande arrive réfrigérée. Vous réglez les {rest} restants à la livraison." }
+        { "t": "Envoyez votre demande", "d": "Indiquez le poids, les coordonnées de votre entreprise, l'adresse de livraison et la date souhaitée. Vous recevez aussitôt un numéro de référence." },
+        { "t": "Recevez votre récapitulatif", "d": "Nous vérifions la disponibilité et la livraison, puis nous vous envoyons un récapitulatif écrit avec le total, la TVA éventuelle et la date de livraison." },
+        { "t": "Réglez {deposit} d'avance", "d": "Dès réception du paiement, nous confirmons votre commande et vous envoyons le reçu." },
+        { "t": "Recevez votre commande", "d": "Elle arrive réfrigérée. Vous réglez les {rest} restants à la livraison." }
       ]
     }
   },
@@ -757,26 +769,11 @@
       "body": "Une fois votre cahier des charges de découpe et de conditionnement validé, il vous suffit d'en indiquer la référence à chaque nouvelle commande. Nous découpons et conditionnons votre agneau de la même façon à chaque fois — inutile de tout réexpliquer."
     },
     "faq": [
-      {
-        "q": "Que contient le relevé de pesée ?",
-        "a": "Le poids initial de la carcasse, le poids net de chaque morceau de votre commande, ainsi que le poids des os et des parures — pour savoir exactement ce que vous avez reçu."
-      },
-      {
-        "q": "Ma propre marque peut-elle figurer sur l'étiquette ?",
-        "a": "Oui. Nous pouvons conditionner avec votre logo ou votre étiquette de marque, ou dans un emballage personnalisé à votre marque. Consultez la page Marque blanche pour découvrir les options."
-      },
-      {
-        "q": "Puis-je commander un demi-agneau ?",
-        "a": "Ce service est conçu pour les agneaux entiers. Les demi-carcasses font partie de notre gamme agneau : la page agneau indique si elles sont disponibles."
-      },
-      {
-        "q": "La documentation halal est-elle disponible ?",
-        "a": "Oui. Nous vous envoyons les certificats halal sur demande."
-      },
-      {
-        "q": "Comment la livraison est-elle organisée ?",
-        "a": "Réfrigérée, partout en Europe, avec livraison avant 06:00 sur demande. Votre devis confirme la disponibilité à votre adresse, le créneau de livraison, les frais et les conditions de commande."
-      }
+      { "q": "Que contient le relevé de pesée\u00a0?", "a": "Le poids initial de la carcasse, le poids net de chaque morceau de votre commande, ainsi que le poids des os et des parures — pour savoir exactement ce que vous avez reçu." },
+      { "q": "Ma propre marque peut-elle figurer sur l'étiquette\u00a0?", "a": "Oui. Nous pouvons conditionner avec votre logo ou votre étiquette de marque, ou dans un emballage personnalisé à votre marque. Consultez la page Marque blanche pour découvrir les options." },
+      { "q": "Puis-je commander un demi-agneau\u00a0?", "a": "Ce service est conçu pour les agneaux entiers. Les demi-carcasses font partie de notre gamme agneau\u00a0: la page agneau indique si elles sont disponibles." },
+      { "q": "La documentation halal est-elle disponible\u00a0?", "a": "Oui. Nous vous envoyons le certificat halal de votre lot juste après l'abattage." },
+      { "q": "Comment la livraison est-elle organisée\u00a0?", "a": "Réfrigérée, avec livraison avant 06:00 sur demande. Votre devis confirme la date de livraison, les frais et les conditions de commande pour votre adresse." }
     ]
   },
   "record": {
@@ -886,43 +883,35 @@
     }
   },
   "delivery": {
-    "title": "Livraison de viande halal réfrigérée en Europe | MEATELDA",
-    "description": "Viande halal fraîche livrée réfrigérée dans toute l'Europe. Transport calculé selon le pays et ajouté à la facture, gratuit au-delà de 5 tonnes.",
+    "title": "Livraison de viande halal réfrigérée | MEATELDA",
+    "description": "Viande halal livrée réfrigérée. Le prix de l'agneau inclut la livraison vers les destinations confirmées\u00a0; devis sur mesure pour le reste de l'Europe.",
     "eyebrow": "Livraison",
-    "title1": "Livraison réfrigérée dans toute l'Europe. *Avant six heures, sur demande.*",
-    "lead": "Viande halal fraîche livrée réfrigérée aux restaurateurs, bouchers, détaillants et distributeurs dans toute l'Europe — avec une livraison matinale avant 06:00 si vous en avez besoin.",
+    "title1": "Livraison réfrigérée jusqu'à votre porte. *Avant six heures, sur demande.*",
+    "lead": "Livraison réfrigérée vers les destinations confirmées pour restaurateurs, bouchers, détaillants et distributeurs, avant 06:00 si vous en avez besoin. Pour toute autre adresse en Europe, nous préparons un devis sur mesure.",
     "pillars": [
-      {
-        "t": "Chaîne du froid de bout en bout",
-        "d": "Votre commande voyage réfrigérée, du conditionnement jusqu'à votre porte."
-      },
-      {
-        "t": "Avant 06:00",
-        "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce."
-      },
-      { "t": "Transport selon le pays", "d": "Le transport est calculé selon votre pays de livraison et ajouté à la facture. Pour les commandes de plus de 5 tonnes, il est gratuit." }
+      { "t": "Chaîne du froid de bout en bout", "d": "Votre commande voyage réfrigérée, du conditionnement jusqu'à votre porte." },
+      { "t": "Avant 06:00", "d": "Demandez une livraison matinale, avant l'ouverture de votre cuisine ou de votre commerce." },
+      { "t": "Livraison incluse", "d": "Le prix de l'agneau comprend la livraison réfrigérée vers les destinations confirmées. Pour toute autre adresse, nous préparons un devis de livraison sur mesure." }
     ],
     "check": {
       "eyebrow": "Votre adresse",
       "title": "Vérifiez la livraison *à votre adresse.*",
       "lead": "Commencez par votre pays et votre code postal. Nous vous confirmerons la disponibilité, le créneau de livraison et les frais dans votre devis.",
-      "button": "Continuer vers le devis"
+      "button": "Continuer vers le devis",
+      "yes": "{country}\u00a0: la livraison réfrigérée est incluse dans le prix de l'agneau ({price} le kg). Nous vous confirmons l'adresse et la date par écrit.",
+      "no": "{country}\u00a0: en dehors de notre zone de livraison confirmée. Envoyez-nous votre demande et nous vous préparerons un devis de livraison sur mesure."
     },
     "include": {
-      "title": "Ce dont nous avons besoin pour chiffrer votre livraison",
-      "items": [
-        "Pays, ville et code postal de livraison",
-        "Date et horaire de livraison souhaités",
-        "Fréquence de livraison souhaitée",
-        "Vos consignes d'accès — quai de livraison, dépose tôt le matin, détenteur des clés"
-      ]
+      "title": "Ce dont nous avons besoin pour confirmer la livraison",
+      "items": ["Adresse de livraison complète avec code postal", "Date de livraison souhaitée", "Poids en kilogrammes"]
     },
     "faq": [
-      { "q": "Où livrez-vous ?", "a": "Dans toute l'Europe. Indiquez votre adresse de livraison dans une demande de devis et nous vous confirmerons la disponibilité." },
-      { "q": "Pouvez-vous livrer avant 06:00 ?", "a": "Oui, sur demande. Choisissez « Avant 06:00 » comme horaire souhaité dans le formulaire de devis." },
-      { "q": "Quels sont les frais de livraison ?", "a": "Le transport est calculé selon votre pays de livraison et ajouté à la facture. Pour les commandes de plus de 5 tonnes, il est gratuit." },
-      { "q": "Y a-t-il un minimum de commande ?", "a": "Oui, 3 tonnes. Pour une commande d'essai plus petite, demandez-nous un prix." },
-      { "q": "Comment régler ma commande ?", "a": "Vous réglez {deposit} à la commande et les {rest} restants à la livraison." }
+      { "q": "Où livrez-vous\u00a0?", "a": "Le prix de l'agneau comprend la livraison réfrigérée dans ces pays\u00a0: {destinations}. Pour toute autre adresse en Europe, nous préparons un devis de livraison sur mesure." },
+      { "q": "Pouvez-vous livrer avant 06:00\u00a0?", "a": "Oui, sur demande. Précisez-le dans le champ «\u00a0Informations complémentaires\u00a0» du formulaire." },
+      { "q": "Combien coûte la livraison\u00a0?", "a": "Pour les carcasses entières d'agneau, la livraison dans les pays ci-dessus est incluse dans le prix. Pour les autres destinations et pour le chevreau, son coût figure dans votre devis." },
+      { "q": "Y a-t-il un minimum de commande\u00a0?", "a": "Oui, {min} pour les carcasses entières d'agneau. Pour le chevreau, demandez-nous un devis." },
+      { "q": "Comment régler ma commande\u00a0?", "a": "Vous réglez {deposit} d'avance, après réception du récapitulatif écrit de votre commande, et les {rest} restants à la livraison." },
+      { "q": "Et si le poids réel est différent\u00a0?", "a": "La facture finale peut être établie sur le poids net réel. Dans ce cas, votre acompte est déduit en totalité et nous vous indiquons le solde exact à régler à la livraison." }
     ]
   },
   "quote": {
@@ -1019,11 +1008,11 @@
       "specRef": "Référence du cahier des charges convenu",
       "specRefHelp": "Pour une commande renouvelée : indiquez la référence du cahier des charges de découpe et de conditionnement convenu précédemment.",
       "message": "Informations complémentaires",
-      "messagePh": "Accès pour la livraison, certificats nécessaires, questions…"
+      "messagePh": "Accès pour la livraison, horaires de réception, questions…"
     },
     "submit": "Envoyer la demande de devis",
     "sending": "Envoi en cours…",
-    "privacy": "Nous utilisons vos coordonnées uniquement pour établir et vous envoyer votre devis. Consultez notre {link}.",
+    "privacy": "Nous utilisons vos coordonnées uniquement pour traiter votre demande. Consultez notre {link}.",
     "privacyLink": "politique de confidentialité",
     "aside": {
       "t": "Prochaines étapes",
@@ -1033,13 +1022,13 @@
     },
     "success": {
       "t": "Merci — votre demande a bien été reçue.",
-      "d": "Nous vous répondrons via le mode de contact choisi, avec le prix, le coût du transport vers votre pays et la date de livraison.",
+      "d": "Nous vérifions la disponibilité et la livraison à votre adresse, puis nous vous répondons via le mode de contact choisi.",
       "ref": "Référence de la demande",
       "again": "Faire une nouvelle demande"
     },
     "fallback": {
       "t": "Votre demande est prête à être envoyée",
-      "d": "Nous n'avons pas pu l'envoyer automatiquement depuis cette page. Choisissez un mode d'envoi — tout est déjà rempli.",
+      "d": "Choisissez comment nous l'envoyer — tout est déjà rempli, y compris votre numéro de référence.",
       "email": "Envoyer par e-mail",
       "whatsapp": "Envoyer via WhatsApp",
       "copy": "Copier la demande",
@@ -1082,38 +1071,14 @@
     "title1": "Politique de confidentialité",
     "updated": "Dernière mise à jour : {date}",
     "sections": [
-      {
-        "h": "Qui sommes-nous ?",
-        "p": "Ce site est exploité par {controller} (« MEATELDA », « nous »). Pour toute question relative à vos données personnelles, contactez-nous à l'adresse {email} ou au {phone}."
-      },
-      {
-        "h": "Données collectées",
-        "p": "Lorsque vous demandez un devis ou nous contactez, nous recevons les informations que vous nous communiquez : nom et type de l'entreprise, nom du contact, adresse e-mail, numéro de téléphone et moyen de contact préféré, pays, ville et code postal de livraison, date, horaire et fréquence de livraison souhaités, les produits et quantités dont vous avez besoin, vos autres exigences et votre message."
-      },
-      {
-        "h": "Finalités et bases légales",
-        "p": "Nous utilisons ces informations uniquement pour établir et vous envoyer votre devis, et pour échanger avec vous au sujet de votre demande et de toute commande qui en découlerait. Les bases légales du traitement sont l'exécution de mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD) et notre intérêt légitime à répondre aux demandes professionnelles (art. 6.1.f du RGPD)."
-      },
-      {
-        "h": "Destinataires",
-        "p": "Votre demande nous est transmise par l'intermédiaire de notre prestataire d'hébergement et de formulaires, qui la traite pour notre compte. Si vous nous contactez via WhatsApp, WhatsApp (Meta) traite vos messages selon ses propres conditions. En cas de commande, nous ne transmettons à nos fournisseurs de viande et au transporteur que les informations nécessaires à la livraison. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires."
-      },
-      {
-        "h": "Durée de conservation",
-        "p": "Nous conservons les demandes de devis aussi longtemps que nécessaire pour traiter votre demande et toute relation commerciale qui en découle, et aussi longtemps que la loi nous impose de conserver nos documents commerciaux."
-      },
-      {
-        "h": "Vos droits",
-        "p": "Vous disposez d'un droit d'accès, de rectification et d'effacement de vos données, d'un droit à la limitation du traitement, d'un droit d'opposition et d'un droit à la portabilité. Vous pouvez également introduire une réclamation auprès d'une autorité de protection des données — en République tchèque, l'Office pour la protection des données personnelles (ÚOOÚ, www.uoou.cz)."
-      },
-      {
-        "h": "Cookies et stockage local",
-        "p": "Ce site n'utilise aucun cookie de suivi ni cookie publicitaire. Il enregistre votre choix de langue et votre liste de devis dans le stockage local de votre navigateur, afin que vous les retrouviez lors de votre prochaine visite ; vous pouvez les effacer à tout moment dans les paramètres de votre navigateur."
-      },
-      {
-        "h": "Polices de caractères",
-        "p": "Pour afficher nos polices de caractères, ce site les charge depuis Google Fonts : votre navigateur se connecte donc aux serveurs de Google et lui communique votre adresse IP."
-      }
+      { "h": "Qui sommes-nous\u00a0?", "p": "Ce site est exploité par {controller} («\u00a0MEATELDA\u00a0», «\u00a0nous\u00a0»). Pour toute question relative à vos données personnelles, contactez-nous à l'adresse {email} ou au {phone}." },
+      { "h": "Données collectées", "p": "Lorsque vous demandez un devis ou nous contactez, nous recevons les informations que vous nous communiquez\u00a0: nom et type de l'entreprise, numéro de TVA (si vous l'indiquez), nom du contact, adresse e-mail, numéro de téléphone et moyen de contact préféré, adresse de livraison complète, date, horaire et fréquence de livraison souhaités, les produits et quantités dont vous avez besoin, vos autres exigences et votre message." },
+      { "h": "Finalités et bases légales", "p": "Nous utilisons ces informations uniquement pour répondre à votre demande, établir votre devis ou le récapitulatif de votre commande et exécuter la commande qui en découle. Les bases légales du traitement sont l'exécution d'un contrat avec vous ou de mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD) et notre intérêt légitime à répondre aux demandes professionnelles (art. 6.1.f du RGPD)." },
+      { "h": "Destinataires", "p": "Votre demande nous est transmise par l'intermédiaire de notre prestataire d'hébergement et de formulaires, qui la traite pour notre compte. Si vous nous contactez via WhatsApp, WhatsApp (Meta) traite vos messages selon ses propres conditions. En cas de commande, nous ne transmettons à nos fournisseurs de viande et au transporteur que les informations nécessaires à la livraison. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires." },
+      { "h": "Durée de conservation", "p": "Nous conservons les demandes et les commandes aussi longtemps que nécessaire pour traiter votre demande et toute relation commerciale qui en découle, et aussi longtemps que la loi nous impose de conserver nos documents commerciaux." },
+      { "h": "Vos droits", "p": "Vous disposez d'un droit d'accès, de rectification et d'effacement de vos données, d'un droit à la limitation du traitement, d'un droit d'opposition et d'un droit à la portabilité. Vous pouvez également introduire une réclamation auprès d'une autorité de protection des données — en République tchèque, l'Office pour la protection des données personnelles (ÚOOÚ, www.uoou.cz)." },
+      { "h": "Cookies et stockage local", "p": "Ce site n'utilise aucun cookie de suivi ni cookie publicitaire. Il enregistre votre choix de langue et votre liste de devis dans le stockage local de votre navigateur, afin que vous les retrouviez lors de votre prochaine visite\u00a0; vous pouvez les effacer à tout moment dans les paramètres de votre navigateur." },
+      { "h": "Polices de caractères", "p": "Pour afficher nos polices de caractères, ce site les charge depuis Google Fonts\u00a0: votre navigateur se connecte donc aux serveurs de Google et lui communique votre adresse IP." }
     ]
   },
   "notFound": {

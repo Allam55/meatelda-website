@@ -1,13 +1,15 @@
 {
-  "comment": "What is on sale right now, for the whole site in every language. Products listed here can be ordered; everything else is shown as sold out while everythingElse is 'sold-out'. To put a product back on sale, add its id from products.json (pricePerKg null = price on request). To put the whole range back on sale, set everythingElse to 'available'. The words 'tonnes' in src/content/*.json (offer) match these numbers: check them if minOrderKg or freeTransportOverKg changes.",
+  "comment": "What is on sale right now, for the whole site in every language. Products listed here can be ordered; everything else is shown as sold out while everythingElse is 'sold-out'. pricePerKg null = by quote only, no price shown. deliveryIncluded = countries (two-letter codes) where the price includes refrigerated delivery; any other country gets a custom quote. sampleCertificate = path of an approved sample below src/static (for example 'docs/halal-certificate-sample.pdf'); empty = the link asks for it by WhatsApp. onlinePayment true = the site says that the advance is paid through a secure payment link. The texts are under 'offer' in src/content/*.json. To put the whole range back on sale, set everythingElse to 'available'.",
   "everythingElse": "sold-out",
   "currency": "EUR",
   "products": {
-    "lamb-whole-carcass": { "pricePerKg": 10.5 },
+    "lamb-whole-carcass": { "pricePerKg": 10.8 },
     "goat-whole-carcass": { "pricePerKg": null }
   },
   "services": { "wholeLamb": false, "privateLabel": false },
   "minOrderKg": 3000,
-  "freeTransportOverKg": 5000,
-  "depositPercent": 50
+  "depositPercent": 50,
+  "deliveryIncluded": ["CZ", "DE"],
+  "sampleCertificate": "",
+  "onlinePayment": false
 }

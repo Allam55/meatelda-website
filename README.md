@@ -18,7 +18,8 @@ and distributors. No frameworks, no build dependencies: Node.js 18+ is the only 
 | Check layout in every language and width (overlaps, cut-off text, overflow) | `node tools/layout-check.mjs` (serve `dist/` on port 8091 first) |
 | Rebuild the vector logo set (ME monogram, lockups, favicon) | `node tools/logo-build.mjs --preview` |
 | Make web versions of the photos in `design/photos/` | `python tools/photo-build.py` (needs Pillow) |
-| Regenerate icons + share images (full range and current offer) | `node tools/brand-assets.mjs` |
+| Put the logo on a new photo (crop, more light, no metadata) | `python tools/photo-brand.py <photo> <name>`, then add `<name>` to `tools/photo-build.py` |
+| Regenerate icons + share images (full range and current offer) | `node tools/brand-assets.mjs` (`--only og-offer`: only the share images of the current offer) |
 | Audit a page (same tool used for competitors) | `node tools/audit.mjs --url <url> --out research/x` |
 
 ## Where things live
@@ -26,17 +27,18 @@ and distributors. No frameworks, no build dependencies: Node.js 18+ is the only 
 | What | File |
 |---|---|
 | Phone, WhatsApp, email, **company legal details (IČO, VAT, address)**, social links, form settings | `src/data/site.json` |
-| **What is on sale now**: products, price per kg, minimum order, free transport, deposit | `src/data/offer.json` |
+| **What is on sale now**: products, price per kg, minimum order, deposit, countries with delivery included, sample certificate | `src/data/offer.json` |
 | All English copy (master) | `src/content/en.json` |
 | Translations | `src/content/{cs,de,ar,it,fr,es,tr}.json` |
 | Product catalogue (species → cuts → map regions) | `src/data/products.json` |
 | Whole-lamb weight record (replace with real trial figures, set `"illustrative": false`) | `src/data/weight-record.json` |
 | Design system | `src/assets/css/site.css` |
-| Behaviour (quote list, cut maps, spec builder, label preview, quote form) | `src/assets/js/site.js` |
+| Behaviour (order form, quote list, gallery, delivery check, cut maps, spec builder, label preview) | `src/assets/js/site.js` |
 | Page templates | `src/templates/*.mjs` |
 | Illustrations (cut maps, packaging, Europe map) | `src/assets/img/**.svg` |
 | Logo (gold, ink and bone versions of every lockup) | `src/assets/img/brand/*.svg` — traced vector, no font needed |
 | Photos: originals / web versions | `design/photos/` (not published) / `src/assets/img/photo/` |
+| Video in the gallery and its first picture | `src/assets/video/cold-room.mp4` and `cold-room.jpg` (without them the gallery shows only photos) |
 
 ### Logo
 The ME monogram follows the packaging logo: Roman capitals (Cinzel, OFL) where the M's right leg is the E's
@@ -53,17 +55,24 @@ A language is published only when its file exists in `src/content/`; add the cod
 ### Changing what is on sale
 `src/data/offer.json` drives the whole site in every language. While `everythingElse` is `"sold-out"`, only the listed
 products can be ordered and every other product and service is marked as sold out.
-* New price: change `pricePerKg` (`null` = price on request).
-* One more product on sale: add its id from `src/data/products.json`.
-* The whole range back on sale: set `everythingElse` to `"available"`. The original texts, forms and share images return.
-* If `minOrderKg` or `freeTransportOverKg` changes, also change the tonnes in the `offer` texts of `src/content/*.json`;
-  the build stops and says so when they do not match.
+* New price: change `pricePerKg` (`null` = sold by quote, no price shown). New minimum: change `minOrderKg`.
+  All texts take both figures from this file. Only the lamb carcass can have a price: the form works out its total.
+* `deliveryIncluded`: the countries (two-letter codes) where the price includes refrigerated delivery. Every other country
+  gets a custom delivery quote. The form, the delivery check and the delivery texts follow this list.
+* `sampleCertificate`: put the approved sample, clearly marked as a sample, into `src/static/docs/` and write its path here
+  (`docs/halal-certificate-sample.pdf`). The link beside each product then opens it; while empty it asks for it by WhatsApp.
+* `onlinePayment`: set to `true` once customers can pay the advance through a payment link; the form then says so.
+* One more product on sale (one per kind of animal, by quote; the build stops at anything else): add its id from `src/data/products.json` and its texts (`offer.names`, `offer.<species>`,
+  `offer.form.<species>`); the build names the texts that are missing. A product sold by quote can have its own order terms
+  and list line (`offer.<species>.terms`, `offer.<species>.listLead`, as kid goat has).
+* Products on sale come first in the menus, the footer and the lists by themselves.
+* The whole range back on sale: set `everythingElse` to `"available"`. The original pages, forms and share images return.
 
 ### Order code
-Every request from the quote form carries one line that reads the same in all languages:
-`[MEL1|reference|L3500+G500|country|postcode|town|date|time|frequency|documents|language]`
-(L = lamb and G = goat carcass in kg; time 1–5 and frequency 1–5 follow the order of the choices in the form;
-documents: C = certificates, V = videos). Its second part, `MEL-…`, is the reference shown to the customer.
+Every request from the order form carries one line that reads the same in all languages:
+`[MEL2|reference|type|goods|country|postcode|town|date|language]`
+(type: O = order, C = lamb with a custom delivery quote, Q = quote; goods: `L3500` = 3,500 kg lamb, `G800` = 800 kg kid goat).
+The `MEL-…` part is the reference shown to the customer. The line holds no name, email address or phone number.
 
 ### Company details
 `legal` in `src/data/site.json`: `companyName`, `address` (`street`, `postalCode`, `city`, `country` as a two-letter code),
@@ -75,7 +84,7 @@ GitHub Pages cannot process forms, so the form uses **Web3Forms** (free):
 2. Paste it into `src/data/site.json` → `form.accessKey`, then `node tools/deploy.mjs`.
 
 Until a key is set, the form still works: it prepares the full request and lets the customer send it by
-email or WhatsApp with one click.
+email or WhatsApp with one click. The privacy notice follows this setting (`offer.privacy.sent` while no service is set).
 
 ## Hosting: GitHub Pages behind Cloudflare
 

@@ -78,25 +78,30 @@
     D.addEventListener('click', (e) => { if (!e.target.closest('[data-lang]')) closeLang(); });
   }
 
+  const lock = (on) => root.classList.toggle('is-locked', on); // the page stands still behind the open menu, drawer or large photo
+
   /* ---------- Mobile menu ---------- */
   const burger = $('[data-burger]');
   const mnav = $('#mnav');
-  const setMenu = (open) => { if (!burger || !mnav) return; mnav.hidden = !open; burger.setAttribute('aria-expanded', String(open)); D.body.classList.toggle('menu-open', open); };
+  const setMenu = (open) => { if (!burger || !mnav) return; mnav.hidden = !open; burger.setAttribute('aria-expanded', String(open)); D.body.classList.toggle('menu-open', open); lock(open); };
   if (burger) burger.addEventListener('click', () => setMenu(mnav.hidden));
+  if (mnav) $$('a', mnav).forEach((a) => a.addEventListener('click', () => setMenu(false))); // also for a link to a place on this page
   D.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (mnav && !mnav.hidden) { setMenu(false); burger.focus(); } closeLang(); closeDrawer(); } });
 
   /* ---------- What can be ordered now (src/data/offer.json; null when the whole range is on sale) ---------- */
   const OFFER = I.offer || null;
   // kilograms typed in any of the site's languages: 3000, 3.000, 3,000, 3 000 and ٣٠٠٠ are all three thousand; 3000,5 keeps its half;
-  // "3 t", "3,5 Tonnen", "3 tuny" and "3 أطنان" are tonnes. Only a word for tonne (or thousand) counts, not every word with t: "3000 to 5000",
+  // "3 t", "3,5 Tonnen", "3 tuny", "3 bin" and "3 أطنان" are tonnes. Only a word for tonne (or thousand) counts, not every word with t: "3000 to 5000",
   // "3000 total" and "100 tane" stay kilograms. Of a range the first number counts: "3-5 t" is 3 tonnes
-  const TONNES = /^[\d.,\s'’]+(?:(?:to|bis|až|do|a|à|ile|إلى|الى|[-–])\s*[\d.,]+\s*)?(?:t[nm]?(?![a-zà-ž])|to(?![a-zà-ž]|\s*\d)|ton|tun|tis|tsd|tau|tho|طن|[أا]طن)/i;
+  const TONNES = /^[\d.,\s'’]+(?:(?:to|bis|až|do|a|à|ile|إلى|الى|[-–])\s*[\d.,]+\s*)?(?:t[nm]?(?![a-zà-ž])|to(?![a-zà-ž]|\s*\d)|mt(?![a-zà-ž])|metri|mil(?:a|le)?(?![a-zà-ž])|bin(?![a-zà-ž])|ton|tun|tis|tsd|tau|tho|طن|[أا]طن|[أا]لف|[آا]لاف)/i;
   const kgOf = (v) => {
     let s = String(v ?? '').replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0)
       .replace(/[٬،]/g, ',').replace(/٫/g, '.');
     const tonnes = TONNES.test(s);
     s = s.replace(/[\s'’]/g, '');
-    if (!tonnes) s = s.replace(/[.,](?=\d{3}(?!\d))/g, '');
+    const dot = s.lastIndexOf('.'), com = s.lastIndexOf(',');
+    if (dot > 0 && com > 0) s = dot > com ? s.replace(/,/g, '') : s.replace(/\./g, ''); // 3.000,50 or 3,000.50: the last one is the decimal sign
+    else if (!tonnes) s = s.replace(/[.,](?=\d{3}(?!\d))/g, '');
     const n = Math.round(parseFloat(s.replace(',', '.')) * (tonnes ? 1000 : 1) * 100) / 100;
     return n > 0 && n < 1e7 ? n : 0;
   };
@@ -116,17 +121,9 @@
     has: (id) => Q.all().some((x) => x.kind === 'product' && x.id === id),
     add(item) { const list = Q.all(); list.push({ uid: uid(), qty: '', unit: item.unit || 'kg', portion: '', pack: '', notes: '', ...item }); Q.save(list); },
     remove(u) { Q.save(Q.all().filter((x) => x.uid !== u)); },
-    toggle(id) { if (Q.has(id)) { Q.save(Q.all().filter((x) => !(x.kind === 'product' && x.id === id))); return false; } const p = (I.products || {})[id] || {}; Q.add(OFFER ? { kind: 'product', id, unit: 'kg', qty: String(OFFER.min) } : { kind: 'product', id, unit: p.u === 'carcass' ? 'carcass' : (p.u || 'kg') }); return true; },
-    update(u, patch) { if (OFFER && 'qty' in patch) patch = { qty: String(kgOf(patch.qty) || '') }; const list = Q.all().map((x) => (x.uid === u ? { ...x, ...patch } : x)); LS.set(KEY, list); updateCount(); if (OFFER) renderQuoteList(); },
+    toggle(id) { if (Q.has(id)) { Q.save(Q.all().filter((x) => !(x.kind === 'product' && x.id === id))); return false; } const p = (I.products || {})[id] || {}; Q.add({ kind: 'product', id, unit: p.u === 'carcass' ? 'carcass' : (p.u || 'kg') }); return true; },
+    update(u, patch) { const list = Q.all().map((x) => (x.uid === u ? { ...x, ...patch } : x)); LS.set(KEY, list); updateCount(); },
     clear() { Q.save([]); },
-    // kilograms of a product that is on sale (0 = not ordered)
-    kg: (id) => { const it = Q.all().find((x) => x.kind === 'product' && x.id === id && x.unit === 'kg'); return it ? kgOf(it.qty) : 0; },
-    setKg(id, value) {
-      const list = Q.all(), it = list.find((x) => x.kind === 'product' && x.id === id);
-      const n = kgOf(value);
-      if (!n) Q.save(list.filter((x) => x !== it));
-      else if (it) { it.qty = String(n); it.unit = 'kg'; Q.save(list); } else Q.add({ kind: 'product', id, unit: 'kg', qty: String(n) });
-    },
   };
   const nameOf = (it) => {
     if (it.kind === 'product') { if (it.id === 'whole-lamb') return T.spec; const p = (I.products || {})[it.id]; return p ? p.n : it.id; }
@@ -138,15 +135,6 @@
     if (it.kind === 'spec') return (I.species || {}).lamb;
     return (I.species || {})[it.species] || '';
   };
-  /* While only some products are on sale: a list saved earlier loses what is sold out, carcass counts become the minimum order in kg, and each
-     product stays once, without the portion, pack and notes that the form does not show now */
-  const onSale = (id) => Object.keys(OFFER.products).includes(id);
-  if (OFFER) {
-    const before = Q.all(), kept = before.filter((x) => x.kind === 'product' && onSale(x.id));
-    LS.set(KEY, kept.filter((x) => x.unit !== 'kg' || kgOf(x.qty)).filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i)
-      .map((x) => ({ uid: x.uid, kind: 'product', id: x.id, unit: 'kg', qty: String(x.unit === 'kg' ? kgOf(x.qty) : OFFER.min), portion: '', pack: '', notes: '' })));
-    if (kept.length < before.length) toast(OFFER.t.removed);
-  }
   const unitOptions = (sel) => Object.entries(I.units || { kg: 'kg' }).map(([k, v]) => `<option value="${k}"${k === sel ? ' selected' : ''}>${esc(v)}</option>`).join('');
 
   function updateCount() {
@@ -160,8 +148,8 @@
   const drawer = $('[data-drawer]');
   const scrim = $('[data-scrim]');
   let lastFocus;
-  function openDrawer() { if (!drawer) return; lastFocus = D.activeElement; renderDrawer(); drawer.classList.add('is-open'); scrim.classList.add('is-on'); D.body.style.overflow = 'hidden'; setTimeout(() => $('[data-drawer-close]', drawer).focus(), 50); }
-  function closeDrawer() { if (!drawer || !drawer.classList.contains('is-open')) return; drawer.classList.remove('is-open'); scrim.classList.remove('is-on'); D.body.style.overflow = ''; if (OFFER) Q.save(Q.all().filter((x) => kgOf(x.qty))); lastFocus && lastFocus.focus && lastFocus.focus(); }
+  function openDrawer() { if (!drawer) return; lastFocus = D.activeElement; renderDrawer(); drawer.classList.add('is-open'); scrim.classList.add('is-on'); lock(true); setTimeout(() => $('[data-drawer-close]', drawer).focus(), 50); }
+  function closeDrawer() { if (!drawer || !drawer.classList.contains('is-open')) return; drawer.classList.remove('is-open'); scrim.classList.remove('is-on'); lock(false); lastFocus && lastFocus.focus && lastFocus.focus(); }
   $$('[data-drawer-open]').forEach((b) => b.addEventListener('click', openDrawer));
   $$('[data-drawer-close]').forEach((b) => b.addEventListener('click', closeDrawer));
   scrim && scrim.addEventListener('click', closeDrawer);
@@ -177,7 +165,7 @@
   function itemRow(it, { full = false } = {}) {
     const name = esc(nameOf(it));
     const sp = esc(speciesOf(it) || '');
-    const fields = OFFER ? `<div class="qitem__fields qitem__fields--kg"><label>${esc(OFFER.t.kg)}<input type="text" inputmode="numeric" autocomplete="off" data-f="qty" value="${esc(it.qty)}"></label></div>` : it.kind === 'spec' ? `<div class="qitem__spec">${esc(it.summary || '')}</div>` : `
+    const fields = it.kind === 'spec' ? `<div class="qitem__spec">${esc(it.summary || '')}</div>` : `
       <div class="qitem__fields ${full ? '' : 'qitem__fields--2'}">
         <label>${esc(T.qty)}<input type="number" min="0" step="any" inputmode="decimal" data-f="qty" value="${esc(it.qty)}"></label>
         <label>${esc(T.unit)}<select data-f="unit">${unitOptions(it.unit)}</select></label>
@@ -357,187 +345,161 @@
     update();
   }
 
-  /* ---------- Delivery check → quote ---------- */
-  $$('[data-delivery-check]').forEach((f) => f.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fd = new FormData(f);
-    try { sessionStorage.setItem('mel.delivery', JSON.stringify({ country: fd.get('country'), postcode: fd.get('postcode'), time: fd.get('time') })); } catch {}
-    location.href = (I.urls || {}).quote;
-  }));
+  /* ---------- Photo gallery: the photos open large on the page; without this script they open as files ---------- */
+  const shots = $$('[data-shot]'), box = $('[data-lightbox]');
+  if (shots.length && box && box.showModal) {
+    const img = $('img', box), cap = $('[data-lb-cap]', box), num = $('[data-lb-n]', box);
+    let at = 0;
+    const show = (i) => {
+      at = (i + shots.length) % shots.length;
+      const a = shots[at];
+      img.width = a.dataset.w; img.height = a.dataset.h; img.alt = a.dataset.cap; img.src = a.href;
+      cap.textContent = a.dataset.cap; num.textContent = `${at + 1} / ${shots.length}`;
+    };
+    shots.forEach((a, i) => a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); show(i); box.showModal(); lock(true); }));
+    $('[data-lb-prev]', box).addEventListener('click', () => show(at - 1));
+    $('[data-lb-next]', box).addEventListener('click', () => show(at + 1));
+    $('[data-lb-close]', box).addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.tagName === 'FIGURE') box.close(); });
+    box.addEventListener('close', () => lock(false));
+    box.addEventListener('keydown', (e) => { const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (step) { e.preventDefault(); show(at + (I.dir === 'rtl' ? -step : step)); } });
+    let x0 = null; // swipe on phones
+    box.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    box.addEventListener('touchend', (e) => { const d = x0 == null ? 0 : e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1) * (I.dir === 'rtl' ? -1 : 1)); x0 = null; });
+  }
 
-  /* ---------- Quote form ---------- */
+  /* ---------- Video: one large play button; the player's own controls appear with the video ---------- */
+  $$('[data-video]').forEach((w) => {
+    const v = $('video', w), b = $('[data-play]', w);
+    if (!v) return;
+    // the cover picture only loads when the visitor comes near it
+    const cover = () => { v.poster = v.dataset.poster; };
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); cover(); } }, { rootMargin: '900px 0px' });
+      near.observe(w);
+    } else cover();
+    if (!b || !v.canPlayType || !v.canPlayType('video/mp4')) return;
+    const idle = (on) => { b.hidden = !on; v.controls = !on; };
+    idle(true);
+    b.addEventListener('click', () => { idle(false); v.focus(); const p = v.play(); if (p) p.catch(() => {}); });
+    v.addEventListener('ended', () => { v.load(); idle(true); });
+  });
+
+  /* ---------- Delivery check ---------- */
+  $$('[data-delivery-check]').forEach((f) => {
+    const res = $('[data-delivery-result]', f);
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(f), to = fd.get('country');
+      try { sessionStorage.setItem('mel.delivery', JSON.stringify({ country: to, postcode: fd.get('postcode'), time: fd.get('time') })); } catch {}
+      if (!OFFER || !res) { location.href = (I.urls || {}).quote; return; }
+      // included in the price, or a custom delivery quote: the answer stays on this page and the button takes the address to the order form
+      const ok = OFFER.included.includes(to), name = f.elements.country.selectedOptions[0].text;
+      res.innerHTML = `<p class="dres__t dres__t--${ok ? 'yes' : 'no'}">${esc(fill(ok ? OFFER.t.yes : OFFER.t.no, { country: name }))}</p><a class="btn btn--block" href="${esc((I.urls || {}).quote)}">${esc(ok ? OFFER.t.order : OFFER.t.quote)}</a>`;
+    });
+    if (res) f.addEventListener('input', () => { res.innerHTML = ''; });
+  });
+
+  /* ---------- Order and quote forms ---------- */
   const qform = $('[data-quote]');
-  // Estimate for the kilograms entered: total, lamb at the published price, half now / half on delivery, transport
-  function estimate() {
-    const rows = Object.keys(OFFER.products).map((id) => ({ id, kg: Q.kg(id), price: OFFER.products[id] })).filter((r) => r.kg);
-    const total = rows.reduce((a, r) => a + r.kg, 0), t = OFFER.t;
-    if (!total) return { total, lines: [], trial: false };
-    const unit = (I.units || {}).kg || 'kg';
-    const lines = [[t.total, `${fmtNum(total)}\u00a0${unit}`]];
-    const trial = total < OFFER.min; // below the minimum order: the price comes with the quote
-    if (!trial) {
-      const priced = rows.filter((r) => r.price != null), sum = priced.reduce((a, r) => a + Math.round(r.kg * r.price * 100) / 100, 0);
-      if (priced.length) lines.push([t.goods, fmtMoney(sum)]);
-      if (rows.length > priced.length) lines.push([t.goat, t.goatV]); else lines.push([t.now, fmtMoney(Math.round(sum * OFFER.deposit) / 100)]);
-    }
-    lines.push([t.transport, total > OFFER.free ? t.free : t.country]);
-    return { total, lines, trial };
-  }
-  function renderBuy() {
-    $$('[data-kg]', qform).forEach((inp) => { if (inp !== D.activeElement) inp.value = Q.kg(inp.dataset.kg) || ''; });
-    const box = $('[data-calc]', qform), e = estimate();
-    const dl = $('[data-calc-rows]', box);
-    dl.innerHTML = e.lines.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-    dl.hidden = !e.lines.length;
-    $('[data-calc-trial]', box).hidden = !e.trial;
-    $('[data-calc-note]', box).textContent = e.lines.length ? OFFER.t.note : OFFER.t.empty;
-  }
-  function renderQuoteList() {
-    if (!qform) return;
-    if (OFFER) { renderBuy(); return; }
-    const ul = $('[data-qlist]', qform);
-    const list = Q.all();
-    ul.innerHTML = list.map((it) => itemRow(it, { full: true })).join('');
-    $('[data-qempty]', qform).hidden = list.length > 0;
-    bindRows(ul);
-  }
-  if (qform) {
-    const params = new URLSearchParams(location.search);
-    if (OFFER) {
-      const id = params.get('add');
-      if (id && onSale(id) && !Q.kg(id)) Q.setKg(id, OFFER.min);
-      if (id) try { history.replaceState(null, '', location.pathname + location.hash); } catch {} // a reload keeps what the customer typed
-      $$('[data-kg]', qform).forEach((inp) => {
-        inp.addEventListener('input', () => Q.setKg(inp.dataset.kg, inp.value));
-        inp.addEventListener('blur', () => renderBuy());
-      });
-    } else if (params.get('add') === 'whole-lamb' && !Q.all().some((x) => x.kind === 'spec' || x.id === 'whole-lamb')) Q.add({ kind: 'product', id: 'whole-lamb', unit: 'carcass', qty: '1' });
-    if (params.get('pl')) { const r = $$('input[name="private_label"]', qform)[1]; if (r) r.checked = true; }
-    const spSel = $('#q-species', qform);
-    const prSel = $('#q-product', qform);
-    if (spSel) {
-      const fillProducts = () => { prSel.innerHTML = Object.entries(I.products || {}).filter(([, p]) => p.s === spSel.value).map(([id, p]) => `<option value="${id}">${esc(p.n)}</option>`).join(''); };
-      const spParam = params.get('species'); if (spParam && [...spSel.options].some((o) => o.value === spParam)) spSel.value = spParam;
-      spSel.addEventListener('change', fillProducts);
-      fillProducts();
-      $('[data-qadd]', qform).addEventListener('click', () => { const id = prSel.value; if (!id) return; const p = I.products[id]; Q.add({ kind: 'product', id, unit: p.u === 'carcass' ? 'carcass' : (p.u || 'kg') }); });
-    }
+  const unitKg = (I.units || {}).kg || 'kg';
+  const makeRef = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `MEL-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0')}`; };
+  const line = (k, v) => (v ? `${k}${COLON}${v}` : '');
+  const block = (...ls) => ls.filter(Boolean).join('\n');
+  /* The e-mail and WhatsApp buttons carry the request inside a link. Chrome on Windows opens nothing when such a link has more than about
+     2000 characters, and an Arabic letter takes 6 of them: use the first text that fits, or cut the last one until it does. */
+  const LINK_MAX = 1800;
+  const fitLink = (start, texts, newline) => {
+    const url = (t) => start + encodeURIComponent(t).replace(/%0A/g, newline);
+    const ok = texts.find((t) => url(t).length <= LINK_MAX);
+    if (ok) return url(ok);
+    const t = [...texts[texts.length - 1]];
+    while (t.length > 10 && url(t.join('') + '…').length > LINK_MAX) t.length -= 10;
+    return url(t.join('') + '…');
+  };
+  const fieldOf = (name) => { const el = qform.elements[name]; return el && el.closest ? el.closest('.field') : null; };
+  const setErr = (name, msg) => { const f = fieldOf(name); if (!f) return; f.classList.toggle('is-invalid', !!msg); const er = $('.field__err', f); if (er && msg) er.textContent = msg; const el = qform.elements[name]; if (!el || !el.setAttribute) return;
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (!er) return;
+    const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== er.id); // read out with the field, next to its help text, only while there is an error
+    if (msg) ids.push(er.id);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  };
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  // The notice above the form while a field is marked: why() can name the reason itself, otherwise "check the highlighted fields"
+  const notice = (why) => { const sum = $('[data-errsum]', qform), s = (why && why()) || T.errSummary; sum.hidden = !$('.is-invalid', qform); if (!sum.hidden && sum.textContent !== s) sum.textContent = s; };
+  // Checks the named fields in the order of the form, marks what is wrong and goes to the first one. problem(name) → message or ''
+  const checkAll = (names, problem, why) => {
+    const bad = names().filter((n) => { const msg = problem(n); setErr(n, msg); return msg; });
+    notice(why);
+    if (bad.length) qform.elements[bad[0]].focus();
+    return !bad.length;
+  };
+  // A field that was wrong is checked again when the visitor leaves it; the notice above goes away with the last mistake
+  const recheck = (names, problem, why) => qform.addEventListener('focusout', (e) => {
+    const n = e.target.name;
+    if (!n || !names().includes(n) || !fieldOf(n).classList.contains('is-invalid')) return;
+    setErr(n, problem(n));
+    notice(why);
+  });
+  const fillFromCheck = () => { // country and postcode from the delivery check
     try {
       const d = JSON.parse(sessionStorage.getItem('mel.delivery') || 'null');
-      if (d) {
-        if (d.country) $('#q-country', qform).value = d.country;
-        if (d.postcode) $('#q-postcode', qform).value = d.postcode;
-        if (d.time) { const r = $$('input[name="delivery_time"]', qform).find((x) => x.value === d.time); if (r) r.checked = true; }
-      }
+      if (!d) return;
+      const c = qform.elements.country, z = qform.elements.postcode; // never over what the customer has typed, and no postcode of another country
+      if (d.country && !c.value) c.value = d.country;
+      if (d.postcode && !z.value && c.value === d.country) z.value = d.postcode;
+      if (d.time && !$('input[name="delivery_time"]:checked', qform)) { const r = $$('input[name="delivery_time"]', qform).find((x) => x.value === d.time); if (r) r.checked = true; }
     } catch {}
-    renderQuoteList();
-
-    const REQUIRED = ['company', 'contact_name', 'email', 'phone', 'country', 'city', 'postcode'];
-    const fieldOf = (name) => { const el = qform.elements[name]; return el && el.closest ? el.closest('.field') : null; };
-    const setErr = (name, msg) => { const f = fieldOf(name); if (!f) return; f.classList.toggle('is-invalid', !!msg); const er = $('.field__err', f); if (er && msg) er.textContent = msg; const el = qform.elements[name]; if (el && el.setAttribute) el.setAttribute('aria-invalid', msg ? 'true' : 'false'); };
-    const check = (n) => {
-      const v = (qform.elements[n].value || '').trim();
-      const msg = !v ? T.errRequired : n === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? T.errEmail : '';
-      setErr(n, msg);
-      return !msg;
-    };
-    const validate = () => {
-      let first = null;
-      for (const n of REQUIRED) if (!check(n) && !first) first = qform.elements[n];
-      const hasItems = OFFER ? estimate().total > 0 : Q.all().length > 0 || (qform.elements.cutting.value || '').trim().length > 3;
-      const sum = $('[data-errsum]', qform);
-      if (!first && !hasItems) { sum.textContent = OFFER ? OFFER.t.errItems : T.errItems; sum.hidden = false; const kg = $('[data-kg]', qform); if (kg) kg.focus({ preventScroll: true }); sum.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); return false; }
-      if (first) { sum.textContent = T.errSummary; sum.hidden = false; first.focus(); return false; }
-      sum.hidden = true;
-      return true;
-    };
-    REQUIRED.forEach((n) => { const el = qform.elements[n]; el && el.addEventListener('blur', () => { if (fieldOf(n).classList.contains('is-invalid') && check(n) && !$('.is-invalid', qform)) $('[data-errsum]', qform).hidden = true; }); });
-
-    const L = T.labels || {};
-    /* One line with the order in a fixed form, the same in every language, so the office can process it:
-       [MEL1|reference|L3500+G500|country|postcode|city|date|time|frequency|documents|language]
-       L = lamb, G = goat (kg); time and frequency = position of the choice in the form (1 = first; empty = none), the same in every language;
-       documents: C = certificates, V = videos. It holds no name, e-mail address or phone number. */
-    const orderCode = (ref, fd) => {
-      const safe = (v) => [...String(v || '').replace(/[|[\]\s]+/g, ' ').trim()].slice(0, 60).join('');
-      const goods = Object.keys(OFFER.products).filter((id) => Q.kg(id)).map((id) => `${id === 'lamb-whole-carcass' ? 'L' : id === 'goat-whole-carcass' ? 'G' : id + '='}${Q.kg(id)}`).join('+');
-      const docs = $$('input[name="documents"]', qform).map((c, i) => (c.checked ? 'CV'[i] : '')).join('');
-      const time = $$('input[name="delivery_time"]', qform).findIndex((r) => r.checked) + 1 || '';
-      const often = Math.max(0, qform.elements.frequency.selectedIndex) || '';
-      return `[${['MEL1', ref, goods, safe(fd.get('country')), safe(fd.get('postcode')), safe(fd.get('city')), safe(fd.get('delivery_date')), time, often, docs, I.lang].join('|')}]`;
-    };
-    const buildSummary = (ref, short) => {
-      const fd = new FormData(qform);
-      const line = (k, v) => (v ? `${k}${COLON}${v}` : '');
-      const items = Q.all().filter((it) => !OFFER || kgOf(it.qty)).map((it, i) => {
-        const bits = [it.qty ? `${it.qty} ${(I.units || {})[it.unit] || it.unit}` : '', it.portion && `${T.portion}${COLON}${it.portion}`, it.pack && `${T.pack}${COLON}${it.pack}`, it.notes].filter(Boolean).join(' · ');
-        return `${i + 1}. ${speciesOf(it) ? speciesOf(it) + ' – ' : ''}${nameOf(it)}${bits ? ' — ' + bits : ''}${it.kind === 'spec' ? '\n   ' + String(it.summary || '').split('\n').join('\n   ') : ''}`;
-      });
-      const block = (...ls) => ls.filter(Boolean).join('\n');
-      const country = ($('#q-country').selectedOptions[0] || {}).text;
-      // short form for the e-mail and WhatsApp links. How to reach the customer comes first, then the goods, then free text: only the end gets cut off
-      if (short) return [
-        block(`${T.summaryTitle} ${ref}`, OFFER ? line(OFFER.t.code, orderCode(ref, fd)) : ''),
-        block(fd.get('email'), fd.get('phone'), line(L.pref, fd.get('contact_pref')), fd.get('contact_name'), `${fd.get('postcode')} ${fd.get('city')}, ${country}`, fd.get('company'), line(L.type, fd.get('business_type'))),
-        items.join('\n'),
-        OFFER ? '' : block(line(L.date, fd.get('delivery_date')), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.cutting, fd.get('cutting'))),
-        fd.get('message'),
-      ].filter(Boolean).join('\n\n');
-      return [
-        block(`${T.summaryTitle} ${ref}`, OFFER ? line(OFFER.t.code, orderCode(ref, fd)) : ''), // the code comes first, so a long message never cuts it off
-        block(`${L.products}${COLON.trimEnd()}`, items.length ? items.join('\n') : '—'),
-        OFFER ? block(`${OFFER.t.t}${COLON.trimEnd()}`, ...estimate().lines.map(([k, v]) => line(k, v)), estimate().trial ? OFFER.t.trial : '') : '',
-        block(line(L.company, fd.get('company')), line(L.type, fd.get('business_type')), line(L.name, fd.get('contact_name')), line(L.email, fd.get('email')), line(L.phone, fd.get('phone')), line(L.pref, fd.get('contact_pref'))),
-        block(line(L.country, country), line(L.city, fd.get('city')), line(L.postcode, fd.get('postcode')), line(L.date, fd.get('delivery_date')), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency'))),
-        block(OFFER ? line(OFFER.t.docs, fd.getAll('documents').join(', ')) : '', line(L.cutting, fd.get('cutting')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.message, fd.get('message'))),
-        `${T.fromPage}${COLON}${location.href.split('?')[0]} (${I.lang})`,
-      ].filter(Boolean).join('\n\n');
-    };
-    const makeRef = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `MEL-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`; };
-    /* The e-mail and WhatsApp buttons carry the request inside a link. Chrome on Windows opens nothing when such a link has more than about
-       2000 characters, and an Arabic letter takes 6 of them: use the first text that fits, or cut the last one until it does. */
-    const LINK_MAX = 1800;
-    const fitLink = (start, texts, newline) => {
-      const url = (t) => start + encodeURIComponent(t).replace(/%0A/g, newline);
-      const ok = texts.find((t) => url(t).length <= LINK_MAX);
-      if (ok) return url(ok);
-      const t = [...texts[texts.length - 1]];
-      while (t.length > 10 && url(t.join('') + '…').length > LINK_MAX) t.length -= 10;
-      return url(t.join('') + '…');
-    };
-    const showResult = (tplId, ref, summary) => {
-      const box = $('[data-quote-result]');
-      box.innerHTML = $('#' + tplId).innerHTML;
-      box.hidden = false;
-      const r = $('[data-ref]', box); if (r) r.textContent = ref;
+  };
+  /* The card "ready to send" holds the request as it was when the customer pressed the button. A later change takes it away, so an old
+     weight or product cannot go out; what the customer is looking at stays where it is. */
+  const dropResult = (at) => {
+    const out = $('[data-quote-result]');
+    if (!qform || qform.hidden || !out || out.hidden) return;
+    const y = at && at.getBoundingClientRect().top;
+    out.hidden = true; out.innerHTML = '';
+    if (at) scrollBy({ top: at.getBoundingClientRect().top - y, behavior: 'instant' });
+  };
+  /* Sends the request (src/data/site.json → form). Without a form service, or when it fails, the customer gets the finished request
+     to send by e-mail or WhatsApp. title() and summary(ref, form) give the texts (form: '' full, 'mid' or 'short' for long links),
+     items() what goes along as data. */
+  const wireForm = ({ validate, title, summary, items, sent }) => {
+    const showResult = (tplId, ref, text) => {
+      const out = $('[data-quote-result]');
+      out.innerHTML = $('#' + tplId).innerHTML;
+      out.hidden = false;
+      const r = $('[data-ref]', out); if (r) r.textContent = ref;
       if (tplId === 'tpl-fallback') {
-        const subject = `${T.summaryTitle} ${ref} – ${[...qform.elements.company.value.trim()].slice(0, 30).join('')}`;
-        const texts = [summary, buildSummary(ref, true)];
-        $('[data-fb-mail]', box).href = fitLink(`mailto:${(I.site || {}).email}?subject=${encodeURIComponent(subject)}&body=`, texts, '%0D%0A');
-        $('[data-fb-wa]', box).href = fitLink(`https://wa.me/${(I.site || {}).wa}?text=`, texts, '%0A');
-        $('[data-fb-copy]', box).addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(summary); e.target.textContent = T.copied; } catch {} });
+        const who = (qform.elements.company.value.trim() || qform.elements.contact_name.value.trim());
+        const subject = `${title()} ${ref} – ${[...who].slice(0, 30).join('')}`;
+        const texts = [text, summary(ref, 'mid'), summary(ref, 'short')];
+        $('[data-fb-mail]', out).href = fitLink(`mailto:${(I.site || {}).email}?subject=${encodeURIComponent(subject)}&body=`, texts, '%0D%0A');
+        $('[data-fb-wa]', out).href = fitLink(`https://wa.me/${(I.site || {}).wa}?text=`, texts, '%0A');
+        $('[data-fb-copy]', out).addEventListener('click', async (e) => { try { await navigator.clipboard.writeText(text); e.target.textContent = T.copied; } catch {} });
       } else {
         qform.hidden = true;
-        Q.clear();
+        sent();
       }
-      const card = $('.result', box); card && card.focus();
-      box.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      const card = $('.result', out); card && card.focus();
+      out.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     };
-
+    qform.addEventListener('input', (e) => dropResult(e.target));
     qform.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!validate()) return;
       const ref = makeRef();
-      const summary = buildSummary(ref);
-      qform.elements.summary.value = summary;
-      qform.elements.items_json.value = JSON.stringify(Q.all().filter((it) => !OFFER || kgOf(it.qty)).map((it) => ({ name: nameOf(it), species: speciesOf(it), qty: it.qty, unit: it.unit, portion: it.portion, pack: it.pack, notes: it.notes, spec: it.summary || undefined })));
-      if (qform.elements['bot-field'].value) { showResult('tpl-success', ref, summary); return; }
+      const text = summary(ref);
+      qform.elements.summary.value = text;
+      qform.elements.items_json.value = JSON.stringify(items());
+      if (qform.elements['bot-field'].value) { showResult('tpl-success', ref, text); return; }
       const btn = $('[data-submit]', qform);
       const label = btn.innerHTML; btn.disabled = true; btn.textContent = T.sending;
       const cfg = I.form || {};
       const fd = new FormData(qform);
-      const data = Object.fromEntries([...fd.keys()].map((k) => [k, fd.getAll(k).join(', ')]));
-      data.reference = ref;
+      const { message: note, ...data } = Object.fromEntries([...fd.keys()].map((k) => [k, fd.getAll(k).join(', ')]));
+      Object.assign(data, { reference: ref, note, message: text }); // "message" is the whole request, "note" what the customer added
+      const subject = `${title()} ${ref} – ${data.company || data.contact_name}`;
       let ok = false;
       try {
         if (cfg.provider === 'netlify') {
@@ -545,16 +507,179 @@
           const r = await fetch(qform.getAttribute('action') || location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
           ok = r.ok;
         } else if (cfg.provider === 'web3forms' && cfg.accessKey) {
-          const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: cfg.accessKey, subject: `${T.summaryTitle} ${ref} – ${data.company}`, from_name: 'MEATELDA website', replyto: data.email, message: summary, ...data }) });
+          const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, access_key: cfg.accessKey, subject, from_name: 'MEATELDA website', replyto: data.email }) });
           const j = await r.json().catch(() => ({})); ok = r.ok && j.success !== false;
         } else if ((cfg.provider === 'formspree' || cfg.provider === 'custom') && cfg.endpoint) {
-          const r = await fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: `${T.summaryTitle} ${ref} – ${data.company}`, _replyto: data.email, message: summary, ...data }) });
+          const r = await fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...data, _subject: subject, _replyto: data.email }) });
           ok = r.ok;
         }
       } catch { ok = false; }
       btn.disabled = false; btn.innerHTML = label;
-      showResult(ok ? 'tpl-success' : 'tpl-fallback', ref, summary);
+      showResult(ok ? 'tpl-success' : 'tpl-fallback', ref, text);
     });
+  };
+  const L = T.labels || {};
+
+  /* ---------- Order form: lamb at the published price, kid goat by quote (src/data/offer.json) ---------- */
+  if (qform && OFFER) {
+    const t = OFFER.t, el = (n) => qform.elements[n], val = (n) => (el(n) && !el(n).disabled ? String(el(n).value || '').trim() : '');
+    const kgs = Object.fromEntries(Object.entries(OFFER.products).map(([k, p]) => [k, p.price == null ? '' : String(OFFER.min)])); // each product keeps its own weight
+    const keys = Object.keys(OFFER.products);
+    let now = keys[0];
+    const priced = () => OFFER.products[now].price != null;
+    const custom = () => priced() && !!val('country') && !OFFER.included.includes(val('country')); // outside the area with delivery included
+    const kind = () => (!priced() ? 'Q' : custom() ? 'C' : 'O'); // O = order, C = lamb with a custom delivery quote, Q = quote
+    const words = () => (kind() === 'C' ? OFFER.custom : OFFER.products[now]); // a custom delivery quote is called a quote request, like kid goat
+    const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+    // in whole cents, so the two halves always add up to the total
+    const sums = () => { const kg = kgOf(val('kg')), total = Math.round(kg * OFFER.products[now].price * 100), adv = Math.round(total * OFFER.deposit / 100); return { kg, total: total / 100, now: adv / 100, rest: (total - adv) / 100 }; };
+    const rows = () => {
+      const x = sums(), k = [t.weight, `${fmtNum(x.kg)}\u00a0${unitKg}`];
+      if (kind() === 'Q') return [k];
+      if (kind() === 'C') return [k, [t.delivery, t.customV]];
+      return [k, [t.price, fmtMoney(OFFER.products[now].price)], [t.delivery, t.included], [t.total, fmtMoney(x.total)], [t.now, fmtMoney(x.now)], [t.rest, fmtMoney(x.rest)]];
+    };
+    let shown = '';
+    const put = (e, s) => { if (e && e.textContent !== s) e.textContent = s; }; // only what changed, so a screen reader does not repeat it with every key
+    const render = () => {
+      const kg = kgOf(val('kg')), low = priced() && kg > 0 && kg < OFFER.min, ready = priced() && kg >= OFFER.min && !!val('country');
+      const calc = $('[data-calc]', qform), dl = $('[data-calc-rows]', calc), warn = $('[data-calc-warn]', calc);
+      const html = ready ? rows().map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('') : '';
+      if (html !== shown) dl.innerHTML = shown = html;
+      dl.hidden = !ready;
+      put(warn, low ? t.errMin : ready && custom() ? t.custom : '');
+      warn.hidden = !warn.textContent;
+      const note = $('[data-calc-note]', calc);
+      put(note, ready ? t.note : t.empty); note.hidden = low;
+      $('[data-calc-net]', calc).hidden = !ready || custom();
+      put($('[data-submit-label]', qform), words().submit); // not there while the request is being sent
+    };
+    const choose = (key) => {
+      kgs[now] = el('kg').value;
+      now = key;
+      el('kg').value = kgs[key];
+      $$('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== key; $$('input, select, textarea', x).forEach((i) => { i.disabled = x.hidden; }); }); // what is hidden is neither checked nor sent
+      el('company').required = priced();
+      $$('.is-invalid', qform).forEach((x) => { const i = $('input, select, textarea', x); if (i) setErr(i.name, ''); });
+      $('[data-errsum]', qform).hidden = true;
+      if (priced()) el('kg').setAttribute('aria-describedby', 'q-kg-help'); else el('kg').removeAttribute('aria-describedby');
+      $$('a[data-setlang]').forEach((a) => { a.search = key === keys[0] ? '' : `?product=${key}`; }); // another language keeps the product
+      render();
+    };
+    const picks = $$('input[name="product"]', qform);
+    const asked = new URLSearchParams(location.search).get('product');
+    const start = keys.includes(asked) ? asked : (picks.find((r) => r.checked) || {}).value || now;
+    picks.forEach((r) => {
+      r.checked = r.value === start;
+      r.addEventListener('change', () => { choose(r.value); try { history.replaceState(null, '', `${location.pathname}?product=${r.value}${location.hash}`); } catch {} });
+    });
+    fillFromCheck();
+    el('delivery_date').min = today();
+    now = start;
+    if (!el('kg').value) el('kg').value = kgs[start]; // otherwise the browser has kept what was typed before a reload
+    choose(start);
+    qform.addEventListener('input', render);
+    qform.addEventListener('change', render);
+    addEventListener('pageshow', () => { const r = picks.find((x) => x.checked); if (r && r.value !== now) choose(r.value); else render(); }); // back button: the browser fills in what was typed
+
+    const names = () => ['kg', 'country', 'postcode', 'street', 'city', 'delivery_date', 'company', 'contact_name', 'email', 'phone'].filter((n) => el(n) && !el(n).disabled);
+    const problem = (n) => {
+      const v = val(n);
+      if (n === 'kg') { const kg = kgOf(v); return !kg ? t.errKg : priced() && kg < OFFER.min ? t.errMin : ''; }
+      if (!v) return n === 'company' && !priced() ? '' : T.errRequired;
+      if (n === 'email' && !emailOk(v)) return T.errEmail;
+      if (n === 'delivery_date' && v < today()) return t.errDate;
+      return '';
+    };
+    const why = () => (problem('kg') === t.errMin ? t.errMin : ''); // the reason itself, not only "check the fields"
+    const validate = () => checkAll(names, problem, why);
+    recheck(names, problem, why);
+
+    /* One line with the request in a fixed form, the same in every language, so the office can process it (private/order-desk.html):
+       [MEL2|reference|type|goods|country|postcode|town|date|language]   type: O order, C lamb with a custom delivery quote, Q quote;
+       goods: L3500 = 3,500 kg lamb, G800 = 800 kg kid goat. It holds no name, e-mail address or phone number. */
+    const safe = (v) => [...String(v || '').replace(/[|[\]\s]+/g, ' ').trim()].slice(0, 60).join('');
+    const code = (ref) => `[${['MEL2', ref, kind(), ({ lamb: 'L', goat: 'G' }[now] || now) + sums().kg, val('country'), safe(val('postcode')), safe(val('city')), val('delivery_date'), I.lang].join('|')}]`;
+    const title = () => words().title;
+    const summary = (ref, form) => {
+      const pref = (qform.querySelector('input[name="contact_pref"]:checked') || {}).value || '';
+      // short forms for the links: fixed order, "–" for what is empty; the code holds the goods, the country, the town and the date. The middle
+      // one also names the product, the weight and the total (or the custom delivery quote) in words, always above the code: the order desk reads what follows it by position
+      const main = () => [OFFER.products[now].name, rows().filter(([k]) => kind() === 'C' || k === t.weight || k === t.total).map(([k, v]) => line(k, v)).join(' · ')];
+      if (form) return [[`${title()} ${ref}`, ...(form === 'mid' ? main() : []), code(ref)].join('\n'), [val('company'), val('vat'), val('contact_name'), val('email'), val('phone'), pref, val('street'), val('message')].map((v) => v.replace(/\s+/g, ' ') || '–').join('\n')].join('\n\n');
+      return [
+        block(`${title()} ${ref}`, line(t.code, code(ref))),
+        block(line(t.product, OFFER.products[now].name), ...rows().map(([k, v]) => line(k, v))),
+        block(line(L.company, val('company')), line(t.vat, val('vat')), line(L.name, val('contact_name')), line(L.email, val('email')), line(L.phone, val('phone')), line(L.pref, pref)),
+        block(line(t.street, val('street')), line(L.postcode, val('postcode')), line(L.city, val('city')), line(L.country, el('country').selectedOptions[0].text), line(L.date, val('delivery_date'))),
+        line(L.message, val('message')),
+        `${T.fromPage}${COLON}${location.href.split(/[?#]/)[0]} (${I.lang})`,
+      ].filter(Boolean).join('\n\n');
+    };
+    wireForm({ validate, title, summary, items: () => [{ name: OFFER.products[now].name, kg: sums().kg, type: kind(), ...(kind() === 'O' ? { total: sums().total, advance: sums().now, balance: sums().rest, currency: 'EUR' } : {}) }], sent: () => {} });
+  }
+
+  /* ---------- Quote form (full range) ---------- */
+  function renderQuoteList() {
+    if (!qform || OFFER) return;
+    const ul = $('[data-qlist]', qform);
+    const list = Q.all();
+    ul.innerHTML = list.map((it) => itemRow(it, { full: true })).join('');
+    $('[data-qempty]', qform).hidden = list.length > 0;
+    dropResult();
+    bindRows(ul);
+  }
+  if (qform && !OFFER) {
+    const params = new URLSearchParams(location.search);
+    if (params.get('add') === 'whole-lamb' && !Q.all().some((x) => x.kind === 'spec' || x.id === 'whole-lamb')) Q.add({ kind: 'product', id: 'whole-lamb', unit: 'carcass', qty: '1' });
+    if (params.get('pl')) { const r = $$('input[name="private_label"]', qform)[1]; if (r) r.checked = true; }
+    const spSel = $('#q-species', qform);
+    const prSel = $('#q-product', qform);
+    const fillProducts = () => { prSel.innerHTML = Object.entries(I.products || {}).filter(([, p]) => p.s === spSel.value).map(([id, p]) => `<option value="${id}">${esc(p.n)}</option>`).join(''); };
+    const spParam = params.get('species'); if (spParam && [...spSel.options].some((o) => o.value === spParam)) spSel.value = spParam;
+    spSel.addEventListener('change', fillProducts);
+    fillProducts();
+    $('[data-qadd]', qform).addEventListener('click', () => { const id = prSel.value; if (!id) return; const p = I.products[id]; Q.add({ kind: 'product', id, unit: p.u === 'carcass' ? 'carcass' : (p.u || 'kg') }); });
+    fillFromCheck();
+    renderQuoteList();
+
+    const names = () => ['company', 'contact_name', 'email', 'phone', 'country', 'city', 'postcode'];
+    const problem = (n) => { const v = (qform.elements[n].value || '').trim(); return !v ? T.errRequired : n === 'email' && !emailOk(v) ? T.errEmail : ''; };
+    const validate = () => {
+      if (!checkAll(names, problem)) return false;
+      if (Q.all().length || (qform.elements.cutting.value || '').trim().length > 3) return true;
+      const sum = $('[data-errsum]', qform);
+      sum.textContent = T.errItems; sum.hidden = false;
+      sum.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+      return false;
+    };
+    recheck(names, problem);
+    const summary = (ref, short) => {
+      const fd = new FormData(qform);
+      const items = Q.all().map((it, i) => {
+        const bits = [it.qty ? `${it.qty} ${(I.units || {})[it.unit] || it.unit}` : '', it.portion && `${T.portion}${COLON}${it.portion}`, it.pack && `${T.pack}${COLON}${it.pack}`, it.notes].filter(Boolean).join(' · ');
+        return `${i + 1}. ${speciesOf(it) ? speciesOf(it) + ' – ' : ''}${nameOf(it)}${bits ? ' — ' + bits : ''}${it.kind === 'spec' ? '\n   ' + String(it.summary || '').split('\n').join('\n   ') : ''}`;
+      });
+      const country = ($('#q-country').selectedOptions[0] || {}).text;
+      // short form for the e-mail and WhatsApp links. How to reach the customer comes first, then the goods, then free text: only the end gets cut off
+      if (short) return [
+        `${T.summaryTitle} ${ref}`,
+        block(fd.get('email'), fd.get('phone'), line(L.pref, fd.get('contact_pref')), fd.get('contact_name'), `${fd.get('postcode')} ${fd.get('city')}, ${country}`, fd.get('company'), line(L.type, fd.get('business_type'))),
+        items.join('\n'),
+        block(line(L.date, fd.get('delivery_date')), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.cutting, fd.get('cutting'))),
+        fd.get('message'),
+      ].filter(Boolean).join('\n\n');
+      return [
+        `${T.summaryTitle} ${ref}`,
+        block(`${L.products}${COLON.trimEnd()}`, items.length ? items.join('\n') : '—'),
+        block(line(L.company, fd.get('company')), line(L.type, fd.get('business_type')), line(L.name, fd.get('contact_name')), line(L.email, fd.get('email')), line(L.phone, fd.get('phone')), line(L.pref, fd.get('contact_pref'))),
+        block(line(L.country, country), line(L.city, fd.get('city')), line(L.postcode, fd.get('postcode')), line(L.date, fd.get('delivery_date')), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency'))),
+        block(line(L.cutting, fd.get('cutting')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.message, fd.get('message'))),
+        `${T.fromPage}${COLON}${location.href.split('?')[0]} (${I.lang})`,
+      ].filter(Boolean).join('\n\n');
+    };
+    wireForm({ validate, title: () => T.summaryTitle, summary, sent: () => Q.clear(),
+      items: () => Q.all().map((it) => ({ name: nameOf(it), species: speciesOf(it), qty: it.qty, unit: it.unit, portion: it.portion, pack: it.pack, notes: it.notes, spec: it.summary || undefined })) });
   }
 
   /* ---------- Render all store-driven UI ---------- */
@@ -573,8 +698,13 @@
     const fab = $('.wa-fab'), bar = $('.actionbar'), heroActions = $('.hero .actions, .phero .actions');
     const dock = (on) => { if (fab) fab.classList.toggle('is-on', on); if (bar) bar.classList.toggle('is-on', on); };
     if (heroActions && 'IntersectionObserver' in window) {
-      // on once the hero buttons have scrolled away above the screen (not while they are still below it)
-      new IntersectionObserver(([e]) => dock(!e.isIntersecting && e.boundingClientRect.top < 0), { threshold: 0 }).observe(heroActions);
+      // on once the hero buttons have scrolled away above the screen, not while they are still below it. On the home page with the two product
+      // cards these buttons stand below the cards on phones: there it comes with the first movement, so WhatsApp stays at hand all the way down
+      const cards = !!heroActions.closest('.hero--offer');
+      let seen = true, above = false;
+      const set = () => dock(!seen && (above || (cards && scrollY > 24)));
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; above = e.boundingClientRect.top < 0; set(); }, { threshold: 0 }).observe(heroActions);
+      if (cards) addEventListener('scroll', set, { passive: true });
     } else if (fab || bar) {
       const onScroll = () => dock(scrollY > Math.min(160, innerHeight * 0.2));
       addEventListener('scroll', onScroll, { passive: true }); onScroll();

@@ -22,6 +22,12 @@ DATA = os.path.join(ROOT, 'src', 'data', 'photos.json')
 # name -> (source file, output widths)
 JOBS = {
     'hero-trays': ('hero-trays.jpg', [640, 960, 1280, 1536]),
+    'cold-room': ('cold-room.jpg', [480, 768, 1152]),
+    'cold-room-rows': ('cold-room-rows.jpg', [480, 768, 1152]),
+    'cold-room-close': ('cold-room-close.jpg', [480, 768, 1152]),
+    'cold-room-aisle': ('cold-room-aisle.jpg', [480, 768]),
+    'partner-outside': ('partner-outside.jpg', [480, 668]),
+    'partner-yard': ('partner-yard.jpg', [480, 768, 1167]),
 }
 
 

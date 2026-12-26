@@ -83,6 +83,7 @@ for (const l of site.languages) {
   }
 }
 const jf = path.join(GEN, 'jobs.json');
-fs.writeFileSync(jf, JSON.stringify(jobs.map((j) => ({ ...j, in: j.in.replace(/\\/g, '/') }))));
+const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : ''; // --only og-offer: just the files whose name contains this
+fs.writeFileSync(jf, JSON.stringify(jobs.filter((j) => path.basename(j.out).includes(only)).map((j) => ({ ...j, in: j.in.replace(/\\/g, '/') }))));
 const r = spawnSync(process.execPath, [path.join(ROOT, 'tools/render.mjs'), '--batch', jf], { stdio: 'inherit' });
 process.exit(r.status || 0);

@@ -17,7 +17,7 @@
     "beef": "Dana",
     "goat": "Keçi",
     "turkey": "Hindi",
-    "wholeLamb": "Bütün Kuzu",
+    "wholeLamb": "Özel Parçalama",
     "privateLabel": "Özel Marka",
     "delivery": "Teslimat",
     "contact": "İletişim",
@@ -62,70 +62,99 @@
     "optional": "isteğe bağlı"
   },
   "offer": {
-    "strip": "Şu anda satışta: helal kuzu ve keçi, bütün karkas olarak. Diğer tüm ürünler şimdilik tükendi.",
-    "stripCta": "Fiyatları görün",
+    "strip": "Şu anda satışta: helal kuzu ve oğlak, bütün karkas olarak. Diğer tüm ürünler şimdilik tükendi.",
+    "stripCta": "Ürünleri görün",
     "on": "Satışta",
     "off": "Tükendi",
+    "onQuote": "Teklifle",
     "eyebrow": "Şu anda satışta",
-    "title": "Helal kuzu ve keçi, *bütün karkas olarak.*",
-    "lead": "Şu anda helal kuzu ve keçiyi bütün karkas olarak satıyoruz. Diğer tüm ürünlerimiz şimdilik tükendi.",
-    "perKg": "/ kg karkas",
-    "lambNote": "3 ton ve üzeri siparişler için.",
-    "onRequest": "Fiyat için teklif isteyin",
-    "goatNote": "Fiyat, kaç kilogram sipariş ettiğinize göre değişir.",
+    "names": { "lamb-whole-carcass": "Bütün Helal Kuzu Karkas", "goat-whole-carcass": "Bütün Helal Oğlak Karkas" },
+    "perKg": "/ kg",
+    "min": "En az {min}",
+    "included": "Onaylanan adreslere soğutmalı teslimat dahil",
+    "check": { "lead": "Ülkenizi seçin ve posta kodunuzu girin. Teslimatın kuzu fiyatına dahil olup olmadığını hemen görürsünüz.", "button": "Teslimatı kontrol et" },
+    "vat": "Varsa KDV fiyata dahil değildir",
+    "byQuote": "Fiyat ve stok durumu teklifle teyit edilir",
+    "order": "Sipariş Talebi Oluştur",
+    "quote": "Teklif Al",
+    "live": { "t": "Canlı video ve helal sertifikası", "d": "Partinizin kesimini baştan sona canlı izleyebilmeniz için sizinle özel bir görüntülü görüşme planlarız. Partinizin helal sertifikasını kesimden hemen sonra size göndeririz." },
+    "cert": { "view": "Örnek Helal Sertifikasını Görün", "ask": "Örnek Helal Sertifikası İsteyin", "msg": "Merhaba, bana örnek bir helal sertifikası gönderir misiniz?" },
     "terms": [
-      { "t": "Minimum sipariş: 3 ton", "d": "Önce daha küçük bir deneme siparişi mi vermek istiyorsunuz? Bizden fiyat isteyin." },
-      { "t": "{deposit} siparişte, {rest}\u00a0teslimatta", "d": "Sipariş verirken {deposit}, teslimatta kalan {rest} ödenir." },
-      { "t": "Nakliye ülkeye göre", "d": "Ücreti teslimat ülkenize göre hesaplanır ve faturanıza eklenir. 5 tonun üzerindeki siparişlerde ücretsizdir." },
-      { "t": "Sertifikalar ve videolar", "d": "Talep ettiğinizde size göndeririz." }
+      { "t": "En az {min}", "d": "Bütün kuzu karkas için geçerlidir. Oğlak için ihtiyacınız olan miktarı bize yazmanız yeterli." },
+      { "t": "{deposit} peşin, {rest} teslimatta", "d": "Peşinatı yazılı sipariş özetimizi aldıktan sonra, kalanı teslimatta ödersiniz." },
+      { "t": "Teslimat dahil", "d": "Kuzu fiyatına, onaylanan adreslere soğutmalı teslimat dahildir. Diğer adresler için size özel bir teslimat teklifi hazırlarız." }
     ],
     "hero": {
       "eyebrow": "Şu anda satışta",
-      "titleA": "Taze Helal Et.",
-      "titleB": "Kuzu ve Keçi, Bütün Karkas.",
-      "lead": "Kasaplar, restoranlar, marketler ve distribütörler için helal bütün karkas. Avrupa geneline soğuk zincirle teslimat.",
-      "facts": ["Kuzu karkas: kilogramı {price}", "Keçi karkas: fiyat için teklif isteyin", "Minimum sipariş: 3 ton", "5 tonun üzerinde ücretsiz nakliye"]
+      "titleA": "Toptan Helal",
+      "titleB": "Kuzu ve Oğlak Karkas",
+      "lead": "Onaylanan adreslere soğutmalı teslimat. Kesim sırasında size özel canlı video ve partiniz için helal sertifikası.",
+      "see": "Fotoğraf ve videoyu görün"
     },
-    "meta": { "title": "MEATELDA – Toptan Helal Kuzu ve Keçi Karkas", "description": "Helal kuzu, bütün karkas: kilogramı {price}; keçi için teklif isteyin. Minimum sipariş 3 ton, Avrupa'ya soğuk zincirle teslimat, 5 tonun üzerinde ücretsiz nakliye." },
-    "rangeLead": "Kuzu, dana, keçi ve hindi; karkas ve parça et olarak. Şu anda kuzu ve keçiyi bütün karkas olarak sipariş edebilirsiniz, diğer her şey tükendi.",
-    "audience": ["Etini kendi parçalayan mutfaklar için bütün karkas; talep üzerine 06:00'dan önce teslimat.", "Kendiniz parçalayıp tezgâhınızda satmanız için bütün karkas.", "Kendi et reyonu olan mağazalar için bütün karkas.", "Ton bazında karkas, Avrupa geneline soğuk zincirle teslimat."],
-    "lamb": {
-      "title": "Toptan Helal Kuzu Karkas | MEATELDA",
-      "description": "Helal kuzu, bütün karkas: 3 ton ve üzeri siparişte kilogramı {price}. Deneme siparişi için teklif isteyin. Avrupa'ya soğuk zincirle teslimat, 5 ton üzeri ücretsiz nakliye.",
-      "title1": "Helal kuzu, *bütün karkas olarak.*",
-      "lead": "Kuzu şu anda bütün karkas olarak satışta, kilogramı {price}. Yarım karkas, parça et, sakatat ve kemik şimdilik tükendi."
+    "gallery": {
+      "eyebrow": "Fotoğraflar ve video",
+      "title": "Sipariş vermeden önce *ürünü görün.*",
+      "lead": "Gerçek fotoğraflar ve kısa bir video: anlaşmalı kesimhanemizin soğuk hava deposundaki kuzu karkaslar.",
+      "video": "Soğuk hava deposunda kısa tur",
+      "play": "Videoyu oynat",
+      "open": "Fotoğrafı büyüt",
+      "prev": "Önceki",
+      "next": "Sonraki",
+      "shots": ["Soğuk hava deposunda kuzu karkaslar", "Sıra sıra asılı karkaslar", "Kuzu karkaslara yakından bakış", "Anlaşmalı kesimhanemiz, dışarıdan", "Kesimhanenin avlusu"]
     },
-    "goat": {
-      "title": "Toptan Helal Keçi Karkas | MEATELDA",
-      "description": "Helal keçi, bütün karkas: fiyat sipariş miktarına göre belirlenir. Minimum sipariş 3 ton, Avrupa'ya soğuk zincirle teslimat, 5 tonun üzerinde ücretsiz nakliye.",
-      "title1": "Helal keçi, *bütün karkas olarak.*",
-      "lead": "Keçi şu anda bütün karkas olarak satışta. Fiyat, kaç kilogram sipariş ettiğinize göre değişir. Yarım karkas, parça et, sakatat ve kemik şimdilik tükendi."
-    },
+    "meta": { "title": "Toptan Helal Kuzu ve Oğlak Karkas | MEATELDA", "description": "Bütün helal kuzu karkas: kilogramı {price}, onaylanan adreslere soğutmalı teslimat dahil, en az {min}. Oğlak için teklif alın. Canlı video ve sertifika." },
+    "rangeLead": "Kuzu, dana, keçi ve hindi; karkas ve parça et olarak. Şu anda kuzu ve oğlağı bütün karkas olarak sipariş edebilirsiniz, diğer her şey tükendi.",
+    "audience": ["Etini kendi parçalayan mutfaklar için bütün karkas; talep üzerine 06:00'dan önce teslimat.", "Kendiniz parçalayıp tezgâhınızda satmanız için bütün karkas.", "Kendi et reyonu olan mağazalar için bütün karkas.", "Ton bazında karkas, onaylanan adreslere soğuk zincirle teslimat."],
+    "lamb": { "title": "Toptan Helal Kuzu Karkas | MEATELDA", "description": "Bütün helal kuzu karkas: kilogramı {price} (varsa KDV hariç), onaylanan adreslere soğutmalı teslimat dahil. En az {min}. Kesimi canlı video ile izleyin.", "title1": "Helal kuzu, *bütün karkas olarak.*", "lead": "Kilogramı {price} (varsa KDV hariç); onaylanan adreslere soğutmalı teslimat dahil, en az {min}. Yarım karkas, parça et, sakatat ve kemik şimdilik tükendi." },
+    "goat": { "title": "Toptan Helal Oğlak Karkas | MEATELDA", "description": "Toptan bütün helal oğlak karkas. Miktarı, posta kodunu ve tarihi yazın; fiyatı ve stok durumunu teklifinizde teyit edelim. Canlı video ve helal sertifikası.", "title1": "Helal oğlak, *bütün karkas olarak.*", "lead": "Fiyatı ve stok durumunu teklifinizde teyit ederiz: Ne kadar istediğinizi ve teslimat yerini yazın. Yarım karkas, parça et, sakatat ve kemik şimdilik tükendi.", "listLead": "Şu anda bütün karkas için teklif alabilirsiniz. “Tükendi” yazan ürünler şimdilik satışta değil.", "terms": [{ "t": "İhtiyacınız olan miktar", "d": "Kaç kilogram istediğinizi, teslimat yerini ve tarihi yazmanız yeterli." }, { "t": "Fiyat teklifle", "d": "Fiyatı ve stok durumunu teklifinizde teyit ederiz. Teklifi kabul etmeden önce hiçbir ödeme yapmazsınız." }, { "t": "Teslimat teklifinizde", "d": "Adresinize teslimat ücretini teklifinizde belirtiriz." }] },
     "listLead": "Şu anda bütün karkas sipariş edebilirsiniz. “Tükendi” yazan ürünler şimdilik satışta değil.",
-    "gone": { "d": "Şu anda helal kuzu ve keçiyi bütün karkas olarak satıyoruz.", "meta": "{name}: tükendi.", "cta": "Satıştaki ürünleri görün" },
-    "quoteLead": "Kuzunun kilogramı {price}; keçide fiyat miktara göre değişir. Kaç kilogram istediğinizi ve nereye teslim edeceğimizi bize yazın.",
-    "quoteDescription": "Helal kuzu ve keçi bütün karkas için teklif isteyin: kilogramı ve teslimat adresinizi yazın, fiyatı ülkenize nakliye ücretiyle birlikte alın.",
-    "kg": "Miktar (kg)",
-    "kgPh": "ör. 3000",
-    "calc": {
-      "t": "Tahmini hesap",
-      "empty": "Tahmini hesabı görmek için kilogramı girin.",
-      "total": "Toplam miktar",
-      "goods": "Kuzu, nakliye hariç",
-      "goat": "Keçi",
-      "goatV": "Fiyatı teklifinizde",
-      "transport": "Nakliye",
-      "free": "Ücretsiz (5 tonun üzeri)",
-      "country": "Ülkenize göre hesaplanır, faturaya eklenir",
-      "now": "Siparişte ödenecek ({deposit})",
-      "trial": "3 tonun altı deneme siparişidir; fiyatını teklifinizde bulacaksınız.",
-      "note": "Yalnızca tahminidir. Kesin fiyat teklifinizde belirtilir."
+    "gone": { "d": "Şu anda helal kuzu ve oğlağı bütün karkas olarak satıyoruz.", "meta": "{name}: tükendi.", "cta": "Satıştaki ürünleri görün" },
+    "contact": { "description": "Bütün helal kuzu ve oğlak karkas için MEATELDA'yı arayın, WhatsApp'tan ya da e-postayla yazın; kuzu için sipariş, oğlak için teklif talebi gönderin.", "lead": "Arayın, WhatsApp'tan ya da e-postayla yazın veya formu kullanın: kuzu için sipariş talebi, oğlak için teklif talebi.", "card": "Sipariş veya teklif", "cardLead": "Ağırlık, teslimat adresi ve tarih tek bir formda: kuzu için sipariş talebi, oğlak için teklif talebi." },
+    "privacy": { "collect": "Sipariş veya teklif talep ettiğinizde ya da bizimle iletişime geçtiğinizde, bize ilettiğiniz bilgileri alırız: firma adınız ve KDV numaranız (yazarsanız), yetkili kişinin adı, e-posta adresiniz, telefon numaranız ve tercih ettiğiniz iletişim yolu, teslimat adresi, tercih ettiğiniz teslimat tarihi, ürün ve miktar ile mesajınız.", "sent": "Bu sitedeki form talebinizi kendi cihazınızda hazırlar; talebi bize siz e-posta veya WhatsApp ile gönderirsiniz. Web sitesi barındırma ve e-posta sağlayıcılarımız verileri bizim adımıza işler. Bizimle WhatsApp üzerinden iletişime geçerseniz, mesajlarınız WhatsApp (Meta) tarafından kendi koşulları çerçevesinde işlenir. Sipariş durumunda et tedarikçilerimize ve nakliye firmasına yalnızca teslimat için gerekli bilgileri veririz. Verilerinizi satmayız ve reklam amacıyla kullanmayız.", "stored": "Bu web sitesi izleme veya reklam çerezleri kullanmaz. Dil tercihinizi, geri döndüğünüzde kaybolmaması için tarayıcınızın yerel depolama alanında saklar. Teslimat sorgusuna girdiğiniz ülke ve posta kodu yalnızca sekmeyi kapatana kadar saklanır. Bunları dilediğiniz zaman tarayıcı ayarlarınızdan silebilirsiniz." },
+    "form": {
+      "title": "Sipariş Talebi veya Teklif | MEATELDA",
+      "description": "En az {min} bütün helal kuzu karkas sipariş edin ya da oğlak için teklif alın: Ağırlığı ve teslimat adresini yazın, tutarı ve tarihi yazılı olarak onaylayalım.",
+      "pick": "Neye ihtiyacınız var?",
+      "what": "Ürün ve miktar",
+      "lamb": {
+        "title1": "Sipariş talebi *oluşturun.*",
+        "lead": "Bütün helal kuzu karkasın kilogramı {price}. Şimdi ödeme yapmazsınız: Peşinatı ancak yazılı sipariş özetimizi aldıktan sonra ödersiniz.",
+        "kg": "Ağırlık (kg)",
+        "submit": "Sipariş talebini gönder",
+        "sum": "Sipariş talebi",
+        "next": ["Talebinizi gönderir ve talep numaranızı alırsınız.", "Stok durumunu ve teslimatı kontrol eder, tutarı ve tarihi içeren yazılı sipariş özetini göndeririz.", "{deposit} peşinat ödersiniz. Siparişinizi onaylar ve makbuzu göndeririz.", "Kesimi görüntülü görüşmeyle canlı izler ve helal sertifikasını alırsınız.", "Siparişiniz soğutmalı araçla gelir ve kalan {rest} ödenir."]
+      },
+      "goat": {
+        "title1": "Teklif *alın.*",
+        "lead": "Bütün helal oğlak karkas. Ne kadar, nereye ve ne zaman istediğinizi yazın, size teklif gönderelim.",
+        "kg": "Miktar (kg)",
+        "submit": "Teklif talebini gönder",
+        "sum": "Teklif talebi",
+        "next": ["Talebinizi gönderir ve talep numaranızı alırsınız.", "Fiyatı ve stok durumunu teyit eder, size teklif göndeririz.", "Karar sizin. Teklifi kabul etmeden önce hiçbir ödeme yapmazsınız."]
+      },
+      "errMin": "Minimum sipariş {min}. Lütfen en az {min} girin.",
+      "errKg": "Lütfen miktarı kilogram olarak girin.",
+      "errDate": "Lütfen bugün veya sonrası için bir tarih seçin.",
+      "vat": "KDV numarası",
+      "ifAny": "varsa",
+      "street": "Cadde/sokak ve numara"
     },
-    "extras": "Belgeler ve mesaj",
-    "docs": "Bana gönderin",
-    "docsO": ["Sertifikalar", "Videolar"],
-    "errItems": "Lütfen kaç kilogram istediğinizi yazın.",
-    "removed": "Tükenen ürünleri listenizden çıkardık.",
+    "calc": {
+      "t": "Siparişinizin özeti",
+      "empty": "Toplam tutarı görmek için ağırlığı ve teslimat ülkesini girin.",
+      "weight": "Ağırlık",
+      "price": "Kilogram fiyatı",
+      "delivery": "Soğutmalı teslimat",
+      "included": "Dahil",
+      "total": "Toplam (varsa KDV hariç)",
+      "now": "{deposit} peşinat",
+      "rest": "{rest} teslimatta",
+      "customV": "Özel teklif",
+      "custom": "Bu adres, onaylanmış teslimat bölgemizin dışında. Talebinizi gönderin, size özel bir teslimat teklifi hazırlayalım.",
+      "note": "Toplam tutarı, varsa KDV'yi ve teslimat tarihini siz ödeme yapmadan önce yazılı olarak onaylarız.",
+      "net": "Nihai fatura gerçek net ağırlığa göre düzenlenirse peşinatınızın tamamı faturadan düşülür ve teslimatta ödenecek kesin tutar size bildirilir."
+    },
+    "online": "Ödemeyi güvenli bir ödeme bağlantısı üzerinden yaparsınız.",
     "code": "Sipariş kodu"
   },
   "species": {
@@ -244,13 +273,11 @@
       "facts": ["Bütün ve yarım karkas", "Parça et ve sakatat", "Özel marka paketleme", "Talep üzerine 06:00'dan önce teslimat"]
     },
     "range": {
-      "index": "01",
       "eyebrow": "Ürün yelpazesi",
       "title": "Dört tür et. *Tek kesim standardı.*",
       "lead": "Bütün ve yarım karkas, ana parçalar, porsiyonlar, sakatat ve kemik — her biri isteğinize göre kesilir, porsiyonlanır ve paketlenir."
     },
     "feature": {
-      "index": "02",
       "eyebrow": "İmza hizmetimiz",
       "title": "Bütün Kuzu, *İsteğinize Göre Kesim.*",
       "lead": "Bütün bir helal kuzu talep edin, nasıl kesilip paketleneceğini tam olarak siz belirleyin ve kendi marka etiketinizi ekleyin.",
@@ -264,7 +291,6 @@
       "secondary": "Nasıl işlediğini görün"
     },
     "audience": {
-      "index": "03",
       "eyebrow": "Kimlere tedarik ediyoruz",
       "title": "Mutfaklar, *tezgâhlar ve soğuk depolar için.*",
       "items": [
@@ -275,39 +301,35 @@
       ]
     },
     "packaging": {
-      "index": "04",
       "eyebrow": "Ambalaj ve özel marka",
       "title": "İstediğiniz gibi paketlenir. *Sizin adınızla etiketlenir.*",
-      "lead": "Her sipariş, işletmenize uygun formatta paketlenir — ve kendi markanızı taşıyabilir.",
+      "lead": "İşletmenize uygun formatta paketlenen, kendi markanızı taşıyan et.",
       "cta": "Özel marka seçenekleri"
     },
     "delivery": {
-      "index": "05",
       "eyebrow": "Teslimat",
-      "title": "Avrupa geneline soğuk zincirle. *Gerekirse sabah altıdan önce.*",
+      "title": "Soğuk zincirle kapınıza kadar. *Gerekirse sabah altıdan önce.*",
       "points": [
-        { "t": "Soğuk zincirle teslimat", "d": "Taze helal et, Avrupa genelinde soğuk zincirle kapınıza teslim edilir." },
+        { "t": "Soğuk zincirle teslimat", "d": "Taze helal et, onaylanan adreslere soğuk zincirle teslim edilir." },
         { "t": "06:00'dan önce", "d": "Mutfağınız ya da dükkânınız açılmadan önce ulaşan erken teslimat talep edin." },
-        { "t": "Nakliye ülkeye göre", "d": "Nakliye ücreti teslimat ülkenize göre hesaplanır ve faturanıza eklenir. 5 tonun üzerindeki siparişlerde ücretsizdir." }
+        { "t": "Teslimat dahil", "d": "Kuzu fiyatına, onaylanan adreslere soğutmalı teslimat dahildir. Diğer adresler için size özel bir teslimat teklifi hazırlarız." }
       ],
       "cta": "Adresinize teslimatı kontrol edin"
     },
     "halal": {
-      "index": "06",
       "eyebrow": "Helal",
       "title": "Helal. *Açıkça belirtilir, usulüne uygun belgelenir.*",
-      "body": "Tedarik ettiğimiz her ürün helaldir — kuzu, dana, keçi ve hindi. Helal sertifikalarını talep üzerine size göndeririz.",
-      "points": ["Tüm ürünler helaldir", "Talep üzerine sertifika", "Açık ve net ürün etiketlemesi"]
+      "body": "Tedarik ettiğimiz her ürün helaldir — kuzu, dana, keçi ve hindi. Partinizin helal sertifikasını kesimden hemen sonra size göndeririz.",
+      "points": ["Tüm ürünler helaldir", "Her parti için helal sertifikası", "Kesim sırasında özel canlı video"]
     },
     "process": {
-      "index": "07",
       "eyebrow": "Sipariş süreci",
       "title": "Talepten teslimata, *dört adımda.*",
       "steps": [
-        { "t": "Teklif isteyin", "d": "Kaç kilogram istediğinizi ve nereye teslim edeceğimizi bize yazın." },
-        { "t": "Teklifinizi alın", "d": "Fiyatı, ülkenize nakliye ücretini ve teslimat tarihini teyit ederiz." },
-        { "t": "{deposit} ön ödeme yapın", "d": "Siparişiniz, {deposit} ön ödeme alındığında kesinleşir." },
-        { "t": "Soğuk zincirle teslim", "d": "Siparişiniz soğuk zincirle gelir. Kalan {rest} teslimatta ödenir." }
+        { "t": "Talebinizi gönderin", "d": "Ağırlığı, firma bilgilerinizi, teslimat adresini ve tercih ettiğiniz tarihi girin. Talep numaranızı hemen alırsınız." },
+        { "t": "Sipariş özetinizi alın", "d": "Stok durumunu ve teslimatı kontrol eder; toplam tutarı, varsa KDV'yi ve teslimat tarihini içeren yazılı bir sipariş özeti göndeririz." },
+        { "t": "{deposit} peşinat ödeyin", "d": "Ödemeniz bize ulaştığında siparişinizi onaylar ve makbuzunuzu göndeririz." },
+        { "t": "Siparişinizi teslim alın", "d": "Siparişiniz soğutmalı araçla gelir. Kalan {rest} teslimatta ödenir." }
       ]
     }
   },
@@ -428,8 +450,8 @@
       { "q": "Ağırlık kaydı neleri gösterir?", "a": "Başlangıç karkas ağırlığını, siparişinizdeki her parçanın net ağırlığını ve kemik ile kırpıntı ağırlıklarını gösterir; böylece tam olarak ne aldığınızı görebilirsiniz." },
       { "q": "Etikette kendi markam yer alabilir mi?", "a": "Evet. Ürünleri logonuz ya da marka etiketinizle veya markanıza özel ambalajla paketleyebiliriz. Seçenekler için Özel Marka sayfasına göz atın." },
       { "q": "Yarım kuzu sipariş edebilir miyim?", "a": "Bu hizmet bütün kuzu üzerine kuruludur. Yarım karkaslar kuzu ürün yelpazemizin parçasıdır; şu anda satışta olup olmadıklarını kuzu sayfasında görebilirsiniz." },
-      { "q": "Helal belgeleri temin edilebiliyor mu?", "a": "Evet. Helal sertifikalarını talep üzerine size göndeririz." },
-      { "q": "Teslimat nasıl düzenleniyor?", "a": "Avrupa genelinde soğuk zincirle teslim edilir; talep üzerine teslimat 06:00'dan önce yapılabilir. Adresiniz için teslimat uygunluğu, teslimat saat aralığı, ücretler ve sipariş koşulları teklifinizde teyit edilir." }
+      { "q": "Helal belgeleri temin edilebiliyor mu?", "a": "Evet. Partinizin helal sertifikasını kesimden hemen sonra size göndeririz." },
+      { "q": "Teslimat nasıl düzenleniyor?", "a": "Soğuk zincirle; talep üzerine 06:00'dan önce. Adresiniz için teslimat tarihi, ücretler ve sipariş koşulları teklifinizde teyit edilir." }
     ]
   },
   "record": {
@@ -509,32 +531,35 @@
     }
   },
   "delivery": {
-    "title": "Avrupa Geneline Soğuk Zincirle Helal Et Teslimatı | MEATELDA",
-    "description": "Avrupa geneline soğuk zincirle taze helal et. Nakliye ülkenize göre hesaplanıp faturaya eklenir; 5 tonun üzerindeki siparişlerde ücretsizdir.",
+    "title": "Soğuk Zincirle Helal Et Teslimatı | MEATELDA",
+    "description": "Soğuk zincirle helal et teslimatı. Onaylanan adreslere teslimat kuzu fiyatına dahildir; Avrupa'daki diğer adresler için özel teklif hazırlarız.",
     "eyebrow": "Teslimat",
-    "title1": "Avrupa geneline soğuk zincirle. *Talep üzerine sabah altıdan önce.*",
-    "lead": "Avrupa genelindeki restoran, kasap, perakendeci ve distribütörlere soğuk zincirle taze helal et — ihtiyaç duyduğunuzda 06:00'dan önce erken teslimatla.",
+    "title1": "Soğuk zincirle kapınıza kadar. *Talep üzerine sabah altıdan önce.*",
+    "lead": "Restoran, kasap, perakendeci ve distribütörler için onaylanan adreslere soğutmalı teslimat; ihtiyaç duyduğunuzda 06:00'dan önce. Avrupa'daki diğer adresler için size özel teklif hazırlarız.",
     "pillars": [
       { "t": "Baştan sona soğuk zincir", "d": "Siparişiniz paketlemeden kapınıza kadar soğuk zincirde taşınır." },
       { "t": "06:00'dan önce", "d": "Mutfağınız ya da dükkânınız açılmadan önce erken teslimat talep edin." },
-      { "t": "Nakliye ülkeye göre", "d": "Nakliye ücreti teslimat ülkenize göre hesaplanır ve faturanıza eklenir. 5 tonun üzerindeki siparişlerde ücretsizdir." }
+      { "t": "Teslimat dahil", "d": "Kuzu fiyatına, onaylanan adreslere soğutmalı teslimat dahildir. Diğer adresler için size özel bir teslimat teklifi hazırlarız." }
     ],
     "check": {
       "eyebrow": "Adresiniz",
       "title": "Adresinize *teslimatı kontrol edin.*",
       "lead": "Ülkeniz ve posta kodunuzla başlayın. Teslimat uygunluğunu, saat aralığını ve ücretleri teklifinizde teyit ederiz.",
-      "button": "Teklif formuna geç"
+      "button": "Teklif formuna geç",
+      "yes": "{country}: Soğutmalı teslimat, kilogramı {price} olan kuzu fiyatına dahildir. Adresinizi ve tarihi yazılı olarak onaylarız.",
+      "no": "{country}: Onaylanmış teslimat bölgemizin dışında. Talebinizi gönderin, size özel bir teslimat teklifi hazırlayalım."
     },
     "include": {
-      "title": "Teslimat teklifi için ihtiyacımız olan bilgiler",
-      "items": ["Teslimat ülkesi, şehri ve posta kodu", "Tercih ettiğiniz teslimat tarihi ve saati", "Hangi sıklıkla teslimat istediğiniz", "Varsa erişim bilgileri — yükleme rampası, sabah erken teslim, anahtar sorumlusu"]
+      "title": "Teslimatı onaylamak için gerekenler",
+      "items": ["Posta koduyla birlikte tam teslimat adresi", "Tercih ettiğiniz teslimat tarihi", "Kilogram olarak ağırlık"]
     },
     "faq": [
-      { "q": "Nerelere teslimat yapıyorsunuz?", "a": "Avrupa geneline. Teklif talebinizde teslimat adresinizi gönderin; teslimat uygunluğunu teyit edelim." },
-      { "q": "06:00'dan önce teslimat yapabiliyor musunuz?", "a": "Evet, talep üzerine. Teklif formunda tercih ettiğiniz saat olarak “06:00'dan önce” seçeneğini işaretleyin." },
-      { "q": "Teslimat ücretleri ne kadar?", "a": "Nakliye ücreti teslimat ülkenize göre hesaplanır ve faturanıza eklenir. 5 tonun üzerindeki siparişlerde ücretsizdir." },
-      { "q": "Minimum sipariş miktarı var mı?", "a": "Evet, 3 ton. Daha küçük bir deneme siparişi için bizden fiyat isteyin." },
-      { "q": "Ödeme nasıl yapılır?", "a": "Siparişte {deposit}, teslimatta kalan {rest} ödenir." }
+      { "q": "Nerelere teslimat yapıyorsunuz?", "a": "Şu ülkelere soğutmalı teslimat kuzu fiyatına dahildir: {destinations}. Avrupa'daki diğer adresler için size özel bir teslimat teklifi hazırlarız." },
+      { "q": "06:00'dan önce teslimat yapabiliyor musunuz?", "a": "Evet, talep üzerine. Lütfen bunu formdaki “Eklemek istediğiniz başka bir şey var mı?” alanına yazın." },
+      { "q": "Teslimat ne kadar?", "a": "Bütün kuzu karkasta, yukarıdaki ülkelere teslimat fiyata dahildir. Diğer yerler ve oğlak için teslimat ücretini teklifinizde belirtiriz." },
+      { "q": "Minimum sipariş miktarı var mı?", "a": "Evet, bütün kuzu karkas için {min}. Oğlak için teklif isteyin." },
+      { "q": "Ödeme nasıl yapılır?", "a": "Yazılı sipariş özetimizi aldıktan sonra {deposit} peşinat ödersiniz; kalan {rest} teslimatta ödenir." },
+      { "q": "Gerçek ağırlık farklı olursa ne olur?", "a": "Nihai fatura gerçek net ağırlığa göre düzenlenebilir. Bu durumda peşinatınızın tamamı faturadan düşülür ve teslimatta ödenecek kesin tutar size bildirilir." }
     ]
   },
   "quote": {
@@ -595,11 +620,11 @@
       "specRef": "Onaylı spesifikasyon referansı",
       "specRefHelp": "Tekrar siparişler için: daha önce onaylanan kesim ve paketleme spesifikasyonunuzu belirtin.",
       "message": "Eklemek istediğiniz başka bir şey var mı?",
-      "messagePh": "Teslimat noktasına erişim, ihtiyaç duyduğunuz sertifikalar, sorularınız…"
+      "messagePh": "Teslimat noktasına erişim, mal kabul saatleri, sorularınız…"
     },
     "submit": "Teklif talebini gönder",
     "sending": "Gönderiliyor…",
-    "privacy": "Bilgilerinizi yalnızca teklifinizi hazırlamak ve size iletmek için kullanırız. Ayrıntılar için {link} okuyun.",
+    "privacy": "Bilgilerinizi yalnızca talebinizi işleme almak için kullanırız. Ayrıntılar için {link} okuyun.",
     "privacyLink": "gizlilik bildirimimizi",
     "aside": {
       "t": "Sonraki adımlar",
@@ -609,13 +634,13 @@
     },
     "success": {
       "t": "Teşekkürler — talebiniz bize ulaştı.",
-      "d": "Tercih ettiğiniz iletişim yoluyla size fiyat, ülkenize nakliye ücreti ve teslimat tarihiyle dönüş yapacağız.",
+      "d": "Stok durumunu ve adresinize teslimatı kontrol edip size tercih ettiğiniz iletişim yoluyla dönüş yapacağız.",
       "ref": "Talep numarası",
       "again": "Yeni bir talep oluştur"
     },
     "fallback": {
       "t": "Talebiniz gönderilmeye hazır",
-      "d": "Talebinizi bu sayfadan otomatik olarak gönderemedik. Gönderim yöntemini seçin — tüm bilgiler zaten dolduruldu.",
+      "d": "Bize nasıl göndermek istediğinizi seçin — talep numaranız dahil her şey hazır.",
       "email": "E-postayla gönder",
       "whatsapp": "WhatsApp ile gönder",
       "copy": "Talebi kopyala",
@@ -659,10 +684,10 @@
     "updated": "Son güncelleme: {date}",
     "sections": [
       { "h": "Biz kimiz", "p": "Bu web sitesi {controller} (“MEATELDA”, “biz”) tarafından işletilmektedir. Kişisel verilerinizle ilgili her türlü sorunuz için bize {email} adresinden veya {phone} numarasından ulaşabilirsiniz." },
-      { "h": "Hangi verileri topluyoruz", "p": "Teklif istediğinizde veya bizimle iletişime geçtiğinizde, bize ilettiğiniz bilgileri alırız: firma adınız ve işletme türünüz, yetkili kişinin adı, e-posta adresiniz, telefon numaranız ve tercih ettiğiniz iletişim yolu, teslimat ülkesi, şehri ve posta kodu, tercih ettiğiniz teslimat tarihi, saati ve sıklığı, ihtiyaç duyduğunuz ürünler ve miktarlar, diğer talepleriniz ve mesajınız." },
-      { "h": "Verileri neden kullanıyoruz", "p": "Bu bilgileri yalnızca teklifinizi hazırlayıp göndermek ve talebiniz ile bundan doğabilecek siparişler hakkında sizinle iletişim kurmak için kullanırız. Hukuki dayanak, sözleşme kurulmadan önce talebiniz üzerine gerekli adımların atılması (GDPR md. 6(1)(b)) ve ticari taleplere yanıt verme konusundaki meşru menfaatimizdir (GDPR md. 6(1)(f))." },
+      { "h": "Hangi verileri topluyoruz", "p": "Teklif istediğinizde veya bizimle iletişime geçtiğinizde, bize ilettiğiniz bilgileri alırız: firma adınız, işletme türünüz ve (yazarsanız) KDV numaranız, yetkili kişinin adı, e-posta adresiniz, telefon numaranız ve tercih ettiğiniz iletişim yolu, tam teslimat adresi, tercih ettiğiniz teslimat tarihi, saati ve sıklığı, ihtiyaç duyduğunuz ürünler ve miktarlar, diğer talepleriniz ve mesajınız." },
+      { "h": "Verileri neden kullanıyoruz", "p": "Bu bilgileri yalnızca talebinizi yanıtlamak, teklifinizi veya sipariş özetinizi hazırlamak ve bundan doğan siparişi yerine getirmek için kullanırız. Hukuki dayanak, sizinle yapılan sözleşmenin ifası veya sözleşme kurulmadan önce talebiniz üzerine gerekli adımların atılması (GDPR md. 6(1)(b)) ve ticari taleplere yanıt verme konusundaki meşru menfaatimizdir (GDPR md. 6(1)(f))." },
       { "h": "Verileri kimler alır", "p": "Talebiniz, verileri bizim adımıza işleyen web sitesi barındırma ve form hizmeti sağlayıcımız aracılığıyla bize ulaşır. Bizimle WhatsApp üzerinden iletişime geçerseniz, mesajlarınız WhatsApp (Meta) tarafından kendi koşulları çerçevesinde işlenir. Sipariş durumunda et tedarikçilerimize ve nakliye firmasına yalnızca teslimat için gerekli bilgileri veririz. Verilerinizi satmayız ve reklam amacıyla kullanmayız." },
-      { "h": "Verileri ne kadar süre saklıyoruz", "p": "Teklif taleplerini, talebinizi ve sonrasında doğabilecek ticari ilişkiyi yürütmek için gerektiği sürece ve yasaların ticari kayıtların saklanmasını zorunlu kıldığı süre boyunca saklarız." },
+      { "h": "Verileri ne kadar süre saklıyoruz", "p": "Talepleri ve siparişleri, talebinizi ve sonrasında doğabilecek ticari ilişkiyi yürütmek için gerektiği sürece ve yasaların ticari kayıtların saklanmasını zorunlu kıldığı süre boyunca saklarız." },
       { "h": "Haklarınız", "p": "Verilerinize erişim, verilerinizin düzeltilmesi veya silinmesi, işlenmesinin kısıtlanması ya da işlenmesine itiraz ile veri taşınabilirliği talep edebilirsiniz. Ayrıca bir veri koruma otoritesine şikâyette bulunabilirsiniz — Çek Cumhuriyeti'nde bu kurum Kişisel Verileri Koruma Ofisidir (ÚOOÚ, www.uoou.cz)." },
       { "h": "Çerezler ve yerel depolama", "p": "Bu web sitesi izleme veya reklam çerezleri kullanmaz. Dil tercihinizi ve teklif listenizi, geri döndüğünüzde kaybolmamaları için tarayıcınızın yerel depolama alanında saklar; bunları dilediğiniz zaman tarayıcı ayarlarınızdan silebilirsiniz." },
       { "h": "Yazı tipleri", "p": "Bu web sitesi, yazı tiplerimizi görüntülemek için bunları Google Fonts'tan yükler; bu da tarayıcınızın Google sunucularına bağlandığı ve IP adresinizi Google ile paylaştığı anlamına gelir." }

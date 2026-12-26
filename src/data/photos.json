@@ -9,5 +9,63 @@
    1536
   ],
   "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwBACdASogABUAPuFgpU2opiOiN/VYARAcCWIAnQAN0BanMDtoOMfs2VXFPV4wAPwEnYQwLWx2hAJafSqC7+SS2WkQJLIgd7YpCw87CX+cHnzdKIedZJ6i1upR220sfJ5BWujZl2klkaahska4OPOgAAA="
+ },
+ "cold-room": {
+  "w": 1152,
+  "h": 768,
+  "widths": [
+   480,
+   768,
+   1152
+  ],
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBQCdASogABUAPu1irVAppSQisBgIATAdiWUAsOxju770jlbmak98qhRS/weAN1iYgAD+Jd46GKyDcalyCcoP0E4/nSpsMvVl1Xnam/7J3DNbLmkXm4ONCcCEzD3j7GnkN9ESCZBCJy3gAAA="
+ },
+ "cold-room-rows": {
+  "w": 1152,
+  "h": 814,
+  "widths": [
+   480,
+   768,
+   1152
+  ],
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBQCdASogABcAPuVaqE2pJKQiN/VYASAciWcAwzR7Jec6JBeLrpGhd/bTF9arN9ddxfAA/pF0gi4rz1iXwM9hpc2m6+jiCwXKIqrEFMC7vk2yqMk6x1xeRlIMbYLnFdAbi7TKTryW/k2rgAA="
+ },
+ "cold-room-close": {
+  "w": 1152,
+  "h": 676,
+  "widths": [
+   480,
+   768,
+   1152
+  ],
+  "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQBACdASogABMAPuFWpk2opKOiN/qoARAcCWcAvdAUntWykKSICa+x3OS34qoA/lcFyk86HW/P6za/RrDnM/SsdtkqlvUVNRJqnEaNTLtRkfnwSv8BybpZOrBDq9/I+Tx05GDAAAA="
+ },
+ "cold-room-aisle": {
+  "w": 768,
+  "h": 1024,
+  "widths": [
+   480,
+   768
+  ],
+  "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBQCdASogACsAPtFMoE2oJCMiOrzIAQAaCWUAx+QiKmdkhgmSs+j86AJi5OEEgt/DPftIiLFgAP5UL+/w73mjikTwrx6iWySvDDbvcSvQn9xkbsk6tab1Y5TEN8fObcRu7b6xzxHLkaEz0MUYMZgq3+trT8HofVrZckFXKVYvrwSR0wtDm2H+8ehp5R2qnNAAAA=="
+ },
+ "partner-outside": {
+  "w": 668,
+  "h": 513,
+  "widths": [
+   480,
+   668
+  ],
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQBACdASogABkAPu1eq06ppKOiMBgMATAdiWcAAVF0XM70j8UfByDVa5Kk6VpwAAD++X1CIcJlYHJGnSr80+VPgoML5fe6gG2zTRQ5PH07TyKqQm/PGUrl8Ee0b7Tvy1Ri28nSBcdFewY5Z8gAAA=="
+ },
+ "partner-yard": {
+  "w": 1167,
+  "h": 588,
+  "widths": [
+   480,
+   768,
+   1167
+  ],
+  "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASogABAAPu1krU6ppaSiMAgBMB2JZQC2yCHXh6hiMriJwbc8AAD+kaccYhrb3OiFW7JNQxSXbLKMOgwRSDUg+/jrveUgLw6xmuntTXU7MNAYNfTyuAAAAA=="
  }
 }

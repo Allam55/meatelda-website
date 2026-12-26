@@ -38,13 +38,13 @@ export function money(lang, n, digits = 2) {
   if (lang === 'ar') return `${new Intl.NumberFormat(locale(lang), o).format(n)}\u00a0يورو`; // "10.50 يورو" keeps the reading order in Arabic sentences
   return new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', ...o }).format(n);
 }
-// {price}, {deposit} and {rest} can be used in any text; they come from src/data/offer.json
-export function offerVars(site, lang) {
+// {price}, {min}, {deposit} and {rest} can be used in any text; they come from src/data/offer.json
+export function offerVars(site, lang, kg = 'kg') {
   const o = site.offer || {};
   const pct = (n) => (lang === 'ar' ? `\u200e${n}%\u200e` : new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 0 }).format(n / 100));
   const lamb = ((o.products || {})['lamb-whole-carcass'] || {}).pricePerKg;
   const deposit = o.depositPercent ?? 50;
-  return { ...(lamb == null ? {} : { price: money(lang, lamb) }), deposit: pct(deposit), rest: pct(100 - deposit) };
+  return { ...(lamb == null ? {} : { price: money(lang, lamb) }), ...(o.minOrderKg ? { min: `${new Intl.NumberFormat(locale(lang)).format(o.minOrderKg)}\u00a0${kg}` } : {}), deposit: pct(deposit), rest: pct(100 - deposit) };
 }
 
 export function makeCtx({ lang, content, en, site, products, record, svgs, mode, assetVersion, page, langNames }) {
@@ -52,7 +52,9 @@ export function makeCtx({ lang, content, en, site, products, record, svgs, mode,
   const dir = c.meta.dir || 'ltr';
   const O = site.offer || { products: {} };
   const limited = isLimited(site);
-  const base = offerVars(site, lang);
+  // {destinations}: the countries where delivery is included in the price
+  const included = (O.deliveryIncluded || []).map((k) => strip(get(c, 'countries.' + k) ?? get(en, 'countries.' + k)));
+  const base = { ...offerVars(site, lang, get(c, 'units.kg')), destinations: new Intl.ListFormat(lang, { type: 'conjunction' }).format(included) };
   const fillDeep = (v) => (typeof v === 'string' ? fill(v, base) : Array.isArray(v) ? v.map(fillDeep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillDeep(x)])) : v);
   const pageDir = (key, l = lang) => {
     const p = PAGES.find((x) => x.key === key);
@@ -75,6 +77,8 @@ export function makeCtx({ lang, content, en, site, products, record, svgs, mode,
     onSale: (id) => !limited || id in O.products,
     speciesOnSale: (key) => products.species.find((s) => s.key === key).items.filter((it) => !limited || it.id in O.products),
     serviceOn: (key) => !limited || !!(O.services || {})[key],
+    // what is on sale: [{ id, key: 'lamb' | 'goat', price }] – a product without a price is sold by quote
+    offers: limited ? Object.entries(O.products).map(([id, p]) => ({ id, key: products.species.find((s) => s.items.some((it) => it.id === id)).key, price: p.pricePerKg ?? null })) : [],
     pricePerKg: (id) => { const p = (O.products[id] || {}).pricePerKg; return p == null ? '' : money(lang, p); },
     t: (path, vars) => {
       const v = get(c, path) ?? get(en, path);
@@ -143,8 +147,13 @@ export function eyebrow(idx, text, { rule = true, after = '' } = {}) {
 export const colon = (ctx) => (ctx.lang === 'fr' ? '\u00a0: ' : ': ');
 
 /* ---------------- What is on sale now ---------------- */
-export function saleTag(ctx, on) {
-  return `<span class="tag tag--${on ? 'on' : 'off'}">${ctx.t(on ? 'offer.on' : 'offer.off')}</span>`;
+// What can be ordered comes first in menus and lists; with the whole range on sale the order of products.json stays
+export const speciesInOrder = (ctx) => { const all = ctx.products.species.map((s) => s.key), on = (k) => ctx.speciesOnSale(k).length > 0; return [...all.filter(on), ...all.filter((k) => !on(k))]; };
+
+// Of these products: true = one can be ordered at a fixed price, 'quote' = only with a quote, which also confirms the availability, false = all sold out
+export const saleState = (ctx, items) => (items.some((it) => ctx.pricePerKg(it.id)) ? true : items.length ? 'quote' : false);
+export function saleTag(ctx, state) {
+  return `<span class="tag tag--${state ? 'on' : 'off'}">${ctx.t(state === 'quote' ? 'offer.onQuote' : state ? 'offer.on' : 'offer.off')}</span>`;
 }
 
 // Thin notice above the header on every page
@@ -154,18 +163,37 @@ export function offerStrip(ctx) {
   return `<aside class="strip" aria-label="${ctx.t('offer.eyebrow')}"><div class="wrap strip__in"><p>${ctx.t('offer.strip')}</p><a href="${href}">${ctx.t('offer.stripCta')}</a></div></aside>`;
 }
 
-// Minimum order, payment, transport, certificates
-export function offerTerms(ctx, { heading = 'h3' } = {}) {
-  return `<ul class="pillars pillars--4">${(ctx.raw('offer.terms') || []).map((p, i) => `<li class="rv rv-d${i}">${[icons.scale, icons.euro, icons.truck, icons.doc][i] || icons.check}<${heading} class="h3">${esc(p.t)}</${heading}><p>${esc(p.d)}</p></li>`).join('')}</ul>`;
+// Quantity, payment, delivery. path: 'offer.terms' for a product with a price, its own terms for a product by quote
+export function offerTerms(ctx, { heading = 'h3', path = 'offer.terms' } = {}) {
+  return `<ul class="pillars">${(ctx.raw(path) || []).map((p, i) => `<li class="rv rv-d${i}">${[icons.scale, icons.euro, icons.truck][i] || icons.check}<${heading} class="h3">${esc(p.t)}</${heading}><p>${esc(p.d)}</p></li>`).join('')}</ul>`;
 }
 
-// "€10.50 per kg of carcass", or "Price on request"
+// "€10.80 per kg", or "Price and availability confirmed by quote"
 export function priceLine(ctx, id, cls = 'price') {
   const p = ctx.pricePerKg(id);
-  return p ? `<span class="${cls}"><b>${esc(p)}</b> <span>${ctx.t('offer.perKg')}</span></span>` : `<span class="${cls} ${cls}--ask"><b>${ctx.t('offer.onRequest')}</b></span>`;
+  return p ? `<span class="${cls}"><b>${esc(p)}</b> <span>${ctx.t('offer.perKg')}</span></span>` : `<span class="${cls} ${cls}--ask"><b>${ctx.t('offer.byQuote')}</b></span>`;
 }
 
-// Search and share description of a page whose products are sold out right now ("Halal beef – Sold out. We are currently selling …")
+// The order form with one product already chosen
+export const orderUrl = (ctx, key) => `${ctx.url('quote')}?product=${key}`;
+
+// The main button of a page: with the whole range on sale a quote; now an order for lamb, and on the goat page a quote for kid goat.
+// On the order page it only goes up to the form: loading the page again would lose what the customer has typed
+export function mainCta(ctx) {
+  const here = ctx.page.key === 'quote' ? '#f-products' : '';
+  if (!ctx.limited) return { href: here || ctx.url('quote'), label: ctx.t('common.requestQuote'), short: ctx.t('nav.quote') };
+  const o = ctx.offers.find((x) => x.key === ctx.page.key) || ctx.offers[0];
+  const label = ctx.t(o.price == null ? 'offer.quote' : 'offer.order');
+  return { href: here || (o === ctx.offers[0] ? ctx.url('quote') : orderUrl(ctx, o.key)), label, short: label };
+}
+
+// Beside each product on sale: the approved sample certificate or, until there is one, a WhatsApp message that asks for it
+export function certLink(ctx, cls = 'link-arrow') {
+  const file = (ctx.site.offer || {}).sampleCertificate;
+  return `<a class="${cls}" href="${file ? ctx.rootFile(file) : waHref(ctx, ctx.raw('offer.cert.msg'))}" target="_blank" rel="noopener">${file ? icons.doc : icons.whatsapp}<span>${ctx.t(file ? 'offer.cert.view' : 'offer.cert.ask')}</span><span class="sr-only"> (${ctx.t('a11y.newTab')})</span></a>`;
+}
+
+// Search and share description of a page whose products are sold out right now ("Halal beef: sold out. We are currently selling …")
 export const goneDescription = (ctx, nameKey) => `${ctx.raw('offer.gone.meta').replace('{name}', strip(ctx.raw(nameKey)))} ${ctx.raw('offer.gone.d')}`;
 
 // In the page hero of something that is sold out: what can be ordered instead
@@ -179,7 +207,8 @@ export function waHref(ctx, text = '') {
 }
 
 export function btnQuote(ctx, { label, href, cls = '' } = {}) {
-  return `<a class="btn ${cls}" href="${href || ctx.url('quote')}">${label || ctx.t('common.requestQuote')}${icons.arrow}</a>`;
+  const main = mainCta(ctx);
+  return `<a class="btn ${cls}" href="${href || main.href}">${label || main.label}${icons.arrow}</a>`;
 }
 export function btnWa(ctx, { label, cls = 'btn--ghost' } = {}) {
   return `<a class="btn ${cls} btn--wa" href="${waHref(ctx)}" target="_blank" rel="noopener">${icons.whatsapp}<span>${label || ctx.t('common.whatsappUs')}</span><span class="sr-only"> (${ctx.t('a11y.newTab')})</span></a>`;
@@ -233,7 +262,7 @@ export function ctaBand(ctx) {
   <div class="wrap cta-band__grid">
     <div>
       <h2 class="h2" id="cta-title">${ctx.tm('cta.title')}</h2>
-      <p class="lead">${ctx.t('cta.lead')}</p>
+      <p class="lead">${ctx.t(!ctx.limited ? 'cta.lead' : `offer.form.${ctx.page.key === 'goat' ? 'goat' : 'lamb'}.lead`)}</p>
       <div class="actions">${btnQuote(ctx)}${btnWa(ctx)}</div>
     </div>
     <div>
@@ -283,7 +312,7 @@ export function header(ctx) {
       <picture><source media="(max-width: 640px)" srcset="${ctx.rootFile('assets/img/brand/compact.svg')}?v=${ctx.site.logo.v}" width="${ctx.site.logo.sizes.compact.w}" height="${ctx.site.logo.sizes.compact.h}">${logo(ctx, 'horizontal', '', 'brand__logo')}</picture>
     </a>
     <nav class="nav" aria-label="${ctx.t('nav.primary')}">
-      <ul class="nav__list">${n('lamb')}${n('beef')}${n('goat')}${n('turkey')}<li class="nav__sep" aria-hidden="true"></li>${n('wholeLamb')}${n('privateLabel')}${n('delivery')}</ul>
+      <ul class="nav__list">${speciesInOrder(ctx).map(n).join('')}<li class="nav__sep" aria-hidden="true"></li>${(ctx.limited ? ['delivery', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery']).map(n).join('')}</ul>
     </nav>
     <div class="hdr__tools">
       <div class="lang" data-lang>
@@ -292,15 +321,15 @@ export function header(ctx) {
           ${langs.map((l) => `<li><a href="${ctx.url(ctx.page.key, l)}" hreflang="${l}" lang="${l}" data-setlang="${l}"${l === ctx.lang ? ' aria-current="true"' : ''}>${esc(ctx.langNames[l])}<span>${l.toUpperCase()}</span></a></li>`).join('')}
         </ul>
       </div>
-      <button class="qbtn" type="button" data-drawer-open aria-label="${ctx.t('nav.quoteList')}">${icons.list}<span class="qbtn__count" data-qcount aria-hidden="true">0</span></button>
-      <a class="btn btn--sm hdr__cta" href="${ctx.url('quote')}">${ctx.t('nav.quote')}</a>
+      ${ctx.limited ? '' : `<button class="qbtn" type="button" data-drawer-open aria-label="${ctx.t('nav.quoteList')}">${icons.list}<span class="qbtn__count" data-qcount aria-hidden="true">0</span></button>`}
+      <a class="btn btn--sm hdr__cta" href="${mainCta(ctx).href}">${mainCta(ctx).short}</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="${ctx.t('nav.menu')}" data-burger><span></span></button>
     </div>
   </div>
 </header>
 <div class="mnav" id="mnav" hidden>
   <ul class="mnav__list">
-    ${['lamb', 'beef', 'goat', 'turkey', 'wholeLamb', 'privateLabel', 'delivery', 'contact'].map((k, i) => `<li><a href="${ctx.url(k)}"${ctx.page.key === k ? ' aria-current="page"' : ''}>${ctx.t('nav.' + k)}<span>0${i + 1}</span></a></li>`).join('')}
+    ${[...speciesInOrder(ctx), ...(ctx.limited ? ['delivery', 'contact', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery', 'contact'])].map((k, i) => `<li><a href="${ctx.url(k)}"${ctx.page.key === k ? ' aria-current="page"' : ''}>${ctx.t('nav.' + k)}<span>0${i + 1}</span></a></li>`).join('')}
   </ul>
   <div class="mnav__contact">
     ${btnQuote(ctx, { cls: 'btn--block' })}
@@ -332,8 +361,8 @@ export function footer(ctx) {
         <p>${ctx.t(ctx.limited ? 'offer.hero.lead' : 'footer.about')}</p>
         ${social ? `<div class="social" aria-label="${ctx.t('footer.follow')}">${social}</div>` : ''}
       </div>
-      <div><h2>${ctx.t('footer.products')}</h2><ul>${['lamb', 'beef', 'goat', 'turkey'].map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('species.' + k + '.halalName')}</a></li>`).join('')}</ul></div>
-      <div><h2>${ctx.t('footer.services')}</h2><ul>${['wholeLamb', 'privateLabel', 'delivery', 'quote'].map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('nav.' + k)}</a></li>`).join('')}</ul></div>
+      <div><h2>${ctx.t('footer.products')}</h2><ul>${speciesInOrder(ctx).map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('species.' + k + '.halalName')}</a></li>`).join('')}</ul></div>
+      <div><h2>${ctx.t('footer.services')}</h2><ul>${(ctx.limited ? ['quote', 'delivery', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery', 'quote']).map((k) => `<li><a href="${ctx.url(k)}">${ctx.t(k === 'quote' && ctx.limited ? 'offer.order' : 'nav.' + k)}</a></li>`).join('')}</ul></div>
       <div><h2>${ctx.t('footer.company')}</h2><ul><li><a href="${ctx.url('contact')}">${ctx.t('nav.contact')}</a></li><li><a href="${ctx.url('privacy')}">${ctx.t('footer.privacy')}</a></li></ul></div>
       <div class="ftr__reach"><h2>${ctx.t('footer.contact')}</h2>
         <ul class="ftr__contact">
@@ -355,17 +384,19 @@ export function footer(ctx) {
 
 function chrome(ctx) {
   return `<a class="wa-fab" href="${waHref(ctx)}" target="_blank" rel="noopener" aria-label="${ctx.t('a11y.whatsappFab')} (${ctx.t('a11y.newTab')})">${icons.whatsapp}<span>WhatsApp</span></a>
-<div class="actionbar">
-  <a class="btn" href="${ctx.url('quote')}">${ctx.t('nav.quote')}</a>
-  <a class="actionbar__ic actionbar__ic--wa" href="${waHref(ctx)}" target="_blank" rel="noopener" aria-label="${ctx.t('a11y.whatsappFab')}">${icons.whatsapp}</a>
+<div class="actionbar${ctx.page.key === 'quote' ? ' actionbar--form' : ''}">
+  ${ctx.page.key === 'quote' ? // below the form an order button would look like its send button: WhatsApp takes its place
+    `<a class="btn actionbar__ic--wa" href="${waHref(ctx)}" target="_blank" rel="noopener" aria-label="${ctx.t('a11y.whatsappFab')} (${ctx.t('a11y.newTab')})">${icons.whatsapp}<span>WhatsApp</span></a>`
+    : `<a class="btn" href="${mainCta(ctx).href}">${mainCta(ctx).short}</a>
+  <a class="actionbar__ic actionbar__ic--wa" href="${waHref(ctx)}" target="_blank" rel="noopener" aria-label="${ctx.t('a11y.whatsappFab')}">${icons.whatsapp}</a>`}
   <a class="actionbar__ic" href="tel:${ctx.site.phoneHref}" aria-label="${ctx.t('common.callUs')} ${esc(ctx.site.phone)}">${icons.phone}</a>
 </div>
-<div class="scrim" data-scrim></div>
+${ctx.limited ? '' : `<div class="scrim" data-scrim></div>
 <aside class="drawer" id="drawer" aria-labelledby="drawer-title" role="dialog" aria-modal="true" data-drawer>
   <div class="drawer__head"><h2 id="drawer-title">${ctx.t('drawer.title')}</h2><button class="drawer__x" type="button" data-drawer-close aria-label="${ctx.t('common.close')}">${icons.x}</button></div>
   <div class="drawer__body" data-drawer-body></div>
   <div class="drawer__foot"><a class="btn btn--block" href="${ctx.url('quote')}" data-drawer-send>${ctx.t('drawer.send')}${icons.arrow}</a><button class="btn btn--ghost btn--sm" type="button" data-drawer-clear>${ctx.t('drawer.clear')}</button></div>
-</aside>
+</aside>`}
 <div class="toast" role="status" aria-live="polite" data-toast></div>`;
 }
 
@@ -375,8 +406,13 @@ export function i18nPayload(ctx) {
   const O = ctx.site.offer || {};
   return {
     lang: ctx.lang, dir: ctx.dir,
-    // only while the rest of the range is sold out: what can be ordered, its price per kg and the order terms
-    offer: ctx.limited ? { products: Object.fromEntries(Object.entries(O.products).map(([id, p]) => [id, p.pricePerKg ?? null])), min: O.minOrderKg, free: O.freeTransportOverKg, deposit: O.depositPercent, t: { ...ctx.raw('offer.calc'), docs: ctx.raw('offer.docs'), kg: ctx.raw('offer.kg'), removed: ctx.raw('offer.removed'), code: ctx.raw('offer.code'), errItems: ctx.raw('offer.errItems') } } : null,
+    // only while the rest of the range is sold out: what can be ordered, its price per kg, the order terms and the texts of the order form
+    offer: ctx.limited ? {
+      products: Object.fromEntries(ctx.offers.map((o) => [o.key, { name: ctx.raw('offer.names.' + o.id), price: o.price, submit: ctx.raw(`offer.form.${o.key}.submit`), title: ctx.raw(`offer.form.${o.key}.sum`) }])),
+      custom: { submit: ctx.raw('offer.form.goat.submit'), title: ctx.raw('offer.form.goat.sum') }, // lamb outside the area with delivery included: a quote request
+      min: O.minOrderKg, deposit: O.depositPercent, included: O.deliveryIncluded,
+      t: { ...ctx.raw('offer.calc'), code: ctx.raw('offer.code'), errMin: ctx.raw('offer.form.errMin'), errKg: ctx.raw('offer.form.errKg'), errDate: ctx.raw('offer.form.errDate'), vat: ctx.raw('offer.form.vat'), street: ctx.raw('offer.form.street'), product: ctx.raw('quote.products.product'), yes: ctx.raw('delivery.check.yes'), no: ctx.raw('delivery.check.no'), order: ctx.raw('offer.order'), quote: ctx.raw('offer.quote') },
+    } : null,
     urls: { quote: ctx.url('quote'), privacy: ctx.url('privacy'), wholeLamb: ctx.url('wholeLamb') },
     site: { email: ctx.site.email, wa: ctx.site.whatsappNumber, phone: ctx.site.phone },
     form: { provider: ctx.site.form.provider, endpoint: ctx.site.form.endpoint, accessKey: ctx.site.form.accessKey },
@@ -436,7 +472,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="icon" href="${ctx.rootFile('favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${ctx.rootFile('apple-touch-icon.png')}">
 <link rel="manifest" href="${ctx.rootFile('site.webmanifest')}">
-<noscript><style>.wa-fab,.actionbar{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}</style></noscript>
+<noscript><style>.wa-fab,.actionbar{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}[data-quote],[data-delivery-check]{display:none!important}</style></noscript>
 ${fontLinks(ctx)}
 <link rel="stylesheet" href="${ctx.asset('assets/css/site.css')}">
 ${ld}
