@@ -15,8 +15,9 @@ export const PAGES = [
 ];
 
 export const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-// *emphasis* → <em>, after escaping
-export const em = (v) => esc(v).replace(/\*(.+?)\*/g, '<em>$1</em>');
+// *emphasis* → <em>, after escaping. Two short first words stay together, so that no single coloured word hangs at the end of a line
+// (long pairs may part: joined they would not fit on a small phone)
+export const em = (v) => esc(v).replace(/\*(.+?)\*/g, (_, t) => `<em>${t.replace(/^\S+ \S+/, (m) => (m.length < 16 ? m.replace(' ', '&nbsp;') : m))}</em>`);
 export const strip = (v) => String(v ?? '').replace(/\*/g, '');
 
 export function get(obj, path) {

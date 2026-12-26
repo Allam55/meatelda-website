@@ -3,6 +3,7 @@
 //   - content pushed outside the viewport (clipped buttons, shifted pages, horizontal scroll)
 //   - text cut off inside its own box
 //   - two pieces of text drawn on top of each other
+//   - the tails of letters (long in Arabic) reaching into a badge, a button or other text below or above
 //   - lines of a heading packed so tightly that glyphs/diacritics collide
 //   - a phone number, e-mail address or quote reference broken over two lines
 //   - a word broken in the middle over two lines (a soft-hyphen break is fine)
@@ -115,7 +116,7 @@ const PROBE = (mode) => {
     if (!el || inSvg(el) || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|OPTION)$/.test(el.tagName) || hidden(el) || srOnly(el)) continue;
     const fa = fixedAnc(el);
     range.selectNodeContents(n);
-    for (const r of range.getClientRects()) { if (r.width < 3 || r.height < 3) continue; boxes.push({ el, fa, l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY, fs: parseFloat(styleOf(el).fontSize) }); }
+    for (const r of range.getClientRects()) { if (r.width < 3 || r.height < 3) continue; boxes.push({ n, el, fa, l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY, fs: parseFloat(styleOf(el).fontSize) }); }
   }
   boxes.sort((a, b) => a.t - b.t);
   const seenPair = new Set();
@@ -134,6 +135,38 @@ const PROBE = (mode) => {
         out.push({ k: 'text-overlap', d: `${desc(a.el)} "${txt(a.el)}" ✕ ${desc(b.el)} "${txt(b.el)}" (${Math.round(w)}×${Math.round(h)}px)` });
       }
     }
+  }
+  // 4b. the letters themselves: each line that comes close to a badge, a button or other text is drawn on a canvas, and its ink is compared
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  const inkOf = (x) => { // the drawn line: which points are ink, in page coordinates
+    if (x.ink) return x.ink;
+    const st = styleOf(x.el), R = document.createRange(), mid = (x.t + x.b) / 2 - scrollY; let from = -1, to = -1;
+    for (const m of x.n.nodeValue.matchAll(/\S+/g)) { R.setStart(x.n, m.index); R.setEnd(x.n, m.index + m[0].length); if ([...R.getClientRects()].some((q) => q.top <= mid && q.bottom >= mid && q.right > x.l - 1 && q.left < x.r + 1)) { if (from < 0) from = m.index; to = m.index + m[0].length; } }
+    if (from < 0) return (x.ink = null);
+    let t = x.n.nodeValue.slice(from, to).replace(/\s+/g, ' '); if (st.textTransform === 'uppercase') t = t.toLocaleUpperCase(document.documentElement.lang);
+    const pad = Math.ceil(x.fs), W = Math.ceil(x.r - x.l) + 2 * pad, H = Math.ceil(x.b - x.t) + 2 * pad, k = 2;
+    cv.width = W * k; cv.height = H * k; cx.scale(k, k); cx.font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`; cx.direction = st.direction; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
+    if ('letterSpacing' in cx) cx.letterSpacing = st.letterSpacing === 'normal' ? '0px' : st.letterSpacing;
+    const m = cx.measureText(t), base = pad + (x.b - x.t - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+    cx.fillText(t, pad, base); const d = cx.getImageData(0, 0, cv.width, cv.height).data, w = cv.width, h = cv.height;
+    return (x.ink = { at: (px, py) => { const i = Math.round((px - x.l + pad) * k), j = Math.round((py - x.t + pad) * k); return i >= 0 && j >= 0 && i < w && j < h && d[(j * w + i) * 4 + 3] > 110; } });
+  };
+  const near = (x) => ({ l: x.l, r: x.r, t: x.t - x.fs * 0.3, b: x.b + x.fs * 0.3 });
+  const points = (a, L, R, T, B, other) => { const ink = inkOf(a); if (!ink) return 0; let c = 0; for (let py = T; py < B; py += 0.5) for (let px = L; px < R; px += 0.5) if (ink.at(px, py) && (!other || other(px, py))) c++; return c; };
+  const badges = [...document.querySelectorAll('body *')].filter((e) => { if (inSvg(e) || /^(IMG|SVG|VIDEO|SCRIPT|STYLE)$/i.test(e.tagName)) return false; const q = e.getBoundingClientRect(); if (q.width < 12 || q.height < 10 || q.height > 90 || q.width > 460) return false; const s = styleOf(e); const bg = /rgba?\(([^)]+)\)/.exec(s.backgroundColor), al = bg ? +(bg[1].split(',')[3] ?? 1) : 0; return (al > 0.2 || (parseFloat(s.borderTopWidth) >= 1 && parseFloat(s.borderBottomWidth) >= 1 && !/, 0\)$/.test(s.borderTopColor))) && !hidden(e) && !srOnly(e); }).map((e) => { const q = e.getBoundingClientRect(); return { e, fa: fixedAnc(e), l: q.left, r: q.right, t: q.top + scrollY, b: q.bottom + scrollY }; });
+  const seenInk = new Set();
+  const tail = (a, what, c) => { const key = desc(a.el) + '|' + what; if (seenInk.has(key)) return; seenInk.add(key); out.push({ k: 'letters-covered', d: `${desc(a.el)} "${txt(a.el)}" reaches into ${what} (${c} points)` }); };
+  for (const a of boxes) {
+    const A = near(a);
+    for (const q of badges) {
+      if (q.fa !== a.fa || q.e.contains(a.el) || a.el.contains(q.e) || q.b < A.t || q.t > A.b || q.r < A.l || q.l > A.r) continue;
+      const c = points(a, Math.max(a.l - 2, q.l), Math.min(a.r + 2, q.r), Math.max(A.t, q.t), Math.min(A.b, q.b)); if (c > 1) tail(a, `${desc(q.e)} "${txt(q.e)}"`, c);
+    }
+  }
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length && boxes[j].t < boxes[i].b + boxes[i].fs * 0.3; j++) {
+    const a = boxes[i], b = boxes[j]; if (a.el === b.el || a.fa !== b.fa || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+    const A = near(a), B = near(b), L = Math.max(a.l, b.l) - 1, R = Math.min(a.r, b.r) + 1, T = Math.max(A.t, B.t), D = Math.min(A.b, B.b); if (R - L < 2 || D - T < 1) continue;
+    const ib = inkOf(b); if (!ib) continue; const c = points(a, L, R, T, D, (px, py) => ib.at(px, py)); if (c > 1) tail(a, `${desc(b.el)} "${txt(b.el)}"`, c);
   }
   // 6. text drawn over a photo or logo (<img>), e.g. a headline running into the hero picture
   const imgs = [...document.querySelectorAll('img')].filter((im) => !hidden(im) && !fixedAnc(im)).map((im) => {

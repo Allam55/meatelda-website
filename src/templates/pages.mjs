@@ -28,7 +28,7 @@ function offerCards(ctx) {
         <div class="offer__media${key === 'lamb' ? '' : ' offer__media--art'}">${media}</div>
         <div class="offer__body">
           <p class="offer__top">${saleTag(ctx, price == null ? 'quote' : true)}${halalChip(ctx)}</p>
-          <h2 class="offer__name"><a href="${page}">${ctx.t('offer.names.' + id)}</a></h2>
+          <h2 class="offer__name"><a href="${page}">${ctx.t('offer.names.' + id).replace('Kid Goat', 'Kid&nbsp;Goat')}</a></h2>
           <p class="offer__price">${priceLine(ctx, id)}</p>
           ${price == null ? '' : `<ul class="offer__facts"><li>${icons.scale}<span>${ctx.t('offer.min')}</span></li><li>${icons.truck}<span>${ctx.t('offer.included')}</span></li></ul>
           <p class="offer__vat">${ctx.t('offer.vat')}</p>`}
