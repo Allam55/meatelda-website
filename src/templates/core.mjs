@@ -163,9 +163,9 @@ export function offerStrip(ctx) {
   return `<aside class="strip" aria-label="${ctx.t('offer.eyebrow')}"><div class="wrap strip__in"><p>${ctx.t('offer.strip')}</p><a href="${href}">${ctx.t('offer.stripCta')}</a></div></aside>`;
 }
 
-// Quantity, payment, delivery. path: 'offer.terms' for a product with a price, its own terms for a product by quote
+// Quantity, payment, delivery. path: 'offer.terms' for a product with a price (its box about delivery leads to the check of the address), its own terms for a product by quote
 export function offerTerms(ctx, { heading = 'h3', path = 'offer.terms' } = {}) {
-  return `<ul class="pillars">${(ctx.raw(path) || []).map((p, i) => `<li class="rv rv-d${i}">${[icons.scale, icons.euro, icons.truck][i] || icons.check}<${heading} class="h3">${esc(p.t)}</${heading}><p>${esc(p.d)}</p></li>`).join('')}</ul>`;
+  return `<ul class="pillars">${(ctx.raw(path) || []).map((p, i) => `<li class="rv rv-d${i}">${[icons.scale, icons.euro, icons.truck][i] || icons.check}<${heading} class="h3">${esc(p.t)}</${heading}><p>${esc(p.d)}</p>${i === 2 && path === 'offer.terms' ? `<a class="link-arrow" href="${ctx.url('delivery')}#check">${ctx.t('home.delivery.cta')}${icons.arrow}</a>` : ''}</li>`).join('')}</ul>`;
 }
 
 // "€10.80 per kg", or "Price and availability confirmed by quote"
@@ -177,14 +177,15 @@ export function priceLine(ctx, id, cls = 'price') {
 // The order form with one product already chosen
 export const orderUrl = (ctx, key) => `${ctx.url('quote')}?product=${key}`;
 
-// The main button of a page: with the whole range on sale a quote; now an order for lamb, and on the goat page a quote for kid goat.
-// On the order page it only goes up to the form: loading the page again would lose what the customer has typed
+// On the order page a link to the form only goes up to it: loading the page again would lose what the customer has typed
+const quoteUrl = (ctx) => (ctx.page.key === 'quote' ? '#f-products' : ctx.url('quote'));
+
+// The main button of a page: with the whole range on sale a quote; now an order for lamb, and on the goat page a quote for kid goat
 export function mainCta(ctx) {
-  const here = ctx.page.key === 'quote' ? '#f-products' : '';
-  if (!ctx.limited) return { href: here || ctx.url('quote'), label: ctx.t('common.requestQuote'), short: ctx.t('nav.quote') };
+  if (!ctx.limited) return { href: quoteUrl(ctx), label: ctx.t('common.requestQuote'), short: ctx.t('nav.quote') };
   const o = ctx.offers.find((x) => x.key === ctx.page.key) || ctx.offers[0];
   const label = ctx.t(o.price == null ? 'offer.quote' : 'offer.order');
-  return { href: here || (o === ctx.offers[0] ? ctx.url('quote') : orderUrl(ctx, o.key)), label, short: label };
+  return { href: o === ctx.offers[0] ? quoteUrl(ctx) : orderUrl(ctx, o.key), label, short: label };
 }
 
 // Beside each product on sale: the approved sample certificate or, until there is one, a WhatsApp message that asks for it
@@ -262,7 +263,7 @@ export function ctaBand(ctx) {
   <div class="wrap cta-band__grid">
     <div>
       <h2 class="h2" id="cta-title">${ctx.tm('cta.title')}</h2>
-      <p class="lead">${ctx.t(!ctx.limited ? 'cta.lead' : `offer.form.${ctx.page.key === 'goat' ? 'goat' : 'lamb'}.lead`)}</p>
+      <p class="lead">${ctx.t(!ctx.limited ? 'cta.lead' : `offer.form.${(ctx.offers.find((o) => o.key === ctx.page.key) || ctx.offers[0]).key}.lead`)}</p>
       <div class="actions">${btnQuote(ctx)}${btnWa(ctx)}</div>
     </div>
     <div>
@@ -362,7 +363,7 @@ export function footer(ctx) {
         ${social ? `<div class="social" aria-label="${ctx.t('footer.follow')}">${social}</div>` : ''}
       </div>
       <div><h2>${ctx.t('footer.products')}</h2><ul>${speciesInOrder(ctx).map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('species.' + k + '.halalName')}</a></li>`).join('')}</ul></div>
-      <div><h2>${ctx.t('footer.services')}</h2><ul>${(ctx.limited ? ['quote', 'delivery', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery', 'quote']).map((k) => `<li><a href="${ctx.url(k)}">${ctx.t(k === 'quote' && ctx.limited ? 'offer.order' : 'nav.' + k)}</a></li>`).join('')}</ul></div>
+      <div><h2>${ctx.t('footer.services')}</h2><ul>${(ctx.limited ? ['quote', 'delivery', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery', 'quote']).map((k) => `<li><a href="${k === 'quote' ? quoteUrl(ctx) : ctx.url(k)}">${ctx.t(k === 'quote' && ctx.limited ? 'offer.order' : 'nav.' + k)}</a></li>`).join('')}</ul></div>
       <div><h2>${ctx.t('footer.company')}</h2><ul><li><a href="${ctx.url('contact')}">${ctx.t('nav.contact')}</a></li><li><a href="${ctx.url('privacy')}">${ctx.t('footer.privacy')}</a></li></ul></div>
       <div class="ftr__reach"><h2>${ctx.t('footer.contact')}</h2>
         <ul class="ftr__contact">
@@ -395,7 +396,7 @@ ${ctx.limited ? '' : `<div class="scrim" data-scrim></div>
 <aside class="drawer" id="drawer" aria-labelledby="drawer-title" role="dialog" aria-modal="true" data-drawer>
   <div class="drawer__head"><h2 id="drawer-title">${ctx.t('drawer.title')}</h2><button class="drawer__x" type="button" data-drawer-close aria-label="${ctx.t('common.close')}">${icons.x}</button></div>
   <div class="drawer__body" data-drawer-body></div>
-  <div class="drawer__foot"><a class="btn btn--block" href="${ctx.url('quote')}" data-drawer-send>${ctx.t('drawer.send')}${icons.arrow}</a><button class="btn btn--ghost btn--sm" type="button" data-drawer-clear>${ctx.t('drawer.clear')}</button></div>
+  <div class="drawer__foot"><a class="btn btn--block" href="${quoteUrl(ctx)}" data-drawer-send>${ctx.t('drawer.send')}${icons.arrow}</a><button class="btn btn--ghost btn--sm" type="button" data-drawer-clear>${ctx.t('drawer.clear')}</button></div>
 </aside>`}
 <div class="toast" role="status" aria-live="polite" data-toast></div>`;
 }
@@ -472,7 +473,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="icon" href="${ctx.rootFile('favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${ctx.rootFile('apple-touch-icon.png')}">
 <link rel="manifest" href="${ctx.rootFile('site.webmanifest')}">
-<noscript><style>.wa-fab,.actionbar{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}[data-quote],[data-delivery-check]{display:none!important}</style></noscript>
+<noscript><style>.wa-fab,.actionbar{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}[data-quote],[data-delivery-check],#check .lead{display:none!important}</style></noscript>
 ${fontLinks(ctx)}
 <link rel="stylesheet" href="${ctx.asset('assets/css/site.css')}">
 ${ld}

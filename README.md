@@ -82,6 +82,9 @@ The `MEL-…` part is the reference shown to the customer. The line holds no nam
 GitHub Pages cannot process forms, so the form uses **Web3Forms** (free):
 1. Go to https://web3forms.com, enter the inbox that should receive quote requests (e.g. info@meatelda.com), copy the access key from the email.
 2. Paste it into `src/data/site.json` → `form.accessKey`, then `node tools/deploy.mjs`.
+3. With the key set, the request goes only to that inbox: the customer sees the reference on the screen but gets no email. Send it the
+   same day (the message "Request received" of the order desk), or switch on the automatic reply at Web3Forms (Form Settings →
+   Autoresponder, with a copy of the request; this needs a paid plan). Send one test request to your own address first.
 
 Until a key is set, the form still works: it prepares the full request and lets the customer send it by
 email or WhatsApp with one click. The privacy notice follows this setting (`offer.privacy.sent` while no service is set).

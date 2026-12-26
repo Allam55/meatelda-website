@@ -78,7 +78,7 @@
     D.addEventListener('click', (e) => { if (!e.target.closest('[data-lang]')) closeLang(); });
   }
 
-  const lock = (on) => root.classList.toggle('is-locked', on); // the page stands still behind the open menu, drawer or large photo
+  const lock = (on) => root.classList.toggle('is-locked', on || D.body.classList.contains('menu-open')); // the page stands still behind the open menu, drawer or large photo
 
   /* ---------- Mobile menu ---------- */
   const burger = $('[data-burger]');
@@ -86,23 +86,26 @@
   const setMenu = (open) => { if (!burger || !mnav) return; mnav.hidden = !open; burger.setAttribute('aria-expanded', String(open)); D.body.classList.toggle('menu-open', open); lock(open); };
   if (burger) burger.addEventListener('click', () => setMenu(mnav.hidden));
   if (mnav) $$('a', mnav).forEach((a) => a.addEventListener('click', () => setMenu(false))); // also for a link to a place on this page
+  addEventListener('resize', () => { if (mnav && !mnav.hidden && !burger.getClientRects().length) setMenu(false); }); // the wide header has no menu button: turning a tablet closes the menu and the page scrolls again
   D.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (mnav && !mnav.hidden) { setMenu(false); burger.focus(); } closeLang(); closeDrawer(); } });
 
   /* ---------- What can be ordered now (src/data/offer.json; null when the whole range is on sale) ---------- */
   const OFFER = I.offer || null;
   // kilograms typed in any of the site's languages: 3000, 3.000, 3,000, 3 000 and ٣٠٠٠ are all three thousand; 3000,5 keeps its half;
   // "3 t", "3,5 Tonnen", "3 tuny", "3 bin" and "3 أطنان" are tonnes. Only a word for tonne (or thousand) counts, not every word with t: "3000 to 5000",
-  // "3000 total" and "100 tane" stay kilograms. Of a range the first number counts: "3-5 t" is 3 tonnes
-  const TONNES = /^[\d.,\s'’]+(?:(?:to|bis|až|do|a|à|ile|إلى|الى|[-–])\s*[\d.,]+\s*)?(?:t[nm]?(?![a-zà-ž])|to(?![a-zà-ž]|\s*\d)|mt(?![a-zà-ž])|metri|mil(?:a|le)?(?![a-zà-ž])|bin(?![a-zà-ž])|ton|tun|tis|tsd|tau|tho|طن|[أا]طن|[أا]لف|[آا]لاف)/i;
+  // "3000 total" and "100 tane" stay kilograms. Of a range the first number counts: "3-5 t" is 3 tonnes. "3 bin 500 kg" and "3 t 500 kg" are 3500
+  const TONNES = /^[\d.,\s'’]+(?:(?:to|bis|až|do|a|à|ile|إلى|الى|[-–])\s*[\d.,]+\s*)?(?:t[nm]?(?![a-zà-ž])|to(?![a-zà-ž]|\s*\d)|mt(?![a-zà-ž])|metri|mil(?:a|le)?(?![a-zà-ž])|bin(?![a-zà-ž])|ton|tun|tis|tsd|tau|tho|طن|[أا]طن|[أا]لف|[آأا]لاف)/i;
   const kgOf = (v) => {
-    let s = String(v ?? '').replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0)
+    const s = String(v ?? '').trim().replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0)
       .replace(/[٬،]/g, ',').replace(/٫/g, '.');
-    const tonnes = TONNES.test(s);
-    s = s.replace(/[\s'’]/g, '');
-    const dot = s.lastIndexOf('.'), com = s.lastIndexOf(',');
-    if (dot > 0 && com > 0) s = dot > com ? s.replace(/,/g, '') : s.replace(/\./g, ''); // 3.000,50 or 3,000.50: the last one is the decimal sign
-    else if (!tonnes) s = s.replace(/[.,](?=\d{3}(?!\d))/g, '');
-    const n = Math.round(parseFloat(s.replace(',', '.')) * (tonnes ? 1000 : 1) * 100) / 100;
+    const word = TONNES.exec(s), tonnes = !!word;
+    const more = word && /^[\p{L}.]*\s*(?:و\s*)?(\d{3})(?!\d)\s*(?:kg|kil|chil|ك[غجيل]|[.,]?$)/iu.exec(s.slice(word[0].length)); // kilograms or nothing: "3 t 250 ks" are pieces
+    // the number at the start and nothing behind it: neither the full stop of "3,5 tis. kg" nor the comma of "3.5 t, chilled" belongs to it
+    let d = ((/^\d{1,3}(?:[\s'’.,]\d{3}(?!\d))+(?:[.,]\d+)?|^\d+(?:[.,]\d+)?/.exec(s) || [''])[0]).replace(/[\s'’]/g, '');
+    const dot = d.lastIndexOf('.'), com = d.lastIndexOf(',');
+    if (dot > 0 && com > 0) d = dot > com ? d.replace(/,/g, '') : d.replace(/\./g, ''); // 3.000,50 or 3,000.50: the last one is the decimal sign
+    else if (!tonnes) d = d.replace(/[.,](?=\d{3}(?!\d))/g, '');
+    const n = Math.round(parseFloat(d.replace(',', '.')) * (tonnes ? 1000 : 1) * 100) / 100 + (more ? +more[1] : 0);
     return n > 0 && n < 1e7 ? n : 0;
   };
   const intl = I.lang === 'ar' ? 'ar-u-nu-latn' : (I.lang || 'en');
@@ -151,7 +154,7 @@
   function openDrawer() { if (!drawer) return; lastFocus = D.activeElement; renderDrawer(); drawer.classList.add('is-open'); scrim.classList.add('is-on'); lock(true); setTimeout(() => $('[data-drawer-close]', drawer).focus(), 50); }
   function closeDrawer() { if (!drawer || !drawer.classList.contains('is-open')) return; drawer.classList.remove('is-open'); scrim.classList.remove('is-on'); lock(false); lastFocus && lastFocus.focus && lastFocus.focus(); }
   $$('[data-drawer-open]').forEach((b) => b.addEventListener('click', openDrawer));
-  $$('[data-drawer-close]').forEach((b) => b.addEventListener('click', closeDrawer));
+  $$('[data-drawer-close], [data-drawer-send]').forEach((b) => b.addEventListener('click', closeDrawer));
   scrim && scrim.addEventListener('click', closeDrawer);
   $$('[data-drawer-clear]').forEach((b) => b.addEventListener('click', () => Q.clear()));
   drawer && drawer.addEventListener('keydown', (e) => {
@@ -179,7 +182,7 @@
     $$('.qitem', container).forEach((li) => {
       const u = li.dataset.uid;
       $('[data-remove]', li).addEventListener('click', () => Q.remove(u));
-      $$('[data-f]', li).forEach((inp) => inp.addEventListener('input', () => Q.update(u, { [inp.dataset.f]: inp.value })));
+      $$('[data-f]', li).forEach((inp) => inp.addEventListener('input', () => { Q.update(u, { [inp.dataset.f]: inp.value }); if (drawer && drawer.contains(inp)) renderQuoteList(); }));
     });
   }
   function renderDrawer() {
@@ -578,6 +581,8 @@
     now = start;
     if (!el('kg').value) el('kg').value = kgs[start]; // otherwise the browser has kept what was typed before a reload
     choose(start);
+    // "3,5 t" becomes 3 500 when the customer leaves the field: they see how it was understood, for kid goat too, where no total is shown
+    el('kg').addEventListener('change', () => { const kg = kgOf(el('kg').value); if (kg && /[^\d.,\s'’]/.test(el('kg').value.replace(/\s*kg\.?\s*$/i, ''))) el('kg').value = fmtNum(kg); });
     qform.addEventListener('input', render);
     qform.addEventListener('change', render);
     addEventListener('pageshow', () => { const r = picks.find((x) => x.checked); if (r && r.value !== now) choose(r.value); else render(); }); // back button: the browser fills in what was typed
@@ -627,6 +632,8 @@
     ul.innerHTML = list.map((it) => itemRow(it, { full: true })).join('');
     $('[data-qempty]', qform).hidden = list.length > 0;
     dropResult();
+    const sum = $('[data-errsum]', qform);
+    if (list.length && sum.textContent === T.errItems) sum.hidden = true;
     bindRows(ul);
   }
   if (qform && !OFFER) {
