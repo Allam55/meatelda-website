@@ -273,7 +273,7 @@ body.menu-open .strip { display: none; }
 .shot a:hover img { transform: scale(1.03); }
 .shot a:focus-visible { outline-offset: -4px; }
 .shot--tall { grid-row: span 2; aspect-ratio: auto; }
-.shots.is-short .shot--rest { display: none; } /* until the button below is pressed */
+.shots.is-short .shot--rest { display: none; } /* until the button below is pressed; without JavaScript a <noscript> style shows them */
 .shots__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-top: clamp(0.9rem, 0.7rem + 0.8vw, 1.35rem); }
 .shots__foot p { color: var(--ink-2); font-size: 0.875rem; }
 @media (min-width: 900px) {

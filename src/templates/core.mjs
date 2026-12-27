@@ -474,7 +474,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="icon" href="${ctx.rootFile('favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${ctx.rootFile('apple-touch-icon.png')}">
 <link rel="manifest" href="${ctx.rootFile('site.webmanifest')}">
-<noscript><style>.wa-fab,.actionbar{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}[data-quote],[data-delivery-check],#check .lead{display:none!important}</style></noscript>
+<noscript><style>.wa-fab,.actionbar{opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}.shots .shot--rest{display:block!important}[data-quote],[data-delivery-check],#check .lead{display:none!important}</style></noscript>
 ${fontLinks(ctx)}
 <link rel="stylesheet" href="${ctx.asset('assets/css/site.css')}">
 ${ld}

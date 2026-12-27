@@ -41,7 +41,7 @@ function offerCards(ctx) {
 
 /* Real photos and the video from the slaughterhouse, with the live video and the certificate next to them. The first photo (upright) stands beside
    the video, six more follow, a button opens the rest. A multiple of six after the first photo keeps every row full, on phones and on computers.
-   Captions: offer.gallery.shots. Without JavaScript all photos are there and open as files. */
+   Captions: offer.gallery.shots. Without JavaScript all photos are there (<noscript> style in core.mjs) and open as files. */
 const SHOTS = ['cold-room-aisle', 'wrapped-cold-room', 'cold-room', 'wrapped-labelled', 'cold-room-rows', 'wrapped-cooling', 'partner-dock',
   'wrapped-row', 'wrapped-side', 'wrapped-rails', 'wrapped-close', 'cold-room-close', 'fresh-row', 'fresh-close', 'partner-hall', 'partner-building', 'partner-drive', 'partner-outside', 'partner-yard'];
 const SHOTS_FIRST = 7;
@@ -56,7 +56,7 @@ function gallerySection(ctx, idx = '') {
       <div>${eyebrow(idx, esc(G.eyebrow))}<h2 class="h2" id="gallery-title">${em(G.title)}</h2></div>
       <p class="lead">${esc(G.lead)}</p>
     </div>
-    <ul class="shots">
+    <ul class="shots is-short">
       ${!ctx.site.video ? '' : `<li class="shots__video" data-video><video controls preload="none" playsinline muted data-poster="${ctx.asset('assets/video/cold-room.jpg')}" width="1024" height="576" aria-label="${esc(G.video)}"><source src="${ctx.asset('assets/video/cold-room.mp4')}" type="video/mp4"></video><button class="shots__play" type="button" data-play hidden><span aria-hidden="true">${icons.play}</span><b>${esc(G.video)}</b><span class="sr-only">${colon(ctx)}${esc(G.play)}</span></button></li>`}
       ${shots.map((n, i) => `<li class="shot${i ? '' : ' shot--tall'}${i < SHOTS_FIRST ? '' : ' shot--rest'}"><a href="${photoFile(ctx, n)}" data-shot="${i}" data-cap="${esc(G.shots[n])}" data-w="${ctx.site.photos[n].w}" data-h="${ctx.site.photos[n].h}" aria-label="${esc(G.open)}${colon(ctx)}${esc(G.shots[n])}">${photo(ctx, n, { sizes: '(min-width: 900px) 32vw, 46vw', alt: G.shots[n] })}</a></li>`).join('')}
     </ul>
