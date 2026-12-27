@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Web versions of the brand photos.
 
-    python tools/photo-build.py
+    python tools/photo-build.py [name ...]     only these photos; without names all of them
 
 Sources live in design/photos/ (kept in the repository, never published). For every photo listed in JOBS this
 writes src/assets/img/photo/<name>-<width>.{avif,webp,jpg} and records sizes plus a tiny blurred placeholder in
@@ -11,6 +11,8 @@ import base64
 import io
 import json
 import os
+import sys
+from concurrent.futures import ThreadPoolExecutor
 
 from PIL import Image, ImageFilter
 
@@ -28,32 +30,53 @@ JOBS = {
     'cold-room-aisle': ('cold-room-aisle.jpg', [480, 768]),
     'partner-outside': ('partner-outside.jpg', [480, 668]),
     'partner-yard': ('partner-yard.jpg', [480, 768, 1167]),
+    'wrapped-cold-room': ('wrapped-cold-room.jpg', [480, 768, 1152, 1488]),
+    'wrapped-labelled': ('wrapped-labelled.jpg', [480, 768, 986]),
+    'wrapped-cooling': ('wrapped-cooling.jpg', [480, 768, 948]),
+    'wrapped-row': ('wrapped-row.jpg', [480, 768, 951]),
+    'wrapped-side': ('wrapped-side.jpg', [480, 768, 969]),
+    'wrapped-rails': ('wrapped-rails.jpg', [480, 768, 960]),
+    'wrapped-close': ('wrapped-close.jpg', [480, 768, 983]),
+    'fresh-row': ('fresh-row.jpg', [480, 768, 960]),
+    'fresh-close': ('fresh-close.jpg', [480, 768, 960]),
+    'partner-hall': ('partner-hall.jpg', [480, 768, 1200]),
+    'partner-dock': ('partner-dock.jpg', [480, 768, 1075]),
+    'partner-building': ('partner-building.jpg', [480, 768, 1152]),
+    'partner-drive': ('partner-drive.jpg', [480, 768, 1152, 1376]),
 }
+
+
+def build(name):
+    src, widths = JOBS[name]
+    im = Image.open(os.path.join(SRC, src)).convert('RGB')
+    widths = [w for w in widths if w <= im.width]
+    for w in widths:
+        h = round(im.height * w / im.width)
+        r = im if w == im.width else im.resize((w, h), Image.LANCZOS)
+        r = r.filter(ImageFilter.UnsharpMask(radius=1.0, percent=35, threshold=2))  # restore crispness after scaling
+        base = os.path.join(OUT, f'{name}-{w}')
+        r.save(base + '.avif', quality=55, speed=4)
+        r.save(base + '.webp', quality=78, method=6)
+        r.save(base + '.jpg', quality=80, optimize=True, progressive=True)
+        sizes = {ext: os.path.getsize(base + '.' + ext) // 1024 for ext in ('avif', 'webp', 'jpg')}
+        print(f'{name}-{w}: {sizes} KB')
+    tiny = im.resize((32, round(32 * im.height / im.width)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
+    buf = io.BytesIO()
+    tiny.save(buf, 'WEBP', quality=40)
+    return {'w': im.width, 'h': im.height, 'widths': widths, 'lqip': 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()}
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    meta = {}
-    for name, (src, widths) in JOBS.items():
-        im = Image.open(os.path.join(SRC, src)).convert('RGB')
-        widths = [w for w in widths if w <= im.width]
-        for w in widths:
-            h = round(im.height * w / im.width)
-            r = im if w == im.width else im.resize((w, h), Image.LANCZOS)
-            r = r.filter(ImageFilter.UnsharpMask(radius=1.0, percent=35, threshold=2))  # restore crispness after scaling
-            base = os.path.join(OUT, f'{name}-{w}')
-            r.save(base + '.avif', quality=55, speed=4)
-            r.save(base + '.webp', quality=78, method=6)
-            r.save(base + '.jpg', quality=80, optimize=True, progressive=True)
-            sizes = {ext: os.path.getsize(base + '.' + ext) // 1024 for ext in ('avif', 'webp', 'jpg')}
-            print(f'{name}-{w}: {sizes} KB')
-        tiny = im.resize((32, round(32 * im.height / im.width)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
-        buf = io.BytesIO()
-        tiny.save(buf, 'WEBP', quality=40)
-        meta[name] = {'w': im.width, 'h': im.height, 'widths': widths,
-                      'lqip': 'data:image/webp;base64,' + base64.b64encode(buf.getvalue()).decode()}
+    names = sys.argv[1:] or list(JOBS)
+    for n in names:
+        if n not in JOBS:
+            raise SystemExit(f'{n}: not in JOBS')
+    meta = json.load(open(DATA, encoding='utf-8')) if os.path.exists(DATA) else {}
+    with ThreadPoolExecutor(4) as pool:
+        meta.update(zip(names, pool.map(build, names)))
     with open(DATA, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump(meta, f, indent=1)
+        json.dump({n: meta[n] for n in JOBS if n in meta}, f, indent=1)
         f.write('\n')
     print('wrote', os.path.relpath(DATA, ROOT))
 

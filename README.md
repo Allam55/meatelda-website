@@ -17,8 +17,9 @@ and distributors. No frameworks, no build dependencies: Node.js 18+ is the only 
 | Check every language version (links, hreflang, leftovers) | `node tools/verify-site.mjs` |
 | Check layout in every language and width (overlaps, cut-off text, overflow) | `node tools/layout-check.mjs` (serve `dist/` on port 8091 first) |
 | Rebuild the vector logo set (ME monogram, lockups, favicon) | `node tools/logo-build.mjs --preview` |
-| Make web versions of the photos in `design/photos/` | `python tools/photo-build.py` (needs Pillow) |
-| Put the logo on a new photo (crop, more light, no metadata) | `python tools/photo-brand.py <photo> <name>`, then add `<name>` to `tools/photo-build.py` |
+| Make web versions of the photos in `design/photos/` | `python tools/photo-build.py [name …]` (needs Pillow) |
+| Put the logo on a new photo (more light, no metadata; options straighten it, crop it and make the writing on yellow labels unreadable) | `python tools/photo-brand.py <photo> <name> [--turn …] [--box …] [--labels …]` (explained at the top of the file; a photo with labels always needs `--labels`, otherwise the writing stays on them), then add `<name>` to `tools/photo-build.py` |
+| Add a photo to the gallery | both steps above, then its name in `SHOTS` (`src/templates/pages.mjs`) and its caption in `offer.gallery.shots` in every language |
 | Regenerate icons + share images (full range and current offer) | `node tools/brand-assets.mjs` (`--only og-offer`: only the share images of the current offer) |
 | Audit a page (same tool used for competitors) | `node tools/audit.mjs --url <url> --out research/x` |
 

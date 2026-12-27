@@ -348,6 +348,18 @@
     update();
   }
 
+  /* ---------- Photo gallery: the button opens the photos after the first rows; without this script all of them are there ---------- */
+  $$('[data-shots-more]').forEach((b) => {
+    const list = $('.shots'), first = list && $('.shot--rest a', list);
+    if (!first) return;
+    list.classList.add('is-short'); b.hidden = false;
+    b.addEventListener('click', () => {
+      root.style.overflowAnchor = 'none'; // they open where the button was: without this, a browser that has the rows above out of sight moves on past them
+      list.classList.remove('is-short'); b.hidden = true; first.focus({ preventScroll: true });
+      requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ''; }));
+    });
+  });
+
   /* ---------- Photo gallery: the photos open large on the page; without this script they open as files ---------- */
   const shots = $$('[data-shot]'), box = $('[data-lightbox]');
   if (shots.length && box && box.showModal) {

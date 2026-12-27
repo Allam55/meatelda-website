@@ -22,7 +22,7 @@ function offerCards(ctx) {
   const card = ({ id, key, price }) => {
     const page = ctx.url(key);
     const media = key === 'lamb'
-      ? photo(ctx, 'cold-room', { sizes: '(min-width: 1024px) 24vw, (min-width: 700px) 46vw, 92vw', wide: { name: 'cold-room-aisle', at: '(min-width: 1024px)', sizes: '24vw' }, alt: ctx.raw('offer.gallery.shots.0'), priority: true })
+      ? photo(ctx, 'cold-room', { sizes: '(min-width: 1024px) 24vw, (min-width: 700px) 46vw, 92vw', wide: { name: 'cold-room-aisle', at: '(min-width: 1024px)', sizes: '24vw' }, alt: ctx.raw('offer.gallery.shots.cold-room'), priority: true })
       : ctx.svg(key, { quiet: true });
     return `<article class="offer">
         <div class="offer__media${key === 'lamb' ? '' : ' offer__media--art'}">${media}</div>
@@ -39,12 +39,16 @@ function offerCards(ctx) {
   return `<div class="offers">${ctx.offers.map(card).join('')}</div>`;
 }
 
-/* Real photos and the video from the slaughterhouse, with the live video and the certificate next to them. Without JavaScript a photo opens as a file. */
-const SHOTS = [['cold-room-aisle', 0, 'tall'], ['cold-room', 0, ''], ['cold-room-rows', 1, ''], ['cold-room-close', 2, ''], ['partner-outside', 3, 'half'], ['partner-yard', 4, 'half last']];
+/* Real photos and the video from the slaughterhouse, with the live video and the certificate next to them. The first photo (upright) stands beside
+   the video, six more follow, a button opens the rest. A multiple of six after the first photo keeps every row full, on phones and on computers.
+   Captions: offer.gallery.shots. Without JavaScript all photos are there and open as files. */
+const SHOTS = ['cold-room-aisle', 'wrapped-cold-room', 'cold-room', 'wrapped-labelled', 'cold-room-rows', 'wrapped-cooling', 'partner-dock',
+  'wrapped-row', 'wrapped-side', 'wrapped-rails', 'wrapped-close', 'cold-room-close', 'fresh-row', 'fresh-close', 'partner-hall', 'partner-building', 'partner-drive', 'partner-outside', 'partner-yard'];
+const SHOTS_FIRST = 7;
 function gallerySection(ctx, idx = '') {
   const G = ctx.raw('offer.gallery');
-  const shots = SHOTS.filter(([n]) => (ctx.site.photos || {})[n]);
-  const sizes = { tall: '(min-width: 900px) 32vw, 46vw', '': '(min-width: 900px) 32vw, 46vw', half: '(min-width: 900px) 46vw, 46vw', 'half last': '(min-width: 900px) 46vw, 92vw' };
+  const shots = SHOTS.filter((n) => (ctx.site.photos || {})[n]);
+  for (const n of shots) if (!G.shots[n]) throw new Error(`${ctx.lang}: no caption for the photo ${n} (offer.gallery.shots)`);
   return `
 <section class="sec sec--paper" id="gallery" aria-labelledby="gallery-title">
   <div class="wrap">
@@ -54,8 +58,9 @@ function gallerySection(ctx, idx = '') {
     </div>
     <ul class="shots">
       ${!ctx.site.video ? '' : `<li class="shots__video" data-video><video controls preload="none" playsinline muted data-poster="${ctx.asset('assets/video/cold-room.jpg')}" width="1024" height="576" aria-label="${esc(G.video)}"><source src="${ctx.asset('assets/video/cold-room.mp4')}" type="video/mp4"></video><button class="shots__play" type="button" data-play hidden><span aria-hidden="true">${icons.play}</span><b>${esc(G.video)}</b><span class="sr-only">${colon(ctx)}${esc(G.play)}</span></button></li>`}
-      ${shots.map(([n, c, kind], i) => `<li class="shot${kind.split(' ').filter(Boolean).map((k) => ' shot--' + k).join('')}"><a href="${photoFile(ctx, n)}" data-shot="${i}" data-cap="${esc(G.shots[c])}" data-w="${ctx.site.photos[n].w}" data-h="${ctx.site.photos[n].h}" aria-label="${esc(G.open)}${colon(ctx)}${esc(G.shots[c])}">${photo(ctx, n, { sizes: sizes[kind], alt: G.shots[c] })}</a></li>`).join('')}
+      ${shots.map((n, i) => `<li class="shot${i ? '' : ' shot--tall'}${i < SHOTS_FIRST ? '' : ' shot--rest'}"><a href="${photoFile(ctx, n)}" data-shot="${i}" data-cap="${esc(G.shots[n])}" data-w="${ctx.site.photos[n].w}" data-h="${ctx.site.photos[n].h}" aria-label="${esc(G.open)}${colon(ctx)}${esc(G.shots[n])}">${photo(ctx, n, { sizes: '(min-width: 900px) 32vw, 46vw', alt: G.shots[n] })}</a></li>`).join('')}
     </ul>
+    <div class="shots__foot"><button class="btn btn--ghost" type="button" data-shots-more hidden>${ctx.t('offer.gallery.all', { n: shots.length })}</button><p>${esc(G.note)}</p></div>
     <div class="live">
       <span class="live__ic" aria-hidden="true">${icons.video}</span>
       <div><h3 class="h3">${ctx.t('offer.live.t')}</h3><p>${ctx.t('offer.live.d')}</p></div>
@@ -265,7 +270,7 @@ export function species(ctx) {
         ${lim && !now.length ? soldOutNote(ctx) : `<div class="actions">${btnQuote(ctx, { href: quoteHref })}${O ? btnWa(ctx) : `<a class="btn btn--ghost" href="#range">${ctx.t('speciesPage.listTitle', { species: ctx.raw('species.' + key + '.lower') })}</a>`}</div>`}
         ${lim ? '' : `<p class="phero__meta"><span>${ctx.t('speciesPage.itemsCount', { n: S.items.length })}</span><span>${ctx.t('home.hero.facts.1')}</span><span>${ctx.t('home.delivery.points.0.t')}</span></p>`}
       </div>
-      ${O && key === 'lamb' ? `<div class="phero__photo">${photo(ctx, 'cold-room', { sizes: '(min-width: 1024px) 42vw, 92vw', alt: ctx.raw('offer.gallery.shots.0'), priority: true })}</div>` : `<div class="phero__art" aria-hidden="true">${ctx.svg(key, { quiet: true })}</div>`}
+      ${O && key === 'lamb' ? `<div class="phero__photo">${photo(ctx, 'cold-room', { sizes: '(min-width: 1024px) 42vw, 92vw', alt: ctx.raw('offer.gallery.shots.cold-room'), priority: true })}</div>` : `<div class="phero__art" aria-hidden="true">${ctx.svg(key, { quiet: true })}</div>`}
     </div>
   </div>
 </section>
