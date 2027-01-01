@@ -23,14 +23,14 @@ LOGO = os.path.join(ROOT, 'src', 'assets', 'img', 'brand', 'logo-horizontal-on-d
 
 
 def plate(width):
-    """The gold logo on a small dark plate, `width` pixels wide."""
+    """The gold logo on a small dark red plate, `width` pixels wide."""
     logo = Image.open(LOGO).convert('RGBA')
     logo = logo.crop(logo.getbbox())
     pad = round(width * 0.07)
     logo = logo.resize((width - 2 * pad, round((width - 2 * pad) * logo.height / logo.width)), Image.LANCZOS)
     size = (width, logo.height + 2 * round(pad * 0.85))
     big = Image.new('RGBA', (size[0] * 4, size[1] * 4))
-    ImageDraw.Draw(big).rounded_rectangle((0, 0, size[0] * 4 - 1, size[1] * 4 - 1), radius=16, fill=(17, 14, 12, 244))
+    ImageDraw.Draw(big).rounded_rectangle((0, 0, size[0] * 4 - 1, size[1] * 4 - 1), radius=16, fill=(46, 1, 14, 244))
     out = big.resize(size, Image.LANCZOS)
     out.alpha_composite(logo, (pad, round(pad * 0.85)))
     return out

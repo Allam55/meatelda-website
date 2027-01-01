@@ -17,7 +17,7 @@ const en = siteTexts(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/en.
 const url = (p) => pathToFileURL(path.join(ROOT, p)).href;
 const BRAND = (f) => url(`src/assets/img/brand/${f}`);
 const PHOTO = url('src/assets/img/photo/hero-trays-1280.jpg');
-const MAROON = '#3a1216';
+const WINE = 'radial-gradient(120% 90% at 50% 0%,#3d0717 0%,#2e010e 55%,#26000b 100%)'; // the dark red behind the logo
 const FONTS = `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..500,0..100,0..1&family=Instrument+Sans:wght@400..700&family=DM+Mono:wght@400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=block">`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const jobs = [];
@@ -28,10 +28,10 @@ const page = (name, w, h, body, css = '') => {
 };
 const out = (p) => path.join(ROOT, p);
 
-// ---- icons: gold ME on the packaging maroon ----
+// ---- icons: gold ME with the lamb on dark red ----
 const icon = (name, size, { pad = 0.16, radius = 0.22 } = {}) => page(name, size, size, `<div class="i"><img src="${BRAND('monogram.svg')}" alt=""></div>`,
   `body{background:transparent}.i{width:${size}px;height:${size}px;border-radius:${Math.round(size * radius)}px;display:grid;place-items:center;
-   background:radial-gradient(120% 90% at 50% 0%,#4f1a1f 0%,${MAROON} 55%,#2a0d10 100%)}.i img{width:${Math.round(size * (1 - 2 * pad))}px;height:auto;display:block}`);
+   background:${WINE}}.i img{width:${Math.round(size * (1 - 2 * pad))}px;height:auto;display:block}`);
 jobs.push({ in: icon('fav32', 32, { pad: 0.09, radius: 0.2 }), out: out('src/static/favicon-32.png'), w: 32, h: 32 });
 jobs.push({ in: icon('apple', 180, { pad: 0.17, radius: 0 }), out: out('src/static/apple-touch-icon.png'), w: 180, h: 180 });
 jobs.push({ in: icon('i192', 192, { pad: 0.17, radius: 0.22 }), out: out('src/static/icon-192.png'), w: 192, h: 192 });
@@ -39,8 +39,8 @@ jobs.push({ in: icon('i512', 512, { pad: 0.17, radius: 0.22 }), out: out('src/st
 jobs.push({ in: icon('imask', 512, { pad: 0.27, radius: 0 }), out: out('src/static/icon-maskable-512.png'), w: 512, h: 512 });
 
 // ---- logo PNGs (for documents, e-mail and the structured-data logo) ----
-jobs.push({ in: page('logo512', 512, 512, `<div class="l"><img src="${BRAND('stacked-plain.svg')}" alt=""></div>`,
-  `.l{width:512px;height:512px;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#4f1a1f 0%,${MAROON} 55%,#2a0d10 100%)}.l img{width:380px;height:auto}`),
+jobs.push({ in: page('logo512', 512, 512, `<div class="l"><img src="${BRAND('stacked.svg')}" alt=""></div>`,
+  `.l{width:512px;height:512px;display:grid;place-items:center;background:${WINE}}.l img{width:380px;height:auto}`),
   out: out('src/assets/img/brand/logo-512.png'), w: 512, h: 512 });
 const lock = (name, file) => page(name, 1200, 300, `<div class="l"><img src="${BRAND(file)}" alt=""></div>`, `body{background:transparent}.l{width:1200px;height:300px;display:grid;place-items:center}.l img{width:1040px;height:auto}`);
 jobs.push({ in: lock('lock-dark', 'horizontal.svg'), out: out('src/assets/img/brand/logo-horizontal-on-dark.png'), w: 1200, h: 300 });
@@ -65,25 +65,25 @@ for (const l of site.languages) {
     <div class="copy">
       <img class="logo" src="${BRAND('horizontal.svg')}" alt="">
       <h1>${esc(g(texts + '.titleA'))}<br><em>${esc(g(texts + '.titleB'))}</em></h1>
-      <div class="meta"><span class="halal"><span class="l">HALAL</span> • <b>حلال</b></span><span class="url">meatelda.com</span></div>
+      <div class="meta"><span class="halal">${rtl ? '<b>حلال</b> • <span class="l">HALAL</span>' : `<span class="l">${l === 'tr' ? 'HELAL' : 'HALAL'}</span> • <b>حلال</b>`}</span><span class="url">meatelda.com</span></div>
     </div>
   </div>`;
-  const css = `body{background:#110e0c}.og{position:relative;width:1200px;height:630px;overflow:hidden;color:#efe7dc;font-family:${rtl ? "'IBM Plex Sans Arabic'" : "'Instrument Sans'"}}
-  .og::before{content:'';position:absolute;inset:auto auto -40% ${rtl ? 'auto' : '-10%'};${rtl ? 'right:-10%;' : ''}width:70%;height:90%;background:radial-gradient(closest-side,rgba(224,89,42,.28),transparent);z-index:0}
+  const css = `body{background:#2e010e}.og{position:relative;width:1200px;height:630px;overflow:hidden;color:#fcf3e5;font-family:${rtl ? "'IBM Plex Sans Arabic'" : "'Instrument Sans'"}}
+  .og::before{content:'';position:absolute;inset:auto auto -40% ${rtl ? 'auto' : '-10%'};${rtl ? 'right:-10%;' : ''}width:70%;height:90%;background:radial-gradient(closest-side,rgba(138,30,58,.5),transparent);z-index:0}
   .photo{position:absolute;top:0;bottom:0;${side}:0;width:640px;z-index:1}
   .photo img{width:100%;height:100%;object-fit:cover;object-position:${rtl ? '6%' : '94%'} 50%;display:block}
-  .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(${toCopy},transparent 50%,rgba(17,14,12,.72) 80%,#110e0c 100%),linear-gradient(180deg,rgba(17,14,12,.35),transparent 18%,transparent 82%,rgba(17,14,12,.45))}
+  .photo::after{content:'';position:absolute;inset:0;background:linear-gradient(${toCopy},transparent 50%,rgba(46,1,14,.72) 80%,#2e010e 100%),linear-gradient(180deg,rgba(46,1,14,.35),transparent 18%,transparent 82%,rgba(46,1,14,.45))}
   .og--offer h1{font-size:${{ de: 52, ar: 56 }[l] || 60}px}.og--offer h1 em{display:block;text-wrap:balance}
-  .animals{position:absolute;z-index:1;top:0;bottom:0;${side}:44px;width:440px;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#efe7dc}
+  .animals{position:absolute;z-index:1;top:0;bottom:0;${side}:44px;width:440px;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#fcf3e5}
   .animals svg{width:100%;height:auto;display:block}.animals .outline{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
   .animals .detail{fill:none;stroke:currentColor;stroke-width:2;opacity:.6;stroke-linecap:round}.animals .cut,.animals .callouts{display:none}
   .copy{position:absolute;z-index:2;top:0;bottom:0;${rtl ? 'right' : 'left'}:0;width:580px;padding:54px ${rtl ? '60px' : '0'} 50px ${rtl ? '0' : '60px'};display:flex;flex-direction:column}
-  .logo{height:46px;width:auto;align-self:flex-start;${rtl ? 'margin-right:auto;margin-left:0;' : ''}}
+  .logo{height:46px;width:auto;align-self:flex-start}
   h1{margin-top:auto;font-family:${rtl ? 'Amiri' : 'Fraunces'};font-weight:${rtl ? 700 : 330};font-size:${rtl ? 56 : 60}px;line-height:${rtl ? 1.45 : 1.0};letter-spacing:${rtl ? 0 : '-.01em'};font-optical-sizing:auto;font-variation-settings:'SOFT' 30,'WONK' 0}
-  h1 em{color:#E0592A;font-style:${rtl ? 'normal' : 'italic'};font-weight:${rtl ? 700 : 300}}
-  .meta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(239,231,220,.18)}
-  .halal{border:1.5px solid #c9a46a;color:#c9a46a;border-radius:99px;padding:8px 18px;font:500 16px 'DM Mono';letter-spacing:.18em;white-space:nowrap}.halal b{font-family:Amiri;font-weight:700;font-size:21px;letter-spacing:0}
-  .url{font:500 17px 'DM Mono';letter-spacing:.12em;color:#a89c90}`;
+  h1 em{color:#f5cb83;font-style:${rtl ? 'normal' : 'italic'};font-weight:${rtl ? 700 : 300}}
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(245,203,131,.28)}
+  .halal{border:1.5px solid #f5cb83;color:#f5cb83;border-radius:99px;padding:8px 18px;font:500 16px 'DM Mono';letter-spacing:.18em;white-space:nowrap}.halal b{font-family:Amiri;font-weight:700;font-size:21px;letter-spacing:0}
+  .url{font:500 17px 'DM Mono';letter-spacing:.12em;color:#cdb5aa}`;
   jobs.push({ in: page(kind + l, 1200, 630, body, css), out: out(`src/assets/img/og/${kind}${l}.jpg`), w: 1200, h: 630, wait: 600 });
   }
 }

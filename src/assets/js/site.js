@@ -104,7 +104,7 @@
     let d = ((/^\d{1,3}(?:[\s'’.,]\d{3}(?!\d))+(?:[.,]\d+)?|^\d+(?:[.,]\d+)?/.exec(s) || [''])[0]).replace(/[\s'’]/g, '');
     const dot = d.lastIndexOf('.'), com = d.lastIndexOf(',');
     if (dot > 0 && com > 0) d = dot > com ? d.replace(/,/g, '') : d.replace(/\./g, ''); // 3.000,50 or 3,000.50: the last one is the decimal sign
-    else if (!tonnes) d = d.replace(/[.,](?=\d{3}(?!\d))/g, '');
+    else if (!tonnes && /^[1-9]\d{0,2}(?:[.,]\d{3})+$/.test(d)) d = d.replace(/[.,]/g, ''); // 3.000 and 1,234,567, but not 3000,125
     const n = Math.round(parseFloat(d.replace(',', '.')) * (tonnes ? 1000 : 1) * 100) / 100 + (more ? +more[1] : 0);
     return n > 0 && n < 1e7 ? n : 0;
   };
@@ -420,7 +420,9 @@
   const unitKg = (I.units || {}).kg || 'kg';
   const makeRef = () => { const d = new Date(); const p = (n) => String(n).padStart(2, '0'); return `MEL-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '0')}`; };
   const line = (k, v) => (v ? `${k}${COLON}${v}` : '');
+  const iso = (v) => (v && I.dir === 'rtl' ? `\u2068${v}\u2069` : v); // on an Arabic line, “12 rue de la Paix” and “1012 AB” keep their own order
   const block = (...ls) => ls.filter(Boolean).join('\n');
+  const longDate = (v) => (v ? new Intl.DateTimeFormat(I.lang === 'en' ? 'en-GB' : intl, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${v}T00:00:00Z`)).replace(/^1 /, { fr: '1er ', it: '1° ' }[I.lang] || '1 ') : ''); // as in core.mjs
   /* The e-mail and WhatsApp buttons carry the request inside a link. Chrome on Windows opens nothing when such a link has more than about
      2000 characters, and an Arabic letter takes 6 of them: use the first text that fits, or cut the last one until it does. */
   const LINK_MAX = 1800;
@@ -535,24 +537,27 @@
   };
   const L = T.labels || {};
 
-  /* ---------- Order form: lamb at the published price, kid goat by quote (src/data/offer.json) ---------- */
+  /* ---------- Order form: lamb and sheep at the published price for the weight, kid goat by quote (src/data/offer.json) ---------- */
   if (qform && OFFER) {
     const t = OFFER.t, el = (n) => qform.elements[n], val = (n) => (el(n) && !el(n).disabled ? String(el(n).value || '').trim() : '');
-    const kgs = Object.fromEntries(Object.entries(OFFER.products).map(([k, p]) => [k, p.price == null ? '' : String(OFFER.min)])); // each product keeps its own weight
+    const kgs = Object.fromEntries(Object.entries(OFFER.products).map(([k, p]) => [k, p.steps ? String(OFFER.min) : ''])); // lamb and sheep share the weight, a product by quote keeps its own
     const keys = Object.keys(OFFER.products);
     let now = keys[0];
-    const priced = () => OFFER.products[now].price != null;
+    const priced = () => !!OFFER.products[now].steps;
+    // the price step for a weight: the last one that has begun; "over 10 t" begins above its weight, all others at it. -1 = below the minimum
+    const stepOf = (kg) => OFFER.products[now].steps.reduce((at, [from, over], i) => ((over ? kg > from : kg >= from) ? i : at), -1);
+    const priceOf = (kg) => (OFFER.products[now].steps[Math.max(0, stepOf(kg))] || [])[2];
     const custom = () => priced() && !!val('country') && !OFFER.included.includes(val('country')); // outside the area with delivery included
-    const kind = () => (!priced() ? 'Q' : custom() ? 'C' : 'O'); // O = order, C = lamb with a custom delivery quote, Q = quote
+    const kind = () => (!priced() ? 'Q' : custom() ? 'C' : 'O'); // O = order, C = lamb or sheep with a custom delivery quote, Q = quote
     const words = () => (kind() === 'C' ? OFFER.custom : OFFER.products[now]); // a custom delivery quote is called a quote request, like kid goat
     const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
     // in whole cents, so the two halves always add up to the total
-    const sums = () => { const kg = kgOf(val('kg')), total = Math.round(kg * OFFER.products[now].price * 100), adv = Math.round(total * OFFER.deposit / 100); return { kg, total: total / 100, now: adv / 100, rest: (total - adv) / 100 }; };
+    const sums = () => { const kg = kgOf(val('kg')), total = priced() ? Math.round(kg * priceOf(kg) * 100) : 0, adv = Math.round(total * OFFER.deposit / 100); return { kg, total: total / 100, now: adv / 100, rest: (total - adv) / 100 }; };
     const rows = () => {
       const x = sums(), k = [t.weight, `${fmtNum(x.kg)}\u00a0${unitKg}`];
       if (kind() === 'Q') return [k];
       if (kind() === 'C') return [k, [t.delivery, t.customV]];
-      return [k, [t.price, fmtMoney(OFFER.products[now].price)], [t.delivery, t.included], [t.total, fmtMoney(x.total)], [t.now, fmtMoney(x.now)], [t.rest, fmtMoney(x.rest)]];
+      return [k, [t.price, fmtMoney(priceOf(x.kg))], [t.delivery, t.included], [t.total, fmtMoney(x.total)], [t.now, fmtMoney(x.now)], [t.rest, fmtMoney(x.rest)]];
     };
     let shown = '';
     const put = (e, s) => { if (e && e.textContent !== s) e.textContent = s; }; // only what changed, so a screen reader does not repeat it with every key
@@ -562,6 +567,7 @@
       const html = ready ? rows().map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('') : '';
       if (html !== shown) dl.innerHTML = shown = html;
       dl.hidden = !ready;
+      if (priced()) $$(`.rates--${now} [data-step]`, qform).forEach((x) => x.classList.toggle('is-now', +x.dataset.step === stepOf(kg)));
       put(warn, low ? t.errMin : ready && custom() ? t.custom : '');
       warn.hidden = !warn.textContent;
       const note = $('[data-calc-note]', calc);
@@ -570,10 +576,12 @@
       put($('[data-submit-label]', qform), words().submit); // not there while the request is being sent
     };
     const choose = (key) => {
-      kgs[now] = el('kg').value;
+      const was = now, typed = el('kg').value;
+      kgs[was] = typed;
       now = key;
+      if (OFFER.products[was].steps && OFFER.products[key].steps) kgs[key] = typed; // comparing lamb and sheep must not change the order
       el('kg').value = kgs[key];
-      $$('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== key; $$('input, select, textarea', x).forEach((i) => { i.disabled = x.hidden; }); }); // what is hidden is neither checked nor sent
+      $$('[data-for]').forEach((x) => { x.hidden = !x.dataset.for.split(' ').includes(key); $$('input, select, textarea', x).forEach((i) => { i.disabled = x.hidden; }); }); // what is hidden is neither checked nor sent
       el('company').required = priced();
       $$('.is-invalid', qform).forEach((x) => { const i = $('input, select, textarea', x); if (i) setErr(i.name, ''); });
       $('[data-errsum]', qform).hidden = true;
@@ -613,10 +621,10 @@
     recheck(names, problem, why);
 
     /* One line with the request in a fixed form, the same in every language, so the office can process it (private/order-desk.html):
-       [MEL2|reference|type|goods|country|postcode|town|date|language]   type: O order, C lamb with a custom delivery quote, Q quote;
-       goods: L3500 = 3,500 kg lamb, G800 = 800 kg kid goat. It holds no name, e-mail address or phone number. */
+       [MEL2|reference|type|goods|country|postcode|town|date|language]   type: O order, C lamb or sheep with a custom delivery quote, Q quote;
+       goods: L3500 = 3,500 kg lamb, S4000 = 4,000 kg sheep, G800 = 800 kg kid goat. It holds no name, e-mail address or phone number. */
     const safe = (v) => [...String(v || '').replace(/[|[\]\s]+/g, ' ').trim()].slice(0, 60).join('');
-    const code = (ref) => `[${['MEL2', ref, kind(), ({ lamb: 'L', goat: 'G' }[now] || now) + sums().kg, val('country'), safe(val('postcode')), safe(val('city')), val('delivery_date'), I.lang].join('|')}]`;
+    const code = (ref) => `[${['MEL2', ref, kind(), ({ lamb: 'L', sheep: 'S', goat: 'G' }[now] || now) + sums().kg, val('country'), safe(val('postcode')), safe(val('city')), val('delivery_date'), I.lang].join('|')}]`;
     const title = () => words().title;
     const summary = (ref, form) => {
       const pref = (qform.querySelector('input[name="contact_pref"]:checked') || {}).value || '';
@@ -627,8 +635,8 @@
       return [
         block(`${title()} ${ref}`, line(t.code, code(ref))),
         block(line(t.product, OFFER.products[now].name), ...rows().map(([k, v]) => line(k, v))),
-        block(line(L.company, val('company')), line(t.vat, val('vat')), line(L.name, val('contact_name')), line(L.email, val('email')), line(L.phone, val('phone')), line(L.pref, pref)),
-        block(line(t.street, val('street')), line(L.postcode, val('postcode')), line(L.city, val('city')), line(L.country, el('country').selectedOptions[0].text), line(L.date, val('delivery_date'))),
+        block(line(L.company, iso(val('company'))), line(t.vat, val('vat')), line(L.name, iso(val('contact_name'))), line(L.email, val('email')), line(L.phone, val('phone')), line(L.pref, pref)),
+        block(line(t.street, iso(val('street'))), line(L.postcode, iso(val('postcode'))), line(L.city, iso(val('city'))), line(L.country, el('country').selectedOptions[0].text), line(L.date, longDate(val('delivery_date')))),
         line(L.message, val('message')),
         `${T.fromPage}${COLON}${location.href.split(/[?#]/)[0]} (${I.lang})`,
       ].filter(Boolean).join('\n\n');
@@ -685,14 +693,14 @@
         `${T.summaryTitle} ${ref}`,
         block(fd.get('email'), fd.get('phone'), line(L.pref, fd.get('contact_pref')), fd.get('contact_name'), `${fd.get('postcode')} ${fd.get('city')}, ${country}`, fd.get('company'), line(L.type, fd.get('business_type'))),
         items.join('\n'),
-        block(line(L.date, fd.get('delivery_date')), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.cutting, fd.get('cutting'))),
+        block(line(L.date, longDate(fd.get('delivery_date'))), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.cutting, fd.get('cutting'))),
         fd.get('message'),
       ].filter(Boolean).join('\n\n');
       return [
         `${T.summaryTitle} ${ref}`,
         block(`${L.products}${COLON.trimEnd()}`, items.length ? items.join('\n') : '—'),
-        block(line(L.company, fd.get('company')), line(L.type, fd.get('business_type')), line(L.name, fd.get('contact_name')), line(L.email, fd.get('email')), line(L.phone, fd.get('phone')), line(L.pref, fd.get('contact_pref'))),
-        block(line(L.country, country), line(L.city, fd.get('city')), line(L.postcode, fd.get('postcode')), line(L.date, fd.get('delivery_date')), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency'))),
+        block(line(L.company, iso(fd.get('company'))), line(L.type, fd.get('business_type')), line(L.name, iso(fd.get('contact_name'))), line(L.email, fd.get('email')), line(L.phone, fd.get('phone')), line(L.pref, fd.get('contact_pref'))),
+        block(line(L.country, country), line(L.city, iso(fd.get('city'))), line(L.postcode, iso(fd.get('postcode'))), line(L.date, longDate(fd.get('delivery_date'))), line(L.time, fd.get('delivery_time')), line(L.frequency, fd.get('frequency'))),
         block(line(L.cutting, fd.get('cutting')), line(L.packaging, fd.getAll('packaging').join(', ')), line(L.privateLabel, fd.get('private_label')), line(L.specRef, fd.get('spec_ref')), line(L.message, fd.get('message'))),
         `${T.fromPage}${COLON}${location.href.split('?')[0]} (${I.lang})`,
       ].filter(Boolean).join('\n\n');
@@ -737,7 +745,7 @@
     let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2), parts = [], raf = 0, visible = true, last = 0;
     const N = innerWidth < 700 ? 16 : 34;
     const resize = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    const spawn = (p = {}) => Object.assign(p, { x: W * (0.35 + Math.random() * 0.65), y: H + Math.random() * H * 0.4, r: 0.6 + Math.random() * 1.8, vy: 0.25 + Math.random() * 0.7, vx: (Math.random() - 0.5) * 0.25, life: 0, max: 260 + Math.random() * 380, h: 14 + Math.random() * 22 });
+    const spawn = (p = {}) => Object.assign(p, { x: W * (0.35 + Math.random() * 0.65), y: H + Math.random() * H * 0.4, r: 0.6 + Math.random() * 1.8, vy: 0.25 + Math.random() * 0.7, vx: (Math.random() - 0.5) * 0.25, life: 0, max: 260 + Math.random() * 380, h: 34 + Math.random() * 12 });
     const tick = (t) => {
       raf = requestAnimationFrame(tick);
       if (!visible || t - last < 33) return; last = t;

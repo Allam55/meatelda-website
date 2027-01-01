@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES as ALL_PAGES, sitePages, siteTexts, isLimited, isHidden, waIsMain, UNIT_GAP } from '../src/templates/core.mjs';
+import { PAGES as ALL_PAGES, sitePages, siteTexts, isLimited, isHidden, waIsMain, waNumber, priceSteps, UNIT_GAP } from '../src/templates/core.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -17,6 +17,8 @@ site.offer = offer;
 const limited = isLimited(site), hidden = isHidden(site); // hidden: the site does not mention what is not listed in offer.json
 const PAGES = sitePages(site, products), gone = ALL_PAGES.filter((p) => !PAGES.includes(p));
 const canOrder = (id) => id in offer.products && !offer.products[id].soldOut;
+const priced = (id) => priceSteps(site, id).length > 0; // without a price: sold by quote
+const PRICES = new Set(Object.keys(offer.products).flatMap((id) => priceSteps(site, id)).map((x) => x.perKg.toFixed(2)));
 const known = new Set([site.phoneHref, ...(site.countryContacts || []).map((x) => x.number)].map((x) => String(x || '').replace(/\D/g, '')).filter(Boolean)); // the numbers of the site
 const count = (s, re) => (s.match(re) || []).length;
 const fileFor = (urlPath) => path.join(DIST, decodeURI(urlPath).replace(/^\//, ''), urlPath.endsWith('/') ? 'index.html' : '');
@@ -60,13 +62,14 @@ for (const l of langs) {
     const text = strip(html);
     if (/\{\w+\}/.test(text)) errs.push('unfilled ' + text.match(/\{\w+\}/)[0]);
     if (/\{(price|deposit|rest)\}/.test(html)) errs.push('unfilled price or deposit in the page data');
-    if (/10[.,]50?\b[ \u00a0\u202f]?(€|EUR|euro|يورو)|€[ \u00a0\u202f]?10[.,]50?\b/.test(html) && !Object.values(offer.products).some((x) => x.pricePerKg === 10.5)) errs.push('old price of €10.50');
+    // every amount with cents is one of the prices in offer.json (the full range also shows weights with two decimals: there only amounts beside a euro sign)
+    if (limited) for (const m of text.matchAll(hidden ? /(?<![\d.,+])(\d{1,3})[.,](\d{2})(?![\d.,])/g : /(?<![\d.,+])(\d{1,3})[.,](\d{2})(?![\d.,])(?:(?<=€[\s\u00a0\u2060]*[\d.,]+)|(?=[\s\u00a0\u202f\u2060]*(?:€|يورو)))/g)) if (!PRICES.has(`${m[1]}.${m[2]}`)) errs.push(`amount that is not in offer.json: ${m[0]}`);
     // the company behind the website, on every page
     for (const v of [site.legal.companyName, site.legal.ico, site.legal.vat].filter(Boolean)) if (!text.includes(v)) errs.push(`company detail missing: ${v}`);
-    // only the numbers in site.json; a WhatsApp number that is not the main number stays behind its button
+    // only the numbers in site.json; a WhatsApp number that is not the main number is shown as well
     for (const m of html.matchAll(/href="tel:([^"]*)"/g)) if (!known.has(m[1].replace(/\D/g, ''))) errs.push(`unknown number ${m[1]}`);
     for (const m of html.matchAll(/wa\.me\/(\d*)/g)) if (m[1] !== site.whatsappNumber && !known.has(m[1])) errs.push(`unknown WhatsApp number ${m[1]}`);
-    if (!waIsMain(site) && text.replace(/[^\d]/g, '').includes(site.whatsappNumber.slice(3))) errs.push('the page shows the WhatsApp number that is not the main number');
+    for (const n of new Set([site.phone, waNumber(site)])) if (!text.includes(n)) errs.push(`number missing: ${n}`);
     for (const u of Object.values(site.social || {}).filter(Boolean)) if (!html.includes(`href="${u}"`)) errs.push(`no link to ${u}`);
     // nothing leads to a page that is not shown
     for (const g of gone) if (html.includes(`/${g.slug}/`)) errs.push(`link to the page "${g.key}", which is not shown`);
@@ -86,16 +89,19 @@ for (const l of langs) {
         if (hidden && html.includes('class="range__list"')) errs.push('list of the whole range');
         if (!on.length && count(html, order)) errs.push('order button for a product that is sold out');
         const off = count(list, /class="tag tag--off"/g);
-        // photos, video and the live video + certificate section on the page of every product on sale
-        if (on.length && !(html.includes('id="gallery"') && letters(text).includes(letters(c.offer.live.d)))) errs.push('gallery or live video section missing');
-        // a product by quote has its own terms, without the minimum order and the payment steps of the lamb
-        const own = c.offer[s.key] && c.offer[s.key].terms, main = letters(html.slice(html.indexOf('id="terms-title"'), html.indexOf('id="gallery"')).replace(/<[^>]+>/g, ' '));
+        // lamb: the facts with breeds, slaughter and live video, photos and video; the other products lead to the gallery on the home page
+        if (on.length && s.key === 'lamb' && !(html.includes('id="gallery"') && c.offer.facts.every((x) => letters(text).includes(letters(x.t))))) errs.push('gallery or facts missing');
+        if (on.length && s.key !== 'lamb' && !html.includes(`href="/${l}/#gallery"`)) errs.push('link to the photos missing');
+        // a product by quote has its own terms, without the minimum order and the payment steps
+        const at = html.search(/id="(facts|terms)-title"/), own = c.offer[s.key] && c.offer[s.key].terms, main = letters(html.slice(at, html.indexOf('</section>', at)).replace(/<[^>]+>/g, ' '));
+        // one line for each price step
+        const steps = on.reduce((n, it) => n + priceSteps(site, it.id).length, 0); if (on.length && count(html.slice(html.indexOf('class="phero'), at), /data-step="/g) !== steps) errs.push('price table');
         if (on.length && !(own || c.offer.terms).every((x) => main.includes(letters(x.t.replace(/\{\w+\}/g, '').split(/[:：]/)[0])))) errs.push('order terms of the product');
         // a product sold by quote never shows a price
-        if (on.length && on.every((it) => offer.products[it.id].pricePerKg == null) && (/€|EUR|يورو/.test(text) || (html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []).some((x) => x.includes('"price"')))) errs.push('price on the page of a product that is sold by quote');
+        if (on.length && !on.some((it) => priced(it.id)) && (/€|EUR|يورو/.test(text) || (html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) || []).some((x) => x.includes('"price"')))) errs.push('price on the page of a product that is sold by quote');
         if (off !== items.length - on.length) errs.push(`${off} of ${items.length - on.length} products marked sold out`);
-        // kid goat has no availability there: it is confirmed in the quote
-        if (count(html, /schema\.org\/InStock/g) !== on.filter((it) => offer.products[it.id].pricePerKg != null).length || count(html, /schema\.org\/SoldOut/g) !== items.length - on.length) errs.push('availability in the structured data');
+        // a product by quote has no availability there: it is confirmed in the quote
+        if (count(html, /schema\.org\/InStock/g) !== on.filter((it) => priced(it.id)).length || count(html, /schema\.org\/SoldOut/g) !== items.length - on.length) errs.push('availability in the structured data');
       }
       const keyOf = (id) => products.species.find((x) => x.items.some((it) => it.id === id)).key;
       const keys = Object.keys(offer.products).filter(canOrder).map(keyOf), out = Object.keys(offer.products).filter((id) => !canOrder(id)).map(keyOf);
@@ -121,7 +127,7 @@ for (const l of langs) {
 }
 // every photo, video and file the pages use exists
 const used = new Set();
-for (const l of langs) for (const p of PAGES) { const h = fs.readFileSync(fileFor(`/${l}/${p.slug ? p.slug + '/' : ''}`), 'utf8'); for (const m of h.matchAll(/(?:src|href|poster)="(\/(?:assets|docs)\/[^"?#]+)|(\/assets\/[^\s",]+) \d+w/g)) used.add(m[1] || m[2]); }
+for (const l of langs) for (const p of PAGES) { const h = fs.readFileSync(fileFor(`/${l}/${p.slug ? p.slug + '/' : ''}`), 'utf8'); for (const m of h.matchAll(/(?:src|href|poster)="(\/(?:assets|docs)\/[^"?#]+)|(\/assets\/[^\s",?]+)(?:\?[^\s",]*)? \d+w/g)) used.add(m[1] || m[2]); }
 for (const u of used) if (!fs.existsSync(path.join(DIST, u))) problems.push(`missing file ${u}`);
 // sitemap + chooser
 const sm = fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8');

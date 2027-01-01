@@ -4,9 +4,9 @@
     "dir": "ltr",
     "nativeName": "Italiano",
     "ogLocale": "it_IT",
-    "siteName": "MEATELDA – Carni premium",
+    "siteName": "MEATELDA – Carni halal premium",
     "tagline": "Radicati nella natura. Ispirati dal fuoco.",
-    "brandSub": "Carni premium"
+    "brandSub": "Carni halal premium"
   },
   "nav": {
     "primary": "Navigazione principale",
@@ -14,6 +14,7 @@
     "services": "Servizi",
     "home": "Home",
     "lamb": "Agnello",
+    "sheep": "Pecora",
     "beef": "Manzo",
     "goat": "Capra",
     "turkey": "Tacchino",
@@ -62,34 +63,42 @@
     "optional": "facoltativo"
   },
   "offer": {
-    "strip": "Disponibili ora: carcasse intere di agnello e capretto halal. Tutti gli altri prodotti sono al momento esauriti.",
-    "stripCta": "Vedi l'offerta",
+    "strip": "Disponibili ora: carcasse intere di agnello e pecora halal. Capretto su preventivo. Tutti gli altri prodotti sono al momento esauriti.",
+    "stripCta": "Guardate l'offerta",
     "on": "Disponibile ora",
     "off": "Esaurito",
     "onQuote": "Su preventivo",
     "eyebrow": "Offerta attuale",
-    "names": { "lamb-whole-carcass": "Carcasse intere di agnello halal", "goat-whole-carcass": "Carcasse intere di capretto halal" },
+    "names": { "lamb-whole-carcass": "Carcasse intere di agnello halal", "sheep-whole-carcass": "Carcasse intere di pecora halal", "goat-whole-carcass": "Carcasse intere di capretto halal" },
+    "about": { "lamb": "In media {weight} per carcassa", "sheep": "Pecore adulte" },
     "perKg": "al kg",
+    "steps": { "title": "Prezzo al kg in base alla quantità ordinata", "unit": "/kg", "from": "Da {a}\u00a0t", "under": "Da {a} a meno di {b}\u00a0t", "to": "Da {a} a {b}\u00a0t", "over": "Oltre {a}\u00a0t" },
     "min": "Minimo {min}",
-    "included": "Consegna refrigerata inclusa verso le destinazioni confermate",
-    "check": { "lead": "Scegliete il paese e inserite il codice postale: vedrete subito se la consegna è inclusa nel prezzo dell'agnello.", "button": "Verificate la consegna" },
-    "vat": "Prezzo al netto dell'eventuale IVA",
+    "included": "Consegna refrigerata inclusa: {destinations}",
+    "check": { "lead": "Scegliete il paese e inserite il codice postale: vedrete subito se la consegna è inclusa nel prezzo.", "button": "Verificate la consegna" },
+    "vat": "Prezzi al netto dell'eventuale IVA",
     "byQuote": "Prezzo e disponibilità confermati nel preventivo",
     "order": "Richiesta d'ordine",
     "quote": "Richiedete un preventivo",
-    "live": { "t": "Video in diretta e certificato halal", "d": "Fissiamo con voi una videochiamata privata, così potete seguire in diretta la macellazione del vostro lotto dall'inizio alla fine. Vi inviamo il certificato halal del vostro lotto subito dopo la macellazione." },
-    "cert": { "view": "Vedi un certificato halal di esempio", "ask": "Richiedete un certificato halal di esempio", "msg": "Buongiorno, potete inviarmi un esempio del vostro certificato halal?" },
+    "live": { "t": "Video in diretta e certificato halal", "d": "Su richiesta fissiamo con voi una videochiamata privata, così potete seguire in diretta l'intera macellazione degli agnelli. Vi inviamo il certificato halal del vostro lotto subito dopo la macellazione.", "ask": "Concordatela su WhatsApp", "msg": "Buongiorno, vorrei concordare una videochiamata privata in diretta durante la macellazione degli agnelli." },
+    "cert": { "view": "Guardate un certificato halal di esempio", "ask": "Richiedete un certificato halal di esempio", "msg": "Buongiorno, potete inviarmi un esempio del vostro certificato halal?" },
+    "factsTitle": "L'offerta *in sintesi.*",
+    "facts": [
+      { "t": "Razze e incroci", "d": "Razze degli agnelli: Țurcană, Țigaie e Mérinos\u00a0de\u00a0Palas\nIncroci: Suffolk e Texel\nIn media {weight} per carcassa" },
+      { "t": "Macellazione halal senza stordimento", "d": "I nostri agnelli sono macellati secondo le prescrizioni islamiche, con certificato halal per ogni lotto." },
+      { "t": "Videochiamata privata in diretta", "d": "Su richiesta potete seguire in diretta l'intera macellazione degli agnelli con una videochiamata privata." }
+    ],
     "terms": [
-      { "t": "Ordine minimo: {min}", "d": "Vale per le carcasse intere di agnello. Per il capretto, diteci semplicemente quanto vi serve." },
+      { "t": "Ordine minimo: {min}", "d": "Vale sia per l'agnello sia per la pecora. Più ordinate, più basso è il prezzo al kg." },
       { "t": "{deposit} in anticipo, {rest}\u00a0alla consegna", "d": "Pagate l'acconto dopo aver ricevuto il riepilogo scritto dell'ordine, e il saldo all'arrivo della merce." },
-      { "t": "Consegna inclusa", "d": "Il prezzo dell'agnello comprende la consegna refrigerata verso le destinazioni confermate. Per ogni altro indirizzo prepariamo un preventivo di consegna su misura." }
+      { "t": "Consegna inclusa", "d": "I prezzi comprendono la consegna refrigerata in questi paesi: {destinations}. Per ogni altro indirizzo prepariamo un preventivo di consegna su misura." }
     ],
     "hero": {
-      "eyebrow": "Disponibili ora",
-      "titleA": "Carne halal all'ingrosso.",
-      "titleB": "Carcasse di agnello e capretto.",
-      "lead": "Consegna refrigerata verso destinazioni confermate. Video privato in diretta durante la macellazione e certificato halal per il vostro lotto.",
-      "see": "Vedi foto e video"
+      "eyebrow": "Offerta all'ingrosso",
+      "titleA": "Carcasse halal",
+      "titleB": "di agnello e pecora",
+      "lead": "Carcasse intere, refrigerate. Consegna refrigerata inclusa: {destinations}.",
+      "see": "Guardate foto e video"
     },
     "gallery": {
       "eyebrow": "Foto e video",
@@ -124,28 +133,31 @@
         "slaughterhouse-yard": "Il piazzale del macello"
       }
     },
-    "meta": { "title": "Carcasse di agnello e capretto halal all'ingrosso | MEATELDA", "description": "Carcasse intere di agnello halal a {price} al kg, consegna refrigerata inclusa verso le destinazioni confermate, minimo {min}. Capretto su preventivo." },
-    "rangeLead": "Agnello, manzo, capra e tacchino, in carcasse e in tagli. Ora potete ordinare carcasse intere di agnello e richiedere un preventivo per carcasse intere di capretto; tutto il resto è esaurito.",
-    "audience": ["Carcasse intere per cucine che sezionano in proprio, con consegna prima delle 06:00 su richiesta.", "Carcasse intere da sezionare in proprio, per il vostro banco.", "Carcasse intere per negozi con un proprio banco macelleria.", "Carcasse per ordini di più tonnellate, con consegna refrigerata verso le destinazioni confermate."],
-    "lamb": { "title": "Carcasse di agnello halal all'ingrosso | MEATELDA", "description": "Carcasse intere di agnello halal a {price} al kg più eventuale IVA, consegna refrigerata inclusa verso le destinazioni confermate. Minimo {min}.", "title1": "Agnello halal, *in carcasse intere.*", "lead": "{price} al kg più eventuale IVA, con consegna refrigerata inclusa verso le destinazioni confermate. Ordine minimo {min}. Mezzene, tagli, frattaglie e ossa sono al momento esauriti." },
+    "meta": { "title": "Carcasse di agnello e pecora halal all'ingrosso | MEATELDA", "description": "Carcasse intere halal, minimo {min}: agnello {lambPrice}/kg, pecora {sheepPrice}/kg. Consegna inclusa: {destinations}." },
+    "rangeLead": "Agnello, pecora, manzo, capra e tacchino, in carcasse e in tagli. Potete ordinare tutto ciò che è indicato come “Disponibile ora”; il resto è esaurito.",
+    "audience": ["Carcasse intere per cucine che sezionano in proprio, con consegna prima delle 06:00 su richiesta.", "Carcasse intere da sezionare in proprio, per il vostro banco.", "Carcasse intere per negozi con un proprio banco macelleria.", "Carcasse per ordini di più tonnellate: più ordinate, più basso è il prezzo al kg."],
+    "lamb": { "title": "Carcasse di agnello halal all'ingrosso | MEATELDA", "description": "Carcasse intere di agnello halal: {lambPrice}/kg, minimo {min}. Consegna inclusa: DE, AT, BE, FR, NL. Macellazione senza stordimento, video in diretta su richiesta.", "title1": "Agnello halal, *in carcasse intere.*", "lead": "Macellazione halal senza stordimento, in media {weight} per carcassa. Consegna refrigerata inclusa: {destinations}. Mezzene, tagli, frattaglie e ossa sono al momento esauriti." },
+    "sheep": { "title": "Carcasse di pecora halal all'ingrosso | MEATELDA", "description": "Carcasse intere halal di pecore adulte a {sheepPrice} al kg. Minimo {min}, consegna inclusa: {destinations}.", "title1": "Pecora halal, *in carcasse intere.*", "lead": "Carcasse intere di pecore adulte. Consegna refrigerata inclusa: {destinations}." },
     "goat": { "title": "Carcasse di capretto halal all'ingrosso | MEATELDA", "description": "Carcasse intere di capretto halal all'ingrosso. Indicate quantità, codice postale e data: confermiamo prezzo e disponibilità nel preventivo.", "title1": "Capretto halal, *in carcasse intere.*", "lead": "Confermiamo prezzo e disponibilità nel preventivo: diteci quanto vi serve e dove. Mezzene, tagli, frattaglie e ossa sono al momento esauriti.", "listLead": "Ora potete richiedere un preventivo per la carcassa intera. Tutto ciò che è indicato come “Esaurito” al momento non è disponibile.", "terms": [{ "t": "La quantità che vi serve", "d": "Diteci semplicemente quanti chilogrammi vi servono, dove e quando." }, { "t": "Prezzo su preventivo", "d": "Confermiamo prezzo e disponibilità nel preventivo. Non pagate nulla prima di accettarlo." }, { "t": "Consegna nel preventivo", "d": "Il costo della consegna al vostro indirizzo è indicato nel preventivo." }] },
     "listLead": "Ora potete ordinare la carcassa intera. Tutto ciò che è indicato come “Esaurito” al momento non è disponibile.",
-    "gone": { "d": "Al momento vendiamo carcasse intere di agnello e capretto halal.", "meta": "{name}: scorte esaurite.", "cta": "Vedi l'offerta attuale" },
-    "contact": { "description": "Carcasse intere di agnello e capretto halal: contattateci per telefono, WhatsApp o email, o inviate una richiesta d'ordine o di preventivo.", "lead": "Chiamateci, scriveteci su WhatsApp o via email — oppure inviate una richiesta d'ordine per l'agnello o di preventivo per il capretto.", "card": "Ordine o preventivo", "cardLead": "Peso, indirizzo di consegna e data in un unico modulo: richiesta d'ordine per l'agnello, di preventivo per il capretto." },
+    "gone": { "d": "Al momento vendiamo carcasse intere di agnello e pecora halal.", "meta": "{name}: scorte esaurite.", "cta": "Guardate l'offerta attuale" },
+    "ctaLead": "Carcasse intere halal: agnello a {lambPrice} al kg, pecora a {sheepPrice} al kg, secondo la quantità. Ora non pagate nulla: versate l'acconto solo dopo aver ricevuto il riepilogo scritto dell'ordine.",
+    "contact": { "description": "Carcasse intere di agnello e pecora halal: contattateci per telefono, WhatsApp o email, o inviate una richiesta d'ordine con peso, indirizzo e data.", "lead": "Chiamateci, scriveteci su WhatsApp o via email — oppure inviate una richiesta d'ordine.", "card": "Modulo d'ordine", "cardLead": "Peso, indirizzo di consegna e data in un unico modulo." },
     "privacy": { "collect": "Quando inviate una richiesta d'ordine o di preventivo o ci contattate, riceviamo i dati che ci fornite: ragione sociale e partita IVA (se le indicate), nome del referente, indirizzo email, numero di telefono e modalità di contatto preferita, indirizzo di consegna, data di consegna preferita, prodotto e quantità, e il vostro messaggio.", "sent": "Il modulo di questo sito prepara la richiesta sul vostro dispositivo; siete voi a inviarcela via email o WhatsApp. I nostri fornitori di hosting e di posta elettronica trattano i dati per nostro conto. Se ci contattate tramite WhatsApp, WhatsApp (Meta) tratta i vostri messaggi secondo i propri termini. In caso di ordine, comunichiamo ai nostri fornitori di carne e al trasportatore solo i dati necessari per la consegna. Non vendiamo i vostri dati né li utilizziamo a fini pubblicitari.", "social": "Se visitate le nostre pagine su Instagram o Facebook, Meta tratta i vostri dati secondo i propri termini.", "stored": "Questo sito non utilizza cookie di tracciamento o pubblicitari. Salva la lingua scelta nella memoria locale del browser, così da ritrovarla quando tornate. Il paese e il codice postale inseriti nella verifica della consegna restano salvati solo fino alla chiusura della scheda. Potete cancellare tutto in qualsiasi momento dalle impostazioni del browser." },
     "form": {
-      "title": "Richiesta d'ordine o di preventivo | MEATELDA",
-      "description": "Carcasse intere di agnello halal, minimo {min}, o preventivo per il capretto: indicate peso e indirizzo, confermiamo totale e data per iscritto.",
+      "title": "Richiesta d'ordine | MEATELDA",
+      "description": "Carcasse intere di agnello o pecora halal, minimo {min}: indicate peso e indirizzo di consegna, confermiamo totale e data per iscritto.",
       "pick": "Di cosa avete bisogno?",
       "what": "Prodotto e quantità",
       "lamb": {
         "title1": "Richiesta *d'ordine.*",
-        "lead": "Carcasse intere di agnello halal a {price} al kg. Ora non pagate nulla: versate l'acconto solo dopo aver ricevuto il riepilogo scritto dell'ordine.",
+        "lead": "Carcasse intere di agnello halal a {lambPrice} al kg, secondo la quantità. Ora non pagate nulla: versate l'acconto solo dopo aver ricevuto il riepilogo scritto dell'ordine.",
         "kg": "Peso in kg",
         "submit": "Invia la richiesta d'ordine",
         "sum": "Richiesta d'ordine",
-        "next": ["Inviate la richiesta e ricevete un numero di riferimento.", "Verifichiamo disponibilità e consegna e vi inviamo un riepilogo scritto con il totale e la data.", "Pagate il {deposit} in anticipo. Confermiamo l'ordine e vi inviamo la ricevuta.", "Seguite la macellazione in diretta con una videochiamata e ricevete il certificato halal.", "La merce arriva refrigerata e pagate il restante {rest}."]
+        "next": ["Inviate la richiesta e ricevete un numero di riferimento.", "Verifichiamo disponibilità e consegna e vi inviamo un riepilogo scritto con il totale e la data.", "Pagate il {deposit} in anticipo. Confermiamo l'ordine e vi inviamo la ricevuta.", "Su richiesta potete seguire la macellazione in diretta con una videochiamata privata. Ricevete il certificato halal del vostro lotto.", "La merce arriva refrigerata e pagate il restante {rest}."]
       },
+      "sheep": { "lead": "Carcasse intere halal di pecore adulte a {sheepPrice} al kg, secondo la quantità. Ora non pagate nulla: versate l'acconto solo dopo aver ricevuto il riepilogo scritto dell'ordine." },
       "goat": {
         "title1": "Richiedete *un preventivo.*",
         "lead": "Carcasse intere di capretto halal. Diteci quanto vi serve, dove e quando, e vi inviamo un preventivo.",
@@ -155,14 +167,15 @@
         "next": ["Inviate la richiesta e ricevete un numero di riferimento.", "Confermiamo prezzo e disponibilità e vi inviamo un preventivo.", "Decidete voi. Non pagate nulla prima di accettare il preventivo."]
       },
       "errMin": "L'ordine minimo è di {min}. Inserite almeno {min}.",
-      "errKg": "Inserite la quantità in chilogrammi.",
+      "errKg": "Inserite il peso in chilogrammi.",
       "errDate": "Scegliete una data a partire da oggi.",
+      "noJs": "Il modulo d'ordine richiede JavaScript. Inviateci prodotto, peso, indirizzo di consegna e data desiderata via WhatsApp ({whatsapp}) o email ({email}), oppure chiamate il {phone}.",
       "vat": "Partita IVA",
       "ifAny": "se applicabile",
       "street": "Via e numero civico"
     },
     "calc": {
-      "t": "Riepilogo dell'ordine",
+      "t": "Il vostro ordine in sintesi",
       "empty": "Inserite il peso e il paese di consegna per vedere il totale.",
       "weight": "Peso",
       "price": "Prezzo al kg",
@@ -181,33 +194,19 @@
   },
   "overrides": {
     "hidden": {
-      "offer.strip": "Disponibili ora: carcasse intere di agnello e capretto halal.",
-      "offer.lamb.lead": "{price} al kg più eventuale IVA, con consegna refrigerata inclusa verso le destinazioni confermate. Ordine minimo {min}.",
-      "offer.goat.lead": "Confermiamo prezzo e disponibilità nel preventivo: diteci quanto vi serve e dove.",
-      "home.halal.body": "Tutta la nostra carne è halal. Vi inviamo il certificato halal del vostro lotto subito dopo la macellazione."
+      "offer.strip": "Disponibili ora: carcasse intere di agnello e pecora halal. Capretto su preventivo.",
+      "offer.lamb.lead": "Macellazione halal senza stordimento, in media {weight} per carcassa. Consegna refrigerata inclusa: {destinations}.",
+      "offer.goat.lead": "Confermiamo prezzo e disponibilità nel preventivo: diteci quanto vi serve e dove."
     },
     "goatSoldOut": {
-      "offer.strip": "Disponibili ora: carcasse intere di agnello halal. Il capretto è al momento esaurito.",
-      "offer.hero.titleB": "Carcasse di agnello.",
-      "offer.meta.title": "Agnello halal all'ingrosso, in carcasse intere | MEATELDA",
-      "offer.meta.description": "Carcasse intere di agnello halal a {price} al kg, consegna refrigerata inclusa verso le destinazioni confermate, minimo {min}. Video in diretta e certificato halal.",
-      "offer.terms.0.d": "Vale per le carcasse intere di agnello.",
-      "offer.rangeLead": "Agnello, manzo, capra e tacchino, in carcasse e in tagli. Ora potete ordinare carcasse intere di agnello; tutto il resto è esaurito.",
-      "offer.goat.lead": "Il capretto è al momento esaurito. Le carcasse intere di agnello halal sono disponibili ora.",
-      "offer.goat.title": "Carcasse intere di capretto halal: esaurite | MEATELDA",
-      "offer.gone.d": "Al momento vendiamo carcasse intere di agnello halal.",
-      "offer.contact.description": "Carcasse intere di agnello halal: contattateci per telefono, WhatsApp o email, o inviate una richiesta d'ordine con peso, indirizzo di consegna e data.",
-      "offer.contact.lead": "Chiamateci, scriveteci su WhatsApp o via email — oppure inviate una richiesta d'ordine.",
-      "offer.contact.card": "Modulo d'ordine",
-      "offer.contact.cardLead": "Peso, indirizzo di consegna e data in un unico modulo.",
-      "offer.form.title": "Richiesta d'ordine | MEATELDA",
-      "offer.form.description": "Carcasse intere di agnello halal, minimo {min}: indicate peso e indirizzo di consegna, confermiamo totale e data per iscritto.",
-      "delivery.faq.2.a": "Per le carcasse intere di agnello, la consegna nei paesi indicati sopra è inclusa nel prezzo. Per le altre destinazioni trovate il costo nel preventivo.",
-      "delivery.faq.3.a": "Sì, {min} per le carcasse intere di agnello."
+      "offer.strip": "Disponibili ora: carcasse intere di agnello e pecora halal. Il capretto è al momento esaurito.",
+      "offer.goat.lead": "Il capretto è al momento esaurito. Le carcasse intere di agnello e pecora halal sono disponibili ora.",
+      "offer.goat.title": "Carcasse intere di capretto halal: esaurite | MEATELDA"
     }
   },
   "species": {
     "lamb": { "name": "Agnello", "halalName": "Agnello halal", "lower": "agnello" },
+    "sheep": { "name": "Pecora", "halalName": "Pecora halal", "lower": "pecora" },
     "beef": { "name": "Manzo", "halalName": "Manzo halal", "lower": "manzo" },
     "goat": { "name": "Capra", "halalName": "Capra halal", "lower": "capra" },
     "turkey": { "name": "Tacchino", "halalName": "Tacchino halal", "lower": "tacchino" }
@@ -247,6 +246,7 @@
   },
   "products": {
     "lamb-whole-carcass": { "name": "Carcassa intera", "note": "Carcassa intera di agnello halal, da sezionare in proprio o tagliata secondo le vostre specifiche." },
+    "sheep-whole-carcass": { "name": "Carcassa intera", "note": "Carcassa intera di pecora adulta halal, da sezionare in proprio." },
     "lamb-half-carcass": { "name": "Mezzena", "note": "Divisa longitudinalmente, lato destro o sinistro." },
     "lamb-chops": { "name": "Costolette", "note": "Di lombata o di carré, tagliate allo spessore richiesto." },
     "lamb-rack": { "name": "Carré con osso", "note": "Intero o alla francese, con o senza grasso di copertura." },
@@ -323,7 +323,7 @@
     },
     "range": {
       "eyebrow": "La gamma",
-      "title": "Quattro specie. *Un unico standard di taglio.*",
+      "title": "Cinque specie. *Un unico standard di taglio.*",
       "lead": "Carcasse intere e mezzene, tagli primari, porzioni, frattaglie e ossa — tutto tagliato, porzionato e confezionato secondo le vostre specifiche."
     },
     "feature": {
@@ -357,19 +357,19 @@
     },
     "delivery": {
       "eyebrow": "Consegna",
-      "title": "Catena del freddo fino alla vostra sede. *Prima delle sei, se serve.*",
+      "title": "Catena del freddo fino alla vostra\u00a0sede. *Prima delle\u00a06, se\u00a0serve.*",
       "points": [
-        { "t": "Consegna refrigerata", "d": "Carne halal fresca, consegnata refrigerata nelle destinazioni confermate." },
+        { "t": "Consegna refrigerata", "d": "Carcasse intere, consegnate refrigerate al vostro indirizzo." },
         { "t": "Prima delle 06:00", "d": "Richiedete una consegna di primo mattino, che arrivi prima dell'apertura della vostra cucina o del vostro negozio." },
-        { "t": "Consegna inclusa", "d": "Il prezzo dell'agnello comprende la consegna refrigerata verso le destinazioni confermate. Per ogni altro indirizzo prepariamo un preventivo di consegna su misura." }
+        { "t": "Consegna inclusa", "d": "I prezzi comprendono la consegna refrigerata in questi paesi: {destinations}. Per ogni altro indirizzo prepariamo un preventivo di consegna su misura." }
       ],
       "cta": "Verificate la consegna"
     },
     "halal": {
       "eyebrow": "Halal",
-      "title": "Halal. *Dichiarato con chiarezza, documentato a\u00a0dovere.*",
-      "body": "Tutti i prodotti che forniamo sono halal — agnello, manzo, capra e tacchino. Vi inviamo il certificato halal del vostro lotto subito dopo la macellazione.",
-      "points": ["Tutti i prodotti sono halal", "Certificato halal per ogni lotto", "Video privato in diretta durante la macellazione"]
+      "title": "Halal. *Chiaramente indicato, debitamente documentato.*",
+      "body": "Tutti i prodotti che forniamo sono halal. I nostri agnelli sono macellati senza stordimento, secondo le prescrizioni islamiche, e ricevete il certificato halal del vostro lotto.",
+      "points": ["Tutti i prodotti sono halal", "Certificato halal per ogni lotto di agnello", "Su richiesta, videochiamata privata in diretta durante la macellazione degli agnelli"]
     },
     "process": {
       "eyebrow": "Come ordinare",
@@ -390,6 +390,7 @@
       "title1": "Agnello, intero *o tagliato su ordinazione.*",
       "lead": "Carcasse intere e mezzene, tagli primari, porzioni, frattaglie e ossa — tagliati, porzionati e confezionati secondo le vostre specifiche."
     },
+    "sheep": { "title": "Pecora halal all'ingrosso – Carcasse intere | MEATELDA", "description": "Carcasse intere di pecore adulte halal per ristoranti, macellerie e dettaglianti, con consegna refrigerata in tutta Europa.", "eyebrow": "Pecora halal", "title1": "Pecora, *in carcasse intere.*", "lead": "Carcasse intere di pecore adulte da sezionare in proprio, con consegna refrigerata." },
     "beef": {
       "title": "Manzo halal all'ingrosso – Carcasse, quarti e tagli | MEATELDA",
       "description": "Manzo halal fresco all'ingrosso per ristoranti e macellerie: carcasse, quarti, filetto, costata, controfiletto e frattaglie, con consegna refrigerata in Europa.",
@@ -581,21 +582,22 @@
   },
   "delivery": {
     "title": "Consegna refrigerata di carne halal | MEATELDA",
-    "description": "Carne halal con consegna refrigerata. Il prezzo dell'agnello include la consegna verso le destinazioni confermate; per il resto d'Europa, preventivo su misura.",
+    "description": "Carne halal con consegna refrigerata. Consegna inclusa: {destinations}. Per gli altri indirizzi in Europa, preventivo su misura.",
     "eyebrow": "Consegna",
-    "title1": "Refrigerata fino alla vostra sede. *Prima delle sei, su richiesta.*",
-    "lead": "Per ristoranti, macellerie, dettaglianti e distributori: consegna refrigerata verso le destinazioni confermate, prima delle 06:00 quando vi serve. Per gli altri indirizzi in Europa prepariamo un preventivo su misura.",
+    "title1": "Catena del freddo fino alla vostra\u00a0sede. *Prima delle\u00a06, su\u00a0richiesta.*",
+    "faqTitle": "Consegna e pagamento, *in breve.*",
+    "lead": "Consegna refrigerata per ristoranti, macellerie, dettaglianti e distributori, prima delle 06:00 quando vi serve. È inclusa nel prezzo in questi paesi: {destinations}. Per gli altri indirizzi in Europa prepariamo un preventivo su misura.",
     "pillars": [
       { "t": "Catena del freddo, dall'inizio alla fine", "d": "Il vostro ordine viaggia refrigerato dal confezionamento fino alla vostra sede." },
       { "t": "Prima delle 06:00", "d": "Richiedete una consegna di primo mattino, prima dell'apertura della vostra cucina o del vostro negozio." },
-      { "t": "Consegna inclusa", "d": "Il prezzo dell'agnello comprende la consegna refrigerata verso le destinazioni confermate. Per ogni altro indirizzo prepariamo un preventivo di consegna su misura." }
+      { "t": "Consegna inclusa", "d": "I prezzi comprendono la consegna refrigerata in questi paesi: {destinations}. Per ogni altro indirizzo prepariamo un preventivo di consegna su misura." }
     ],
     "check": {
       "eyebrow": "Il vostro indirizzo",
       "title": "Verificate la consegna *al vostro indirizzo.*",
       "lead": "Iniziate indicando paese e codice postale: vi confermeremo disponibilità, fascia di consegna e costi nel preventivo.",
       "button": "Procedi al preventivo",
-      "yes": "{country}: la consegna refrigerata è inclusa nel prezzo dell'agnello di {price} al kg. Vi confermiamo indirizzo e data per iscritto.",
+      "yes": "{country}: la consegna refrigerata è inclusa nel prezzo. Vi confermiamo indirizzo e data per iscritto.",
       "no": "{country}: fuori dalla nostra area di consegna confermata. Inviateci la richiesta e vi prepareremo un preventivo di consegna su misura."
     },
     "include": {
@@ -603,10 +605,10 @@
       "items": ["Indirizzo di consegna completo di codice postale", "Data di consegna preferita", "Peso in chilogrammi"]
     },
     "faq": [
-      { "q": "Dove consegnate?", "a": "Il prezzo dell'agnello comprende la consegna refrigerata in questi paesi: {destinations}. Per ogni altro indirizzo in Europa prepariamo un preventivo di consegna su misura." },
+      { "q": "Dove consegnate?", "a": "I prezzi comprendono la consegna refrigerata in questi paesi: {destinations}. Per ogni altro indirizzo in Europa prepariamo un preventivo di consegna su misura." },
       { "q": "Potete consegnare prima delle 06:00?", "a": "Sì, su richiesta. Scrivetelo nel modulo alla voce “Altro da aggiungere?”." },
-      { "q": "Quanto costa la consegna?", "a": "Per le carcasse intere di agnello, la consegna nei paesi indicati sopra è inclusa nel prezzo. Per le altre destinazioni e per il capretto trovate il costo nel preventivo." },
-      { "q": "È previsto un ordine minimo?", "a": "Sì, {min} per le carcasse intere di agnello. Per il capretto chiedeteci un preventivo." },
+      { "q": "Quanto costa la consegna?", "a": "Per l'agnello e la pecora, la consegna nei paesi indicati sopra è inclusa nel prezzo. Per le altre destinazioni trovate il costo nel preventivo." },
+      { "q": "È previsto un ordine minimo?", "a": "Sì, {min}, sia per l'agnello sia per la pecora." },
       { "q": "Come si paga?", "a": "Pagate il {deposit} in anticipo, dopo aver ricevuto il riepilogo scritto dell'ordine, e il restante {rest} alla consegna." },
       { "q": "E se il peso effettivo è diverso?", "a": "La fattura finale può essere calcolata sul peso netto effettivo. In tal caso l'acconto viene detratto per intero e vi comunichiamo il saldo esatto da pagare alla consegna." }
     ]
@@ -634,7 +636,7 @@
       "notes": "Note",
       "notesPh": "es. alla francese, senza grasso di copertura",
       "addBtn": "Aggiungi alla lista",
-      "choose": "Seleziona…"
+      "choose": "Selezionate…"
     },
     "business": {
       "t": "La vostra azienda",
@@ -720,7 +722,7 @@
     "company": "Dati aziendali",
     "byCountry": {
       "title": "Contatti per paese",
-      "lead": "I clienti di questi paesi hanno un numero dedicato. Per il resto d’Europa usate il nostro numero principale.",
+      "lead": "I clienti di questi paesi hanno un numero dedicato. Per il resto d'Europa usate il nostro numero principale.",
       "europe": "Tutta Europa",
       "phoneWa": "Telefono e WhatsApp"
     }
@@ -734,7 +736,7 @@
     "sections": [
       { "h": "Chi siamo", "p": "Questo sito è gestito da {controller} (“MEATELDA”, “noi”). Per qualsiasi domanda sui vostri dati personali potete contattarci all'indirizzo {email} o al numero {phone}." },
       { "h": "Quali dati raccogliamo", "p": "Quando richiedete un preventivo o ci contattate, riceviamo i dati che ci fornite: ragione sociale, tipo di attività e partita IVA (se la indicate), nome del referente, indirizzo email, numero di telefono e modalità di contatto preferita, indirizzo di consegna completo, data, orario e frequenza di consegna preferiti, i prodotti e le quantità di cui avete bisogno, le vostre altre esigenze e il vostro messaggio." },
-      { "h": "Perché li utilizziamo", "p": "Utilizziamo questi dati esclusivamente per rispondere alla vostra richiesta, preparare il preventivo o il riepilogo dell'ordine ed eseguire l'eventuale ordine che ne consegue. La base giuridica è costituita dall'esecuzione di un contratto con voi o di misure precontrattuali adottate su vostra richiesta, ai sensi dell'art. 6, par. 1, lett. b) del GDPR, e dal nostro legittimo interesse a rispondere alle richieste commerciali, ai sensi dell'art. 6, par. 1, lett. f) del GDPR." },
+      { "h": "Perché li utilizziamo", "p": "Utilizziamo questi dati esclusivamente per rispondere alla vostra richiesta, preparare il preventivo o il riepilogo dell'ordine ed eseguire l'eventuale ordine che ne consegue. La base giuridica è costituita dall'esecuzione di un contratto con voi o di misure precontrattuali adottate su vostra richiesta, ai sensi dell'art.\u00a06, par.\u00a01, lett.\u00a0b) del GDPR, e dal nostro legittimo interesse a rispondere alle richieste commerciali, ai sensi dell'art.\u00a06, par.\u00a01, lett.\u00a0f) del GDPR." },
       { "h": "Chi riceve i dati", "p": "La vostra richiesta ci viene recapitata tramite il nostro fornitore di hosting del sito e di gestione dei moduli, che la tratta per nostro conto. Se ci contattate tramite WhatsApp, WhatsApp (Meta) tratta i vostri messaggi secondo i propri termini. In caso di ordine, comunichiamo ai nostri fornitori di carne e al trasportatore solo i dati necessari per la consegna. Non vendiamo i vostri dati né li utilizziamo a fini pubblicitari." },
       { "h": "Per quanto tempo li conserviamo", "p": "Conserviamo le richieste e gli ordini per il tempo necessario a gestire la vostra richiesta e l'eventuale rapporto commerciale che ne segue, nonché per il periodo in cui la legge ci impone di conservare la documentazione aziendale." },
       { "h": "I vostri diritti", "p": "Potete chiedere l'accesso ai vostri dati, la loro rettifica o cancellazione, la limitazione del trattamento e la portabilità dei dati, nonché opporvi al trattamento. Potete inoltre proporre reclamo a un'autorità di controllo per la protezione dei dati — nella Repubblica Ceca, l'Ufficio per la protezione dei dati personali (ÚOOÚ, www.uoou.cz)." },

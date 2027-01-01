@@ -21,13 +21,14 @@ SRC = os.path.join(ROOT, 'design', 'photos')
 OUT = os.path.join(ROOT, 'src', 'assets', 'img', 'photo')
 DATA = os.path.join(ROOT, 'src', 'data', 'photos.json')
 
-# name -> (source file, output widths)
+# name -> (source file, output widths[, the part to keep: left, top, right, bottom in pixels])
 JOBS = {
     'hero-trays': ('hero-trays.jpg', [640, 960, 1280, 1536]),
     'cold-room': ('cold-room.jpg', [480, 768, 1152]),
     'cold-room-rows': ('cold-room-rows.jpg', [480, 768, 1152]),
     'cold-room-close': ('cold-room-close.jpg', [480, 768, 1152]),
     'cold-room-aisle': ('cold-room-aisle.jpg', [480, 768]),
+    'cold-room-aisle-low': ('cold-room-aisle.jpg', [768], (0, 300, 768, 1024)),  # without the ceiling: the tall lamb card on computers
     'slaughterhouse-outside': ('slaughterhouse-outside.jpg', [480, 668]),
     'slaughterhouse-yard': ('slaughterhouse-yard.jpg', [480, 768, 1167]),
     'wrapped-cold-room': ('wrapped-cold-room.jpg', [480, 768, 1152, 1488]),
@@ -47,8 +48,10 @@ JOBS = {
 
 
 def build(name):
-    src, widths = JOBS[name]
+    src, widths, *part = JOBS[name]
     im = Image.open(os.path.join(SRC, src)).convert('RGB')
+    if part:
+        im = im.crop(part[0])
     widths = [w for w in widths if w <= im.width]
     for w in widths:
         h = round(im.height * w / im.width)

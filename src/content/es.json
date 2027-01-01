@@ -4,9 +4,9 @@
     "dir": "ltr",
     "nativeName": "Español",
     "ogLocale": "es_ES",
-    "siteName": "MEATELDA – Carne premium",
+    "siteName": "MEATELDA – Carne halal premium",
     "tagline": "Arraigada en la naturaleza. Inspirada en el fuego.",
-    "brandSub": "Carne premium"
+    "brandSub": "Carne halal premium"
   },
   "nav": {
     "primary": "Navegación principal",
@@ -14,6 +14,7 @@
     "services": "Servicios",
     "home": "Inicio",
     "lamb": "Cordero",
+    "sheep": "Oveja",
     "beef": "Vacuno",
     "goat": "Caprino",
     "turkey": "Pavo",
@@ -62,33 +63,41 @@
     "optional": "opcional"
   },
   "offer": {
-    "strip": "Disponibles ahora: canales enteras de cordero y cabrito halal. Todos los demás productos están agotados por el momento.",
+    "strip": "Disponibles ahora: canales enteras de cordero y oveja halal. Cabrito según presupuesto. Todos los demás productos están agotados por el momento.",
     "stripCta": "Ver la oferta",
     "on": "Disponible ahora",
     "off": "Agotado",
     "onQuote": "Según presupuesto",
     "eyebrow": "Oferta actual",
-    "names": { "lamb-whole-carcass": "Canales enteras de cordero halal", "goat-whole-carcass": "Canales enteras de cabrito halal" },
+    "names": { "lamb-whole-carcass": "Canales enteras de cordero halal", "sheep-whole-carcass": "Canales enteras de oveja halal", "goat-whole-carcass": "Canales enteras de cabrito halal" },
+    "about": { "lamb": "De media, {weight} por canal", "sheep": "Ovejas adultas" },
     "perKg": "por kg",
+    "steps": { "title": "Precio por kg según la cantidad pedida", "unit": "/kg", "from": "Desde {a}\u00a0t", "under": "De {a} a menos de {b}\u00a0t", "to": "De {a} a {b}\u00a0t", "over": "Más de {a}\u00a0t" },
     "min": "Mínimo {min}",
-    "included": "Entrega refrigerada incluida en los destinos confirmados",
-    "check": { "lead": "Elija su país e indique su código postal: verá al momento si la entrega está incluida en el precio del cordero.", "button": "Comprobar la entrega" },
-    "vat": "Precio sin IVA (se añade si procede)",
+    "included": "Entrega refrigerada incluida: {destinations}",
+    "check": { "lead": "Elija su país e indique su código postal: verá al momento si la entrega está incluida en el precio.", "button": "Comprobar la entrega" },
+    "vat": "Precios sin IVA (se añade si procede)",
     "byQuote": "Precio y disponibilidad según presupuesto",
     "order": "Solicitar pedido",
     "quote": "Solicitar presupuesto",
-    "live": { "t": "Vídeo en directo y certificado halal", "d": "Acordamos con usted una videollamada privada para que pueda seguir en directo el sacrificio de su lote, de principio a fin. Le enviamos el certificado halal de su lote inmediatamente después del sacrificio." },
+    "live": { "t": "Vídeo en directo y certificado halal", "d": "Si lo solicita, acordamos con usted una videollamada privada para que pueda seguir en directo todo el sacrificio de los corderos. Le enviamos el certificado halal de su lote inmediatamente después del sacrificio.", "ask": "Concertar por WhatsApp", "msg": "Hola, me gustaría concertar una videollamada privada en directo durante el sacrificio de los corderos." },
     "cert": { "view": "Ver un certificado halal de muestra", "ask": "Solicitar un certificado halal de muestra", "msg": "Hola, ¿pueden enviarme una muestra de su certificado halal?" },
+    "factsTitle": "La oferta *de un vistazo.*",
+    "facts": [
+      { "t": "Razas y cruces", "d": "Razas de cordero: Țurcană, Țigaie y Mérinos\u00a0de\u00a0Palas\nCruces: Suffolk y Texel\nDe media, {weight} por canal" },
+      { "t": "Sacrificio halal sin aturdimiento", "d": "Nuestros corderos se sacrifican según las normas islámicas, con certificado halal para cada lote." },
+      { "t": "Videollamada privada en directo", "d": "Si lo solicita, puede seguir en directo todo el sacrificio de los corderos por videollamada privada." }
+    ],
     "terms": [
-      { "t": "Pedido mínimo: {min}", "d": "Se aplica a las canales enteras de cordero. Para el cabrito, indíquenos simplemente la cantidad que necesita." },
+      { "t": "Pedido mínimo: {min}", "d": "Se aplica tanto al cordero como a la oveja. Cuanto mayor es la cantidad, menor es el precio por kg." },
       { "t": "{deposit} por adelantado, {rest}\u00a0a la entrega", "d": "Usted paga el anticipo cuando haya recibido el resumen por escrito de su pedido, y el resto cuando llegue la mercancía." },
-      { "t": "Entrega incluida", "d": "El precio del cordero incluye la entrega refrigerada en los destinos confirmados. Para cualquier otra dirección le preparamos un presupuesto de entrega a medida." }
+      { "t": "Entrega incluida", "d": "Nuestros precios incluyen la entrega refrigerada en estos países: {destinations}. Para cualquier otra dirección le preparamos un presupuesto de entrega a medida." }
     ],
     "hero": {
-      "eyebrow": "Disponible ahora",
-      "titleA": "Carne halal al por mayor.",
-      "titleB": "Canales de cordero y cabrito.",
-      "lead": "Entrega refrigerada en destinos confirmados. Vídeo privado en directo durante el sacrificio y certificado halal para su lote.",
+      "eyebrow": "Oferta al por mayor",
+      "titleA": "Canales halal",
+      "titleB": "de cordero y oveja",
+      "lead": "Canales enteras, refrigeradas. Entrega refrigerada incluida: {destinations}.",
       "see": "Ver fotos y vídeo"
     },
     "gallery": {
@@ -124,28 +133,31 @@
         "slaughterhouse-yard": "El patio del matadero"
       }
     },
-    "meta": { "title": "Canales de cordero y cabrito halal al por mayor | MEATELDA", "description": "Canales enteras de cordero halal a {price} por kg, entrega refrigerada incluida en los destinos confirmados, mínimo {min}. Cabrito con presupuesto a medida." },
-    "rangeLead": "Cordero, vacuno, caprino y pavo, en canal y en cortes. Ahora puede pedir canales enteras de cordero y solicitar presupuesto para canales enteras de cabrito; todo lo demás está agotado.",
-    "audience": ["Canales enteras para cocinas que hacen su propio despiece, con entrega antes de las 06:00 a petición.", "Canales enteras para su propio despiece y su mostrador.", "Canales enteras para tiendas con mostrador de carne propio.", "Canales por toneladas, con entrega refrigerada en los destinos confirmados."],
-    "lamb": { "title": "Canales de cordero halal al por mayor | MEATELDA", "description": "Canales enteras de cordero halal a {price} por kg más IVA si procede, entrega refrigerada incluida en los destinos confirmados. Mínimo {min}.", "title1": "Cordero halal, *en canales enteras.*", "lead": "{price} por kg más IVA si procede, con entrega refrigerada incluida en los destinos confirmados. Pedido mínimo: {min}. Las medias canales, los cortes, la casquería y los huesos están agotados por el momento." },
+    "meta": { "title": "Canales de cordero y oveja halal al por mayor | MEATELDA", "description": "Canales enteras halal desde {min}: cordero {lambPrice}/kg, oveja {sheepPrice}/kg. Entrega incluida: {destinations}." },
+    "rangeLead": "Cordero, oveja, vacuno, caprino y pavo, en canal y en cortes. Puede pedir todo lo que aparece como «Disponible ahora»; lo demás está agotado.",
+    "audience": ["Canales enteras para cocinas que hacen su propio despiece, con entrega antes de las 06:00 a petición.", "Canales enteras para su propio despiece y su mostrador.", "Canales enteras para tiendas con mostrador de carne propio.", "Canales por toneladas: cuanto mayor es la cantidad, menor es el precio por kg."],
+    "lamb": { "title": "Canales de cordero halal al por mayor | MEATELDA", "description": "Canales enteras de cordero halal a {lambPrice} por kg, desde {min}. Entrega incluida: DE, AT, BE, FR, NL. Sacrificio sin aturdimiento, vídeo en directo a petición.", "title1": "Cordero halal, *en canales enteras.*", "lead": "Sacrificio halal sin aturdimiento, de media {weight} por canal. Entrega refrigerada incluida: {destinations}. Las medias canales, los cortes, la casquería y los huesos están agotados por el momento." },
+    "sheep": { "title": "Canales de oveja halal al por mayor | MEATELDA", "description": "Canales enteras halal de ovejas adultas a {sheepPrice} por kg, desde {min}. Entrega incluida: {destinations}.", "title1": "Oveja halal, *en canales enteras.*", "lead": "Canales enteras de ovejas adultas. Entrega refrigerada incluida: {destinations}." },
     "goat": { "title": "Canales de cabrito halal al por mayor | MEATELDA", "description": "Canales enteras de cabrito halal al por mayor. Indique la cantidad, el código postal y la fecha: confirmamos precio y disponibilidad en su presupuesto.", "title1": "Cabrito halal, *en canales enteras.*", "lead": "Confirmamos el precio y la disponibilidad en su presupuesto: díganos cuánto necesita y dónde. Las medias canales, los cortes, la casquería y los huesos están agotados por el momento.", "listLead": "Ahora puede solicitar un presupuesto para la canal entera. Todo lo que aparece como «Agotado» no está disponible por el momento.", "terms": [{ "t": "La cantidad que necesita", "d": "Díganos simplemente cuántos kilogramos necesita, dónde y cuándo." }, { "t": "Precio según presupuesto", "d": "Confirmamos el precio y la disponibilidad en su presupuesto. No paga nada antes de aceptarlo." }, { "t": "Entrega en su presupuesto", "d": "El coste de la entrega en su dirección figura en su presupuesto." }] },
     "listLead": "Ahora puede pedir la canal entera. Todo lo que aparece como «Agotado» no está disponible por el momento.",
-    "gone": { "d": "En este momento vendemos canales enteras de cordero y cabrito halal.", "meta": "{name}: sin existencias.", "cta": "Ver la oferta actual" },
-    "contact": { "description": "Canales enteras de cordero y cabrito halal: contacte con MEATELDA por teléfono, WhatsApp o correo, o envíe una solicitud de pedido o de presupuesto.", "lead": "Llámenos, escríbanos por WhatsApp o envíenos un correo; o bien envíe una solicitud de pedido de cordero o de presupuesto de cabrito.", "card": "Pedido o presupuesto", "cardLead": "Peso, dirección de entrega y fecha en un solo formulario: solicitud de pedido de cordero o de presupuesto de cabrito." },
+    "gone": { "d": "En este momento vendemos canales enteras de cordero y oveja halal.", "meta": "{name}: sin existencias.", "cta": "Ver la oferta actual" },
+    "ctaLead": "Canales enteras halal: cordero a {lambPrice} por kg, oveja a {sheepPrice} por kg, según la cantidad. Ahora no paga nada: el anticipo se paga solo cuando haya recibido el resumen por escrito de su pedido.",
+    "contact": { "description": "Canales enteras de cordero y oveja halal: contacte con MEATELDA por teléfono, WhatsApp o correo, o envíe una solicitud de pedido con peso, dirección y fecha.", "lead": "Llámenos, escríbanos por WhatsApp o envíenos un correo; o bien envíe una solicitud de pedido.", "card": "Formulario de pedido", "cardLead": "Peso, dirección de entrega y fecha en un solo formulario." },
     "privacy": { "collect": "Cuando solicita un pedido o un presupuesto o se pone en contacto con nosotros, recibimos los datos que nos facilita: nombre de la empresa y NIF-IVA (si los indica), persona de contacto, dirección de correo electrónico, número de teléfono y medio de contacto preferido, dirección de entrega, fecha de entrega preferida, producto y cantidad, y su mensaje.", "sent": "El formulario de este sitio prepara su solicitud en su dispositivo; usted mismo nos la envía por correo electrónico o WhatsApp. Nuestros proveedores de alojamiento web y de correo tratan los datos por cuenta nuestra. Si contacta con nosotros por WhatsApp, WhatsApp (Meta) trata sus mensajes conforme a sus propias condiciones. En caso de pedido, solo facilitamos a nuestros proveedores de carne y al transportista los datos necesarios para la entrega. No vendemos sus datos ni los utilizamos con fines publicitarios.", "social": "Si visita nuestras páginas de Instagram o Facebook, Meta trata allí sus datos conforme a sus propias condiciones.", "stored": "Este sitio web no utiliza cookies de seguimiento ni de publicidad. Guarda su elección de idioma en el almacenamiento local de su navegador para que siga ahí cuando vuelva. El país y el código postal que indique en la comprobación de entrega se conservan solo hasta que cierre la pestaña. Puede borrarlo todo en cualquier momento desde la configuración del navegador." },
     "form": {
-      "title": "Solicitar pedido o presupuesto | MEATELDA",
-      "description": "Pida canales enteras de cordero halal desde {min} o solicite un presupuesto de cabrito: indique peso y dirección, y le confirmamos total y fecha por escrito.",
+      "title": "Solicitar pedido | MEATELDA",
+      "description": "Pida canales enteras de cordero o de oveja halal desde {min}: indique peso y dirección de entrega, y le confirmamos total y fecha por escrito.",
       "pick": "¿Qué necesita?",
       "what": "Producto y cantidad",
       "lamb": {
         "title1": "Solicitar *un pedido.*",
-        "lead": "Canales enteras de cordero halal a {price} por kg. Ahora no paga nada: el anticipo se paga solo cuando haya recibido el resumen por escrito de su pedido.",
+        "lead": "Canales enteras de cordero halal a {lambPrice} por kg, según la cantidad. Ahora no paga nada: el anticipo se paga solo cuando haya recibido el resumen por escrito de su pedido.",
         "kg": "Peso en kg",
         "submit": "Enviar solicitud de pedido",
         "sum": "Solicitud de pedido",
-        "next": ["Envíe su solicitud y recibirá un número de referencia.", "Comprobamos la disponibilidad y la entrega, y le enviamos un resumen por escrito con el total y la fecha.", "Pague el {deposit} por adelantado. Confirmamos el pedido y le enviamos el recibo.", "Siga el sacrificio en directo por videollamada y reciba el certificado halal.", "Su pedido llega refrigerado y usted paga el {rest} restante."]
+        "next": ["Envíe su solicitud y recibirá un número de referencia.", "Comprobamos la disponibilidad y la entrega, y le enviamos un resumen por escrito con el total y la fecha.", "Pague el {deposit} por adelantado. Confirmamos el pedido y le enviamos el recibo.", "Si lo solicita, puede seguir el sacrificio en directo por videollamada privada. Recibirá el certificado halal de su lote.", "Su pedido llega refrigerado y usted paga el {rest} restante."]
       },
+      "sheep": { "lead": "Canales enteras halal de ovejas adultas a {sheepPrice} por kg, según la cantidad. Ahora no paga nada: el anticipo se paga solo cuando haya recibido el resumen por escrito de su pedido." },
       "goat": {
         "title1": "Solicitar *un presupuesto.*",
         "lead": "Canales enteras de cabrito halal. Díganos cuánto necesita, dónde y cuándo, y le enviamos un presupuesto.",
@@ -155,14 +167,15 @@
         "next": ["Envíe su solicitud y recibirá un número de referencia.", "Confirmamos el precio y la disponibilidad y le enviamos un presupuesto.", "Usted decide. No paga nada antes de aceptar el presupuesto."]
       },
       "errMin": "El pedido mínimo es de {min}. Indique al menos {min}.",
-      "errKg": "Indique la cantidad en kilogramos.",
+      "errKg": "Indique el peso en kilogramos.",
       "errDate": "Elija una fecha a partir de hoy.",
+      "noJs": "El formulario de pedido necesita JavaScript. Envíenos el producto, el peso, la dirección de entrega y la fecha deseada por WhatsApp ({whatsapp}) o por correo electrónico ({email}), o llámenos al {phone}.",
       "vat": "NIF-IVA",
       "ifAny": "si procede",
       "street": "Calle y número"
     },
     "calc": {
-      "t": "Resumen de su pedido",
+      "t": "Su pedido de un vistazo",
       "empty": "Indique el peso y el país de entrega para ver el total.",
       "weight": "Peso",
       "price": "Precio por kg",
@@ -181,33 +194,19 @@
   },
   "overrides": {
     "hidden": {
-      "offer.strip": "Disponibles ahora: canales enteras de cordero y cabrito halal.",
-      "offer.lamb.lead": "{price} por kg más IVA si procede, con entrega refrigerada incluida en los destinos confirmados. Pedido mínimo: {min}.",
-      "offer.goat.lead": "Confirmamos el precio y la disponibilidad en su presupuesto: díganos cuánto necesita y dónde.",
-      "home.halal.body": "Toda nuestra carne es halal. Le enviamos el certificado halal de su lote inmediatamente después del sacrificio."
+      "offer.strip": "Disponibles ahora: canales enteras de cordero y oveja halal. Cabrito según presupuesto.",
+      "offer.lamb.lead": "Sacrificio halal sin aturdimiento, de media {weight} por canal. Entrega refrigerada incluida: {destinations}.",
+      "offer.goat.lead": "Confirmamos el precio y la disponibilidad en su presupuesto: díganos cuánto necesita y dónde."
     },
     "goatSoldOut": {
-      "offer.strip": "Disponibles ahora: canales enteras de cordero halal. El cabrito está agotado por el momento.",
-      "offer.hero.titleB": "Canales de cordero.",
-      "offer.meta.title": "Cordero halal al por mayor, canales enteras | MEATELDA",
-      "offer.meta.description": "Canales enteras de cordero halal a {price} por kg, entrega refrigerada incluida en los destinos confirmados, mínimo {min}. Vídeo en directo y certificado halal.",
-      "offer.terms.0.d": "Se aplica a las canales enteras de cordero.",
-      "offer.rangeLead": "Cordero, vacuno, caprino y pavo, en canal y en cortes. Ahora puede pedir canales enteras de cordero; todo lo demás está agotado.",
-      "offer.goat.lead": "El cabrito está agotado por el momento. Las canales enteras de cordero halal están disponibles ahora.",
-      "offer.goat.title": "Canales de cabrito halal: agotadas | MEATELDA",
-      "offer.gone.d": "En este momento vendemos canales enteras de cordero halal.",
-      "offer.contact.description": "Canales enteras de cordero halal: contacte con MEATELDA por teléfono, WhatsApp o correo, o envíe una solicitud de pedido con peso, dirección y fecha.",
-      "offer.contact.lead": "Llámenos, escríbanos por WhatsApp o envíenos un correo; o bien envíe una solicitud de pedido.",
-      "offer.contact.card": "Formulario de pedido",
-      "offer.contact.cardLead": "Peso, dirección de entrega y fecha en un solo formulario.",
-      "offer.form.title": "Solicitar pedido | MEATELDA",
-      "offer.form.description": "Pida canales enteras de cordero halal desde {min}: indique peso y dirección de entrega, y le confirmamos total y fecha por escrito.",
-      "delivery.faq.2.a": "En las canales enteras de cordero, la entrega en los países indicados está incluida en el precio. Para otros destinos, el coste figura en su presupuesto.",
-      "delivery.faq.3.a": "Sí, {min} de canales enteras de cordero."
+      "offer.strip": "Disponibles ahora: canales enteras de cordero y oveja halal. El cabrito está agotado por el momento.",
+      "offer.goat.lead": "El cabrito está agotado por el momento. Las canales enteras de cordero y oveja halal están disponibles ahora.",
+      "offer.goat.title": "Canales de cabrito halal: agotadas | MEATELDA"
     }
   },
   "species": {
     "lamb": { "name": "Cordero", "halalName": "Cordero halal", "lower": "cordero" },
+    "sheep": { "name": "Oveja", "halalName": "Oveja halal", "lower": "oveja" },
     "beef": { "name": "Vacuno", "halalName": "Vacuno halal", "lower": "vacuno" },
     "goat": { "name": "Caprino", "halalName": "Caprino halal", "lower": "caprino" },
     "turkey": { "name": "Pavo", "halalName": "Pavo halal", "lower": "pavo" }
@@ -247,6 +246,7 @@
   },
   "products": {
     "lamb-whole-carcass": { "name": "Canal entera", "note": "Canal entera de cordero halal, para su propio despiece o despiezada según sus especificaciones." },
+    "sheep-whole-carcass": { "name": "Canal entera", "note": "Canal entera de oveja adulta halal, para su propio despiece." },
     "lamb-half-carcass": { "name": "Media canal", "note": "Partida longitudinalmente, lado izquierdo o derecho." },
     "lamb-chops": { "name": "Chuletas", "note": "De riñonada o de costillar, cortadas al grosor que necesite." },
     "lamb-rack": { "name": "Costillar (carré)", "note": "Entero o limpio a la francesa, con o sin capa de grasa." },
@@ -323,7 +323,7 @@
     },
     "range": {
       "eyebrow": "La gama",
-      "title": "Cuatro especies. *Un mismo estándar de corte.*",
+      "title": "Cinco especies. *Un mismo estándar de corte.*",
       "lead": "Canales enteras y medias canales, cortes primarios, porciones, casquería y huesos: todo cortado, porcionado y envasado según sus especificaciones."
     },
     "feature": {
@@ -357,19 +357,19 @@
     },
     "delivery": {
       "eyebrow": "Entrega",
-      "title": "En frío, hasta su puerta. *Antes de las seis, si lo necesita.*",
+      "title": "En frío, hasta su\u00a0puerta. *Antes de\u00a0las\u00a06, si lo\u00a0necesita.*",
       "points": [
-        { "t": "Entrega refrigerada", "d": "Carne halal fresca, entregada en frío en los destinos confirmados." },
+        { "t": "Entrega refrigerada", "d": "Canales enteras, entregadas en frío en su dirección." },
         { "t": "Antes de las 06:00", "d": "Solicite una entrega a primera hora que llegue antes de que abra su cocina o su tienda." },
-        { "t": "Entrega incluida", "d": "El precio del cordero incluye la entrega refrigerada en los destinos confirmados. Para cualquier otra dirección le preparamos un presupuesto de entrega a medida." }
+        { "t": "Entrega incluida", "d": "Nuestros precios incluyen la entrega refrigerada en estos países: {destinations}. Para cualquier otra dirección le preparamos un presupuesto de entrega a medida." }
       ],
       "cta": "Comprobar la entrega en su dirección"
     },
     "halal": {
       "eyebrow": "Halal",
       "title": "Halal. *Claramente indicado, debidamente documentado.*",
-      "body": "Todos los productos que suministramos son halal: cordero, vacuno, caprino y pavo. Le enviamos el certificado halal de su lote inmediatamente después del sacrificio.",
-      "points": ["Todos los productos son halal", "Certificado halal para cada lote", "Vídeo privado en directo durante el sacrificio"]
+      "body": "Todos los productos que suministramos son halal. Nuestros corderos se sacrifican sin aturdimiento, según las normas islámicas, y usted recibe el certificado halal de su lote.",
+      "points": ["Todos los productos son halal", "Certificado halal para cada lote de cordero", "Si lo solicita, videollamada privada en directo durante el sacrificio de los corderos"]
     },
     "process": {
       "eyebrow": "Cómo hacer un pedido",
@@ -390,6 +390,7 @@
       "title1": "Cordero, entero *o cortado a medida.*",
       "lead": "Canales enteras y medias canales, cortes primarios, porciones, casquería y huesos: todo cortado, porcionado y envasado según sus especificaciones."
     },
+    "sheep": { "title": "Oveja halal – Canales enteras | MEATELDA", "description": "Canales enteras de ovejas adultas halal para hostelería, carnicerías y comercios, con entrega en frío en toda Europa.", "eyebrow": "Oveja halal", "title1": "Oveja, *en canales enteras.*", "lead": "Canales enteras de ovejas adultas para su propio despiece, con entrega en frío." },
     "beef": {
       "title": "Vacuno halal – Canales, cuartos y cortes | MEATELDA",
       "description": "Vacuno halal fresco para hostelería, carnicerías y comercios: canales, cuartos, solomillo, lomo alto y lomo bajo. Corte a medida y entrega en frío en Europa.",
@@ -581,21 +582,22 @@
   },
   "delivery": {
     "title": "Entrega refrigerada de carne halal | MEATELDA",
-    "description": "Carne halal entregada en frío. El precio del cordero incluye la entrega en los destinos confirmados; para el resto de Europa, presupuesto a medida.",
+    "description": "Carne halal entregada en frío. Entrega incluida: {destinations}. Para otras direcciones en Europa, presupuesto a medida.",
     "eyebrow": "Entrega",
-    "title1": "En frío, hasta su puerta. *Antes de las seis, a petición.*",
-    "lead": "Entrega refrigerada para restaurantes, carnicerías, minoristas y distribuidores en los destinos confirmados, antes de las 06:00 cuando lo necesite. Para otras direcciones en Europa le preparamos un presupuesto a medida.",
+    "title1": "En frío, hasta su\u00a0puerta. *Antes de\u00a0las\u00a06, a\u00a0petición.*",
+    "faqTitle": "Entrega y pago, *en pocas palabras.*",
+    "lead": "Entrega refrigerada para restaurantes, carnicerías, minoristas y distribuidores, antes de las 06:00 cuando lo necesite. Está incluida en el precio en estos países: {destinations}. Para otras direcciones en Europa le preparamos un presupuesto a medida.",
     "pillars": [
       { "t": "En frío, de principio a fin", "d": "Su pedido viaja refrigerado desde el envasado hasta su puerta." },
       { "t": "Antes de las 06:00", "d": "Solicite una entrega a primera hora, antes de que abra su cocina o su tienda." },
-      { "t": "Entrega incluida", "d": "El precio del cordero incluye la entrega refrigerada en los destinos confirmados. Para cualquier otra dirección le preparamos un presupuesto de entrega a medida." }
+      { "t": "Entrega incluida", "d": "Nuestros precios incluyen la entrega refrigerada en estos países: {destinations}. Para cualquier otra dirección le preparamos un presupuesto de entrega a medida." }
     ],
     "check": {
       "eyebrow": "Su dirección",
       "title": "Compruebe la entrega *en su dirección.*",
       "lead": "Empiece por su país y su código postal. Confirmaremos la disponibilidad, la franja de entrega y los costes en su presupuesto.",
       "button": "Continuar con el presupuesto",
-      "yes": "{country}: la entrega refrigerada está incluida en el precio del cordero de {price} por kg. Le confirmamos la dirección y la fecha por escrito.",
+      "yes": "{country}: la entrega refrigerada está incluida en el precio. Le confirmamos la dirección y la fecha por escrito.",
       "no": "{country}: fuera de nuestra zona de entrega confirmada. Envíenos su solicitud y le prepararemos un presupuesto de entrega a medida."
     },
     "include": {
@@ -603,10 +605,10 @@
       "items": ["Dirección de entrega completa con código postal", "Fecha de entrega preferida", "Peso en kilogramos"]
     },
     "faq": [
-      { "q": "¿Dónde entregan?", "a": "El precio del cordero incluye la entrega refrigerada en estos países: {destinations}. Para cualquier otra dirección en Europa le preparamos un presupuesto de entrega a medida." },
+      { "q": "¿Dónde entregan?", "a": "Nuestros precios incluyen la entrega refrigerada en estos países: {destinations}. Para cualquier otra dirección en Europa le preparamos un presupuesto de entrega a medida." },
       { "q": "¿Pueden entregar antes de las 06:00?", "a": "Sí, a petición. Indíquelo en el apartado «¿Algo más?» del formulario." },
-      { "q": "¿Cuánto cuesta la entrega?", "a": "En las canales enteras de cordero, la entrega en los países indicados está incluida en el precio. Para otros destinos y para el cabrito, el coste figura en su presupuesto." },
-      { "q": "¿Hay un pedido mínimo?", "a": "Sí, {min} de canales enteras de cordero. Para el cabrito, solicite un presupuesto." },
+      { "q": "¿Cuánto cuesta la entrega?", "a": "Para el cordero y la oveja, la entrega en los países indicados está incluida en el precio. Para otros destinos, el coste figura en su presupuesto." },
+      { "q": "¿Hay un pedido mínimo?", "a": "Sí, {min}, tanto para el cordero como para la oveja." },
       { "q": "¿Cómo se paga?", "a": "El {deposit} por adelantado, cuando haya recibido el resumen por escrito de su pedido, y el {rest} restante a la entrega." },
       { "q": "¿Y si el peso real es distinto?", "a": "La factura final puede emitirse según el peso neto real. En ese caso descontamos su anticipo íntegro y le indicamos el importe exacto pendiente a la entrega." }
     ]
@@ -734,7 +736,7 @@
     "sections": [
       { "h": "Quiénes somos", "p": "Este sitio web está gestionado por {controller} («MEATELDA», «nosotros»). Para cualquier consulta sobre sus datos personales, puede escribirnos a {email} o llamarnos al {phone}." },
       { "h": "Qué datos recogemos", "p": "Cuando solicita un presupuesto o se pone en contacto con nosotros, recibimos los datos que nos facilita: nombre y tipo de empresa, NIF-IVA (si lo indica), persona de contacto, dirección de correo electrónico, número de teléfono y medio de contacto preferido, dirección de entrega completa, fecha, hora y frecuencia de entrega preferidas, los productos y las cantidades que necesita, sus demás requisitos y su mensaje." },
-      { "h": "Para qué los utilizamos", "p": "Utilizamos estos datos únicamente para atender su solicitud, preparar su presupuesto o el resumen de su pedido y gestionar el pedido que se derive de ella. La base jurídica es la ejecución de un contrato con usted o la aplicación, a petición suya, de medidas precontractuales (art. 6.1.b del RGPD) y nuestro interés legítimo en responder a consultas comerciales (art. 6.1.f del RGPD)." },
+      { "h": "Para qué los utilizamos", "p": "Utilizamos estos datos únicamente para atender su solicitud, preparar su presupuesto o el resumen de su pedido y gestionar el pedido que se derive de ella. La base jurídica es la ejecución de un contrato con usted o la aplicación, a petición suya, de medidas precontractuales (art.\u00a06.1.b del RGPD) y nuestro interés legítimo en responder a consultas comerciales (art.\u00a06.1.f del RGPD)." },
       { "h": "Quién los recibe", "p": "Su solicitud nos llega a través de nuestro proveedor de alojamiento web y de formularios, que la trata por cuenta nuestra. Si contacta con nosotros por WhatsApp, WhatsApp (Meta) trata sus mensajes conforme a sus propias condiciones. En caso de pedido, solo facilitamos a nuestros proveedores de carne y al transportista los datos necesarios para la entrega. No vendemos sus datos ni los utilizamos con fines publicitarios." },
       { "h": "Cuánto tiempo los conservamos", "p": "Conservamos las solicitudes y los pedidos durante el tiempo necesario para atender su consulta y cualquier relación comercial posterior, y mientras la ley nos obligue a conservar la documentación comercial." },
       { "h": "Sus derechos", "p": "Puede solicitar el acceso a sus datos, su rectificación o supresión, la limitación de su tratamiento o su oposición a él, así como la portabilidad de los datos. También puede presentar una reclamación ante una autoridad de protección de datos; en la República Checa, la Oficina para la Protección de Datos Personales (ÚOOÚ, www.uoou.cz)." },

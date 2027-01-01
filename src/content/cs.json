@@ -4,9 +4,9 @@
     "dir": "ltr",
     "nativeName": "Čeština",
     "ogLocale": "cs_CZ",
-    "siteName": "MEATELDA – Prémiové maso",
+    "siteName": "MEATELDA – Prémiové halal maso",
     "tagline": "Zakořeněno v přírodě. Inspirováno ohněm.",
-    "brandSub": "Prémiové maso"
+    "brandSub": "Prémiové halal maso"
   },
   "nav": {
     "primary": "Hlavní navigace",
@@ -14,6 +14,7 @@
     "services": "Služby",
     "home": "Úvod",
     "lamb": "Jehněčí",
+    "sheep": "Skopové",
     "beef": "Hovězí",
     "goat": "Kozí",
     "turkey": "Krůtí",
@@ -62,33 +63,41 @@
     "optional": "nepovinné"
   },
   "offer": {
-    "strip": "Nyní v prodeji: celá halal jehněčí a kůzlečí těla. Všechny ostatní produkty jsou momentálně vyprodané.",
+    "strip": "Nyní v prodeji: celá halal jehněčí a skopová těla. Kůzlečí na poptávku. Všechny ostatní produkty jsou momentálně vyprodané.",
     "stripCta": "Zobrazit nabídku",
     "on": "V prodeji",
     "off": "Vyprodáno",
     "onQuote": "Na poptávku",
     "eyebrow": "Aktuální nabídka",
-    "names": { "lamb-whole-carcass": "Celá halal jehněčí těla", "goat-whole-carcass": "Celá halal kůzlečí těla" },
+    "names": { "lamb-whole-carcass": "Celá halal jehněčí těla", "sheep-whole-carcass": "Celá halal skopová těla", "goat-whole-carcass": "Celá halal kůzlečí těla" },
+    "about": { "lamb": "Průměrně {weight} na jedno tělo", "sheep": "Dospělé ovce" },
     "perKg": "za kg",
+    "steps": { "title": "Cena za kg podle objednaného množství", "unit": "/kg", "from": "Od {a}\u00a0t", "under": "{a} až méně než {b}\u00a0t", "to": "{a} až {b}\u00a0t", "over": "Nad {a}\u00a0t" },
     "min": "Minimálně {min}",
-    "included": "Chlazená doprava do potvrzených míst v ceně",
-    "check": { "lead": "Vyberte zemi a zadejte PSČ. Hned uvidíte, zda je doprava zahrnuta v ceně jehněčího.", "button": "Ověřit dopravu" },
-    "vat": "Cena bez případné DPH",
+    "included": "Chlazená doprava v ceně: {destinations}",
+    "check": { "lead": "Vyberte zemi a zadejte PSČ. Hned uvidíte, zda je doprava zahrnuta v ceně.", "button": "Ověřit dopravu" },
+    "vat": "Ceny bez případné DPH",
     "byQuote": "Cenu a dostupnost potvrdíme v nabídce",
     "order": "Nezávazně objednat",
     "quote": "Vyžádat nabídku",
-    "live": { "t": "Živé video a halal certifikát", "d": "Domluvíme s Vámi soukromý videohovor, při kterém můžete sledovat porážku své šarže živě od začátku do konce. Halal certifikát k Vaší šarži Vám pošleme ihned po porážce." },
+    "live": { "t": "Živé video a halal certifikát", "d": "Na přání s Vámi domluvíme soukromý videohovor, při kterém můžete celou porážku jehňat sledovat živě. Halal certifikát k Vaší šarži Vám pošleme ihned po porážce.", "ask": "Domluvit přes WhatsApp", "msg": "Dobrý den, mám zájem o soukromý živý videohovor během porážky jehňat." },
     "cert": { "view": "Zobrazit vzor halal certifikátu", "ask": "Vyžádat vzor halal certifikátu", "msg": "Dobrý den, pošlete mi prosím vzor halal certifikátu." },
+    "factsTitle": "Nabídka *v kostce.*",
+    "facts": [
+      { "t": "Plemena a kříženci", "d": "Plemena jehňat: Țurcană, Țigaie a Mérinos\u00a0de\u00a0Palas\nKříženci s plemeny Suffolk a Texel\nPrůměrně {weight} na jedno tělo" },
+      { "t": "Halal porážka bez omráčení", "d": "Jehňata jsou porážena podle islámských předpisů. Halal certifikát dostanete ke každé šarži." },
+      { "t": "Soukromý živý videohovor", "d": "Na přání můžete celou porážku jehňat sledovat živě přes soukromý videohovor." }
+    ],
     "terms": [
-      { "t": "Minimálně {min}", "d": "Platí pro celá jehněčí těla. U kůzlečích nám jednoduše napište, kolik potřebujete." },
-      { "t": "{deposit} předem, {rest} při dodání", "d": "Zálohu zaplatíte až poté, co od nás dostanete písemný přehled objednávky, zbytek při dodání." },
-      { "t": "Doprava v ceně", "d": "Cena jehněčího zahrnuje chlazenou dopravu do potvrzených míst. Pro ostatní adresy Vám připravíme individuální nabídku dopravy." }
+      { "t": "Minimálně {min}", "d": "Platí pro jehněčí i skopové. Čím větší množství, tím nižší cena za kg." },
+      { "t": "{deposit} předem, {rest}\u00a0při\u00a0dodání", "d": "Zálohu zaplatíte až poté, co od nás dostanete písemný přehled objednávky, zbytek při dodání." },
+      { "t": "Doprava v ceně", "d": "V ceně je chlazená doprava do těchto zemí: {destinations}. Pro ostatní adresy Vám připravíme individuální nabídku dopravy." }
     ],
     "hero": {
-      "eyebrow": "Nyní v prodeji",
-      "titleA": "Halal maso ve velkém.",
-      "titleB": "Celá jehněčí a kůzlečí těla.",
-      "lead": "Chlazená doprava do potvrzených míst. Soukromé živé video během porážky a halal certifikát k Vaší šarži.",
+      "eyebrow": "Velkoobchodní nabídka",
+      "titleA": "Celá halal jehněčí",
+      "titleB": "a skopová těla",
+      "lead": "Celá jatečná těla, chlazená. Doprava v ceně: {destinations}.",
       "see": "Zobrazit fotky a video"
     },
     "gallery": {
@@ -124,28 +133,31 @@
         "slaughterhouse-yard": "Areál jatek"
       }
     },
-    "meta": { "title": "Halal jehněčí a kůzlečí těla ve velkém | MEATELDA", "description": "Celá halal jehněčí těla za {price} za kg včetně chlazené dopravy do potvrzených míst, od {min}. Kůzlečí na poptávku. Živé video a halal certifikát." },
-    "rangeLead": "Jehněčí, hovězí, kozí a krůtí maso, vcelku i po dílech. Nyní si můžete objednat celá jehněčí těla a vyžádat nabídku na celá kůzlečí těla, vše ostatní je vyprodané.",
-    "audience": ["Celá jatečná těla pro kuchyně, které si maso bourají samy, na vyžádání s doručením před 06:00.", "Celá jatečná těla k vlastnímu bourání a prodeji na Vašem pultu.", "Celá jatečná těla pro obchody s vlastním pultem s masem.", "Jatečná těla po tunách s chlazenou dopravou do potvrzených míst."],
-    "lamb": { "title": "Celá halal jehněčí těla ve velkém | MEATELDA", "description": "Celá halal jehněčí těla za {price} za kg bez případné DPH, chlazená doprava do potvrzených míst v ceně. Od {min}, porážku sledujete živě přes video.", "title1": "Halal jehněčí, *celá těla.*", "lead": "{price} za kg bez případné DPH, včetně chlazené dopravy do potvrzených míst. Minimální objednávka {min}. Půlená těla, jednotlivé díly, vnitřnosti a kosti jsou momentálně vyprodané." },
+    "meta": { "title": "Halal jehněčí a skopová těla ve velkém | MEATELDA", "description": "Celá halal jatečná těla od {min}: jehněčí {lambPrice}/kg, skopová {sheepPrice}/kg. Doprava v ceně: {destinations}." },
+    "rangeLead": "Jehněčí, skopové, hovězí, kozí a krůtí maso, vcelku i po dílech. Objednat si můžete vše označené „V prodeji“, ostatní je vyprodané.",
+    "audience": ["Celá jatečná těla pro kuchyně, které si maso bourají samy, na vyžádání s doručením před 06:00.", "Celá jatečná těla k vlastnímu bourání a prodeji na Vašem pultu.", "Celá jatečná těla pro obchody s vlastním pultem s masem.", "Jatečná těla po tunách: čím větší množství, tím nižší cena za kg."],
+    "lamb": { "title": "Celá halal jehněčí těla ve velkém | MEATELDA", "description": "Celá halal jehněčí těla za {lambPrice}/kg, od {min}. Porážka bez omráčení, na přání živé video. Doprava v ceně: DE, AT, BE, FR, NL.", "title1": "Halal jehněčí, *celá těla.*", "lead": "Halal porážka bez omráčení, průměrně {weight} na jedno tělo. Chlazená doprava v ceně: {destinations}. Půlená těla, jednotlivé díly, vnitřnosti a kosti jsou momentálně vyprodané." },
+    "sheep": { "title": "Celá halal skopová těla ve velkém | MEATELDA", "description": "Celá halal jatečná těla dospělých ovcí za {sheepPrice}/kg. Od {min}, doprava v ceně: {destinations}.", "title1": "Halal skopové, *celá těla.*", "lead": "Celá jatečná těla dospělých ovcí. Chlazená doprava v ceně: {destinations}." },
     "goat": { "title": "Celá halal kůzlečí těla ve velkém | MEATELDA", "description": "Celá halal kůzlečí těla ve velkém. Napište nám množství, PSČ a termín a my Vám cenu i dostupnost potvrdíme v nabídce. Živé video a halal certifikát.", "title1": "Halal kůzlečí, *celá těla.*", "lead": "Cenu a dostupnost potvrdíme v nabídce: napište nám, kolik potřebujete a kam. Půlená těla, jednotlivé díly, vnitřnosti a kosti jsou momentálně vyprodané.", "listLead": "Na celé jatečné tělo si nyní můžete vyžádat nabídku. Vše označené „Vyprodáno“ momentálně není v prodeji.", "terms": [{ "t": "Množství podle potřeby", "d": "Napište nám, kolik kilogramů potřebujete, kam a kdy." }, { "t": "Cena v nabídce", "d": "Cenu a dostupnost potvrdíme ve Vaší nabídce. Dokud ji nepřijmete, nic neplatíte." }, { "t": "Doprava v nabídce", "d": "Cenu dopravy na Vaši adresu uvedeme v nabídce." }] },
     "listLead": "Nyní si můžete objednat celé jatečné tělo. Vše označené „Vyprodáno“ momentálně není v prodeji.",
-    "gone": { "d": "Momentálně prodáváme celá halal jehněčí a kůzlečí těla.", "meta": "{name}: vyprodáno.", "cta": "Zobrazit aktuální nabídku" },
-    "contact": { "description": "Celá halal jehněčí a kůzlečí těla: zavolejte, napište na WhatsApp či e-mail, nebo přes formulář nezávazně objednejte či si vyžádejte nabídku.", "lead": "Zavolejte, napište na WhatsApp nebo e-\u2060mail – nebo přes formulář nezávazně objednejte jehněčí či si vyžádejte nabídku na kůzlečí.", "card": "Objednávka nebo nabídka", "cardLead": "Hmotnost, doručovací adresa a termín v jednom formuláři: nezávazná objednávka jehněčího, poptávka kůzlečího." },
+    "gone": { "d": "Momentálně prodáváme celá halal jehněčí a skopová těla.", "meta": "{name}: vyprodáno.", "cta": "Zobrazit aktuální nabídku" },
+    "ctaLead": "Celá halal jatečná těla: jehněčí za {lambPrice}/kg, skopová za {sheepPrice}/kg podle množství. Teď nic neplatíte: zálohu uhradíte až poté, co od nás dostanete písemný přehled objednávky.",
+    "contact": { "description": "Celá halal jehněčí a skopová těla: zavolejte, napište na WhatsApp či e-mail, nebo nezávazně objednejte přes formulář. Stačí hmotnost, adresa a termín.", "lead": "Zavolejte, napište na WhatsApp nebo e-\u2060mail – nebo nezávazně objednejte přes formulář.", "card": "Objednávkový formulář", "cardLead": "Hmotnost, doručovací adresa a termín v jednom formuláři." },
     "privacy": { "collect": "Když nám pošlete nezávaznou objednávku či žádost o nabídku nebo nás kontaktujete, obdržíme údaje, které nám poskytnete: název firmy a DIČ (pokud je zadáte), jméno kontaktní osoby, e-\u2060mailovou adresu, telefonní číslo a preferovaný způsob kontaktu, doručovací adresu, preferované datum doručení, produkt a množství a Vaši zprávu.", "sent": "Formulář na tomto webu připraví poptávku přímo ve Vašem zařízení; odešlete nám ji sami e-\u2060mailem nebo přes WhatsApp. Naši poskytovatelé webhostingu a e-\u2060mailu zpracovávají údaje naším jménem. Pokud nás kontaktujete přes WhatsApp, zpracovává Vaše zprávy WhatsApp (Meta) podle svých vlastních podmínek. V případě objednávky předáme dodavatelům masa a dopravci pouze údaje nezbytné k doručení. Vaše údaje neprodáváme ani je nevyužíváme k reklamě.", "social": "Pokud navštívíte naše stránky na Instagramu nebo Facebooku, zpracovává tam Vaše údaje společnost Meta podle svých vlastních podmínek.", "stored": "Tento web nepoužívá sledovací ani reklamní soubory cookie. Volbu jazyka ukládá do místního úložiště Vašeho prohlížeče, aby zůstala zachována i při příští návštěvě. Zemi a PSČ z ověření dopravy uchová jen do zavření karty. Obojí můžete kdykoli smazat v nastavení prohlížeče." },
     "form": {
-      "title": "Nezávazně objednat nebo vyžádat nabídku | MEATELDA",
-      "description": "Objednejte celá halal jehněčí těla, minimálně {min}, nebo si vyžádejte nabídku na kůzlečí: zadejte hmotnost a adresu a my Vám cenu i termín potvrdíme písemně.",
+      "title": "Nezávazně objednat | MEATELDA",
+      "description": "Objednejte celá halal jehněčí nebo skopová těla, minimálně {min}: zadejte hmotnost a adresu a my Vám cenu i termín potvrdíme písemně.",
       "pick": "Co potřebujete?",
       "what": "Produkt a množství",
       "lamb": {
         "title1": "Nezávazně *objednat.*",
-        "lead": "Celá halal jehněčí těla za {price} za kg. Teď nic neplatíte: zálohu uhradíte až poté, co od nás dostanete písemný přehled objednávky.",
+        "lead": "Celá halal jehněčí těla za {lambPrice}/kg podle množství. Teď nic neplatíte: zálohu uhradíte až poté, co od nás dostanete písemný přehled objednávky.",
         "kg": "Hmotnost v kg",
         "submit": "Odeslat nezávaznou objednávku",
         "sum": "Nezávazná objednávka",
-        "next": ["Odešlete poptávku a dostanete její číslo.", "Ověříme dostupnost a dopravu a pošleme Vám písemný přehled objednávky s cenou a termínem.", "Zaplatíte {deposit} předem. Objednávku potvrdíme a pošleme Vám doklad o platbě.", "Porážku sledujete živě přes videohovor a obdržíte halal certifikát.", "Zboží dorazí chlazené a zaplatíte zbývajících {rest}."]
+        "next": ["Odešlete formulář a dostanete referenční číslo.", "Ověříme dostupnost a dopravu a pošleme Vám písemný přehled objednávky s cenou a termínem.", "Zaplatíte {deposit} předem. Objednávku potvrdíme a pošleme Vám doklad o platbě.", "Na přání sledujete porážku živě přes soukromý videohovor. Ke své šarži dostanete halal certifikát.", "Zboží dorazí chlazené a zaplatíte zbývajících {rest}."]
       },
+      "sheep": { "lead": "Celá halal jatečná těla dospělých ovcí za {sheepPrice}/kg podle množství. Teď nic neplatíte: zálohu uhradíte až poté, co od nás dostanete písemný přehled objednávky." },
       "goat": {
         "title1": "Vyžádat *nabídku.*",
         "lead": "Celá halal kůzlečí těla. Napište nám, kolik potřebujete, kam a kdy, a my Vám pošleme nabídku.",
@@ -155,8 +167,9 @@
         "next": ["Odešlete poptávku a dostanete její číslo.", "Potvrdíme cenu a dostupnost a pošleme Vám nabídku.", "Rozhodnete se. Dokud nabídku nepřijmete, nic neplatíte."]
       },
       "errMin": "Minimální objednávka je {min}. Zadejte prosím alespoň {min}.",
-      "errKg": "Zadejte prosím množství v kilogramech.",
-      "errDate": "Vyberte prosím datum od dnešního dne.",
+      "errKg": "Zadejte prosím hmotnost v kilogramech.",
+      "errDate": "Vyberte prosím dnešní nebo pozdější datum.",
+      "noJs": "Objednávkový formulář vyžaduje JavaScript. Pošlete nám prosím produkt, hmotnost, doručovací adresu a požadovaný termín přes WhatsApp ({whatsapp}) nebo e-mailem ({email}), případně zavolejte na {phone}.",
       "vat": "DIČ",
       "ifAny": "pokud ho máte",
       "street": "Ulice a číslo"
@@ -181,33 +194,19 @@
   },
   "overrides": {
     "hidden": {
-      "offer.strip": "Nyní v prodeji: celá halal jehněčí a kůzlečí těla.",
-      "offer.lamb.lead": "{price} za kg bez případné DPH, včetně chlazené dopravy do potvrzených míst. Minimální objednávka {min}.",
-      "offer.goat.lead": "Cenu a dostupnost potvrdíme v nabídce: napište nám, kolik potřebujete a kam.",
-      "home.halal.body": "Veškeré naše maso je halal. Halal certifikát k Vaší šarži Vám pošleme ihned po porážce."
+      "offer.strip": "Nyní v prodeji: celá halal jehněčí a skopová těla. Kůzlečí na poptávku.",
+      "offer.lamb.lead": "Halal porážka bez omráčení, průměrně {weight} na jedno tělo. Chlazená doprava v ceně: {destinations}.",
+      "offer.goat.lead": "Cenu a dostupnost potvrdíme v nabídce: napište nám, kolik potřebujete a kam."
     },
     "goatSoldOut": {
-      "offer.strip": "Nyní v prodeji: celá halal jehněčí těla. Kůzlečí je momentálně vyprodané.",
-      "offer.hero.titleB": "Celá jehněčí těla.",
-      "offer.meta.title": "Halal jehněčí těla ve velkém | MEATELDA",
-      "offer.meta.description": "Celá halal jehněčí těla za {price} za kg včetně chlazené dopravy do potvrzených míst, od {min}. Živé video z porážky a halal certifikát.",
-      "offer.terms.0.d": "Platí pro celá jehněčí těla.",
-      "offer.rangeLead": "Jehněčí, hovězí, kozí a krůtí maso, vcelku i po dílech. Nyní si můžete objednat celá jehněčí těla, vše ostatní je vyprodané.",
-      "offer.goat.lead": "Kůzlečí je momentálně vyprodané. Celá halal jehněčí těla jsou nyní v prodeji.",
-      "offer.goat.title": "Celá halal kůzlečí těla: vyprodáno | MEATELDA",
-      "offer.gone.d": "Momentálně prodáváme celá halal jehněčí těla.",
-      "offer.contact.description": "Celá halal jehněčí těla: zavolejte, napište na WhatsApp či e-mail, nebo nezávazně objednejte přes formulář. Stačí hmotnost, adresa a termín.",
-      "offer.contact.lead": "Zavolejte, napište na WhatsApp nebo e-\u2060mail – nebo nezávazně objednejte přes formulář.",
-      "offer.contact.card": "Objednávkový formulář",
-      "offer.contact.cardLead": "Hmotnost, doručovací adresa a termín v jednom formuláři.",
-      "offer.form.title": "Nezávazně objednat | MEATELDA",
-      "offer.form.description": "Objednejte celá halal jehněčí těla, minimálně {min}: zadejte hmotnost a adresu a my Vám cenu i termín potvrdíme písemně.",
-      "delivery.faq.2.a": "U celých jehněčích těl je doprava do uvedených zemí v ceně. Pro jiná místa Vám cenu dopravy uvedeme v nabídce.",
-      "delivery.faq.3.a": "Ano, {min} u celých jehněčích těl."
+      "offer.strip": "Nyní v prodeji: celá halal jehněčí a skopová těla. Kůzlečí je momentálně vyprodané.",
+      "offer.goat.lead": "Kůzlečí je momentálně vyprodané. Celá halal jehněčí a skopová těla jsou nyní v prodeji.",
+      "offer.goat.title": "Celá halal kůzlečí těla: vyprodáno | MEATELDA"
     }
   },
   "species": {
     "lamb": { "name": "Jehněčí", "halalName": "Halal jehněčí maso", "lower": "jehněčího masa" },
+    "sheep": { "name": "Skopové", "halalName": "Halal skopové maso", "lower": "skopového masa" },
     "beef": { "name": "Hovězí", "halalName": "Halal hovězí maso", "lower": "hovězího masa" },
     "goat": { "name": "Kozí", "halalName": "Halal kozí maso", "lower": "kozího masa" },
     "turkey": { "name": "Krůtí", "halalName": "Halal krůtí maso", "lower": "krůtího masa" }
@@ -247,6 +246,7 @@
   },
   "products": {
     "lamb-whole-carcass": { "name": "Celé jatečné tělo", "note": "Celé halal jehně k vlastnímu bourání, nebo rozbourané podle Vaší specifikace." },
+    "sheep-whole-carcass": { "name": "Celé jatečné tělo", "note": "Celé halal tělo dospělé ovce k vlastnímu bourání." },
     "lamb-half-carcass": { "name": "Půlené tělo", "note": "Podélně půlené, levá nebo pravá půlka." },
     "lamb-chops": { "name": "Kotlety", "note": "Z hřbetu nebo z karé, nakrájené na požadovanou tloušťku." },
     "lamb-rack": { "name": "Karé s kostí", "note": "Celé nebo s očištěnými kostmi, s tukovým krytím nebo bez něj." },
@@ -323,7 +323,7 @@
     },
     "range": {
       "eyebrow": "Sortiment",
-      "title": "Čtyři druhy masa. *Jeden standard zpracování.*",
+      "title": "Pět druhů masa. *Jeden standard zpracování.*",
       "lead": "Celá a půlená těla, základní díly, porce, vnitřnosti i kosti – vše bourané, porcované a balené podle Vaší specifikace."
     },
     "feature": {
@@ -357,25 +357,25 @@
     },
     "delivery": {
       "eyebrow": "Doprava",
-      "title": "Chlazeně až k Vašim dveřím. *Před šestou ráno, když to potřebujete.*",
+      "title": "Chlazeně až k\u00a0Vašim\u00a0dveřím. *Před šestou\u00a0ráno, když to potřebujete.*",
       "points": [
-        { "t": "Chlazená doprava", "d": "Čerstvé halal maso doručíme chlazené do potvrzených míst." },
+        { "t": "Chlazená doprava", "d": "Celá jatečná těla doručíme chlazená až na Vaši adresu." },
         { "t": "Před 06:00", "d": "Objednejte si ranní dodávku, která dorazí ještě před otevřením Vaší kuchyně nebo prodejny." },
-        { "t": "Doprava v ceně", "d": "Cena jehněčího zahrnuje chlazenou dopravu do potvrzených míst. Pro ostatní adresy Vám připravíme individuální nabídku dopravy." }
+        { "t": "Doprava v ceně", "d": "V ceně je chlazená doprava do těchto zemí: {destinations}. Pro ostatní adresy Vám připravíme individuální nabídku dopravy." }
       ],
       "cta": "Ověřit doručení na Vaši adresu"
     },
     "halal": {
       "eyebrow": "Halal",
       "title": "Halal. *Jasně deklarováno, řádně doloženo.*",
-      "body": "Všechny produkty, které dodáváme, jsou halal – jehněčí, hovězí, kozí i krůtí maso. Halal certifikát k Vaší šarži Vám pošleme ihned po porážce.",
-      "points": ["Všechny produkty jsou halal", "Halal certifikát ke každé šarži", "Soukromé živé video během porážky"]
+      "body": "Všechny produkty, které dodáváme, jsou halal. Jehňata jsou porážena bez omráčení podle islámských předpisů a ke své šarži dostanete halal certifikát.",
+      "points": ["Všechny produkty jsou halal", "Halal certifikát ke každé šarži jehněčího", "Na přání soukromý živý videohovor během porážky jehňat"]
     },
     "process": {
       "eyebrow": "Jak probíhá objednávka",
-      "title": "Od poptávky k doručení *ve čtyřech krocích.*",
+      "title": "Od objednávky k doručení *ve čtyřech krocích.*",
       "steps": [
-        { "t": "Odešlete poptávku", "d": "Zadejte hmotnost, údaje o firmě, doručovací adresu a preferovaný termín. Číslo poptávky dostanete ihned." },
+        { "t": "Odešlete nezávaznou objednávku", "d": "Zadejte hmotnost, údaje o firmě, doručovací adresu a preferovaný termín. Referenční číslo dostanete ihned." },
         { "t": "Obdržíte přehled objednávky", "d": "Ověříme dostupnost a dopravu a pošleme Vám písemný přehled objednávky s celkovou cenou, případnou DPH a termínem doručení." },
         { "t": "Zaplatíte {deposit} předem", "d": "Jakmile platbu obdržíme, objednávku potvrdíme a pošleme Vám doklad o platbě." },
         { "t": "Převezmete zboží", "d": "Objednávka dorazí chlazená. Zbývajících {rest} zaplatíte při dodání." }
@@ -390,6 +390,7 @@
       "title1": "Jehněčí vcelku *nebo bourané na míru.*",
       "lead": "Celá a půlená těla, základní díly, porce, vnitřnosti i kosti – bourané, porcované a balené podle Vaší specifikace."
     },
+    "sheep": { "title": "Halal skopové maso – celá těla | MEATELDA", "description": "Celá halal těla dospělých ovcí pro restaurace, řeznictví a obchody, s chlazenou dopravou po celé Evropě.", "eyebrow": "Halal skopové", "title1": "Skopové, *celá těla.*", "lead": "Celá těla dospělých ovcí k vlastnímu bourání, s chlazenou dopravou." },
     "beef": {
       "title": "Halal hovězí maso – celá těla, čtvrtě a díly | MEATELDA",
       "description": "Čerstvé halal hovězí maso pro restaurace, řeznictví a obchody: těla, čtvrtě, svíčková, roštěnce, hrudí, žebra i vnitřnosti. Bourání na míru, chlazeně po Evropě.",
@@ -581,21 +582,22 @@
   },
   "delivery": {
     "title": "Chlazená doprava halal masa | MEATELDA",
-    "description": "Halal maso v chlazené dopravě. Cena jehněčího zahrnuje dopravu do potvrzených míst, pro ostatní adresy v Evropě připravíme individuální nabídku.",
+    "description": "Halal maso v chlazené dopravě. Doprava v ceně: {destinations}. Pro ostatní adresy v Evropě připravíme individuální nabídku.",
     "eyebrow": "Doprava",
-    "title1": "Chlazeně až k Vašim dveřím. *Před šestou ráno, na vyžádání.*",
-    "lead": "Chlazená doprava do potvrzených míst pro restaurace, řeznictví, obchody a distributory, v případě potřeby i před 06:00. Pro ostatní adresy v Evropě Vám připravíme individuální nabídku.",
+    "title1": "Chlazeně až k\u00a0Vašim\u00a0dveřím. *Před šestou\u00a0ráno, na\u00a0vyžádání.*",
+    "faqTitle": "Doprava a platba *v kostce.*",
+    "lead": "Chlazená doprava pro restaurace, řeznictví, obchody a distributory, v případě potřeby i před 06:00. Do těchto zemí je v ceně: {destinations}. Pro ostatní adresy v Evropě Vám připravíme individuální nabídku.",
     "pillars": [
       { "t": "V chladu po celou cestu", "d": "Objednávka putuje v chladu od zabalení až k Vašim dveřím." },
       { "t": "Před 06:00", "d": "Vyžádejte si ranní doručení ještě před otevřením Vaší kuchyně nebo prodejny." },
-      { "t": "Doprava v ceně", "d": "Cena jehněčího zahrnuje chlazenou dopravu do potvrzených míst. Pro ostatní adresy Vám připravíme individuální nabídku dopravy." }
+      { "t": "Doprava v ceně", "d": "V ceně je chlazená doprava do těchto zemí: {destinations}. Pro ostatní adresy Vám připravíme individuální nabídku dopravy." }
     ],
     "check": {
       "eyebrow": "Vaše adresa",
-      "title": "Ověřte doručení *na Vaši adresu.*",
+      "title": "Ověřte doručení *na svou adresu.*",
       "lead": "Začněte zemí a PSČ. Dostupnost, časové okno doručení a poplatky potvrdíme v nabídce.",
       "button": "Pokračovat k poptávce",
-      "yes": "{country}: chlazená doprava je zahrnuta v ceně jehněčího {price} za kg. Adresu a termín Vám potvrdíme písemně.",
+      "yes": "{country}: chlazená doprava je zahrnuta v ceně. Adresu a termín Vám potvrdíme písemně.",
       "no": "{country}: mimo naši potvrzenou oblast doručení. Pošlete nám poptávku a připravíme Vám individuální nabídku dopravy."
     },
     "include": {
@@ -603,10 +605,10 @@
       "items": ["Úplnou doručovací adresu s PSČ", "Preferované datum doručení", "Hmotnost v kilogramech"]
     },
     "faq": [
-      { "q": "Kam doručujete?", "a": "Cena jehněčího zahrnuje chlazenou dopravu do těchto zemí: {destinations}. Pro ostatní adresy v Evropě Vám připravíme individuální nabídku dopravy." },
-      { "q": "Můžete doručit před 06:00?", "a": "Ano, na vyžádání. Napište to prosím v poptávce do pole „Ještě něco?“." },
-      { "q": "Kolik stojí doprava?", "a": "U celých jehněčích těl je doprava do uvedených zemí v ceně. Pro jiná místa a pro kůzlečí Vám cenu dopravy uvedeme v nabídce." },
-      { "q": "Máte minimální objednávku?", "a": "Ano, {min} u celých jehněčích těl. Na kůzlečí si vyžádejte nabídku." },
+      { "q": "Kam doručujete?", "a": "Ceny zahrnují chlazenou dopravu do těchto zemí: {destinations}. Pro ostatní adresy v Evropě Vám připravíme individuální nabídku dopravy." },
+      { "q": "Můžete doručit před 06:00?", "a": "Ano, na vyžádání. Napište to prosím ve formuláři do pole „Ještě něco?“." },
+      { "q": "Kolik stojí doprava?", "a": "U jehněčího i skopového je doprava do uvedených zemí v ceně. Pro jiná místa Vám cenu dopravy uvedeme v nabídce." },
+      { "q": "Máte minimální objednávku?", "a": "Ano, {min}. Platí to pro jehněčí i skopové." },
       { "q": "Jak se platí?", "a": "{deposit} zaplatíte předem, jakmile od nás dostanete písemný přehled objednávky, zbývajících {rest} při dodání." },
       { "q": "Co když se skutečná hmotnost liší?", "a": "Konečná faktura může být vystavena podle skutečné čisté hmotnosti. V tom případě Vám zálohu započítáme v plné výši a sdělíme přesný doplatek splatný při dodání." }
     ]
@@ -684,15 +686,15 @@
     "success": {
       "t": "Děkujeme – Vaši poptávku jsme přijali.",
       "d": "Ověříme dostupnost a dopravu na Vaši adresu a ozveme se Vám preferovaným způsobem.",
-      "ref": "Číslo poptávky",
+      "ref": "Referenční číslo",
       "again": "Vytvořit novou poptávku"
     },
     "fallback": {
-      "t": "Poptávka je připravena k odeslání",
-      "d": "Vyberte, jak nám ji chcete poslat – vše je už vyplněné, včetně čísla poptávky.",
+      "t": "Vše je připraveno k odeslání",
+      "d": "Vyberte, jak nám údaje chcete poslat – vše je už vyplněné, včetně referenčního čísla.",
       "email": "Odeslat e-mailem",
       "whatsapp": "Odeslat přes WhatsApp",
-      "copy": "Zkopírovat poptávku",
+      "copy": "Zkopírovat text",
       "copied": "Zkopírováno"
     },
     "errors": {
@@ -734,7 +736,7 @@
     "sections": [
       { "h": "Kdo jsme", "p": "Tento web provozuje {controller} („MEATELDA“, „my“). S jakýmkoli dotazem týkajícím se Vašich osobních údajů nás kontaktujte na {email} nebo {phone}." },
       { "h": "Jaké údaje shromažďujeme", "p": "Když nás požádáte o nabídku nebo nás kontaktujete, obdržíme údaje, které nám poskytnete: název a typ firmy, DIČ (pokud ho zadáte), jméno kontaktní osoby, e-mailovou adresu, telefonní číslo a preferovaný způsob kontaktu, úplnou doručovací adresu, preferované datum, čas a četnost dodávek, požadované produkty a množství, Vaše další požadavky a Vaši zprávu." },
-      { "h": "Proč je používáme", "p": "Tyto údaje používáme pouze k vyřízení Vaší poptávky, k přípravě nabídky nebo přehledu objednávky a ke splnění případné objednávky, která z poptávky vzejde. Právním základem je plnění smlouvy s Vámi nebo provedení opatření přijatých před jejím uzavřením na Vaši žádost (čl. 6 odst. 1 písm. b) GDPR) a náš oprávněný zájem na vyřizování obchodních dotazů (čl. 6 odst. 1 písm. f) GDPR)." },
+      { "h": "Proč je používáme", "p": "Tyto údaje používáme pouze k vyřízení Vaší poptávky, k přípravě nabídky nebo přehledu objednávky a ke splnění případné objednávky, která z poptávky vzejde. Právním základem je plnění smlouvy s Vámi nebo provedení opatření přijatých před jejím uzavřením na Vaši žádost (čl.\u00a06 odst.\u00a01 písm.\u00a0b) GDPR) a náš oprávněný zájem na vyřizování obchodních dotazů (čl.\u00a06 odst.\u00a01 písm.\u00a0f) GDPR)." },
       { "h": "Kdo údaje obdrží", "p": "Vaše poptávka k nám putuje přes poskytovatele webhostingu a formulářů, který ji zpracovává naším jménem. Pokud nás kontaktujete přes WhatsApp, zpracovává Vaše zprávy WhatsApp (Meta) podle svých vlastních podmínek. V případě objednávky předáme dodavatelům masa a dopravci pouze údaje nezbytné k doručení. Vaše údaje neprodáváme ani je nevyužíváme k reklamě." },
       { "h": "Jak dlouho je uchováváme", "p": "Poptávky a objednávky uchováváme po dobu nezbytnou k vyřízení Vašeho dotazu a případného navazujícího obchodního vztahu a dále po dobu, po kterou nám zákon ukládá uchovávat obchodní záznamy." },
       { "h": "Vaše práva", "p": "Máte právo na přístup ke svým údajům, na jejich opravu nebo výmaz, na omezení zpracování, právo vznést námitku proti zpracování a právo na přenositelnost údajů. Můžete také podat stížnost u dozorového úřadu – v České republice je jím Úřad pro ochranu osobních údajů (ÚOOÚ, www.uoou.cz)." },
@@ -793,8 +795,8 @@
     "quoteCount": "Počet položek v poptávkovém seznamu: {n}",
     "removeItem": "Odebrat z poptávkového seznamu: {name}",
     "currentLanguage": "Aktuální jazyk: {lang}",
-    "whatsappFab": "Napište MEATELDA přes WhatsApp",
-    "newTab": "otevře se v nové záložce"
+    "whatsappFab": "Napište firmě MEATELDA přes WhatsApp",
+    "newTab": "otevře se na nové kartě"
   },
   "countries": {
     "AT": "Rakousko", "BE": "Belgie", "BG": "Bulharsko", "HR": "Chorvatsko", "CY": "Kypr", "CZ": "Česká republika",

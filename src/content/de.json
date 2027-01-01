@@ -4,9 +4,9 @@
     "dir": "ltr",
     "nativeName": "Deutsch",
     "ogLocale": "de_DE",
-    "siteName": "MEATELDA – Premium-Fleisch",
+    "siteName": "MEATELDA – Premium-Halal-Fleisch",
     "tagline": "In der Natur verwurzelt. Vom Feuer inspiriert.",
-    "brandSub": "Premium-Fleisch"
+    "brandSub": "Premium-Halal-Fleisch"
   },
   "nav": {
     "primary": "Hauptnavigation",
@@ -14,6 +14,7 @@
     "services": "Leistungen",
     "home": "Startseite",
     "lamb": "Lamm",
+    "sheep": "Schaf",
     "beef": "Rind",
     "goat": "Ziege",
     "turkey": "Pute",
@@ -62,33 +63,42 @@
     "optional": "optional"
   },
   "offer": {
-    "strip": "Jetzt verfügbar: ganze Halal-Schlachtkörper von Lamm und Zicklein. Alle anderen Produkte sind derzeit ausverkauft.",
+    "strip": "Jetzt verfügbar: ganze Halal-Schlachtkörper von Lamm und Schaf. Zicklein auf Anfrage. Alle anderen Produkte sind derzeit ausverkauft.",
     "stripCta": "Zum Angebot",
     "on": "Verfügbar",
     "off": "Ausverkauft",
     "onQuote": "Auf Anfrage",
     "eyebrow": "Aktuelles Angebot",
-    "names": { "lamb-whole-carcass": "Halal-Lamm im Ganzen", "goat-whole-carcass": "Halal-Zicklein im Ganzen" },
+    "names": { "lamb-whole-carcass": "Ganze Halal-Lammschlacht\u00adkörper", "sheep-whole-carcass": "Halal-Schafschlacht\u00adkörper", "goat-whole-carcass": "Halal-Zicklein im Ganzen" },
+    "about": { "lamb": "Durchschnittlich {weight} je Schlacht\u00adkörper", "sheep": "Ausgewachsene Schafe" },
     "perKg": "pro kg",
+    "steps": { "title": "Preis pro kg nach Bestellmenge", "unit": "/kg", "from": "Ab {a}\u00a0t", "under": "Ab {a}\u00a0t bis unter {b}\u00a0t", "to": "{a} bis {b}\u00a0t", "over": "Über {a}\u00a0t" },
     "min": "Mindestens {min}",
-    "included": "Gekühlte Lieferung an bestätigte Zielorte inklusive",
-    "check": { "lead": "Wählen Sie Ihr Land und geben Sie Ihre Postleitzahl ein. Sie sehen sofort, ob die Lieferung im Lammpreis enthalten ist.", "button": "Lieferung prüfen" },
-    "vat": "Preis zzgl. etwaiger MwSt.",
+    "included": "Gekühlte Lieferung inklusive: {destinations}",
+    "inList": { "NL": "die Niederlande", "CH": "die Schweiz", "SK": "die Slowakei", "GB": "das Vereinigte Königreich" },
+    "check": { "lead": "Wählen Sie Ihr Land und geben Sie Ihre Postleitzahl ein. Sie sehen sofort, ob die Lieferung im Preis enthalten ist.", "button": "Lieferung prüfen" },
+    "vat": "Preise zzgl. ggf. anfallender MwSt.",
     "byQuote": "Preis und Verfügbarkeit bestätigen wir im Angebot",
     "order": "Bestellung anfragen",
     "quote": "Angebot anfragen",
-    "live": { "t": "Live-Video und Halal-Zertifikat", "d": "Wir vereinbaren mit Ihnen einen privaten Videoanruf, bei dem Sie die Schlachtung Ihrer Charge von Anfang bis Ende live verfolgen können. Das Halal-Zertifikat für Ihre Charge senden wir Ihnen direkt nach der Schlachtung." },
+    "live": { "t": "Live-Video und Halal-Zertifikat", "d": "Auf Wunsch vereinbaren wir mit Ihnen einen privaten Videoanruf, bei dem Sie die gesamte Lammschlachtung live verfolgen können. Das Halal-Zertifikat für Ihre Charge senden wir Ihnen direkt nach der Schlachtung.", "ask": "Per WhatsApp vereinbaren", "msg": "Guten Tag, ich möchte einen privaten Live-Videoanruf zur Lammschlachtung vereinbaren." },
     "cert": { "view": "Muster des Halal-Zertifikats ansehen", "ask": "Muster des Halal-Zertifikats anfordern", "msg": "Guten Tag, bitte senden Sie mir ein Muster Ihres Halal-Zertifikats." },
+    "factsTitle": "Das Angebot *auf einen Blick.*",
+    "facts": [
+      { "t": "Lammrassen und Kreuzungen", "d": "Rassen: Țurcană, Țigaie und Mérinos\u00a0de\u00a0Palas\nKreuzungen: Suffolk- und Texel-Kreuzungen\nDurchschnittlich {weight} je Schlachtkörper" },
+      { "t": "Halal-Schlachtung ohne Betäubung", "d": "Unsere Lämmer werden nach islamischen Vorgaben geschlachtet. Für jede Charge gibt es ein Halal-Zertifikat." },
+      { "t": "Privater Live-Videoanruf", "d": "Auf Wunsch sind Sie während der gesamten Lammschlachtung live per Video dabei." }
+    ],
     "terms": [
-      { "t": "Mindestens {min}", "d": "Das gilt für ganze Lämmer. Bei Zicklein nennen Sie uns einfach die Menge, die Sie brauchen." },
-      { "t": "{deposit} vorab, {rest} bei Lieferung", "d": "Die Anzahlung leisten Sie erst, wenn Ihnen unsere schriftliche Bestellübersicht vorliegt, den Rest zahlen Sie bei der Lieferung." },
-      { "t": "Lieferung inklusive", "d": "Im Lammpreis ist die gekühlte Lieferung an bestätigte Zielorte enthalten. Für alle anderen Adressen erstellen wir Ihnen ein eigenes Lieferangebot." }
+      { "t": "Mindestmenge: {min}", "d": "Das gilt für Lamm ebenso wie für Schaf. Je größer die Menge, desto günstiger der Kilopreis." },
+      { "t": "{deposit} Anzahlung, {rest}\u00a0bei\u00a0Lieferung", "d": "Die Anzahlung leisten Sie erst, wenn Ihnen unsere schriftliche Bestellübersicht vorliegt, den Rest zahlen Sie bei der Lieferung." },
+      { "t": "Lieferung inklusive", "d": "Die gekühlte Lieferung in diese Länder ist im Preis enthalten: {destinations}. Für alle anderen Adressen erstellen wir Ihnen ein individuelles Lieferangebot." }
     ],
     "hero": {
-      "eyebrow": "Jetzt verfügbar",
-      "titleA": "Halal-Fleisch im Großhandel.",
-      "titleB": "Lamm & Zicklein im Ganzen.",
-      "lead": "Gekühlte Lieferung an bestätigte Zielorte. Privates Live-Video während der Schlachtung und ein Halal-Zertifikat für Ihre Charge.",
+      "eyebrow": "Großhandelsangebot",
+      "titleA": "Halal-Lamm- und",
+      "titleB": "Schafschlacht\u00adkörper",
+      "lead": "Ganze Schlachtkörper, gekühlt. Lieferung inklusive: {destinations}.",
       "see": "Fotos und Video ansehen"
     },
     "gallery": {
@@ -124,28 +134,31 @@
         "slaughterhouse-yard": "Der Hof des Schlachthofs"
       }
     },
-    "meta": { "title": "Halal-Lamm und -Zicklein im Großhandel | MEATELDA", "description": "Ganze Halal-Lämmer für {price} pro kg, gekühlte Lieferung an bestätigte Zielorte inklusive, ab {min}. Zicklein auf Anfrage. Live-Video und Halal-Zertifikat." },
-    "rangeLead": "Lamm, Rind, Ziege und Pute, im Ganzen und in Teilstücken. Zurzeit können Sie ganze Lämmer bestellen und für ganze Zicklein ein Angebot anfragen, alles andere ist ausverkauft.",
-    "audience": ["Ganze Schlachtkörper für Küchen, die selbst zerlegen, auf Wunsch mit Lieferung vor 06:00 Uhr.", "Ganze Schlachtkörper für die eigene Zerlegung und Ihre Theke.", "Ganze Schlachtkörper für Geschäfte mit eigener Fleischtheke.", "Schlachtkörper tonnenweise, gekühlt geliefert an bestätigte Zielorte."],
-    "lamb": { "title": "Halal-Lamm im Ganzen, Großhandel | MEATELDA", "description": "Ganze Halal-Lämmer für {price} pro kg zzgl. etwaiger MwSt., gekühlte Lieferung an bestätigte Zielorte inklusive. Ab {min}, Schlachtung live per Video.", "title1": "Halal-Lamm, *im Ganzen.*", "lead": "{price} pro kg zzgl. etwaiger MwSt., inklusive gekühlter Lieferung an bestätigte Zielorte. Mindestbestellung {min}. Lammhälften, Teilstücke, Innereien und Knochen sind derzeit ausverkauft." },
+    "meta": { "title": "Halal-Lamm- und Schafschlachtkörper im Großhandel | MEATELDA", "description": "Ganze Halal-Schlachtkörper ab {min}: Lamm {lambPrice}/kg, Schaf {sheepPrice}/kg. Gekühlte Lieferung nach DE, AT, BE, FR und NL inklusive." },
+    "rangeLead": "Lamm, Schaf, Rind, Ziege und Pute, im Ganzen und in Teilstücken. Bestellen können Sie alles mit dem Hinweis „Verfügbar“, der Rest ist ausverkauft.",
+    "audience": ["Ganze Schlachtkörper für Küchen, die selbst zerlegen, auf Wunsch mit Lieferung vor 06:00 Uhr.", "Ganze Schlachtkörper für die eigene Zerlegung und Ihre Theke.", "Ganze Schlachtkörper für Geschäfte mit eigener Fleischtheke.", "Schlachtkörper tonnenweise: je größer die Menge, desto günstiger der Kilopreis."],
+    "lamb": { "title": "Ganze Halal-Lammschlachtkörper, Großhandel | MEATELDA", "description": "Ganze Halal-Lammschlachtkörper für {lambPrice} pro kg, ab {min}. Ohne Betäubung geschlachtet, Live-Video auf Wunsch. Lieferung inklusive: DE, AT, BE, FR, NL.", "title1": "Halal-Lamm, *im Ganzen.*", "lead": "Halal geschlachtet ohne Betäubung, durchschnittlich {weight} je Schlachtkörper. Gekühlte Lieferung inklusive: {destinations}. Lammhälften, Teilstücke, Innereien und Knochen sind derzeit ausverkauft." },
+    "sheep": { "title": "Halal-Schafschlachtkörper, Großhandel | MEATELDA", "description": "Ganze Halal-Schlachtkörper ausgewachsener Schafe für {sheepPrice} pro kg, ab {min}. Gekühlte Lieferung nach DE, AT, BE, FR und NL inklusive.", "title1": "Halal-Schaf, *im Ganzen.*", "lead": "Ganze Schlachtkörper ausgewachsener Schafe. Gekühlte Lieferung inklusive: {destinations}." },
     "goat": { "title": "Halal-Zicklein im Ganzen, Großhandel | MEATELDA", "description": "Ganze Halal-Zicklein im Großhandel. Nennen Sie uns Menge, Postleitzahl und Termin: Preis und Verfügbarkeit bestätigen wir im Angebot. Mit Live-Video.", "title1": "Halal-Zicklein, *im Ganzen.*", "lead": "Preis und Verfügbarkeit bestätigen wir in Ihrem Angebot: Sagen Sie uns, wie viel Sie brauchen und wohin wir liefern sollen. Hälften, Teilstücke, Innereien und Knochen sind derzeit ausverkauft.", "listLead": "Für ganze Schlachtkörper können Sie jetzt ein Angebot anfragen. Alles mit dem Hinweis „Ausverkauft“ ist derzeit nicht erhältlich.", "terms": [{ "t": "Die Menge, die Sie brauchen", "d": "Sagen Sie uns einfach, wie viele Kilogramm Sie brauchen, wohin und wann." }, { "t": "Preis im Angebot", "d": "Preis und Verfügbarkeit bestätigen wir in Ihrem Angebot. Vor Ihrer Zusage ist nichts zu bezahlen." }, { "t": "Lieferung im Angebot", "d": "Die Kosten der Lieferung an Ihre Adresse nennen wir Ihnen im Angebot." }] },
     "listLead": "Ganze Schlachtkörper können Sie jetzt bestellen. Alles mit dem Hinweis „Ausverkauft“ ist derzeit nicht erhältlich.",
-    "gone": { "d": "Derzeit verkaufen wir ganze Halal-Schlachtkörper von Lamm und Zicklein.", "meta": "{name}: ausverkauft.", "cta": "Aktuelles Angebot ansehen" },
-    "contact": { "description": "Halal-Lamm und -Zicklein im Ganzen: Erreichen Sie MEATELDA per Telefon, WhatsApp oder E-Mail, oder senden Sie eine Bestell- oder Angebotsanfrage.", "lead": "Rufen Sie an, schreiben Sie per WhatsApp oder E-\u2060Mail – oder senden Sie uns eine Bestellanfrage für Lamm oder eine Angebotsanfrage für Zicklein.", "card": "Bestellung oder Angebot", "cardLead": "Gewicht, Lieferadresse und Termin in einem Formular: Bestellanfrage für Lamm, Angebotsanfrage für Zicklein." },
+    "gone": { "d": "Derzeit verkaufen wir ganze Halal-Schlachtkörper von Lamm und Schaf.", "meta": "{name}: ausverkauft.", "cta": "Aktuelles Angebot ansehen" },
+    "ctaLead": "Ganze Halal-Schlachtkörper: Lamm für {lambPrice} pro kg, Schaf für {sheepPrice} pro kg, je nach Menge. Jetzt ist nichts zu bezahlen: Die Anzahlung leisten Sie erst, wenn Ihnen unsere schriftliche Bestellübersicht vorliegt.",
+    "contact": { "description": "Halal-Lamm und -Schaf im Ganzen: MEATELDA per Telefon, WhatsApp oder E-Mail erreichen oder eine Bestellanfrage mit Gewicht, Adresse und Termin senden.", "lead": "Rufen Sie an, schreiben Sie per WhatsApp oder E-\u2060Mail – oder senden Sie uns eine Bestellanfrage.", "card": "Bestellformular", "cardLead": "Gewicht, Lieferadresse und Termin in einem Formular." },
     "privacy": { "collect": "Wenn Sie eine Bestellung oder ein Angebot anfragen oder uns kontaktieren, erhalten wir die Angaben, die Sie uns machen: Firmenname und USt-IdNr. (falls angegeben), Name der Ansprechperson, E-\u2060Mail-Adresse, Telefonnummer und bevorzugter Kontaktweg, Lieferadresse, gewünschtes Lieferdatum, Produkt und Menge sowie Ihre Nachricht.", "sent": "Das Formular auf dieser Website stellt Ihre Anfrage auf Ihrem Gerät zusammen; Sie senden sie uns selbst per E-\u2060Mail oder WhatsApp. Unsere Anbieter für Website-Hosting und E-\u2060Mail verarbeiten Daten in unserem Auftrag. Wenn Sie uns über WhatsApp kontaktieren, verarbeitet WhatsApp (Meta) Ihre Nachrichten nach seinen eigenen Bedingungen. Bei einer Bestellung geben wir nur die für die Lieferung nötigen Angaben an unsere Fleischlieferanten und das Transportunternehmen weiter. Wir verkaufen Ihre Daten nicht und verwenden sie nicht für Werbung.", "social": "Wenn Sie unsere Seiten auf Instagram oder Facebook besuchen, verarbeitet Meta Ihre Daten dort nach seinen eigenen Bedingungen.", "stored": "Diese Website verwendet keine Tracking- oder Werbe-Cookies. Ihre Sprachwahl wird im lokalen Speicher Ihres Browsers abgelegt, damit sie bei Ihrem nächsten Besuch noch vorhanden ist. Land und Postleitzahl aus der Lieferprüfung bleiben nur gespeichert, bis Sie den Tab schließen. Sie können beides jederzeit in den Einstellungen Ihres Browsers löschen." },
     "form": {
-      "title": "Bestellung oder Angebot anfragen | MEATELDA",
-      "description": "Ganze Halal-Lämmer ab {min} bestellen oder ein Angebot für Zicklein anfragen: Gewicht und Lieferadresse angeben, wir bestätigen Summe und Termin schriftlich.",
+      "title": "Bestellung anfragen | MEATELDA",
+      "description": "Ganze Halal-Schlachtkörper von Lamm oder Schaf ab {min} bestellen: Gewicht und Lieferadresse angeben, wir bestätigen Summe und Termin schriftlich.",
       "pick": "Was brauchen Sie?",
       "what": "Produkt und Menge",
       "lamb": {
         "title1": "Bestellung *anfragen.*",
-        "lead": "Ganze Halal-Lämmer für {price} pro kg. Jetzt ist nichts zu bezahlen: Die Anzahlung leisten Sie erst, wenn Ihnen unsere schriftliche Bestellübersicht vorliegt.",
+        "lead": "Ganze Halal-Lammschlachtkörper für {lambPrice} pro kg, je nach Menge. Jetzt ist nichts zu bezahlen: Die Anzahlung leisten Sie erst, wenn Ihnen unsere schriftliche Bestellübersicht vorliegt.",
         "kg": "Gewicht in kg",
         "submit": "Bestellanfrage senden",
         "sum": "Bestellanfrage",
-        "next": ["Sie senden Ihre Anfrage und erhalten eine Anfragenummer.", "Wir prüfen Verfügbarkeit und Lieferung und senden Ihnen eine schriftliche Bestellübersicht mit Summe und Termin.", "Sie zahlen {deposit} vorab. Wir bestätigen die Bestellung und senden Ihnen die Quittung.", "Sie verfolgen die Schlachtung live per Videoanruf und erhalten das Halal-Zertifikat.", "Ihre Ware kommt gekühlt an und Sie zahlen die restlichen {rest}."]
+        "next": ["Sie senden Ihre Anfrage und erhalten eine Anfragenummer.", "Wir prüfen Verfügbarkeit und Lieferung und senden Ihnen eine schriftliche Bestellübersicht mit Summe und Termin.", "Sie leisten eine Anzahlung von {deposit}. Wir bestätigen die Bestellung und senden Ihnen die Quittung.", "Auf Wunsch verfolgen Sie die Schlachtung live per privatem Videoanruf. Sie erhalten das Halal-Zertifikat für Ihre Charge.", "Ihre Ware kommt gekühlt an und Sie zahlen die restlichen {rest}."]
       },
+      "sheep": { "lead": "Ganze Halal-Schlachtkörper ausgewachsener Schafe für {sheepPrice} pro kg, je nach Menge. Jetzt ist nichts zu bezahlen: Die Anzahlung leisten Sie erst, wenn Ihnen unsere schriftliche Bestellübersicht vorliegt." },
       "goat": {
         "title1": "Angebot *anfragen.*",
         "lead": "Ganze Halal-Zicklein. Sagen Sie uns, wie viel Sie brauchen, wo und wann, und wir senden Ihnen ein Angebot.",
@@ -154,9 +167,10 @@
         "sum": "Angebotsanfrage",
         "next": ["Sie senden Ihre Anfrage und erhalten eine Anfragenummer.", "Wir bestätigen Preis und Verfügbarkeit und senden Ihnen ein Angebot.", "Sie entscheiden. Vor Ihrer Zusage ist nichts zu bezahlen."]
       },
-      "errMin": "Die Mindestbestellung beträgt {min}. Bitte geben Sie mindestens {min} ein.",
-      "errKg": "Bitte geben Sie die Menge in Kilogramm ein.",
+      "errMin": "Die Mindestbestellmenge beträgt {min}. Bitte geben Sie mindestens {min} ein.",
+      "errKg": "Bitte geben Sie das Gewicht in Kilogramm ein.",
       "errDate": "Bitte wählen Sie ein Datum ab heute.",
+      "noJs": "Das Bestellformular benötigt JavaScript. Bitte senden Sie uns Produkt, Gewicht, Lieferadresse und Wunschtermin per WhatsApp ({whatsapp}) oder E-Mail ({email}) oder rufen Sie uns an: {phone}.",
       "vat": "USt-IdNr.",
       "ifAny": "falls vorhanden",
       "street": "Straße und Hausnummer"
@@ -168,12 +182,12 @@
       "price": "Preis pro kg",
       "delivery": "Gekühlte Lieferung",
       "included": "Inklusive",
-      "total": "Summe vor etwaiger MwSt.",
-      "now": "{deposit} vorab",
+      "total": "Summe zzgl. ggf. anfallender MwSt.",
+      "now": "{deposit} Anzahlung",
       "rest": "{rest} bei Lieferung",
       "customV": "Individuelles Angebot",
-      "custom": "Dieser Zielort liegt außerhalb unseres bestätigten Liefergebiets. Senden Sie Ihre Anfrage, und wir erstellen Ihnen ein eigenes Lieferangebot.",
-      "note": "Summe, etwaige MwSt. und Liefertermin bestätigen wir Ihnen schriftlich, bevor Sie etwas bezahlen.",
+      "custom": "Dieser Zielort liegt außerhalb unseres bestätigten Liefergebiets. Senden Sie Ihre Anfrage, und wir erstellen Ihnen ein individuelles Lieferangebot.",
+      "note": "Summe, ggf. anfallende MwSt. und Liefertermin bestätigen wir Ihnen schriftlich, bevor Sie etwas bezahlen.",
       "net": "Wird die Schlussrechnung nach dem tatsächlichen Nettogewicht erstellt, rechnen wir Ihre Anzahlung voll an und nennen Ihnen den genauen Restbetrag, der bei Lieferung fällig ist."
     },
     "online": "Sie bezahlen über einen sicheren Zahlungslink.",
@@ -181,33 +195,19 @@
   },
   "overrides": {
     "hidden": {
-      "offer.strip": "Jetzt verfügbar: ganze Halal-Schlachtkörper von Lamm und Zicklein.",
-      "offer.lamb.lead": "{price} pro kg zzgl. etwaiger MwSt., inklusive gekühlter Lieferung an bestätigte Zielorte. Mindestbestellung {min}.",
-      "offer.goat.lead": "Preis und Verfügbarkeit bestätigen wir in Ihrem Angebot: Sagen Sie uns, wie viel Sie brauchen und wohin wir liefern sollen.",
-      "home.halal.body": "Unser gesamtes Fleisch ist halal. Das Halal-Zertifikat für Ihre Charge senden wir Ihnen direkt nach der Schlachtung."
+      "offer.strip": "Jetzt verfügbar: ganze Halal-Schlachtkörper von Lamm und Schaf. Zicklein auf Anfrage.",
+      "offer.lamb.lead": "Halal geschlachtet ohne Betäubung, durchschnittlich {weight} je Schlachtkörper. Gekühlte Lieferung inklusive: {destinations}.",
+      "offer.goat.lead": "Preis und Verfügbarkeit bestätigen wir in Ihrem Angebot: Sagen Sie uns, wie viel Sie brauchen und wohin wir liefern sollen."
     },
     "goatSoldOut": {
-      "offer.strip": "Jetzt verfügbar: ganze Halal-Lämmer. Zicklein sind derzeit ausverkauft.",
-      "offer.hero.titleB": "Lamm im Ganzen.",
-      "offer.meta.title": "Halal-Lamm im Großhandel | MEATELDA",
-      "offer.meta.description": "Ganze Halal-Lämmer für {price} pro kg, gekühlte Lieferung an bestätigte Zielorte inklusive, ab {min}. Live-Video der Schlachtung und Halal-Zertifikat.",
-      "offer.terms.0.d": "Das gilt für ganze Lämmer.",
-      "offer.rangeLead": "Lamm, Rind, Ziege und Pute, im Ganzen und in Teilstücken. Zurzeit können Sie ganze Lämmer bestellen, alles andere ist ausverkauft.",
-      "offer.goat.lead": "Zicklein sind derzeit ausverkauft. Ganze Halal-Lämmer sind jetzt verfügbar.",
-      "offer.goat.title": "Halal-Zicklein im Ganzen: ausverkauft | MEATELDA",
-      "offer.gone.d": "Derzeit verkaufen wir ganze Halal-Lämmer.",
-      "offer.contact.description": "Halal-Lamm im Ganzen: Erreichen Sie MEATELDA per Telefon, WhatsApp oder E-Mail, oder senden Sie eine Bestellanfrage mit Gewicht, Lieferadresse und Termin.",
-      "offer.contact.lead": "Rufen Sie an, schreiben Sie per WhatsApp oder E-\u2060Mail – oder senden Sie uns eine Bestellanfrage.",
-      "offer.contact.card": "Bestellformular",
-      "offer.contact.cardLead": "Gewicht, Lieferadresse und Termin in einem Formular.",
-      "offer.form.title": "Bestellung anfragen | MEATELDA",
-      "offer.form.description": "Ganze Halal-Lämmer ab {min} bestellen: Gewicht und Lieferadresse angeben, wir bestätigen Summe und Termin schriftlich.",
-      "delivery.faq.2.a": "Bei ganzen Lämmern ist die Lieferung in die genannten Länder im Preis enthalten. Für andere Ziele nennen wir Ihnen die Lieferkosten im Angebot.",
-      "delivery.faq.3.a": "Ja, {min} bei ganzen Lämmern."
+      "offer.strip": "Jetzt verfügbar: ganze Halal-Schlachtkörper von Lamm und Schaf. Zicklein sind derzeit ausverkauft.",
+      "offer.goat.lead": "Zicklein sind derzeit ausverkauft. Ganze Halal-Schlachtkörper von Lamm und Schaf sind jetzt verfügbar.",
+      "offer.goat.title": "Halal-Zicklein im Ganzen: ausverkauft | MEATELDA"
     }
   },
   "species": {
     "lamb": { "name": "Lamm", "halalName": "Halal-Lamm", "lower": "Lamm" },
+    "sheep": { "name": "Schaf", "halalName": "Halal-Schaf", "lower": "Schaf" },
     "beef": { "name": "Rind", "halalName": "Halal-Rind", "lower": "Rind" },
     "goat": { "name": "Ziege", "halalName": "Halal-Ziege", "lower": "Ziege" },
     "turkey": { "name": "Pute", "halalName": "Halal-Pute", "lower": "Pute" }
@@ -247,6 +247,7 @@
   },
   "products": {
     "lamb-whole-carcass": { "name": "Ganzes Lamm", "note": "Ganzer Halal-Lammschlachtkörper, zur eigenen Zerlegung oder nach Ihren Vorgaben zerlegt." },
+    "sheep-whole-carcass": { "name": "Ganzes Schaf", "note": "Ganzer Halal-Schlachtkörper eines ausgewachsenen Schafs, zur eigenen Zerlegung." },
     "lamb-half-carcass": { "name": "Lammhälfte", "note": "Längs gespalten, linke oder rechte Seite." },
     "lamb-chops": { "name": "Koteletts", "note": "Lenden- oder Stielkoteletts, in Ihrer Wunschstärke geschnitten." },
     "lamb-rack": { "name": "Karree", "note": "Ganz oder mit geputzten Knochen, mit oder ohne Fettdeckel." },
@@ -323,7 +324,7 @@
     },
     "range": {
       "eyebrow": "Das Sortiment",
-      "title": "Vier Tierarten. *Ein Standard für jeden Zuschnitt.*",
+      "title": "Fünf Tierarten. *Ein Standard für jeden Zuschnitt.*",
       "lead": "Ganze und halbe Schlachtkörper, Teilstücke, Portionen, Innereien und Knochen – jeweils nach Ihren Vorgaben zugeschnitten, portioniert und verpackt."
     },
     "feature": {
@@ -357,26 +358,26 @@
     },
     "delivery": {
       "eyebrow": "Lieferung",
-      "title": "Gekühlt bis zu Ihrer Tür. *Bei Bedarf vor sechs Uhr.*",
+      "title": "Gekühlt bis zu Ihrer\u00a0Tür. *Bei Bedarf vor sechs\u00a0Uhr.*",
       "points": [
-        { "t": "Gekühlte Lieferung", "d": "Frisches Halal-Fleisch, gekühlt an bestätigte Zielorte geliefert." },
+        { "t": "Gekühlte Lieferung", "d": "Ganze Schlachtkörper, gekühlt bis zu Ihrer Adresse geliefert." },
         { "t": "Vor 06:00 Uhr", "d": "Fordern Sie eine Frühlieferung an – sie trifft ein, bevor Ihre Küche oder Ihr Geschäft öffnet." },
-        { "t": "Lieferung inklusive", "d": "Im Lammpreis ist die gekühlte Lieferung an bestätigte Zielorte enthalten. Für alle anderen Adressen erstellen wir Ihnen ein eigenes Lieferangebot." }
+        { "t": "Lieferung inklusive", "d": "Die gekühlte Lieferung in diese Länder ist im Preis enthalten: {destinations}. Für alle anderen Adressen erstellen wir Ihnen ein individuelles Lieferangebot." }
       ],
       "cta": "Lieferung an Ihre Adresse prüfen"
     },
     "halal": {
       "eyebrow": "Halal",
-      "title": "Halal. *Klar ausgewiesen, ordnungsgemäß dokumentiert.*",
-      "body": "Jedes Produkt, das wir liefern, ist halal – Lamm, Rind, Ziege und Pute. Das Halal-Zertifikat für Ihre Charge senden wir Ihnen direkt nach der Schlachtung.",
-      "points": ["Alle Produkte halal", "Halal-Zertifikat für jede Charge", "Privates Live-Video während der Schlachtung"]
+      "title": "Halal. *Klar ausgewiesen, sauber dokumentiert.*",
+      "body": "Jedes Produkt, das wir liefern, ist halal. Unsere Lämmer werden ohne Betäubung und nach islamischen Vorgaben geschlachtet, und Sie erhalten das Halal-Zertifikat für Ihre Charge.",
+      "points": ["Alle Produkte halal", "Halal-Zertifikat für jede Lammcharge", "Auf Wunsch privater Live-Videoanruf während der Lammschlachtung"]
     },
     "process": {
       "eyebrow": "So bestellen Sie",
       "title": "Von der Anfrage bis zur Lieferung *in vier Schritten.*",
       "steps": [
         { "t": "Anfrage senden", "d": "Geben Sie Gewicht, Firmendaten, Lieferadresse und Wunschtermin ein. Ihre Anfragenummer erhalten Sie sofort." },
-        { "t": "Bestellübersicht erhalten", "d": "Wir prüfen Verfügbarkeit und Lieferung und senden Ihnen eine schriftliche Bestellübersicht mit Summe, etwaiger MwSt. und Liefertermin." },
+        { "t": "Bestellübersicht erhalten", "d": "Wir prüfen Verfügbarkeit und Lieferung und senden Ihnen eine schriftliche Bestellübersicht mit Summe, ggf. anfallender MwSt. und Liefertermin." },
         { "t": "{deposit} anzahlen", "d": "Sobald Ihre Zahlung eingegangen ist, bestätigen wir die Bestellung und senden Ihnen die Quittung." },
         { "t": "Ware erhalten", "d": "Ihre Bestellung kommt gekühlt an. Die restlichen {rest} zahlen Sie bei der Lieferung." }
       ]
@@ -390,6 +391,7 @@
       "title1": "Lamm, im Ganzen *oder nach Wunsch zerlegt.*",
       "lead": "Ganze und halbe Schlachtkörper, Teilstücke, Portionen, Innereien und Knochen – nach Ihren Vorgaben zerlegt, portioniert und verpackt."
     },
+    "sheep": { "title": "Halal-Schaf – ganze Schlachtkörper | MEATELDA", "description": "Ganze Halal-Schlachtkörper ausgewachsener Schafe für Gastronomie, Metzgereien und Handel, gekühlt geliefert in ganz Europa.", "eyebrow": "Halal-Schaf", "title1": "Schaf, *im Ganzen.*", "lead": "Ganze Schlachtkörper ausgewachsener Schafe zur eigenen Zerlegung, gekühlt geliefert." },
     "beef": {
       "title": "Halal-Rind – Schlachtkörper, Viertel & Teilstücke | MEATELDA",
       "description": "Frisches Halal-Rindfleisch für Gastronomie, Metzgereien und Handel: Viertel, Filet, Ribeye, Roastbeef, Brust – nach Ihren Vorgaben zerlegt, gekühlt geliefert.",
@@ -581,33 +583,34 @@
   },
   "delivery": {
     "title": "Gekühlte Lieferung von Halal-Fleisch | MEATELDA",
-    "description": "Halal-Fleisch, gekühlt geliefert. Im Lammpreis ist die Lieferung an bestätigte Zielorte enthalten, für andere Adressen in Europa erstellen wir ein Angebot.",
+    "description": "Gekühlte Lieferung von Halal-Fleisch. Im Preis inklusive: {destinations}. Andere Länder auf Anfrage.",
     "eyebrow": "Lieferung",
-    "title1": "Gekühlt bis zu Ihrer Tür. *Auf Wunsch vor sechs Uhr.*",
-    "lead": "Gekühlte Lieferung an bestätigte Zielorte für Gastronomie, Metzgereien, Einzel- und Großhandel, bei Bedarf vor 06:00 Uhr. Für andere Adressen in Europa erstellen wir Ihnen ein eigenes Angebot.",
+    "title1": "Gekühlt bis zu Ihrer\u00a0Tür. *Auf Wunsch vor sechs\u00a0Uhr.*",
+    "faqTitle": "Lieferung und Zahlung, *kurz erklärt.*",
+    "lead": "Gekühlte Lieferung für Gastronomie, Metzgereien, Einzel- und Großhandel, bei Bedarf vor 06:00 Uhr. In diese Länder ist sie im Preis enthalten: {destinations}. Für andere Adressen in Europa erstellen wir Ihnen ein individuelles Angebot.",
     "pillars": [
       { "t": "Durchgehend gekühlt", "d": "Ihre Bestellung bleibt von der Verpackung bis zu Ihrer Tür gekühlt." },
       { "t": "Vor 06:00 Uhr", "d": "Frühlieferung auf Wunsch – noch bevor Ihre Küche oder Ihr Geschäft öffnet." },
-      { "t": "Lieferung inklusive", "d": "Im Lammpreis ist die gekühlte Lieferung an bestätigte Zielorte enthalten. Für alle anderen Adressen erstellen wir Ihnen ein eigenes Lieferangebot." }
+      { "t": "Lieferung inklusive", "d": "Die gekühlte Lieferung in diese Länder ist im Preis enthalten: {destinations}. Für alle anderen Adressen erstellen wir Ihnen ein individuelles Lieferangebot." }
     ],
     "check": {
       "eyebrow": "Ihre Adresse",
       "title": "Prüfen Sie die Lieferung *an Ihre Adresse.*",
       "lead": "Beginnen Sie mit Land und Postleitzahl. Verfügbarkeit, Lieferzeitfenster und Gebühren bestätigen wir in Ihrem Angebot.",
       "button": "Weiter zur Anfrage",
-      "yes": "{country}: Die gekühlte Lieferung ist im Lammpreis von {price} pro kg enthalten. Adresse und Termin bestätigen wir Ihnen schriftlich.",
-      "no": "{country}: außerhalb unseres bestätigten Liefergebiets. Senden Sie uns Ihre Anfrage, und wir erstellen Ihnen ein eigenes Lieferangebot."
+      "yes": "{country}: Die gekühlte Lieferung ist im Preis enthalten. Adresse und Termin bestätigen wir Ihnen schriftlich.",
+      "no": "{country}: außerhalb unseres bestätigten Liefergebiets. Senden Sie uns Ihre Anfrage, und wir erstellen Ihnen ein individuelles Lieferangebot."
     },
     "include": {
       "title": "Für die Lieferung brauchen wir",
       "items": ["Vollständige Lieferadresse mit Postleitzahl", "Gewünschtes Lieferdatum", "Gewicht in Kilogramm"]
     },
     "faq": [
-      { "q": "Wohin liefern Sie?", "a": "Im Lammpreis ist die gekühlte Lieferung in diese Länder enthalten: {destinations}. Für alle anderen Adressen in Europa erstellen wir Ihnen ein eigenes Lieferangebot." },
+      { "q": "Wohin liefern Sie?", "a": "In unseren Preisen ist die gekühlte Lieferung in diese Länder enthalten: {destinations}. Für alle anderen Adressen in Europa erstellen wir Ihnen ein individuelles Lieferangebot." },
       { "q": "Können Sie vor 06:00 Uhr liefern?", "a": "Ja, auf Wunsch. Schreiben Sie es einfach unter „Weitere Anmerkungen“ in Ihre Anfrage." },
-      { "q": "Was kostet die Lieferung?", "a": "Bei ganzen Lämmern ist die Lieferung in die genannten Länder im Preis enthalten. Für andere Ziele und für Zicklein nennen wir Ihnen die Lieferkosten im Angebot." },
-      { "q": "Gibt es eine Mindestbestellung?", "a": "Ja, {min} bei ganzen Lämmern. Für Zicklein fragen Sie bitte ein Angebot an." },
-      { "q": "Wie bezahle ich?", "a": "{deposit} zahlen Sie vorab, sobald Ihnen unsere schriftliche Bestellübersicht vorliegt, die restlichen {rest} bei der Lieferung." },
+      { "q": "Was kostet die Lieferung?", "a": "Bei Lamm und Schaf ist die Lieferung in die genannten Länder im Preis enthalten. Für andere Ziele nennen wir Ihnen die Lieferkosten im Angebot." },
+      { "q": "Gibt es eine Mindestbestellmenge?", "a": "Ja, {min}. Das gilt für Lamm ebenso wie für Schaf." },
+      { "q": "Wie bezahle ich?", "a": "Sie leisten eine Anzahlung von {deposit}, sobald Ihnen unsere schriftliche Bestellübersicht vorliegt. Die restlichen {rest} zahlen Sie bei der Lieferung." },
       { "q": "Was ist, wenn das tatsächliche Gewicht abweicht?", "a": "Die Schlussrechnung kann nach dem tatsächlichen Nettogewicht erstellt werden. Dann rechnen wir Ihre Anzahlung voll an und nennen Ihnen den genauen Restbetrag, der bei Lieferung fällig ist." }
     ]
   },
@@ -634,7 +637,7 @@
       "notes": "Anmerkungen",
       "notesPh": "z. B. Knochen geputzt, ohne Fettdeckel",
       "addBtn": "Zur Liste hinzufügen",
-      "choose": "Bitte wählen…"
+      "choose": "Bitte wählen\u00a0…"
     },
     "business": {
       "t": "Ihr Unternehmen",
@@ -669,10 +672,10 @@
       "specRef": "Referenz der vereinbarten Spezifikation",
       "specRefHelp": "Bei Nachbestellungen: Geben Sie Ihre zuvor vereinbarte Spezifikation für Zerlegung und Verpackung an.",
       "message": "Weitere Anmerkungen",
-      "messagePh": "Zufahrt, Warenannahmezeiten, Fragen…"
+      "messagePh": "Zufahrt, Warenannahmezeiten, Fragen\u00a0…"
     },
     "submit": "Angebotsanfrage senden",
-    "sending": "Wird gesendet…",
+    "sending": "Wird gesendet\u00a0…",
     "privacy": "Wir verwenden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage. Mehr dazu in unserer {link}.",
     "privacyLink": "Datenschutzerklärung",
     "aside": {
@@ -688,8 +691,8 @@
       "again": "Neue Anfrage starten"
     },
     "fallback": {
-      "t": "Ihre Anfrage ist versandbereit",
-      "d": "Wählen Sie, wie Sie sie an uns senden möchten – alles ist bereits ausgefüllt, auch Ihre Anfragenummer.",
+      "t": "Ihre Anfrage ist bereit zum Senden",
+      "d": "Wählen Sie, wie Sie uns die Anfrage senden möchten – alles ist bereits ausgefüllt, auch Ihre Anfragenummer.",
       "email": "Per E-Mail senden",
       "whatsapp": "Per WhatsApp senden",
       "copy": "Anfrage kopieren",
@@ -708,7 +711,7 @@
     "title": "MEATELDA kontaktieren – Lieferant für Halal-Fleisch",
     "description": "Frisches Halal-Fleisch: Erreichen Sie MEATELDA per Telefon, WhatsApp oder E-Mail, oder fragen Sie Preise und Lieferkonditionen für Ihre Adresse an.",
     "eyebrow": "Kontakt",
-    "title1": "Sprechen Sie mit uns. *Wir hören zu.*",
+    "title1": "Sprechen Sie mit\u00a0uns. *Wir hören zu.*",
     "lead": "Rufen Sie an, schreiben Sie per WhatsApp oder E-Mail – oder senden Sie eine Angebotsanfrage, und wir melden uns mit Preisen und Lieferkonditionen für Ihre Adresse.",
     "cards": {
       "phone": "Telefon",
@@ -722,7 +725,7 @@
       "title": "Kontakte nach Land",
       "lead": "Kunden in diesen Ländern erreichen uns unter einer eigenen Nummer. Für das übrige Europa nutzen Sie bitte unsere Hauptnummer.",
       "europe": "Ganz Europa",
-      "phoneWa": "Telefon & WhatsApp"
+      "phoneWa": "Telefon und WhatsApp"
     }
   },
   "privacy": {
@@ -734,7 +737,7 @@
     "sections": [
       { "h": "Wer wir sind", "p": "Diese Website wird von {controller} („MEATELDA“, „wir“) betrieben. Bei Fragen zu Ihren personenbezogenen Daten erreichen Sie uns unter {email} oder {phone}." },
       { "h": "Welche Daten wir erheben", "p": "Wenn Sie ein Angebot anfragen oder uns kontaktieren, erhalten wir die Angaben, die Sie uns machen: Firmenname, Art des Betriebs und USt-IdNr. (falls angegeben), Name der Ansprechperson, E-Mail-Adresse, Telefonnummer und bevorzugter Kontaktweg, vollständige Lieferadresse, gewünschtes Lieferdatum, gewünschte Lieferzeit und Lieferhäufigkeit, die benötigten Produkte und Mengen, Ihre weiteren Anforderungen und Ihre Nachricht." },
-      { "h": "Wozu wir die Daten verwenden", "p": "Wir verwenden diese Angaben ausschließlich, um Ihre Anfrage zu beantworten, Ihr Angebot oder Ihre Bestellübersicht zu erstellen und eine daraus entstehende Bestellung abzuwickeln. Rechtsgrundlagen sind die Erfüllung eines Vertrags mit Ihnen oder die Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse an der Beantwortung geschäftlicher Anfragen (Art. 6 Abs. 1 lit. f DSGVO)." },
+      { "h": "Wozu wir die Daten verwenden", "p": "Wir verwenden diese Angaben ausschließlich, um Ihre Anfrage zu beantworten, Ihr Angebot oder Ihre Bestellübersicht zu erstellen und eine daraus entstehende Bestellung abzuwickeln. Rechtsgrundlagen sind die Erfüllung eines Vertrags mit Ihnen oder die Durchführung vorvertraglicher Maßnahmen auf Ihre Anfrage (Art.\u00a06 Abs.\u00a01 lit.\u00a0b DSGVO) und unser berechtigtes Interesse an der Beantwortung geschäftlicher Anfragen (Art.\u00a06 Abs.\u00a01 lit.\u00a0f DSGVO)." },
       { "h": "Wer die Daten erhält", "p": "Ihre Anfrage wird uns über unseren Anbieter für Website-Hosting und Formulare übermittelt, der sie in unserem Auftrag verarbeitet. Wenn Sie uns über WhatsApp kontaktieren, verarbeitet WhatsApp (Meta) Ihre Nachrichten nach seinen eigenen Bedingungen. Bei einer Bestellung geben wir nur die für die Lieferung nötigen Angaben an unsere Fleischlieferanten und das Transportunternehmen weiter. Wir verkaufen Ihre Daten nicht und verwenden sie nicht für Werbung." },
       { "h": "Wie lange wir die Daten speichern", "p": "Wir speichern Anfragen und Bestellungen so lange, wie es für die Bearbeitung Ihrer Anfrage und eine sich daraus ergebende Geschäftsbeziehung erforderlich ist, und so lange, wie wir gesetzlich zur Aufbewahrung von Geschäftsunterlagen verpflichtet sind." },
       { "h": "Ihre Rechte", "p": "Sie haben das Recht auf Auskunft über Ihre Daten, auf deren Berichtigung oder Löschung, auf Einschränkung der Verarbeitung, auf Widerspruch gegen die Verarbeitung sowie auf Datenübertragbarkeit. Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren – in der Tschechischen Republik beim Amt für den Schutz personenbezogener Daten (ÚOOÚ, www.uoou.cz)." },

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { PAGES, sitePages, siteTexts, makeCtx, layout, esc, strip, fill, isLimited, offerVars, shareImage } from './src/templates/core.mjs';
+import { PAGES, sitePages, siteTexts, makeCtx, layout, esc, strip, fill, isLimited, offerVars, textVars, shareImage } from './src/templates/core.mjs';
 import { RENDERERS, notFound } from './src/templates/pages.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -15,7 +15,9 @@ const OUT = path.join(ROOT, preview ? 'dist-preview' : 'dist');
 const mode = preview ? 'rel' : 'prod';
 
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const readJSON = (p) => JSON.parse(read(p));
+const readJSON = (p) => {
+  try { return JSON.parse(read(p)); } catch (e) { console.error(`${p} cannot be read: ${e.message}\nWrite numbers with a point (10.8, not 10,8) and keep every comma and quotation mark.`); process.exit(1); }
+};
 const exists = (p) => fs.existsSync(path.join(ROOT, p));
 const write = (rel, data) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, data); };
 const copyDir = (from, to) => {
@@ -35,11 +37,15 @@ if (pending.length) console.log('Not yet translated (skipped):', pending.join(',
 const products = readJSON('src/data/products.json');
 const record = readJSON('src/data/weight-record.json');
 site.logo = readJSON('src/data/logo.json');                                   // traced logo (tools/logo-build.mjs)
-site.logo.v = crypto.createHash('sha1').update(JSON.stringify(site.logo)).digest('hex').slice(0, 8); // cache-buster for logo files
+// Pictures keep their names, so a changed one gets a new address (?v=…): otherwise browsers and Cloudflare show the old one for hours
+const versionOf = (...files) => crypto.createHash('sha1').update(Buffer.concat(files.map((f) => fs.readFileSync(path.join(ROOT, f))))).digest('hex').slice(0, 8);
+site.logo.v = crypto.createHash('sha1').update(JSON.stringify(site.logo)).digest('hex').slice(0, 8); // logo files and icons
 site.photos = exists('src/data/photos.json') ? readJSON('src/data/photos.json') : {}; // web photos (tools/photo-build.py)
-site.video = ['mp4', 'jpg'].every((x) => exists(`src/assets/video/cold-room.${x}`)); // the video in the gallery and its first picture
+for (const [name, p] of Object.entries(site.photos)) p.v = versionOf(`src/assets/img/photo/${name}-${p.widths[p.widths.length - 1]}.jpg`);
+const VIDEO = ['mp4', 'jpg'].map((x) => `src/assets/video/cold-room.${x}`);
+site.video = VIDEO.every(exists) ? versionOf(...VIDEO) : ''; // the video in the gallery and its first picture
 site.offer = readJSON('src/data/offer.json'); // what is on sale now, prices and order terms
-site.ogV = crypto.createHash('sha1').update(Buffer.concat(site.languages.map((l) => fs.readFileSync(path.join(ROOT, `src/assets/img/og/og-${isLimited(site) ? 'offer-' : ''}${l}.jpg`))))).digest('hex').slice(0, 8); // a new share picture gets a new address: Facebook keeps the old one otherwise
+site.ogV = versionOf(...site.languages.map((l) => `src/assets/img/og/og-${isLimited(site) ? 'offer-' : ''}${l}.jpg`)); // share pictures
 const texts = (l) => siteTexts(readJSON(`src/content/${l}.json`), site); // with the texts that fit the current offer
 const en = texts('en');
 const content = {};
@@ -50,7 +56,7 @@ const langNames = Object.fromEntries(site.languages.map((l) => [l, (content[l].m
 const untranslated = site.languages.filter((l) => !(content[l].meta && content[l].meta.lang === l));
 
 const SVG_FILES = {
-  lamb: 'src/assets/img/cuts/lamb.svg', beef: 'src/assets/img/cuts/beef.svg', goat: 'src/assets/img/cuts/goat.svg', turkey: 'src/assets/img/cuts/turkey.svg',
+  lamb: 'src/assets/img/cuts/lamb.svg', sheep: 'src/assets/img/cuts/sheep.svg', beef: 'src/assets/img/cuts/beef.svg', goat: 'src/assets/img/cuts/goat.svg', turkey: 'src/assets/img/cuts/turkey.svg',
   'pack-vacuum': 'src/assets/img/pack/vacuum.svg', 'pack-tray': 'src/assets/img/pack/tray.svg', 'pack-case': 'src/assets/img/pack/case.svg',
   map: 'src/assets/img/map/europe-dots.svg',
 };
@@ -85,8 +91,8 @@ for (const lang of site.languages) {
 <meta http-equiv="refresh" content="0; url=${ctx.url(to)}">
 <title>${esc(strip(ctx.raw('meta.siteName')))}</title>
 <link rel="canonical" href="${ctx.absUrl(to)}">
-<link rel="icon" href="${ctx.rootFile('favicon.svg')}" type="image/svg+xml">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#110e0c;color:#efe7dc;font:1.1rem/1.6 system-ui,sans-serif}a{color:inherit}</style>
+<link rel="icon" href="${ctx.rootFile('favicon.svg')}?v=${site.logo.v}" type="image/svg+xml">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2e010e;color:#fcf3e5;font:1.1rem/1.6 system-ui,sans-serif}a{color:inherit}</style>
 </head>
 <body><p><a href="${ctx.url(to)}">${ctx.t('offer.gone.cta')}</a></p></body>
 </html>
@@ -107,7 +113,7 @@ for (const lang of site.languages) {
   const alts = site.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${site.baseUrl}/${l}/">`).join('\n');
   const rel = (p) => (mode === 'prod' ? '/' + p : p);
   const link = (l) => (mode === 'prod' ? `/${l}/` : `${l}/index.html`);
-  const intro = isLimited(site) ? { title: en.offer.meta.title, description: fill(en.offer.meta.description, offerVars(site, 'en')) } : en.home;
+  const intro = isLimited(site) ? { title: en.offer.meta.title, description: fill(en.offer.meta.description, textVars(site, 'en', en, en)) } : en.home;
   const html = `<!doctype html>
 <html lang="en" dir="ltr">
 <head>
@@ -123,10 +129,10 @@ ${alts}
 <meta property="og:title" content="${esc(strip(intro.title))}">
 <meta property="og:description" content="${esc(intro.description)}">
 <meta property="og:image" content="${shareImage(site, 'en')}">
-<meta name="theme-color" content="#110e0c">
-<link rel="icon" href="${rel('favicon.svg')}" type="image/svg+xml">
-<link rel="icon" href="${rel('favicon-32.png')}" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="${rel('apple-touch-icon.png')}">
+<meta name="theme-color" content="#2e010e">
+<link rel="icon" href="${rel('favicon.svg')}?v=${site.logo.v}" type="image/svg+xml">
+<link rel="icon" href="${rel('favicon-32.png')}?v=${site.logo.v}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${rel('apple-touch-icon.png')}?v=${site.logo.v}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=Instrument+Sans:wght@400..600&family=DM+Mono&display=swap">
 <link rel="stylesheet" href="${rel('assets/css/site.css')}?v=${assetVersion}">
@@ -134,9 +140,9 @@ ${alts}
 <body data-chooser data-langs="${site.languages.join(',')}" data-mode="${mode}">
 <main class="chooser">
   <div class="chooser__in">
-    <h1 class="chooser__h"><img class="chooser__logo" src="${rel('assets/img/brand/stacked.svg')}?v=${site.logo.v}" width="${site.logo.sizes.stacked.w}" height="${site.logo.sizes.stacked.h}" alt="MEATELDA – Premium Meat"></h1>
+    <h1 class="chooser__h"><img class="chooser__logo" src="${rel('assets/img/brand/stacked.svg')}?v=${site.logo.v}" width="${site.logo.sizes.stacked.w}" height="${site.logo.sizes.stacked.h}" alt="MEATELDA – Premium Halal Meat"></h1>
     <p class="chooser__tag">${esc(en.meta.tagline)}</p>
-    <p class="eyebrow" style="justify-content:center;margin:0">${site.languages.map((l) => esc((content[l].chooser && content[l].meta.lang === l ? content[l].chooser.prompt : null) || en.chooser.prompt)).filter((v, i, a) => a.indexOf(v) === i).join(' · ')}</p>
+    <p class="eyebrow chooser__ask"><span>${site.languages.filter((l) => content[l].chooser && content[l].meta.lang === l).map((l) => `<bdi lang="${l}">${esc(content[l].chooser.prompt)}</bdi>`).join(' · ')}</span></p>
     <ul class="chooser__langs">${site.languages.map((l) => `<li><a href="${link(l)}" hreflang="${l}" lang="${l}" data-setlang="${l}">${esc(langNames[l])}</a></li>`).join('')}</ul>
   </div>
 </main>
@@ -164,8 +170,8 @@ copyDir(path.join(ROOT, 'src/static'), OUT);
 
 // Manifest
 write('site.webmanifest', JSON.stringify({
-  name: 'MEATELDA – Premium Meat', short_name: 'MEATELDA', start_url: '/', display: 'standalone', background_color: '#110e0c', theme_color: '#110e0c',
-  icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
+  name: 'MEATELDA – Premium Halal Meat', short_name: 'MEATELDA', start_url: '/', display: 'standalone', background_color: '#2e010e', theme_color: '#2e010e',
+  icons: [{ src: `/icon-192.png?v=${site.logo.v}`, sizes: '192x192', type: 'image/png' }, { src: `/icon-512.png?v=${site.logo.v}`, sizes: '512x512', type: 'image/png' }, { src: `/icon-maskable-512.png?v=${site.logo.v}`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
 }, null, 2));
 
 // Sitemap + robots
@@ -213,26 +219,37 @@ function checkOffer() {
   if (o.sampleCertificate && !exists('src/static/' + o.sampleCertificate)) bad.push(`sampleCertificate: src/static/${o.sampleCertificate} does not exist`);
   for (const [id, p] of Object.entries(o.products || {})) {
     if (!species[id]) { bad.push(`unknown product "${id}"`); continue; }
-    if (p.pricePerKg !== null && !(typeof p.pricePerKg === 'number' && p.pricePerKg > 0)) bad.push(`${id}: pricePerKg must be a number, or null for "by quote"`);
+    // price steps: lightest weight first, the first one begins at the minimum order
+    const steps = Array.isArray(p.prices) ? p.prices : bad.push(`${id}: prices must be a list (empty = by quote)`) && [];
+    steps.forEach((x, i) => {
+      const kg = (y) => y.fromKg ?? y.aboveKg;
+      if (('fromKg' in x) === ('aboveKg' in x) || !(kg(x) > 0) || !(typeof x.perKg === 'number' && x.perKg > 0)) bad.push(`${id}: price ${i + 1} needs fromKg or aboveKg, and perKg`);
+      if (i && !(kg(x) > kg(steps[i - 1]))) bad.push(`${id}: the weights in prices must rise`);
+      // typing mistakes such as 1.08 or 108 instead of 10.8
+      if (!(x.perKg >= 2 && x.perKg <= 50)) bad.push(`${id}: price ${i + 1} is ${x.perKg} euro per kg; expected is something between 2 and 50`);
+      else if (i && !(x.perKg <= steps[i - 1].perKg && x.perKg > steps[i - 1].perKg / 2)) bad.push(`${id}: price ${i + 1} (${x.perKg}) does not fit the one before (${steps[i - 1].perKg}): a heavier order costs a little less per kg`);
+    });
+    if (steps.length && steps[0].fromKg !== o.minOrderKg) bad.push(`${id}: the first price must begin at minOrderKg (${o.minOrderKg})`);
     if ('soldOut' in p && typeof p.soldOut !== 'boolean') bad.push(`${id}: soldOut must be true or false`);
-    for (const l of site.languages) for (const k of [`offer.names.${id}`, `offer.${species[id]}.title1`, `offer.form.${species[id]}.title1`]) if (!at(content[l], k)) bad.push(`${l}.json has no text ${k}`);
+    for (const l of site.languages) for (const k of [`offer.names.${id}`, `offer.${species[id]}.title1`, `offer.form.${species[id]}.lead`]) if (!at(content[l], k)) bad.push(`${l}.json has no text ${k}`);
   }
-  if (isLimited(site) && offerVars(site, 'en').price == null) bad.push('the texts quote the lamb carcass price: set lamb-whole-carcass.pricePerKg');
-  // the texts for a sold-out product exist for kid goat only; the lamb carcass is what the pages, the form and the texts are about
+  if (isLimited(site) && !(o.products || {})['goat-whole-carcass']) bad.push('goat-whole-carcass is missing: the notice at the top of every page names kid goat; keep it with "soldOut": true');
+  if (isLimited(site)) for (const k of ['lambPrice', 'sheepPrice', 'weight']) if (offerVars(site, 'en')[k] == null) bad.push(`the texts quote {${k}}: set the prices of lamb-whole-carcass and sheep-whole-carcass, and lambWeightKg`);
+  // the texts for a sold-out product exist for kid goat only; the lamb and sheep carcasses are what the pages, the form and the texts are about
   for (const [id, p] of Object.entries(o.products || {})) if (p.soldOut && id !== 'goat-whole-carcass') bad.push(`${id}: only goat-whole-carcass can be marked soldOut (there are no texts for another one)`);
   if (!isLimited(site)) for (const [id, p] of Object.entries(o.products || {})) if (p.soldOut) bad.push(`${id}: soldOut has no effect with everythingElse "available"; use "hidden" or "sold-out", or remove soldOut`);
-  // the order form knows one product per kind of animal and works out a total only for the lamb carcass
+  // the order form knows one product per kind of animal and works out a total for lamb and sheep
   if (isLimited(site)) {
     const ids = Object.keys(o.products || {}).filter((id) => species[id]);
     for (const k of new Set(ids.map((id) => species[id]))) if (ids.filter((id) => species[id] === k).length > 1) bad.push(`the order form takes one ${k} product at a time`);
-    for (const id of ids) if (species[id] !== 'lamb' && o.products[id].pricePerKg != null) bad.push(`${id}: only lamb can have a price in the order form; use null (by quote)`);
+    for (const id of ids) if (!['lamb', 'sheep'].includes(species[id]) && (o.products[id].prices || []).length) bad.push(`${id}: only lamb and sheep can have a price in the order form; use an empty list (by quote)`);
   }
   // the texts take price and minimum from offer.json; a figure typed into a text would not follow a change
   for (const l of site.languages) {
     const c = content[l], texts = JSON.stringify([c.offer, c.delivery, c.quote.aside, c.home.process, c.home.delivery]).replace(/\u00a0/g, ' ');
-    for (const k of ['{price}', '{min}', '{deposit}', '{rest}', '{destinations}']) if (!texts.includes(k)) bad.push(`${l}.json never uses ${k}`);
-    const typed = texts.match(/\d+[.,]\d+ ?(€|EUR|euro|يورو)|€ ?\d|\b3[., ]?000\b/);
-    if (typed) bad.push(`${l}.json has a typed figure "${typed[0]}": use {price} or {min}`);
+    for (const k of ['{lambPrice}', '{sheepPrice}', '{weight}', '{min}', '{deposit}', '{rest}', '{destinations}']) if (!texts.includes(k)) bad.push(`${l}.json never uses ${k}`);
+    const typed = texts.match(/\d+[.,]\d+ ?(€|EUR|euro|يورو)|€ ?\d|\b3[., ]?000\b|\b\d+ ?(t\b|ton|tun|طن|أطنان)|\{price\}/);
+    if (typed) bad.push(`${l}.json has a typed figure "${typed[0]}": use {lambPrice}, {sheepPrice} or {min}`);
   }
   if (bad.length) { console.error('src/data/offer.json and the site texts do not match:\n  - ' + bad.join('\n  - ')); process.exit(1); }
 }

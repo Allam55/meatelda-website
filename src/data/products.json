@@ -24,6 +24,14 @@
       ]
     },
     {
+      "key": "sheep",
+      "page": "sheep",
+      "regions": ["neck", "shoulder", "rack", "loin", "leg", "breast", "shank"],
+      "items": [
+        { "id": "sheep-whole-carcass", "group": "carcass", "regions": ["*"], "unit": "carcass" }
+      ]
+    },
+    {
       "key": "beef",
       "page": "beef",
       "regions": ["neck", "chuck", "rib", "loin", "round", "brisket", "plate", "flank", "shank"],

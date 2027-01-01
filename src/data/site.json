@@ -5,7 +5,7 @@
   "phoneHref": "+420776600102",
   "whatsapp": "https://wa.me/420795534796",
   "whatsappNumber": "420795534796",
-  "whatsappComment": "Number that receives WhatsApp messages and the order requests. While it differs from phone, the pages show no number beside WhatsApp and no WhatsApp button beside the main number. As soon as +420 776 600 102 is registered on WhatsApp, enter it in both lines above.",
+  "whatsappComment": "Number that receives WhatsApp messages and the order requests. While it differs from phone, the pages show it as a number of its own for WhatsApp, and the main number only for calls. As soon as +420 776 600 102 is registered on WhatsApp, enter it in both lines above.",
   "email": "info@meatelda.com",
   "legal": {
     "companyName": "Süleyman Cicek",

@@ -13,6 +13,10 @@ const en = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/en.json'), 'u
 const META = { cs: ['ltr', 'Čeština'], de: ['ltr', 'Deutsch'], ar: ['rtl', 'العربية'], it: ['ltr', 'Italiano'], fr: ['ltr', 'Français'], es: ['ltr', 'Español'], tr: ['ltr', 'Türkçe'], en: ['ltr', 'English'] };
 const ALLOWED_SAME = /^(MEATELDA.*|Halal|WhatsApp|Email|E-mail|OK|kg|Ribeye|Info|SPEC.*|[\d\s:–\-+.,/%()]+|Instagram|Facebook)$/i;
 
+const OPTIONAL = /^offer\.inList(\.|$)/; // only the countries whose name needs an article (or a fixed hyphen) inside a sentence, different in every language
+const OWN_FACTS = /(^|\.)description$/; // search descriptions: each language names the facts that fit into the line, with any placeholder of the offer
+const OFFER_VARS = ['{lambPrice}', '{sheepPrice}', '{weight}', '{min}', '{deposit}', '{rest}', '{destinations}'];
+
 function check(lang) {
   const file = path.join(ROOT, `src/content/${lang}.json`);
   const errors = [], warnings = [];
@@ -25,13 +29,13 @@ function check(lang) {
       a.forEach((v, i) => walk(v, b[i], `${p}[${i}]`));
     } else if (a && typeof a === 'object') {
       if (!b || typeof b !== 'object' || Array.isArray(b)) return errors.push(`${p}: expected object`);
-      for (const k of Object.keys(a)) if (!(k in b)) errors.push(`${p}.${k}: missing`);
-      for (const k of Object.keys(b)) if (!(k in a)) warnings.push(`${p}.${k}: extra key`);
+      for (const k of Object.keys(a)) if (!(k in b) && !OPTIONAL.test(`${p}.${k}`)) errors.push(`${p}.${k}: missing`);
+      for (const k of Object.keys(b)) if (!(k in a) && !OPTIONAL.test(`${p}.${k}`)) warnings.push(`${p}.${k}: extra key`);
       for (const k of Object.keys(a)) if (k in b) walk(a[k], b[k], p ? `${p}.${k}` : k);
     } else if (typeof a === 'string') {
       if (typeof b !== 'string') return errors.push(`${p}: expected string`);
       const ph = (s) => (s.match(/\{\w+\}/g) || []).sort().join(',');
-      if (ph(a) !== ph(b)) errors.push(`${p}: placeholders ${ph(b) || '∅'} ≠ ${ph(a) || '∅'}`);
+      if (OWN_FACTS.test(p) ? !(b.match(/\{\w+\}/g) || []).every((x) => a.includes(x) || OFFER_VARS.includes(x)) : ph(a) !== ph(b)) errors.push(`${p}: placeholders ${ph(b) || '∅'} ≠ ${ph(a) || '∅'}`);
       const stars = (s) => (s.match(/\*/g) || []).length;
       if (stars(a) !== stars(b)) errors.push(`${p}: *emphasis* markers ${stars(b)} ≠ ${stars(a)}`);
       if (!b.trim() && a.trim()) errors.push(`${p}: empty`);
