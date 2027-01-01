@@ -94,7 +94,7 @@
     "gallery": {
       "eyebrow": "Fotky a video",
       "title": "Prohlédněte si maso, *než objednáte.*",
-      "lead": "Skutečné fotky a krátké video z našich partnerských jatek: jehněčí těla v chladírně, porážková hala a budova.",
+      "lead": "Skutečné fotky a krátké video z jatek: jehněčí těla v chladírně, porážková hala a budova.",
       "video": "Průchod chladírnou",
       "play": "Přehrát video",
       "open": "Zvětšit fotku",
@@ -116,12 +116,12 @@
         "wrapped-close": "Bílý látkový obal zblízka",
         "fresh-row": "Jehněčí těla v porážkové hale",
         "fresh-close": "Nezabalená jatečná těla zblízka",
-        "partner-hall": "Porážková hala se závěsnými drahami",
-        "partner-dock": "Budova s nakládací rampou",
-        "partner-building": "Budova z boku",
-        "partner-drive": "Příjezdová cesta k jatkám",
-        "partner-outside": "Naše partnerská jatka zvenku",
-        "partner-yard": "Areál jatek"
+        "slaughterhouse-hall": "Porážková hala se závěsnými drahami",
+        "slaughterhouse-dock": "Budova s nakládací rampou",
+        "slaughterhouse-building": "Budova z boku",
+        "slaughterhouse-drive": "Příjezdová cesta k jatkám",
+        "slaughterhouse-outside": "Jatka zvenku",
+        "slaughterhouse-yard": "Areál jatek"
       }
     },
     "meta": { "title": "Halal jehněčí a kůzlečí těla ve velkém | MEATELDA", "description": "Celá halal jehněčí těla za {price} za kg včetně chlazené dopravy do potvrzených míst, od {min}. Kůzlečí na poptávku. Živé video a halal certifikát." },
@@ -131,8 +131,8 @@
     "goat": { "title": "Celá halal kůzlečí těla ve velkém | MEATELDA", "description": "Celá halal kůzlečí těla ve velkém. Napište nám množství, PSČ a termín a my Vám cenu i dostupnost potvrdíme v nabídce. Živé video a halal certifikát.", "title1": "Halal kůzlečí, *celá těla.*", "lead": "Cenu a dostupnost potvrdíme v nabídce: napište nám, kolik potřebujete a kam. Půlená těla, jednotlivé díly, vnitřnosti a kosti jsou momentálně vyprodané.", "listLead": "Na celé jatečné tělo si nyní můžete vyžádat nabídku. Vše označené „Vyprodáno“ momentálně není v prodeji.", "terms": [{ "t": "Množství podle potřeby", "d": "Napište nám, kolik kilogramů potřebujete, kam a kdy." }, { "t": "Cena v nabídce", "d": "Cenu a dostupnost potvrdíme ve Vaší nabídce. Dokud ji nepřijmete, nic neplatíte." }, { "t": "Doprava v nabídce", "d": "Cenu dopravy na Vaši adresu uvedeme v nabídce." }] },
     "listLead": "Nyní si můžete objednat celé jatečné tělo. Vše označené „Vyprodáno“ momentálně není v prodeji.",
     "gone": { "d": "Momentálně prodáváme celá halal jehněčí a kůzlečí těla.", "meta": "{name}: vyprodáno.", "cta": "Zobrazit aktuální nabídku" },
-    "contact": { "description": "Celá halal jehněčí a kůzlečí těla: zavolejte, napište na WhatsApp či e-mail, nebo přes formulář nezávazně objednejte či si vyžádejte nabídku.", "lead": "Zavolejte, napište na WhatsApp nebo e-mail – nebo přes formulář nezávazně objednejte jehněčí či si vyžádejte nabídku na kůzlečí.", "card": "Objednávka nebo nabídka", "cardLead": "Hmotnost, doručovací adresa a termín v jednom formuláři: nezávazná objednávka jehněčího, poptávka kůzlečího." },
-    "privacy": { "collect": "Když nám pošlete nezávaznou objednávku či žádost o nabídku nebo nás kontaktujete, obdržíme údaje, které nám poskytnete: název firmy a DIČ (pokud je zadáte), jméno kontaktní osoby, e-mailovou adresu, telefonní číslo a preferovaný způsob kontaktu, doručovací adresu, preferované datum doručení, produkt a množství a Vaši zprávu.", "sent": "Formulář na tomto webu připraví poptávku přímo ve Vašem zařízení; odešlete nám ji sami e-mailem nebo přes WhatsApp. Naši poskytovatelé webhostingu a e-mailu zpracovávají údaje naším jménem. Pokud nás kontaktujete přes WhatsApp, zpracovává Vaše zprávy WhatsApp (Meta) podle svých vlastních podmínek. V případě objednávky předáme dodavatelům masa a dopravci pouze údaje nezbytné k doručení. Vaše údaje neprodáváme ani je nevyužíváme k reklamě.", "stored": "Tento web nepoužívá sledovací ani reklamní soubory cookie. Volbu jazyka ukládá do místního úložiště Vašeho prohlížeče, aby zůstala zachována i při příští návštěvě. Zemi a PSČ z ověření dopravy uchová jen do zavření karty. Obojí můžete kdykoli smazat v nastavení prohlížeče." },
+    "contact": { "description": "Celá halal jehněčí a kůzlečí těla: zavolejte, napište na WhatsApp či e-mail, nebo přes formulář nezávazně objednejte či si vyžádejte nabídku.", "lead": "Zavolejte, napište na WhatsApp nebo e-\u2060mail – nebo přes formulář nezávazně objednejte jehněčí či si vyžádejte nabídku na kůzlečí.", "card": "Objednávka nebo nabídka", "cardLead": "Hmotnost, doručovací adresa a termín v jednom formuláři: nezávazná objednávka jehněčího, poptávka kůzlečího." },
+    "privacy": { "collect": "Když nám pošlete nezávaznou objednávku či žádost o nabídku nebo nás kontaktujete, obdržíme údaje, které nám poskytnete: název firmy a DIČ (pokud je zadáte), jméno kontaktní osoby, e-\u2060mailovou adresu, telefonní číslo a preferovaný způsob kontaktu, doručovací adresu, preferované datum doručení, produkt a množství a Vaši zprávu.", "sent": "Formulář na tomto webu připraví poptávku přímo ve Vašem zařízení; odešlete nám ji sami e-\u2060mailem nebo přes WhatsApp. Naši poskytovatelé webhostingu a e-\u2060mailu zpracovávají údaje naším jménem. Pokud nás kontaktujete přes WhatsApp, zpracovává Vaše zprávy WhatsApp (Meta) podle svých vlastních podmínek. V případě objednávky předáme dodavatelům masa a dopravci pouze údaje nezbytné k doručení. Vaše údaje neprodáváme ani je nevyužíváme k reklamě.", "social": "Pokud navštívíte naše stránky na Instagramu nebo Facebooku, zpracovává tam Vaše údaje společnost Meta podle svých vlastních podmínek.", "stored": "Tento web nepoužívá sledovací ani reklamní soubory cookie. Volbu jazyka ukládá do místního úložiště Vašeho prohlížeče, aby zůstala zachována i při příští návštěvě. Zemi a PSČ z ověření dopravy uchová jen do zavření karty. Obojí můžete kdykoli smazat v nastavení prohlížeče." },
     "form": {
       "title": "Nezávazně objednat nebo vyžádat nabídku | MEATELDA",
       "description": "Objednejte celá halal jehněčí těla, minimálně {min}, nebo si vyžádejte nabídku na kůzlečí: zadejte hmotnost a adresu a my Vám cenu i termín potvrdíme písemně.",
@@ -178,6 +178,33 @@
     },
     "online": "Platíte přes zabezpečený platební odkaz.",
     "code": "Kód objednávky"
+  },
+  "overrides": {
+    "hidden": {
+      "offer.strip": "Nyní v prodeji: celá halal jehněčí a kůzlečí těla.",
+      "offer.lamb.lead": "{price} za kg bez případné DPH, včetně chlazené dopravy do potvrzených míst. Minimální objednávka {min}.",
+      "offer.goat.lead": "Cenu a dostupnost potvrdíme v nabídce: napište nám, kolik potřebujete a kam.",
+      "home.halal.body": "Veškeré naše maso je halal. Halal certifikát k Vaší šarži Vám pošleme ihned po porážce."
+    },
+    "goatSoldOut": {
+      "offer.strip": "Nyní v prodeji: celá halal jehněčí těla. Kůzlečí je momentálně vyprodané.",
+      "offer.hero.titleB": "Celá jehněčí těla.",
+      "offer.meta.title": "Halal jehněčí těla ve velkém | MEATELDA",
+      "offer.meta.description": "Celá halal jehněčí těla za {price} za kg včetně chlazené dopravy do potvrzených míst, od {min}. Živé video z porážky a halal certifikát.",
+      "offer.terms.0.d": "Platí pro celá jehněčí těla.",
+      "offer.rangeLead": "Jehněčí, hovězí, kozí a krůtí maso, vcelku i po dílech. Nyní si můžete objednat celá jehněčí těla, vše ostatní je vyprodané.",
+      "offer.goat.lead": "Kůzlečí je momentálně vyprodané. Celá halal jehněčí těla jsou nyní v prodeji.",
+      "offer.goat.title": "Celá halal kůzlečí těla: vyprodáno | MEATELDA",
+      "offer.gone.d": "Momentálně prodáváme celá halal jehněčí těla.",
+      "offer.contact.description": "Celá halal jehněčí těla: zavolejte, napište na WhatsApp či e-mail, nebo nezávazně objednejte přes formulář. Stačí hmotnost, adresa a termín.",
+      "offer.contact.lead": "Zavolejte, napište na WhatsApp nebo e-\u2060mail – nebo nezávazně objednejte přes formulář.",
+      "offer.contact.card": "Objednávkový formulář",
+      "offer.contact.cardLead": "Hmotnost, doručovací adresa a termín v jednom formuláři.",
+      "offer.form.title": "Nezávazně objednat | MEATELDA",
+      "offer.form.description": "Objednejte celá halal jehněčí těla, minimálně {min}: zadejte hmotnost a adresu a my Vám cenu i termín potvrdíme písemně.",
+      "delivery.faq.2.a": "U celých jehněčích těl je doprava do uvedených zemí v ceně. Pro jiná místa Vám cenu dopravy uvedeme v nabídce.",
+      "delivery.faq.3.a": "Ano, {min} u celých jehněčích těl."
+    }
   },
   "species": {
     "lamb": { "name": "Jehněčí", "halalName": "Halal jehněčí maso", "lower": "jehněčího masa" },
@@ -333,7 +360,7 @@
       "title": "Chlazeně až k Vašim dveřím. *Před šestou ráno, když to potřebujete.*",
       "points": [
         { "t": "Chlazená doprava", "d": "Čerstvé halal maso doručíme chlazené do potvrzených míst." },
-        { "t": "Před 06:00", "d": "Objednejte si ranní doručení, které dorazí ještě před otevřením Vaší kuchyně nebo prodejny." },
+        { "t": "Před 06:00", "d": "Objednejte si ranní dodávku, která dorazí ještě před otevřením Vaší kuchyně nebo prodejny." },
         { "t": "Doprava v ceně", "d": "Cena jehněčího zahrnuje chlazenou dopravu do potvrzených míst. Pro ostatní adresy Vám připravíme individuální nabídku dopravy." }
       ],
       "cta": "Ověřit doručení na Vaši adresu"

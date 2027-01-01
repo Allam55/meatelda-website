@@ -30,9 +30,31 @@ export function fill(str, vars = {}) {
   return String(str ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)).replace(UNIT_GAP, '$1\u00a0');
 }
 
-/* What is on sale (src/data/offer.json). While everythingElse is "sold-out", only the listed products can be ordered
-   and the pages use the texts under "offer" in src/content/*.json; set it to "available" to bring the full range back. */
-export const isLimited = (site) => (site.offer || {}).everythingElse === 'sold-out';
+/* What is on sale (src/data/offer.json). everythingElse decides about all products that are not listed there:
+   "hidden" = the site does not mention them, "sold-out" = shown and marked as sold out, "available" = the full range can be ordered.
+   With the first two the pages use the texts under "offer" in src/content/*.json. */
+export const isLimited = (site) => ['hidden', 'sold-out'].includes((site.offer || {}).everythingElse);
+export const isHidden = (site) => (site.offer || {}).everythingElse === 'hidden';
+
+// The pages of the site. With "hidden", an animal without a listed product and a service that is not offered have none
+export function sitePages(site, products) {
+  if (!isHidden(site)) return PAGES;
+  const O = site.offer, listed = products.species.filter((s) => s.items.some((it) => it.id in O.products)).map((s) => s.key);
+  return PAGES.filter((p) => (p.species ? listed.includes(p.species) : !['wholeLamb', 'privateLabel'].includes(p.key) || (O.services || {})[p.key]));
+}
+
+// The texts of one language for the current offer: what stands under "overrides" replaces the text with that path (for example "offer.strip")
+export function siteTexts(content, site) {
+  const O = site.offer || {}, c = structuredClone(content), all = c.overrides || {};
+  delete c.overrides;
+  const use = [isHidden(site) && 'hidden', isLimited(site) && (O.products['goat-whole-carcass'] || {}).soldOut && 'goatSoldOut'].filter(Boolean);
+  for (const k of use) for (const [path, text] of Object.entries(all[k] || {})) {
+    const keys = path.split('.'), last = keys.pop(), at = get(c, keys.join('.'));
+    if (!at || typeof at[last] !== 'string') throw new Error(`${c.meta.lang}: overrides.${k} replaces "${path}", which does not exist`);
+    at[last] = text;
+  }
+  return c;
+}
 const locale = (lang) => (lang === 'ar' ? 'ar-u-nu-latn' : lang);
 export function money(lang, n, digits = 2) {
   const o = { minimumFractionDigits: digits, maximumFractionDigits: digits };
@@ -52,7 +74,9 @@ export function makeCtx({ lang, content, en, site, products, record, svgs, mode,
   const c = content;
   const dir = c.meta.dir || 'ltr';
   const O = site.offer || { products: {} };
-  const limited = isLimited(site);
+  const limited = isLimited(site), hidden = isHidden(site);
+  const pages = sitePages(site, products).map((p) => p.key);
+  const canOrder = (id) => id in O.products && !O.products[id].soldOut;
   // {destinations}: the countries where delivery is included in the price
   const included = (O.deliveryIncluded || []).map((k) => strip(get(c, 'countries.' + k) ?? get(en, 'countries.' + k)));
   const base = { ...offerVars(site, lang, get(c, 'units.kg')), destinations: new Intl.ListFormat(lang, { type: 'conjunction' }).format(included) };
@@ -73,13 +97,15 @@ export function makeCtx({ lang, content, en, site, products, record, svgs, mode,
     const out = [...up, ...down].join('/');
     return out || '.';
   };
+  const listed = limited ? Object.entries(O.products).map(([id, p]) => ({ id, key: products.species.find((s) => s.items.some((it) => it.id === id)).key, price: p.pricePerKg ?? null, on: canOrder(id) })) : [];
   const ctx = {
-    lang, dir, c, en, site, products, record, svgs, mode, page, limited,
-    onSale: (id) => !limited || id in O.products,
-    speciesOnSale: (key) => products.species.find((s) => s.key === key).items.filter((it) => !limited || it.id in O.products),
+    lang, dir, c, en, site, products, record, svgs, mode, page, limited, hidden,
+    hasPage: (key) => pages.includes(key),
+    onSale: (id) => !limited || canOrder(id),
+    speciesOnSale: (key) => products.species.find((s) => s.key === key).items.filter((it) => !limited || canOrder(it.id)),
     serviceOn: (key) => !limited || !!(O.services || {})[key],
-    // what is on sale: [{ id, key: 'lamb' | 'goat', price }] – a product without a price is sold by quote
-    offers: limited ? Object.entries(O.products).map(([id, p]) => ({ id, key: products.species.find((s) => s.items.some((it) => it.id === id)).key, price: p.pricePerKg ?? null })) : [],
+    // the listed products: [{ id, key: 'lamb' | 'goat', price, on }] – without a price they are sold by quote, on = false: sold out; offers: only what can be ordered
+    listed, offers: listed.filter((x) => x.on),
     pricePerKg: (id) => { const p = (O.products[id] || {}).pricePerKg; return p == null ? '' : money(lang, p); },
     t: (path, vars) => {
       const v = get(c, path) ?? get(en, path);
@@ -149,7 +175,10 @@ export const colon = (ctx) => (ctx.lang === 'fr' ? '\u00a0: ' : ': ');
 
 /* ---------------- What is on sale now ---------------- */
 // What can be ordered comes first in menus and lists; with the whole range on sale the order of products.json stays
-export const speciesInOrder = (ctx) => { const all = ctx.products.species.map((s) => s.key), on = (k) => ctx.speciesOnSale(k).length > 0; return [...all.filter(on), ...all.filter((k) => !on(k))]; };
+export const speciesInOrder = (ctx) => { const all = ctx.products.species.map((s) => s.key).filter(ctx.hasPage), on = (k) => ctx.speciesOnSale(k).length > 0; return [...all.filter(on), ...all.filter((k) => !on(k))]; };
+
+// A kind of meat that is on the site, but sold out at the moment
+export const isGone = (ctx, key) => ctx.limited && ctx.products.species.some((s) => s.key === key) && !ctx.speciesOnSale(key).length;
 
 // Of these products: true = one can be ordered at a fixed price, 'quote' = only with a quote, which also confirms the availability, false = all sold out
 export const saleState = (ctx, items) => (items.some((it) => ctx.pricePerKg(it.id)) ? true : items.length ? 'quote' : false);
@@ -199,9 +228,9 @@ export function certLink(ctx, cls = 'link-arrow') {
 export const goneDescription = (ctx, nameKey) => `${ctx.raw('offer.gone.meta').replace('{name}', strip(ctx.raw(nameKey)))} ${ctx.raw('offer.gone.d')}`;
 
 // In the page hero of something that is sold out: what can be ordered instead
-export function soldOutNote(ctx) {
-  return `<p class="gone">${saleTag(ctx, false)}<span>${ctx.t('offer.gone.d')}</span></p>
-        <div class="actions"><a class="btn" href="${ctx.url('home', ctx.lang, '#offer')}">${ctx.t('offer.gone.cta')}${icons.arrow}</a>${btnWa(ctx)}</div>`;
+export function soldOutNote(ctx, { note = true, href = ctx.url('home', ctx.lang, '#offer') } = {}) {
+  return `${note ? `<p class="gone">${saleTag(ctx, false)}<span>${ctx.t('offer.gone.d')}</span></p>
+        ` : ''}<div class="actions"><a class="btn" href="${href}">${ctx.t('offer.gone.cta')}${icons.arrow}</a>${btnWa(ctx)}</div>`;
 }
 
 export function waHref(ctx, text = '') {
@@ -271,7 +300,7 @@ export function ctaBand(ctx) {
       <p class="direct__or">${ctx.t('cta.or')}</p>
       <div class="direct">
         <a href="tel:${s.phoneHref}"><span>${icons.phone}<span class="ltr">${esc(s.phone)}</span></span><small>${ctx.t('common.call')}</small></a>
-        <a href="${waHref(ctx)}" target="_blank" rel="noopener"><span>${icons.whatsapp}<span class="ltr">${esc(s.phone)}</span></span><small>${ctx.t('common.whatsapp')}</small></a>
+        <a href="${waHref(ctx)}" target="_blank" rel="noopener"><span>${icons.whatsapp}${waIsMain(s) ? `<span class="ltr">${esc(s.phone)}</span></span><small>${ctx.t('common.whatsapp')}</small>` : `<span>${ctx.t('common.whatsappUs')}</span></span>${icons.arrow}`}</a>
         <a href="mailto:${s.email}"><span>${icons.mail}<span class="ltr">${esc(s.email)}</span></span><small>${ctx.t('common.email')}</small></a>
       </div>
     </div>
@@ -306,15 +335,19 @@ function fontLinks(ctx) {
 
 export function header(ctx) {
   const n = (k) => `<li><a class="nav__link" href="${ctx.url(k)}"${ctx.page.key === k ? ' aria-current="page"' : ''}>${ctx.t('nav.' + k)}</a></li>`;
+  // with only the listed products on the site the menu is short: it has room for the contact page and fits on smaller screens (hdr--short)
+  const more = (ctx.hidden ? ['delivery', 'wholeLamb', 'privateLabel', 'contact'] : ctx.limited ? ['delivery', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery']).filter(ctx.hasPage);
+  const moreSmall = (ctx.limited ? ['delivery', 'contact', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery', 'contact']).filter(ctx.hasPage);
+  const short = speciesInOrder(ctx).length + more.length < 6;
   const langs = ctx.site.languages;
   const cur = ctx.c.meta;
-  return `<header class="hdr" data-hdr>
+  return `<header class="hdr${short ? ' hdr--short' : ''}" data-hdr>
   <div class="wrap hdr__in">
     <a class="brand" href="${ctx.url('home')}" aria-label="MEATELDA – ${ctx.t('meta.brandSub')}, ${ctx.t('nav.home')}">
       <picture><source media="(max-width: 640px)" srcset="${ctx.rootFile('assets/img/brand/compact.svg')}?v=${ctx.site.logo.v}" width="${ctx.site.logo.sizes.compact.w}" height="${ctx.site.logo.sizes.compact.h}">${logo(ctx, 'horizontal', '', 'brand__logo')}</picture>
     </a>
     <nav class="nav" aria-label="${ctx.t('nav.primary')}">
-      <ul class="nav__list">${speciesInOrder(ctx).map(n).join('')}<li class="nav__sep" aria-hidden="true"></li>${(ctx.limited ? ['delivery', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery']).map(n).join('')}</ul>
+      <ul class="nav__list">${speciesInOrder(ctx).map(n).join('')}<li class="nav__sep" aria-hidden="true"></li>${more.map(n).join('')}</ul>
     </nav>
     <div class="hdr__tools">
       <div class="lang" data-lang>
@@ -331,7 +364,7 @@ export function header(ctx) {
 </header>
 <div class="mnav" id="mnav" hidden>
   <ul class="mnav__list">
-    ${[...speciesInOrder(ctx), ...(ctx.limited ? ['delivery', 'contact', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery', 'contact'])].map((k, i) => `<li><a href="${ctx.url(k)}"${ctx.page.key === k ? ' aria-current="page"' : ''}>${ctx.t('nav.' + k)}<span>0${i + 1}</span></a></li>`).join('')}
+    ${[...speciesInOrder(ctx), ...moreSmall].map((k, i) => `<li><a href="${ctx.url(k)}"${ctx.page.key === k ? ' aria-current="page"' : ''}>${ctx.t('nav.' + k)}<span>${isGone(ctx, k) ? ctx.t('offer.off') : `0${i + 1}`}</span></a></li>`).join('')}
   </ul>
   <div class="mnav__contact">
     ${btnQuote(ctx, { cls: 'btn--block' })}
@@ -352,7 +385,7 @@ export function footer(ctx) {
     L.companyName ? `${ctx.t('footer.operator')}${colon(ctx)}<bdi>${esc(L.companyName)}</bdi>` : '', legalAddress(ctx, { html: true }),
     L.ico ? `<span class="nowrap">${ctx.t('footer.ico')}${colon(ctx)}<bdi>${esc(L.ico)}</bdi></span>` : '', L.vat ? `<span class="nowrap">${ctx.t('footer.vat')}${colon(ctx)}<bdi>${esc(L.vat)}</bdi></span>` : '', esc(L.registry || ''),
   ].filter(Boolean).join('&nbsp;· ');
-  const social = [s.social?.instagram && `<a href="${esc(s.social.instagram)}" target="_blank" rel="noopener" aria-label="Instagram">${icons.instagram}</a>`, s.social?.facebook && `<a href="${esc(s.social.facebook)}" target="_blank" rel="noopener" aria-label="Facebook">${icons.facebook}</a>`].filter(Boolean).join('');
+  const social = socialLinks(ctx).map((x) => `<a href="${esc(x.href)}" target="_blank" rel="noopener" aria-label="${x.name} (${ctx.t('a11y.newTab')})">${x.icon}</a>`).join('');
   const year = new Date().getFullYear();
   return `<footer class="ftr">
   <div class="wrap">
@@ -361,14 +394,14 @@ export function footer(ctx) {
         <a class="ftr__brand" href="${ctx.url('home')}" aria-label="MEATELDA – ${ctx.t('meta.brandSub')}">${logo(ctx, 'stacked', '')}</a>
         <p class="ftr__tag">${ctx.t('meta.tagline')}</p>
         <p>${ctx.t(ctx.limited ? 'offer.hero.lead' : 'footer.about')}</p>
-        ${social ? `<div class="social" aria-label="${ctx.t('footer.follow')}">${social}</div>` : ''}
+        ${social ? `<div class="social" role="group" aria-label="${ctx.t('footer.follow')}">${social}</div>` : ''}
       </div>
-      <div><h2>${ctx.t('footer.products')}</h2><ul>${speciesInOrder(ctx).map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('species.' + k + '.halalName')}</a></li>`).join('')}</ul></div>
-      <div><h2>${ctx.t('footer.services')}</h2><ul>${(ctx.limited ? ['quote', 'delivery', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery', 'quote']).map((k) => `<li><a href="${k === 'quote' ? quoteUrl(ctx) : ctx.url(k)}">${ctx.t(k === 'quote' && ctx.limited ? 'offer.order' : 'nav.' + k)}</a></li>`).join('')}</ul></div>
+      <div><h2>${ctx.t('footer.products')}</h2><ul>${speciesInOrder(ctx).map((k) => `<li><a href="${ctx.url(k)}">${ctx.t('species.' + k + '.halalName')}</a>${isGone(ctx, k) ? ` <small class="ftr__off">${ctx.t('offer.off')}</small>` : ''}</li>`).join('')}</ul></div>
+      <div><h2>${ctx.t('footer.services')}</h2><ul>${(ctx.limited ? ['quote', 'delivery', 'wholeLamb', 'privateLabel'] : ['wholeLamb', 'privateLabel', 'delivery', 'quote']).filter(ctx.hasPage).map((k) => `<li><a href="${k === 'quote' ? quoteUrl(ctx) : ctx.url(k)}">${ctx.t(k === 'quote' && ctx.limited ? 'offer.order' : 'nav.' + k)}</a></li>`).join('')}</ul></div>
       <div><h2>${ctx.t('footer.company')}</h2><ul><li><a href="${ctx.url('contact')}">${ctx.t('nav.contact')}</a></li><li><a href="${ctx.url('privacy')}">${ctx.t('footer.privacy')}</a></li></ul></div>
       <div class="ftr__reach"><h2>${ctx.t('footer.contact')}</h2>
         <ul class="ftr__contact">
-          ${[contactLine(ctx, ctx.t('contact.byCountry.europe'), s.phone), ...countryContacts(ctx)].map((c) => `<li><small>${c.name}</small>${contactActions(ctx, c, 'ftr')}</li>`).join('')}
+          ${[mainContact(ctx), ...countryContacts(ctx)].map((c) => `<li><small>${c.name}</small>${contactActions(ctx, c, 'ftr')}</li>`).join('')}
           <li><a href="mailto:${s.email}">${esc(s.email)}</a></li>
         </ul>
         <h2 class="mt-2">${ctx.t('nav.language')}</h2>
@@ -404,7 +437,7 @@ ${ctx.limited ? '' : `<div class="scrim" data-scrim></div>
 
 export function i18nPayload(ctx) {
   const P = {};
-  for (const sp of ctx.products.species) for (const it of sp.items) P[it.id] = { n: strip(ctx.raw('products.' + it.id + '.name')), s: sp.key, u: it.unit };
+  for (const sp of ctx.products.species) for (const it of sp.items) if (!ctx.hidden || it.id in ctx.site.offer.products) P[it.id] = { n: strip(ctx.raw('products.' + it.id + '.name')), s: sp.key, u: it.unit };
   const O = ctx.site.offer || {};
   return {
     lang: ctx.lang, dir: ctx.dir,
@@ -415,11 +448,11 @@ export function i18nPayload(ctx) {
       min: O.minOrderKg, deposit: O.depositPercent, included: O.deliveryIncluded,
       t: { ...ctx.raw('offer.calc'), code: ctx.raw('offer.code'), errMin: ctx.raw('offer.form.errMin'), errKg: ctx.raw('offer.form.errKg'), errDate: ctx.raw('offer.form.errDate'), vat: ctx.raw('offer.form.vat'), street: ctx.raw('offer.form.street'), product: ctx.raw('quote.products.product'), yes: ctx.raw('delivery.check.yes'), no: ctx.raw('delivery.check.no'), order: ctx.raw('offer.order'), quote: ctx.raw('offer.quote') },
     } : null,
-    urls: { quote: ctx.url('quote'), privacy: ctx.url('privacy'), wholeLamb: ctx.url('wholeLamb') },
+    urls: { quote: ctx.url('quote'), privacy: ctx.url('privacy'), ...(ctx.hasPage('wholeLamb') ? { wholeLamb: ctx.url('wholeLamb') } : {}) },
     site: { email: ctx.site.email, wa: ctx.site.whatsappNumber, phone: ctx.site.phone },
     form: { provider: ctx.site.form.provider, endpoint: ctx.site.form.endpoint, accessKey: ctx.site.form.accessKey },
     products: P,
-    species: Object.fromEntries(Object.entries(ctx.raw('species')).map(([k, v]) => [k, v.name])),
+    species: Object.fromEntries(Object.entries(ctx.raw('species')).filter(([k]) => ctx.hasPage(k)).map(([k, v]) => [k, v.name])),
     units: ctx.raw('units'),
     t: {
       add: ctx.raw('common.addToQuote'), added: ctx.raw('common.addedToQuote'), remove: ctx.raw('common.remove'), view: ctx.raw('common.viewQuoteList'),
@@ -427,28 +460,28 @@ export function i18nPayload(ctx) {
       unit: ctx.raw('quote.products.unit'), portion: ctx.raw('quote.products.portion'), portionPh: ctx.raw('quote.products.portionPh'),
       pack: ctx.raw('quote.products.pack'), packPh: ctx.raw('quote.products.packPh'), notes: ctx.raw('quote.products.notes'), notesPh: ctx.raw('quote.products.notesPh'),
       empty: ctx.raw('quote.products.empty'), browse: ctx.raw('quote.products.browse'), choose: ctx.raw('quote.products.choose'),
-      custom: ctx.raw('speciesPage.customName'), spec: ctx.raw('wholeLamb.builder.itemName'), specAdded: ctx.raw('wholeLamb.builder.added'),
+      custom: ctx.raw('speciesPage.customName'), ...(ctx.hasPage('wholeLamb') ? { spec: ctx.raw('wholeLamb.builder.itemName'), specAdded: ctx.raw('wholeLamb.builder.added') } : {}),
       errRequired: ctx.raw('quote.errors.required'), errEmail: ctx.raw('quote.errors.email'), errSummary: ctx.raw('quote.errors.summary'), errItems: ctx.raw('quote.errors.items'),
       sending: ctx.raw('quote.sending'), submit: ctx.raw('quote.submit'), copied: ctx.raw('quote.fallback.copied'), summaryTitle: ctx.raw('quote.summaryTitle'), fromPage: ctx.raw('quote.fromPage'),
       aQuoteCount: ctx.raw('a11y.quoteCount'), aRemove: ctx.raw('a11y.removeItem'),
       labels: {
         company: ctx.raw('quote.business.company'), type: ctx.raw('quote.business.type'), name: ctx.raw('quote.business.name'), email: ctx.raw('quote.business.email'), phone: ctx.raw('quote.business.phone'), pref: ctx.raw('quote.business.contactPref'),
         country: ctx.raw('quote.delivery.country'), city: ctx.raw('quote.delivery.city'), postcode: ctx.raw('quote.delivery.postcode'), date: ctx.raw('quote.delivery.date'), time: ctx.raw('quote.delivery.time'), frequency: ctx.raw('quote.delivery.frequency'),
-        cutting: ctx.raw('quote.requirements.cutting'), packaging: ctx.raw('quote.requirements.packaging'), privateLabel: ctx.raw('quote.requirements.privateLabel'), specRef: ctx.raw('quote.requirements.specRef'), message: ctx.raw('quote.requirements.message'), products: ctx.raw('quote.products.t'),
+        cutting: ctx.raw('quote.requirements.cutting'), packaging: ctx.raw('quote.requirements.packaging'), ...(ctx.hasPage('privateLabel') ? { privateLabel: ctx.raw('quote.requirements.privateLabel') } : {}), specRef: ctx.raw('quote.requirements.specRef'), message: ctx.raw('quote.requirements.message'), products: ctx.raw('quote.products.t'),
       },
     },
   };
 }
 
 // Picture shown when a link is shared: the current offer while only part of the range is on sale (both sets come from tools/brand-assets.mjs)
-export const shareImage = (site, lang) => `${site.baseUrl}/assets/img/og/og-${isLimited(site) ? 'offer-' : ''}${lang}.jpg`;
+export const shareImage = (site, lang) => `${site.baseUrl}/assets/img/og/og-${isLimited(site) ? 'offer-' : ''}${lang}.jpg?v=${site.ogV}`;
 
 export function layout(ctx, { title, description, body, jsonld = [], bodyClass = '', noindex = false, ogImage }) {
   const s = ctx.site;
   const alts = s.languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${ctx.absUrl(ctx.page.key, l)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${ctx.page.key === 'home' ? s.baseUrl + '/' : ctx.absUrl(ctx.page.key, s.defaultLanguage)}">`;
   const og = ogImage || shareImage(s, ctx.lang);
   const ld = jsonld.filter(Boolean).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n');
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="${ctx.lang}" dir="${ctx.dir}">
 <head>
 <meta charset="utf-8">
@@ -492,7 +525,11 @@ ${chrome(ctx)}
 <script src="${ctx.asset('assets/js/site.js')}" defer></script>
 </body>
 </html>`;
+  return ctx.lang === 'cs' ? tieShortWords(html) : html;
 }
+
+// Czech typesetting: a one-letter word (k, s, v, z, o, u, a, i) does not stand at the end of a line. Only the visible text is changed, not the page data
+export const tieShortWords = (html) => html.replace(/<(script|style|title|textarea|option)\b[\s\S]*?<\/\1>|>([^<]+)(?=<)/g, (m, tag, text) => (tag ? m : '>' + text.replace(/(?<=^|[\s(„])([kKsSvVzZoOuUaAiI])[ \n](?=\S|$)/g, '$1&nbsp;')));
 
 // Address of the company behind the website (src/data/site.json → legal.address), with the country in the page's language
 export function legalAddress(ctx, { html = false } = {}) {
@@ -508,6 +545,17 @@ export function legalAddress(ctx, { html = false } = {}) {
 // Local numbers per country (src/data/site.json → countryContacts); the main number serves all of Europe.
 export function countryContacts(ctx) {
   return (ctx.site.countryContacts || []).filter((c) => c.number).map((c) => contactLine(ctx, ctx.t('countries.' + c.country), c.number, c.channels || [c.channel || 'phone']));
+}
+
+// The main number. Its WhatsApp button appears once site.json has the same number for WhatsApp; until then WhatsApp links go to the number in site.whatsapp,
+// and the pages write "WhatsApp us" instead of a number that differs from the main one
+export const waIsMain = (site) => site.whatsappNumber === site.phoneHref.replace(/\D/g, '');
+export const mainContact = (ctx) => contactLine(ctx, ctx.t('contact.byCountry.europe'), ctx.site.phone, waIsMain(ctx.site) ? ['phone', 'whatsapp'] : ['phone']);
+
+// Instagram and Facebook (src/data/site.json → social)
+export function socialLinks(ctx) {
+  const s = ctx.site.social || {};
+  return [['Instagram', s.instagram, icons.instagram], ['Facebook', s.facebook, icons.facebook]].filter((x) => x[1]).map(([name, href, icon]) => ({ name, href, icon }));
 }
 
 // One number with its call link and WhatsApp link (channels: 'phone', 'whatsapp')
@@ -528,7 +576,7 @@ export function contactActions(ctx, c, cls) {
 
 export function orgLd(ctx) {
   const s = ctx.site;
-  const sameAs = [s.social?.instagram, s.social?.facebook].filter(Boolean);
+  const sameAs = socialLinks(ctx).map((x) => x.href);
   const L = s.legal || {};
   return {
     '@context': 'https://schema.org', '@type': 'Organization', '@id': `${s.baseUrl}/#organization`,
@@ -542,7 +590,7 @@ export function orgLd(ctx) {
     areaServed: { '@type': 'Place', name: 'Europe' },
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: s.phoneHref, email: s.email, areaServed: 'Europe' },
       ...(s.countryContacts || []).filter((c) => c.number).map((c) => ({ '@type': 'ContactPoint', contactType: 'sales', telephone: '+' + c.number.replace(/\D/g, ''), areaServed: c.country }))],
-    knowsAbout: ['Halal lamb', 'Halal beef', 'Halal goat', 'Halal turkey', 'Meat cutting to specification', 'Private label meat packaging'],
+    knowsAbout: [...['lamb', 'beef', 'goat', 'turkey'].filter(ctx.hasPage).map((k) => 'Halal ' + k), ...(ctx.hasPage('wholeLamb') ? ['Meat cutting to specification'] : []), ...(ctx.hasPage('privateLabel') ? ['Private label meat packaging'] : [])],
     ...(sameAs.length ? { sameAs } : {}),
   };
 }

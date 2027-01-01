@@ -94,7 +94,7 @@
     "gallery": {
       "eyebrow": "Fotos y vídeo",
       "title": "Vea la carne *antes de pedir.*",
-      "lead": "Fotos reales y un vídeo breve de nuestro matadero colaborador: canales de cordero en la cámara frigorífica, además de la sala de sacrificio y el edificio.",
+      "lead": "Fotos reales y un vídeo breve del matadero: canales de cordero en la cámara frigorífica, además de la sala de sacrificio y el edificio.",
       "video": "Recorrido por la cámara frigorífica",
       "play": "Reproducir el vídeo",
       "open": "Ampliar la foto",
@@ -116,12 +116,12 @@
         "wrapped-close": "La funda blanca vista de cerca",
         "fresh-row": "Canales de cordero en la sala de sacrificio",
         "fresh-close": "Canales sin funda, vistas de cerca",
-        "partner-hall": "La sala de sacrificio con sus raíles",
-        "partner-dock": "El edificio con su muelle de carga",
-        "partner-building": "El edificio visto de lado",
-        "partner-drive": "El camino de entrada al matadero",
-        "partner-outside": "Nuestro matadero colaborador desde fuera",
-        "partner-yard": "El patio del matadero"
+        "slaughterhouse-hall": "La sala de sacrificio con sus raíles",
+        "slaughterhouse-dock": "El edificio con su muelle de carga",
+        "slaughterhouse-building": "El edificio visto de lado",
+        "slaughterhouse-drive": "El camino de entrada al matadero",
+        "slaughterhouse-outside": "El matadero desde fuera",
+        "slaughterhouse-yard": "El patio del matadero"
       }
     },
     "meta": { "title": "Canales de cordero y cabrito halal al por mayor | MEATELDA", "description": "Canales enteras de cordero halal a {price} por kg, entrega refrigerada incluida en los destinos confirmados, mínimo {min}. Cabrito con presupuesto a medida." },
@@ -132,7 +132,7 @@
     "listLead": "Ahora puede pedir la canal entera. Todo lo que aparece como «Agotado» no está disponible por el momento.",
     "gone": { "d": "En este momento vendemos canales enteras de cordero y cabrito halal.", "meta": "{name}: sin existencias.", "cta": "Ver la oferta actual" },
     "contact": { "description": "Canales enteras de cordero y cabrito halal: contacte con MEATELDA por teléfono, WhatsApp o correo, o envíe una solicitud de pedido o de presupuesto.", "lead": "Llámenos, escríbanos por WhatsApp o envíenos un correo; o bien envíe una solicitud de pedido de cordero o de presupuesto de cabrito.", "card": "Pedido o presupuesto", "cardLead": "Peso, dirección de entrega y fecha en un solo formulario: solicitud de pedido de cordero o de presupuesto de cabrito." },
-    "privacy": { "collect": "Cuando solicita un pedido o un presupuesto o se pone en contacto con nosotros, recibimos los datos que nos facilita: nombre de la empresa y NIF-IVA (si los indica), persona de contacto, dirección de correo electrónico, número de teléfono y medio de contacto preferido, dirección de entrega, fecha de entrega preferida, producto y cantidad, y su mensaje.", "sent": "El formulario de este sitio prepara su solicitud en su dispositivo; usted mismo nos la envía por correo electrónico o WhatsApp. Nuestros proveedores de alojamiento web y de correo tratan los datos por cuenta nuestra. Si contacta con nosotros por WhatsApp, WhatsApp (Meta) trata sus mensajes conforme a sus propias condiciones. En caso de pedido, solo facilitamos a nuestros proveedores de carne y al transportista los datos necesarios para la entrega. No vendemos sus datos ni los utilizamos con fines publicitarios.", "stored": "Este sitio web no utiliza cookies de seguimiento ni de publicidad. Guarda su elección de idioma en el almacenamiento local de su navegador para que siga ahí cuando vuelva. El país y el código postal que indique en la comprobación de entrega se conservan solo hasta que cierre la pestaña. Puede borrarlo todo en cualquier momento desde la configuración del navegador." },
+    "privacy": { "collect": "Cuando solicita un pedido o un presupuesto o se pone en contacto con nosotros, recibimos los datos que nos facilita: nombre de la empresa y NIF-IVA (si los indica), persona de contacto, dirección de correo electrónico, número de teléfono y medio de contacto preferido, dirección de entrega, fecha de entrega preferida, producto y cantidad, y su mensaje.", "sent": "El formulario de este sitio prepara su solicitud en su dispositivo; usted mismo nos la envía por correo electrónico o WhatsApp. Nuestros proveedores de alojamiento web y de correo tratan los datos por cuenta nuestra. Si contacta con nosotros por WhatsApp, WhatsApp (Meta) trata sus mensajes conforme a sus propias condiciones. En caso de pedido, solo facilitamos a nuestros proveedores de carne y al transportista los datos necesarios para la entrega. No vendemos sus datos ni los utilizamos con fines publicitarios.", "social": "Si visita nuestras páginas de Instagram o Facebook, Meta trata allí sus datos conforme a sus propias condiciones.", "stored": "Este sitio web no utiliza cookies de seguimiento ni de publicidad. Guarda su elección de idioma en el almacenamiento local de su navegador para que siga ahí cuando vuelva. El país y el código postal que indique en la comprobación de entrega se conservan solo hasta que cierre la pestaña. Puede borrarlo todo en cualquier momento desde la configuración del navegador." },
     "form": {
       "title": "Solicitar pedido o presupuesto | MEATELDA",
       "description": "Pida canales enteras de cordero halal desde {min} o solicite un presupuesto de cabrito: indique peso y dirección, y le confirmamos total y fecha por escrito.",
@@ -178,6 +178,33 @@
     },
     "online": "El pago se hace mediante un enlace de pago seguro.",
     "code": "Código de pedido"
+  },
+  "overrides": {
+    "hidden": {
+      "offer.strip": "Disponibles ahora: canales enteras de cordero y cabrito halal.",
+      "offer.lamb.lead": "{price} por kg más IVA si procede, con entrega refrigerada incluida en los destinos confirmados. Pedido mínimo: {min}.",
+      "offer.goat.lead": "Confirmamos el precio y la disponibilidad en su presupuesto: díganos cuánto necesita y dónde.",
+      "home.halal.body": "Toda nuestra carne es halal. Le enviamos el certificado halal de su lote inmediatamente después del sacrificio."
+    },
+    "goatSoldOut": {
+      "offer.strip": "Disponibles ahora: canales enteras de cordero halal. El cabrito está agotado por el momento.",
+      "offer.hero.titleB": "Canales de cordero.",
+      "offer.meta.title": "Cordero halal al por mayor, canales enteras | MEATELDA",
+      "offer.meta.description": "Canales enteras de cordero halal a {price} por kg, entrega refrigerada incluida en los destinos confirmados, mínimo {min}. Vídeo en directo y certificado halal.",
+      "offer.terms.0.d": "Se aplica a las canales enteras de cordero.",
+      "offer.rangeLead": "Cordero, vacuno, caprino y pavo, en canal y en cortes. Ahora puede pedir canales enteras de cordero; todo lo demás está agotado.",
+      "offer.goat.lead": "El cabrito está agotado por el momento. Las canales enteras de cordero halal están disponibles ahora.",
+      "offer.goat.title": "Canales de cabrito halal: agotadas | MEATELDA",
+      "offer.gone.d": "En este momento vendemos canales enteras de cordero halal.",
+      "offer.contact.description": "Canales enteras de cordero halal: contacte con MEATELDA por teléfono, WhatsApp o correo, o envíe una solicitud de pedido con peso, dirección y fecha.",
+      "offer.contact.lead": "Llámenos, escríbanos por WhatsApp o envíenos un correo; o bien envíe una solicitud de pedido.",
+      "offer.contact.card": "Formulario de pedido",
+      "offer.contact.cardLead": "Peso, dirección de entrega y fecha en un solo formulario.",
+      "offer.form.title": "Solicitar pedido | MEATELDA",
+      "offer.form.description": "Pida canales enteras de cordero halal desde {min}: indique peso y dirección de entrega, y le confirmamos total y fecha por escrito.",
+      "delivery.faq.2.a": "En las canales enteras de cordero, la entrega en los países indicados está incluida en el precio. Para otros destinos, el coste figura en su presupuesto.",
+      "delivery.faq.3.a": "Sí, {min} de canales enteras de cordero."
+    }
   },
   "species": {
     "lamb": { "name": "Cordero", "halalName": "Cordero halal", "lower": "cordero" },

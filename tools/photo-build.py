@@ -28,8 +28,8 @@ JOBS = {
     'cold-room-rows': ('cold-room-rows.jpg', [480, 768, 1152]),
     'cold-room-close': ('cold-room-close.jpg', [480, 768, 1152]),
     'cold-room-aisle': ('cold-room-aisle.jpg', [480, 768]),
-    'partner-outside': ('partner-outside.jpg', [480, 668]),
-    'partner-yard': ('partner-yard.jpg', [480, 768, 1167]),
+    'slaughterhouse-outside': ('slaughterhouse-outside.jpg', [480, 668]),
+    'slaughterhouse-yard': ('slaughterhouse-yard.jpg', [480, 768, 1167]),
     'wrapped-cold-room': ('wrapped-cold-room.jpg', [480, 768, 1152, 1488]),
     'wrapped-labelled': ('wrapped-labelled.jpg', [480, 768, 986]),
     'wrapped-cooling': ('wrapped-cooling.jpg', [480, 768, 948]),
@@ -39,10 +39,10 @@ JOBS = {
     'wrapped-close': ('wrapped-close.jpg', [480, 768, 983]),
     'fresh-row': ('fresh-row.jpg', [480, 768, 960]),
     'fresh-close': ('fresh-close.jpg', [480, 768, 960]),
-    'partner-hall': ('partner-hall.jpg', [480, 768, 1200]),
-    'partner-dock': ('partner-dock.jpg', [480, 768, 1075]),
-    'partner-building': ('partner-building.jpg', [480, 768, 1152]),
-    'partner-drive': ('partner-drive.jpg', [480, 768, 1152, 1376]),
+    'slaughterhouse-hall': ('slaughterhouse-hall.jpg', [480, 768, 1200]),
+    'slaughterhouse-dock': ('slaughterhouse-dock.jpg', [480, 768, 1075]),
+    'slaughterhouse-building': ('slaughterhouse-building.jpg', [480, 768, 1152]),
+    'slaughterhouse-drive': ('slaughterhouse-drive.jpg', [480, 768, 1152, 1376]),
 }
 
 

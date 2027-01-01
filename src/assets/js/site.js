@@ -581,7 +581,7 @@
       $$('a[data-setlang]').forEach((a) => { a.search = key === keys[0] ? '' : `?product=${key}`; }); // another language keeps the product
       render();
     };
-    const picks = $$('input[name="product"]', qform);
+    const picks = $$('input[name="product"]:not(:disabled)', qform); // a product that is sold out cannot be chosen, not even by what the browser remembers
     const asked = new URLSearchParams(location.search).get('product');
     const start = keys.includes(asked) ? asked : (picks.find((r) => r.checked) || {}).value || now;
     picks.forEach((r) => {
@@ -597,7 +597,7 @@
     el('kg').addEventListener('change', () => { const kg = kgOf(el('kg').value); if (kg && /[^\d.,\s'’]/.test(el('kg').value.replace(/\s*kg\.?\s*$/i, ''))) el('kg').value = fmtNum(kg); });
     qform.addEventListener('input', render);
     qform.addEventListener('change', render);
-    addEventListener('pageshow', () => { const r = picks.find((x) => x.checked); if (r && r.value !== now) choose(r.value); else render(); }); // back button: the browser fills in what was typed
+    addEventListener('pageshow', () => { const r = picks.find((x) => x.checked); if (!r) picks.forEach((x) => { x.checked = x.value === now; }); if (r && r.value !== now) choose(r.value); else render(); }); // back button: the browser fills in what was typed
 
     const names = () => ['kg', 'country', 'postcode', 'street', 'city', 'delivery_date', 'company', 'contact_name', 'email', 'phone'].filter((n) => el(n) && !el(n).disabled);
     const problem = (n) => {

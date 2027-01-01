@@ -94,7 +94,7 @@
     "gallery": {
       "eyebrow": "Photos and video",
       "title": "See the meat *before you order.*",
-      "lead": "Real photos and a short video from our partner slaughterhouse: the cold room with its lamb carcasses, the slaughter hall and the building.",
+      "lead": "Real photos and a short video from the slaughterhouse: the cold room with its lamb carcasses, the slaughter hall and the building.",
       "video": "Walk through the cold room",
       "play": "Play the video",
       "open": "Enlarge the photo",
@@ -116,12 +116,12 @@
         "wrapped-close": "The white cloth up close",
         "fresh-row": "Lamb carcasses in the slaughter hall",
         "fresh-close": "Unwrapped carcasses up close",
-        "partner-hall": "The slaughter hall with its overhead rails",
-        "partner-dock": "The building with its loading dock",
-        "partner-building": "The building from the side",
-        "partner-drive": "The driveway to the slaughterhouse",
-        "partner-outside": "Our partner slaughterhouse from outside",
-        "partner-yard": "The yard of the slaughterhouse"
+        "slaughterhouse-hall": "The slaughter hall with its overhead rails",
+        "slaughterhouse-dock": "The building with its loading dock",
+        "slaughterhouse-building": "The building from the side",
+        "slaughterhouse-drive": "The driveway to the slaughterhouse",
+        "slaughterhouse-outside": "The slaughterhouse from outside",
+        "slaughterhouse-yard": "The yard of the slaughterhouse"
       }
     },
     "meta": { "title": "Wholesale Halal Lamb & Kid Goat Carcasses | MEATELDA", "description": "Whole halal lamb carcasses at {price} per kg, refrigerated delivery to eligible destinations included, minimum {min}. Kid goat by quote. Live video, certificate." },
@@ -132,7 +132,7 @@
     "listLead": "You can order the whole carcass now. Everything marked “Sold out” is currently unavailable.",
     "gone": { "d": "We are currently selling whole halal lamb and kid goat carcasses.", "meta": "{name}: sold out.", "cta": "See what's available" },
     "contact": { "description": "Call, WhatsApp or email MEATELDA about whole halal lamb and kid goat carcasses, or send an order request for lamb or a quote request for kid goat.", "lead": "Call, WhatsApp or email, or send us an order request for lamb or a quote request for kid goat.", "card": "Order or quote", "cardLead": "Weight, delivery address and date in one form: an order request for lamb, a quote request for kid goat." },
-    "privacy": { "collect": "When you request an order or a quote or contact us, we receive the details you provide: your company name and VAT number (if you enter them), contact name, email address, phone number and preferred contact method, the delivery address, your preferred delivery date, the product and quantity, and your message.", "sent": "The form on this website prepares your request on your own device; you send it to us yourself by email or WhatsApp. Our website hosting provider and our email provider process data on our behalf. If you contact us via WhatsApp, WhatsApp (Meta) processes your messages under its own terms. For an order, we give our meat suppliers and the carrier only the delivery details they need. We do not sell your data or use it for advertising.", "stored": "This website does not use tracking or advertising cookies. It stores your language choice in your browser's local storage so it is still there when you come back. The country and postcode you enter in the delivery check are kept only until you close the tab. You can clear both at any time in your browser settings." },
+    "privacy": { "collect": "When you request an order or a quote or contact us, we receive the details you provide: your company name and VAT number (if you enter them), contact name, email address, phone number and preferred contact method, the delivery address, your preferred delivery date, the product and quantity, and your message.", "sent": "The form on this website prepares your request on your own device; you send it to us yourself by email or WhatsApp. Our website hosting provider and our email provider process data on our behalf. If you contact us via WhatsApp, WhatsApp (Meta) processes your messages under its own terms. For an order, we give our meat suppliers and the carrier only the delivery details they need. We do not sell your data or use it for advertising.", "social": "If you visit our pages on Instagram or Facebook, Meta processes your data there under its own terms.", "stored": "This website does not use tracking or advertising cookies. It stores your language choice in your browser's local storage so it is still there when you come back. The country and postcode you enter in the delivery check are kept only until you close the tab. You can clear both at any time in your browser settings." },
     "form": {
       "title": "Request an Order or a Quote | MEATELDA",
       "description": "Order whole halal lamb carcasses, minimum {min}, or request a kid goat quote. Enter weight and address, and we will confirm the total and date in writing.",
@@ -178,6 +178,33 @@
     },
     "online": "You pay through a secure payment link.",
     "code": "Order code"
+  },
+  "overrides": {
+    "hidden": {
+      "offer.strip": "Available now: whole halal lamb and kid goat carcasses.",
+      "offer.lamb.lead": "{price} per kg before any applicable VAT, with refrigerated delivery included to eligible destinations. Minimum order {min}.",
+      "offer.goat.lead": "We confirm the price and availability by quote: tell us how much you need and where.",
+      "home.halal.body": "All our meat is halal. We send you the halal certificate for your batch immediately after slaughter."
+    },
+    "goatSoldOut": {
+      "offer.strip": "Available now: whole halal lamb carcasses. Kid goat is currently sold out.",
+      "offer.hero.titleB": "Lamb Carcasses",
+      "offer.meta.title": "Wholesale Halal Lamb Carcasses | MEATELDA",
+      "offer.meta.description": "Whole halal lamb carcasses at {price} per kg, refrigerated delivery to eligible destinations included, minimum {min}. Live video of slaughter, halal certificate.",
+      "offer.terms.0.d": "This applies to whole lamb carcasses.",
+      "offer.rangeLead": "Lamb, beef, goat and turkey, as carcasses and as cuts. Right now you can order whole lamb carcasses; everything else is sold out.",
+      "offer.goat.lead": "Kid goat is currently sold out. Whole halal lamb carcasses are available now.",
+      "offer.goat.title": "Whole Halal Kid Goat Carcasses: Sold Out | MEATELDA",
+      "offer.gone.d": "We are currently selling whole halal lamb carcasses.",
+      "offer.contact.description": "Call, WhatsApp or email MEATELDA about whole halal lamb carcasses, or send an order request with the weight, delivery address and date.",
+      "offer.contact.lead": "Call, WhatsApp or email, or send us an order request.",
+      "offer.contact.card": "Order form",
+      "offer.contact.cardLead": "Weight, delivery address and date in one form.",
+      "offer.form.title": "Request an Order | MEATELDA",
+      "offer.form.description": "Order whole halal lamb carcasses, minimum {min}. Enter the weight and delivery address, and we will confirm the total and date in writing.",
+      "delivery.faq.2.a": "For whole lamb carcasses, delivery to the countries above is included in the price. For other destinations, you will find the delivery cost in your quote.",
+      "delivery.faq.3.a": "Yes, {min} for whole lamb carcasses."
+    }
   },
   "species": {
     "lamb": { "name": "Lamb", "halalName": "Halal lamb", "lower": "lamb" },
@@ -718,7 +745,7 @@
   "notFound": {
     "title": "Page not found | MEATELDA",
     "eyebrow": "404",
-    "title1": "This cut isn't *on the list.*",
+    "title1": "We can't find *that page.*",
     "lead": "The page you were looking for doesn't exist or has moved. Try one of these instead:"
   },
   "chooser": {

@@ -6,12 +6,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { siteTexts } from '../src/templates/core.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GEN = path.join(ROOT, '.scratch', 'brand-gen');
 fs.mkdirSync(GEN, { recursive: true });
 const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/site.json'), 'utf8'));
-const en = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/en.json'), 'utf8'));
+site.offer = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/offer.json'), 'utf8')); // the share images of the offer show what can be ordered now
+const en = siteTexts(JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/en.json'), 'utf8')), site);
 const url = (p) => pathToFileURL(path.join(ROOT, p)).href;
 const BRAND = (f) => url(`src/assets/img/brand/${f}`);
 const PHOTO = url('src/assets/img/photo/hero-trays-1280.jpg');
@@ -45,18 +47,21 @@ jobs.push({ in: lock('lock-dark', 'horizontal.svg'), out: out('src/assets/img/br
 jobs.push({ in: lock('lock-light', 'horizontal-ink.svg'), out: out('src/assets/img/brand/logo-horizontal-on-light.png'), w: 1200, h: 300 });
 
 // ---- Open Graph share images: copy + logo on the dark side, the tray photo on the other (og-<lang>.jpg);
-//      while only whole carcasses are on sale: the offer headline with the lamb and goat drawings (og-offer-<lang>.jpg) ----
+//      while only whole carcasses are on sale: the offer headline with a drawing of each animal that can be ordered (og-offer-<lang>.jpg);
+//      run this again with --only og-offer whenever a product is sold out or back ----
 const drawing = (f) => fs.readFileSync(path.join(ROOT, `src/assets/img/cuts/${f}.svg`), 'utf8').replace(/<g class="callouts">[\s\S]*?<\/g>\s*(?=<\/svg>)/, '').replace(/-clip/g, `-${f}-clip`);
+const species = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/products.json'), 'utf8')).species;
+const animals = species.filter((s) => s.items.some((it) => it.id in site.offer.products && !site.offer.products[it.id].soldOut)).map((s) => s.key);
 for (const l of site.languages) {
   let c = en;
   const f = path.join(ROOT, `src/content/${l}.json`);
-  if (fs.existsSync(f)) { try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); if (j.meta && j.meta.lang === l) c = j; } catch {} }
+  if (fs.existsSync(f)) { try { const j = JSON.parse(fs.readFileSync(f, 'utf8')); if (j.meta && j.meta.lang === l) c = siteTexts(j, site); } catch {} }
   const rtl = c.meta.dir === 'rtl';
   const g = (p) => p.split('.').reduce((o, k) => o && o[k], c) ?? p.split('.').reduce((o, k) => o && o[k], en);
   const side = rtl ? 'left' : 'right', toCopy = rtl ? 'to right' : 'to left';
   for (const [kind, texts] of [['og-', 'home.hero'], ['og-offer-', 'offer.hero']]) {
   const body = `<div class="og${kind === 'og-' ? '' : ' og--offer'}" dir="${rtl ? 'rtl' : 'ltr'}">
-    ${kind === 'og-' ? `<div class="photo"><img src="${PHOTO}" alt=""></div>` : `<div class="animals">${drawing('lamb')}${drawing('goat')}</div>`}
+    ${kind === 'og-' ? `<div class="photo"><img src="${PHOTO}" alt=""></div>` : `<div class="animals">${animals.map(drawing).join('')}</div>`}
     <div class="copy">
       <img class="logo" src="${BRAND('horizontal.svg')}" alt="">
       <h1>${esc(g(texts + '.titleA'))}<br><em>${esc(g(texts + '.titleB'))}</em></h1>

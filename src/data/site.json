@@ -1,10 +1,11 @@
 {
   "brand": "MEATELDA",
   "baseUrl": "https://meatelda.com",
-  "phone": "+420 795 534 796",
-  "phoneHref": "+420795534796",
+  "phone": "+420 776 600 102",
+  "phoneHref": "+420776600102",
   "whatsapp": "https://wa.me/420795534796",
   "whatsappNumber": "420795534796",
+  "whatsappComment": "Number that receives WhatsApp messages and the order requests. While it differs from phone, the pages show no number beside WhatsApp and no WhatsApp button beside the main number. As soon as +420 776 600 102 is registered on WhatsApp, enter it in both lines above.",
   "email": "info@meatelda.com",
   "legal": {
     "companyName": "Süleyman Cicek",
@@ -19,8 +20,8 @@
     "registry": ""
   },
   "social": {
-    "instagram": "",
-    "facebook": ""
+    "instagram": "https://www.instagram.com/meateldaofficial/",
+    "facebook": "https://www.facebook.com/people/MeaTelda/61598276905127/"
   },
   "form": {
     "provider": "web3forms",
@@ -47,7 +48,7 @@
   ],
   "defaultLanguage": "en",
   "host": "github-pages",
-  "privacyUpdated": "2026-12-26",
+  "privacyUpdated": "2027-01-01",
   "countryContacts": [
     {
       "country": "CZ",

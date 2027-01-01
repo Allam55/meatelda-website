@@ -94,7 +94,7 @@
     "gallery": {
       "eyebrow": "Fotoğraflar ve video",
       "title": "Sipariş vermeden önce *ürünü görün.*",
-      "lead": "Anlaşmalı kesimhanemizden gerçek fotoğraflar ve kısa bir video: soğuk hava deposundaki kuzu karkaslar, kesim salonu ve bina.",
+      "lead": "Kesimhaneden gerçek fotoğraflar ve kısa bir video: soğuk hava deposundaki kuzu karkaslar, kesim salonu ve bina.",
       "video": "Soğuk hava deposunda kısa tur",
       "play": "Videoyu oynat",
       "open": "Fotoğrafı büyüt",
@@ -116,12 +116,12 @@
         "wrapped-close": "Beyaz beze yakından bakış",
         "fresh-row": "Kesim salonunda kuzu karkaslar",
         "fresh-close": "Beze sarılmamış karkaslara yakından bakış",
-        "partner-hall": "Kesim salonu ve askı rayları",
-        "partner-dock": "Bina ve yükleme rampası",
-        "partner-building": "Binanın yandan görünümü",
-        "partner-drive": "Kesimhanenin giriş yolu",
-        "partner-outside": "Anlaşmalı kesimhanemiz, dışarıdan",
-        "partner-yard": "Kesimhanenin avlusu"
+        "slaughterhouse-hall": "Kesim salonu ve askı rayları",
+        "slaughterhouse-dock": "Bina ve yükleme rampası",
+        "slaughterhouse-building": "Binanın yandan görünümü",
+        "slaughterhouse-drive": "Kesimhanenin giriş yolu",
+        "slaughterhouse-outside": "Kesimhane, dışarıdan",
+        "slaughterhouse-yard": "Kesimhanenin avlusu"
       }
     },
     "meta": { "title": "Toptan Helal Kuzu ve Oğlak Karkas | MEATELDA", "description": "Bütün helal kuzu karkas: kilogramı {price}, onaylanan adreslere soğutmalı teslimat dahil, en az {min}. Oğlak için teklif alın. Canlı video ve sertifika." },
@@ -131,8 +131,8 @@
     "goat": { "title": "Toptan Helal Oğlak Karkas | MEATELDA", "description": "Toptan bütün helal oğlak karkas. Miktarı, posta kodunu ve tarihi yazın; fiyatı ve stok durumunu teklifinizde teyit edelim. Canlı video ve helal sertifikası.", "title1": "Helal oğlak, *bütün karkas olarak.*", "lead": "Fiyatı ve stok durumunu teklifinizde teyit ederiz: Ne kadar istediğinizi ve teslimat yerini yazın. Yarım karkas, parça et, sakatat ve kemik şimdilik tükendi.", "listLead": "Şu anda bütün karkas için teklif alabilirsiniz. “Tükendi” yazan ürünler şimdilik satışta değil.", "terms": [{ "t": "İhtiyacınız olan miktar", "d": "Kaç kilogram istediğinizi, teslimat yerini ve tarihi yazmanız yeterli." }, { "t": "Fiyat teklifle", "d": "Fiyatı ve stok durumunu teklifinizde teyit ederiz. Teklifi kabul etmeden önce hiçbir ödeme yapmazsınız." }, { "t": "Teslimat teklifinizde", "d": "Adresinize teslimat ücretini teklifinizde belirtiriz." }] },
     "listLead": "Şu anda bütün karkas sipariş edebilirsiniz. “Tükendi” yazan ürünler şimdilik satışta değil.",
     "gone": { "d": "Şu anda helal kuzu ve oğlağı bütün karkas olarak satıyoruz.", "meta": "{name}: tükendi.", "cta": "Satıştaki ürünleri görün" },
-    "contact": { "description": "Bütün helal kuzu ve oğlak karkas için MEATELDA'yı arayın, WhatsApp'tan ya da e-postayla yazın; kuzu için sipariş, oğlak için teklif talebi gönderin.", "lead": "Arayın, WhatsApp'tan ya da e-postayla yazın veya formu kullanın: kuzu için sipariş talebi, oğlak için teklif talebi.", "card": "Sipariş veya teklif", "cardLead": "Ağırlık, teslimat adresi ve tarih tek bir formda: kuzu için sipariş talebi, oğlak için teklif talebi." },
-    "privacy": { "collect": "Sipariş veya teklif talep ettiğinizde ya da bizimle iletişime geçtiğinizde, bize ilettiğiniz bilgileri alırız: firma adınız ve KDV numaranız (yazarsanız), yetkili kişinin adı, e-posta adresiniz, telefon numaranız ve tercih ettiğiniz iletişim yolu, teslimat adresi, tercih ettiğiniz teslimat tarihi, ürün ve miktar ile mesajınız.", "sent": "Bu sitedeki form talebinizi kendi cihazınızda hazırlar; talebi bize siz e-posta veya WhatsApp ile gönderirsiniz. Web sitesi barındırma ve e-posta sağlayıcılarımız verileri bizim adımıza işler. Bizimle WhatsApp üzerinden iletişime geçerseniz, mesajlarınız WhatsApp (Meta) tarafından kendi koşulları çerçevesinde işlenir. Sipariş durumunda et tedarikçilerimize ve nakliye firmasına yalnızca teslimat için gerekli bilgileri veririz. Verilerinizi satmayız ve reklam amacıyla kullanmayız.", "stored": "Bu web sitesi izleme veya reklam çerezleri kullanmaz. Dil tercihinizi, geri döndüğünüzde kaybolmaması için tarayıcınızın yerel depolama alanında saklar. Teslimat sorgusuna girdiğiniz ülke ve posta kodu yalnızca sekmeyi kapatana kadar saklanır. Bunları dilediğiniz zaman tarayıcı ayarlarınızdan silebilirsiniz." },
+    "contact": { "description": "Bütün helal kuzu ve oğlak karkas için MEATELDA'yı arayın, WhatsApp'tan ya da e-postayla yazın; kuzu için sipariş, oğlak için teklif talebi gönderin.", "lead": "Arayın, WhatsApp'tan ya da e-\u2060postayla yazın veya formu kullanın: kuzu için sipariş talebi, oğlak için teklif talebi.", "card": "Sipariş veya teklif", "cardLead": "Ağırlık, teslimat adresi ve tarih tek bir formda: kuzu için sipariş talebi, oğlak için teklif talebi." },
+    "privacy": { "collect": "Sipariş veya teklif talep ettiğinizde ya da bizimle iletişime geçtiğinizde, bize ilettiğiniz bilgileri alırız: firma adınız ve KDV numaranız (yazarsanız), yetkili kişinin adı, e-\u2060posta adresiniz, telefon numaranız ve tercih ettiğiniz iletişim yolu, teslimat adresi, tercih ettiğiniz teslimat tarihi, ürün ve miktar ile mesajınız.", "sent": "Bu sitedeki form talebinizi kendi cihazınızda hazırlar; talebi bize siz e-\u2060posta veya WhatsApp ile gönderirsiniz. Web sitesi barındırma ve e-\u2060posta sağlayıcılarımız verileri bizim adımıza işler. Bizimle WhatsApp üzerinden iletişime geçerseniz, mesajlarınız WhatsApp (Meta) tarafından kendi koşulları çerçevesinde işlenir. Sipariş durumunda et tedarikçilerimize ve nakliye firmasına yalnızca teslimat için gerekli bilgileri veririz. Verilerinizi satmayız ve reklam amacıyla kullanmayız.", "social": "Instagram veya Facebook sayfalarımızı ziyaret ederseniz, verileriniz orada Meta tarafından kendi koşulları çerçevesinde işlenir.", "stored": "Bu web sitesi izleme veya reklam çerezleri kullanmaz. Dil tercihinizi, geri döndüğünüzde kaybolmaması için tarayıcınızın yerel depolama alanında saklar. Teslimat sorgusuna girdiğiniz ülke ve posta kodu yalnızca sekmeyi kapatana kadar saklanır. Bunları dilediğiniz zaman tarayıcı ayarlarınızdan silebilirsiniz." },
     "form": {
       "title": "Sipariş Talebi veya Teklif | MEATELDA",
       "description": "En az {min} bütün helal kuzu karkas sipariş edin ya da oğlak için teklif alın: Ağırlığı ve teslimat adresini yazın, tutarı ve tarihi yazılı olarak onaylayalım.",
@@ -178,6 +178,34 @@
     },
     "online": "Ödemeyi güvenli bir ödeme bağlantısı üzerinden yaparsınız.",
     "code": "Sipariş kodu"
+  },
+  "overrides": {
+    "hidden": {
+      "offer.strip": "Şu anda satışta: helal kuzu ve oğlak, bütün karkas olarak.",
+      "offer.lamb.lead": "Kilogramı {price} (varsa KDV hariç); onaylanan adreslere soğutmalı teslimat dahil, en az {min}.",
+      "offer.goat.lead": "Fiyatı ve stok durumunu teklifinizde teyit ederiz: Ne kadar istediğinizi ve teslimat yerini yazın.",
+      "home.halal.body": "Tüm etlerimiz helaldir. Partinizin helal sertifikasını kesimden hemen sonra size göndeririz.",
+      "speciesPage.otherSpecies": "Diğer ürünümüz"
+    },
+    "goatSoldOut": {
+      "offer.strip": "Şu anda satışta: bütün helal kuzu karkas. Oğlak şimdilik tükendi.",
+      "offer.hero.titleB": "Kuzu Karkas",
+      "offer.meta.title": "Toptan Helal Kuzu, Bütün Karkas | MEATELDA",
+      "offer.meta.description": "Bütün helal kuzu karkas: kilogramı {price}, onaylanan adreslere soğutmalı teslimat dahil, en az {min}. Kesim sırasında canlı video ve helal sertifikası.",
+      "offer.terms.0.d": "Bütün kuzu karkas için geçerlidir.",
+      "offer.rangeLead": "Kuzu, dana, keçi ve hindi; karkas ve parça et olarak. Şu anda bütün kuzu karkas sipariş edebilirsiniz; diğer her şey tükendi.",
+      "offer.goat.lead": "Oğlak şimdilik tükendi. Bütün helal kuzu karkas şu anda satışta.",
+      "offer.goat.title": "Bütün Helal Oğlak Karkas: Tükendi | MEATELDA",
+      "offer.gone.d": "Şu anda helal kuzuyu bütün karkas olarak satıyoruz.",
+      "offer.contact.description": "Bütün helal kuzu karkas için MEATELDA'yı arayın, WhatsApp'tan ya da e-postayla yazın veya ağırlık, adres ve tarihi belirterek sipariş talebi gönderin.",
+      "offer.contact.lead": "Arayın, WhatsApp'tan ya da e-\u2060postayla yazın veya formla sipariş talebi gönderin.",
+      "offer.contact.card": "Sipariş formu",
+      "offer.contact.cardLead": "Ağırlık, teslimat adresi ve tarih tek bir formda.",
+      "offer.form.title": "Sipariş Talebi | MEATELDA",
+      "offer.form.description": "En az {min} bütün helal kuzu karkas sipariş edin: Ağırlığı ve teslimat adresini yazın, tutarı ve tarihi yazılı olarak onaylayalım.",
+      "delivery.faq.2.a": "Bütün kuzu karkasta, yukarıdaki ülkelere teslimat fiyata dahildir. Diğer yerler için teslimat ücretini teklifinizde belirtiriz.",
+      "delivery.faq.3.a": "Evet, bütün kuzu karkas için {min}."
+    }
   },
   "species": {
     "lamb": { "name": "Kuzu", "halalName": "Helal kuzu eti", "lower": "kuzu" },
@@ -559,7 +587,7 @@
     "title1": "Soğuk zincirle kapınıza kadar. *Talep üzerine sabah altıdan önce.*",
     "lead": "Restoran, kasap, perakendeci ve distribütörler için onaylanan adreslere soğutmalı teslimat; ihtiyaç duyduğunuzda 06:00'dan önce. Avrupa'daki diğer adresler için size özel teklif hazırlarız.",
     "pillars": [
-      { "t": "Baştan sona soğuk zincir", "d": "Siparişiniz paketlemeden kapınıza kadar soğuk zincirde taşınır." },
+      { "t": "Baştan sona soğuk zincir", "d": "Siparişiniz, paketleme aşamasından kapınıza kadar soğuk zincirde taşınır." },
       { "t": "06:00'dan önce", "d": "Mutfağınız ya da dükkânınız açılmadan önce erken teslimat talep edin." },
       { "t": "Teslimat dahil", "d": "Kuzu fiyatına, onaylanan adreslere soğutmalı teslimat dahildir. Diğer adresler için size özel bir teslimat teklifi hazırlarız." }
     ],

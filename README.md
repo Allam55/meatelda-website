@@ -3,7 +3,7 @@
 *Rooted in Nature. Inspired by Fire.*
 
 Static, multilingual website (Czech, German, English, Arabic (RTL), Italian, French, Spanish, Turkish) for
-MEATELDA — supplier of fresh halal lamb, beef, goat and turkey to restaurants, butchers, retailers
+MEATELDA — supplier of halal lamb and goat carcasses to restaurants, butchers, retailers
 and distributors. No frameworks, no build dependencies: Node.js 18+ is the only requirement.
 
 ## Everyday commands
@@ -54,8 +54,13 @@ A language is published only when its file exists in `src/content/`; add the cod
 `src/data/site.json` and run `node tools/check-i18n.mjs <code>` until it reports 0 errors.
 
 ### Changing what is on sale
-`src/data/offer.json` drives the whole site in every language. While `everythingElse` is `"sold-out"`, only the listed
-products can be ordered and every other product and service is marked as sold out.
+`src/data/offer.json` drives the whole site in every language. Only the products listed there can be ordered.
+* `everythingElse` decides about all other products and services: `"hidden"` = the site does not mention them (their old
+  addresses lead on to the home page), `"sold-out"` = they are shown and marked as sold out, `"available"` = the whole range
+  is back on sale, with its original pages, forms and share images.
+* Kid goat sold out: `"soldOut": true` beside its `pricePerKg`. It stays on the site with the mark "Sold out" and cannot be
+  ordered. Back on sale: remove `soldOut`. Afterwards run `node tools/brand-assets.mjs --only og-offer` for the share images.
+* The texts for these two cases are under `overrides` in `src/content/*.json`: each line replaces the text with that path.
 * New price: change `pricePerKg` (`null` = sold by quote, no price shown). New minimum: change `minOrderKg`.
   All texts take both figures from this file. Only the lamb carcass can have a price: the form works out its total.
 * `deliveryIncluded`: the countries (two-letter codes) where the price includes refrigerated delivery. Every other country
@@ -67,7 +72,11 @@ products can be ordered and every other product and service is marked as sold ou
   `offer.form.<species>`); the build names the texts that are missing. A product sold by quote can have its own order terms
   and list line (`offer.<species>.terms`, `offer.<species>.listLead`, as kid goat has).
 * Products on sale come first in the menus, the footer and the lists by themselves.
-* The whole range back on sale: set `everythingElse` to `"available"`. The original pages, forms and share images return.
+
+### Phone and WhatsApp
+`phone` / `phoneHref` in `src/data/site.json` is the main number everywhere on the site. `whatsapp` / `whatsappNumber` receives the
+WhatsApp messages and the order requests. As long as the two differ, the pages show no number beside WhatsApp and no WhatsApp button
+beside the main number; enter the same number in both once it is registered on WhatsApp.
 
 ### Order code
 Every request from the order form carries one line that reads the same in all languages:

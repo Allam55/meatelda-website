@@ -94,7 +94,7 @@
     "gallery": {
       "eyebrow": "Photos et vidéo",
       "title": "Voyez la viande *avant de commander.*",
-      "lead": "De vraies photos et une courte vidéo de notre abattoir partenaire\u00a0: des carcasses d'agneau dans la chambre froide, ainsi que le hall d'abattage et le bâtiment.",
+      "lead": "De vraies photos et une courte vidéo de l'abattoir\u00a0: des carcasses d'agneau dans la chambre froide, ainsi que le hall d'abattage et le bâtiment.",
       "video": "Visite de la chambre froide",
       "play": "Lire la vidéo",
       "open": "Agrandir la photo",
@@ -116,12 +116,12 @@
         "wrapped-close": "La housse blanche de près",
         "fresh-row": "Carcasses d'agneau dans le hall d'abattage",
         "fresh-close": "Carcasses sans housse, de près",
-        "partner-hall": "Le hall d'abattage et ses rails",
-        "partner-dock": "Le bâtiment et son quai de chargement",
-        "partner-building": "Le bâtiment vu de côté",
-        "partner-drive": "L'allée menant à l'abattoir",
-        "partner-outside": "Notre abattoir partenaire, vu de l'extérieur",
-        "partner-yard": "La cour de l'abattoir"
+        "slaughterhouse-hall": "Le hall d'abattage et ses rails",
+        "slaughterhouse-dock": "Le bâtiment et son quai de chargement",
+        "slaughterhouse-building": "Le bâtiment vu de côté",
+        "slaughterhouse-drive": "L'allée menant à l'abattoir",
+        "slaughterhouse-outside": "L'abattoir, vu de l'extérieur",
+        "slaughterhouse-yard": "La cour de l'abattoir"
       }
     },
     "meta": { "title": "Carcasses d'agneau et de chevreau halal en gros | MEATELDA", "description": "Carcasses entières d'agneau halal à {price} le kg, livraison réfrigérée incluse vers les destinations confirmées, minimum {min}. Chevreau sur devis." },
@@ -131,8 +131,8 @@
     "goat": { "title": "Carcasses de chevreau halal en gros | MEATELDA", "description": "Carcasses entières de chevreau halal en gros. Indiquez la quantité, le code postal et la date\u00a0: nous confirmons le prix et la disponibilité par devis.", "title1": "Le chevreau halal, *en carcasses entières.*", "lead": "Nous confirmons le prix et la disponibilité par devis\u00a0: dites-nous combien il vous en faut et où. Les demi-carcasses, les morceaux de découpe, les abats et les os sont momentanément épuisés.", "listLead": "Vous pouvez demander un devis pour la carcasse entière. Tout ce qui porte la mention «\u00a0Épuisé\u00a0» est momentanément indisponible.", "terms": [{ "t": "La quantité qu'il vous faut", "d": "Dites-nous simplement combien de kilogrammes il vous faut, où et quand." }, { "t": "Prix sur devis", "d": "Nous confirmons le prix et la disponibilité dans votre devis. Vous ne payez rien avant de l'avoir accepté." }, { "t": "Livraison dans votre devis", "d": "Le coût de la livraison à votre adresse figure dans votre devis." }] },
     "listLead": "Vous pouvez commander la carcasse entière. Tout ce qui porte la mention «\u00a0Épuisé\u00a0» est momentanément indisponible.",
     "gone": { "d": "Nous vendons actuellement des carcasses entières d'agneau et de chevreau halal.", "meta": "{name}\u00a0: en rupture de stock.", "cta": "Voir l'offre actuelle" },
-    "contact": { "description": "Carcasses entières d'agneau et de chevreau halal\u00a0: contactez MEATELDA par téléphone, WhatsApp ou e-mail, ou envoyez une demande de commande ou de devis.", "lead": "Appelez-nous, écrivez-nous sur WhatsApp ou par e-mail — ou envoyez une demande de commande pour l'agneau ou une demande de devis pour le chevreau.", "card": "Commande ou devis", "cardLead": "Poids, adresse de livraison et date dans un seul formulaire\u00a0: demande de commande pour l'agneau, demande de devis pour le chevreau." },
-    "privacy": { "collect": "Lorsque vous nous envoyez une demande de commande ou de devis ou que vous nous contactez, nous recevons les informations que vous nous communiquez\u00a0: nom de l'entreprise et numéro de TVA (si vous les indiquez), nom du contact, adresse e-mail, numéro de téléphone et moyen de contact préféré, adresse de livraison, date de livraison souhaitée, produit et quantité, ainsi que votre message.", "sent": "Le formulaire de ce site prépare votre demande sur votre appareil\u00a0; vous nous l'envoyez vous-même par e-mail ou via WhatsApp. Nos prestataires d'hébergement et de messagerie traitent les données pour notre compte. Si vous nous contactez via WhatsApp, WhatsApp (Meta) traite vos messages selon ses propres conditions. En cas de commande, nous ne transmettons à nos fournisseurs de viande et au transporteur que les informations nécessaires à la livraison. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires.", "stored": "Ce site n'utilise aucun cookie de suivi ni cookie publicitaire. Il enregistre votre choix de langue dans le stockage local de votre navigateur, afin que vous le retrouviez lors de votre prochaine visite. Le pays et le code postal saisis dans la vérification de livraison ne sont conservés que jusqu'à la fermeture de l'onglet. Vous pouvez tout effacer à tout moment dans les paramètres de votre navigateur." },
+    "contact": { "description": "Carcasses entières d'agneau et de chevreau halal\u00a0: contactez MEATELDA par téléphone, WhatsApp ou e-mail, ou envoyez une demande de commande ou de devis.", "lead": "Appelez-nous, écrivez-nous sur WhatsApp ou par e-\u2060mail — ou envoyez une demande de commande pour l'agneau ou une demande de devis pour le chevreau.", "card": "Commande ou devis", "cardLead": "Poids, adresse de livraison et date dans un seul formulaire\u00a0: demande de commande pour l'agneau, demande de devis pour le chevreau." },
+    "privacy": { "collect": "Lorsque vous nous envoyez une demande de commande ou de devis ou que vous nous contactez, nous recevons les informations que vous nous communiquez\u00a0: nom de l'entreprise et numéro de TVA (si vous les indiquez), nom du contact, adresse e-\u2060mail, numéro de téléphone et moyen de contact préféré, adresse de livraison, date de livraison souhaitée, produit et quantité, ainsi que votre message.", "sent": "Le formulaire de ce site prépare votre demande sur votre appareil\u00a0; vous nous l'envoyez vous-même par e-\u2060mail ou via WhatsApp. Nos prestataires d'hébergement et de messagerie traitent les données pour notre compte. Si vous nous contactez via WhatsApp, WhatsApp (Meta) traite vos messages selon ses propres conditions. En cas de commande, nous ne transmettons à nos fournisseurs de viande et au transporteur que les informations nécessaires à la livraison. Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires.", "social": "Si vous consultez nos pages Instagram ou Facebook, Meta y traite vos données selon ses propres conditions.", "stored": "Ce site n'utilise aucun cookie de suivi ni cookie publicitaire. Il enregistre votre choix de langue dans le stockage local de votre navigateur, afin que vous le retrouviez lors de votre prochaine visite. Le pays et le code postal saisis dans la vérification de livraison ne sont conservés que jusqu'à la fermeture de l'onglet. Vous pouvez tout effacer à tout moment dans les paramètres de votre navigateur." },
     "form": {
       "title": "Demande de commande ou de devis | MEATELDA",
       "description": "Commandez des carcasses entières d'agneau halal à partir de {min} ou demandez un devis pour du chevreau. Nous confirmons le total et la date par écrit.",
@@ -178,6 +178,33 @@
     },
     "online": "Vous payez via un lien de paiement sécurisé.",
     "code": "Code de commande"
+  },
+  "overrides": {
+    "hidden": {
+      "offer.strip": "Disponibles actuellement\u00a0: carcasses entières d'agneau et de chevreau halal.",
+      "offer.lamb.lead": "{price} le kg hors TVA éventuelle, livraison réfrigérée incluse vers les destinations confirmées. Commande minimale\u00a0: {min}.",
+      "offer.goat.lead": "Nous confirmons le prix et la disponibilité par devis\u00a0: dites-nous combien il vous en faut et où.",
+      "home.halal.body": "Toute notre viande est halal. Nous vous envoyons le certificat halal de votre lot juste après l'abattage."
+    },
+    "goatSoldOut": {
+      "offer.strip": "Disponibles actuellement\u00a0: carcasses entières d'agneau halal. Le chevreau est momentanément épuisé.",
+      "offer.hero.titleB": "Carcasses d'agneau.",
+      "offer.meta.title": "Agneau halal en gros, carcasses entières | MEATELDA",
+      "offer.meta.description": "Carcasses entières d'agneau halal à {price} le kg, livraison réfrigérée incluse vers les destinations confirmées, minimum {min}. Vidéo en direct, certificat halal.",
+      "offer.terms.0.d": "Elle s'applique aux carcasses entières d'agneau.",
+      "offer.rangeLead": "Agneau, bœuf, chèvre et dinde, en carcasses et à la découpe. Vous pouvez dès maintenant commander des carcasses entières d'agneau\u00a0; tout le reste est épuisé.",
+      "offer.goat.lead": "Le chevreau est momentanément épuisé. Les carcasses entières d'agneau halal sont disponibles dès maintenant.",
+      "offer.goat.title": "Carcasses de chevreau halal\u00a0: épuisées | MEATELDA",
+      "offer.gone.d": "Nous vendons actuellement des carcasses entières d'agneau halal.",
+      "offer.contact.description": "Carcasses entières d'agneau halal\u00a0: contactez MEATELDA par téléphone, WhatsApp ou e-mail, ou envoyez une demande de commande avec le poids, l'adresse et la date.",
+      "offer.contact.lead": "Appelez-nous, écrivez-nous sur WhatsApp ou par e-\u2060mail — ou envoyez une demande de commande.",
+      "offer.contact.card": "Formulaire de commande",
+      "offer.contact.cardLead": "Poids, adresse de livraison et date dans un seul formulaire.",
+      "offer.form.title": "Demande de commande | MEATELDA",
+      "offer.form.description": "Commandez des carcasses entières d'agneau halal à partir de {min}\u00a0: indiquez le poids et l'adresse, nous confirmons le total et la date par écrit.",
+      "delivery.faq.2.a": "Pour les carcasses entières d'agneau, la livraison dans les pays ci-dessus est incluse dans le prix. Pour les autres destinations, son coût figure dans votre devis.",
+      "delivery.faq.3.a": "Oui, {min} pour les carcasses entières d'agneau."
+    }
   },
   "species": {
     "lamb": {

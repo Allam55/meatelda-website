@@ -49,7 +49,7 @@
   ],
   "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBQCdASogACsAPtFMoE2oJCMiOrzIAQAaCWUAx+QiKmdkhgmSs+j86AJi5OEEgt/DPftIiLFgAP5UL+/w73mjikTwrx6iWySvDDbvcSvQn9xkbsk6tab1Y5TEN8fObcRu7b6xzxHLkaEz0MUYMZgq3+trT8HofVrZckFXKVYvrwSR0wtDm2H+8ehp5R2qnNAAAA=="
  },
- "partner-outside": {
+ "slaughterhouse-outside": {
   "w": 668,
   "h": 513,
   "widths": [
@@ -58,7 +58,7 @@
   ],
   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQBACdASogABkAPu1eq06ppKOiMBgMATAdiWcAAVF0XM70j8UfByDVa5Kk6VpwAAD++X1CIcJlYHJGnSr80+VPgoML5fe6gG2zTRQ5PH07TyKqQm/PGUrl8Ee0b7Tvy1Ri28nSBcdFewY5Z8gAAA=="
  },
- "partner-yard": {
+ "slaughterhouse-yard": {
   "w": 1167,
   "h": 588,
   "widths": [
@@ -159,7 +159,7 @@
   ],
   "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAAAwBQCdASogABUAPu1qq0+ppiOiMBgIATAdiWUAwzQv5kC2tft3KSuZ7OfW8anFHyrjQAD+yb5sdaH0evxYVYhtgSThAWGaNQasqPbMbAGJW3OYwalS3Ba1//zYVqJHeaTpUn3s2PTX0lTTY1oAAA=="
  },
- "partner-hall": {
+ "slaughterhouse-hall": {
   "w": 1200,
   "h": 800,
   "widths": [
@@ -169,7 +169,7 @@
   ],
   "lqip": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQBQCdASogABUAPtlcpE2oJaOiN/qoAQAbCWcAzNAblIRSIAQhtleemtCYanVybD+xpvuXAADOF8bsJzpLiDWi2mzZP4pQYCArOeGtn3P+B3V8VCtd8RHVlbNns+QdaXPj7jHz6IVbAXZSXBKZ9GqihwlYAAAA"
  },
- "partner-dock": {
+ "slaughterhouse-dock": {
   "w": 1075,
   "h": 716,
   "widths": [
@@ -179,7 +179,7 @@
   ],
   "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQBACdASogABUAPtlcok2oJaMiN/qoAQAbCWcAtsgh1u1tsjfRLKQuofIi/3oyAAD+832JnFxW1I9wAmCG+dSeh1IivDYfkqHg/8qZI0qBjlSTBUb2RGCDUgYWFYrA+1ZsTTVcwAA="
  },
- "partner-building": {
+ "slaughterhouse-building": {
   "w": 1152,
   "h": 768,
   "widths": [
@@ -189,7 +189,7 @@
   ],
   "lqip": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBQCdASogABUAPu1ip02ppaMiMAgBMB2JQBXJeBAyDWWyWHl/1JKoZRv/IEIUq0lvEQAA97HHpTHtnFU1XTIVGGLNOQpRHFtmbI/5h7VjNP1aoNtxKueTNPxaaRIwXoRpGviXBOp5UE78zS9opwOFU1txWPvJcR1z3cgfervrOXgM+Av695jbWOS1VSLQYbkg4AAA"
  },
- "partner-drive": {
+ "slaughterhouse-drive": {
   "w": 1376,
   "h": 917,
   "widths": [

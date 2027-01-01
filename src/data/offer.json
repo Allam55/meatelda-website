@@ -1,10 +1,10 @@
 {
-  "comment": "What is on sale right now, for the whole site in every language. Products listed here can be ordered; everything else is shown as sold out while everythingElse is 'sold-out'. pricePerKg null = by quote only, no price shown. deliveryIncluded = countries (two-letter codes) where the price includes refrigerated delivery; any other country gets a custom quote. sampleCertificate = path of an approved sample below src/static (for example 'docs/halal-certificate-sample.pdf'); empty = the link asks for it by WhatsApp. onlinePayment true = the site says that the advance is paid through a secure payment link. The texts are under 'offer' in src/content/*.json. To put the whole range back on sale, set everythingElse to 'available'.",
-  "everythingElse": "sold-out",
+  "comment": "What is on sale right now, for the whole site in every language. Products listed here can be ordered; soldOut true = the product stays on the site, marked as sold out, and cannot be ordered. everythingElse is about all other products and services: 'hidden' = the site does not mention them, 'sold-out' = shown and marked as sold out, 'available' = the whole range is back on sale. pricePerKg null = by quote only, no price shown. deliveryIncluded = countries (two-letter codes) where the price includes refrigerated delivery; any other country gets a custom quote. sampleCertificate = path of an approved sample below src/static (for example 'docs/halal-certificate-sample.pdf'); empty = the link asks for it by WhatsApp. onlinePayment true = the site says that the advance is paid through a secure payment link. The texts are under 'offer' in src/content/*.json; 'overrides' beside it holds the wordings for 'hidden' and for sold-out kid goat.",
+  "everythingElse": "hidden",
   "currency": "EUR",
   "products": {
     "lamb-whole-carcass": { "pricePerKg": 10.8 },
-    "goat-whole-carcass": { "pricePerKg": null }
+    "goat-whole-carcass": { "pricePerKg": null, "soldOut": true }
   },
   "services": { "wholeLamb": false, "privateLabel": false },
   "minOrderKg": 3000,

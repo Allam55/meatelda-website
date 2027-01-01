@@ -24,16 +24,17 @@ import { mkdtempSync, rmSync, existsSync, readFileSync, writeFileSync, readdirSy
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PAGES } from '../src/templates/core.mjs';
+import { sitePages } from '../src/templates/core.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
 const opt = {};
 for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) { const n = argv[i + 1]; opt[argv[i].slice(2)] = n && !n.startsWith('--') ? (i++, n) : true; }
-const site = JSON.parse(readFileSync(path.join(ROOT, 'src/data/site.json'), 'utf8'));
+const data = (f) => JSON.parse(readFileSync(path.join(ROOT, 'src/data', f), 'utf8'));
+const site = { ...data('site.json'), offer: data('offer.json') };
 const BASE = opt.base || 'http://127.0.0.1:8091';
 const LANGS = opt.langs ? opt.langs.split(',') : site.languages;
-const PGS = PAGES.filter((p) => !opt.pages || opt.pages.split(',').includes(p.key));
+const PGS = sitePages(site, data('products.json')).filter((p) => !opt.pages || opt.pages.split(',').includes(p.key));
 const WIDTHS = (opt.widths || '320,360,390,768,1024,1280,1366,1440,1536,1825,1920').split(',').map(Number); // 320: the narrowest phones, and a desktop zoomed to 400%
 const MIN_CONTRAST = +opt.contrast || 3; // below this the text is treated as unreadable (WCAG's floor for large text)
 const CHROME = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].filter(Boolean).find(existsSync);
@@ -359,7 +360,7 @@ async function main() {
       // the order form filled in: kid goat, a custom delivery quote, below the minimum, every error text at once, then a large order with its total
       if (p.key === 'quote') for (const [state, product, kg, country] of [['kid-goat', 'goat', '800', 'AT'], ['delivery-quote', 'lamb', '3000', 'AT'], ['below-minimum', 'lamb', '400', 'DE'], ['all-errors', 'lamb', '400', 'DE'], ['large-order', 'lamb', '12750.5', 'DE']]) {
         const filled = await S('Runtime.evaluate', { returnByValue: true, expression: `(() => { const f = document.querySelector('form[data-order]'); if (!f) return 'full range';
-          const r = f.querySelector('input[name="product"][value="${product}"]'); if (!r) return 'not on sale';
+          const r = f.querySelector('input[name="product"][value="${product}"]'); if (!r || r.disabled) return 'not on sale';
           r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); f.elements.country.value = '${country}'; f.elements.kg.value = '${kg}'; f.elements.kg.dispatchEvent(new Event('input', { bubbles: true }));
           const bad = ${state === 'all-errors'}; f.querySelectorAll('.field').forEach((x) => x.classList.toggle('is-invalid', bad && !!x.querySelector('.field__err'))); const sum = f.querySelector('[data-errsum]'); sum.hidden = !bad; if (bad) sum.textContent = f.querySelector('[data-calc-warn]').textContent;
           return ''; })()` });

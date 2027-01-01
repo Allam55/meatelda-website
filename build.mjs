@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { PAGES, makeCtx, layout, esc, strip, fill, isLimited, offerVars, shareImage } from './src/templates/core.mjs';
+import { PAGES, sitePages, siteTexts, makeCtx, layout, esc, strip, fill, isLimited, offerVars, shareImage } from './src/templates/core.mjs';
 import { RENDERERS, notFound } from './src/templates/pages.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -39,10 +39,13 @@ site.logo.v = crypto.createHash('sha1').update(JSON.stringify(site.logo)).digest
 site.photos = exists('src/data/photos.json') ? readJSON('src/data/photos.json') : {}; // web photos (tools/photo-build.py)
 site.video = ['mp4', 'jpg'].every((x) => exists(`src/assets/video/cold-room.${x}`)); // the video in the gallery and its first picture
 site.offer = readJSON('src/data/offer.json'); // what is on sale now, prices and order terms
-const en = readJSON('src/content/en.json');
+site.ogV = crypto.createHash('sha1').update(Buffer.concat(site.languages.map((l) => fs.readFileSync(path.join(ROOT, `src/assets/img/og/og-${isLimited(site) ? 'offer-' : ''}${l}.jpg`))))).digest('hex').slice(0, 8); // a new share picture gets a new address: Facebook keeps the old one otherwise
+const texts = (l) => siteTexts(readJSON(`src/content/${l}.json`), site); // with the texts that fit the current offer
+const en = texts('en');
 const content = {};
-for (const l of site.languages) content[l] = exists(`src/content/${l}.json`) ? readJSON(`src/content/${l}.json`) : en;
+for (const l of site.languages) content[l] = l !== 'en' && exists(`src/content/${l}.json`) ? texts(l) : en;
 checkOffer();
+const pages = sitePages(site, products), gone = PAGES.filter((p) => !pages.includes(p)); // gone: what the site does not show at the moment
 const langNames = Object.fromEntries(site.languages.map((l) => [l, (content[l].meta && content[l].meta.lang === l ? content[l].meta.nativeName : null) || { cs: 'Čeština', de: 'Deutsch', en: 'English', ar: 'العربية', it: 'Italiano', fr: 'Français', es: 'Español', tr: 'Türkçe' }[l]]));
 const untranslated = site.languages.filter((l) => !(content[l].meta && content[l].meta.lang === l));
 
@@ -63,12 +66,31 @@ fs.mkdirSync(OUT, { recursive: true });
 
 let count = 0;
 for (const lang of site.languages) {
-  for (const page of PAGES) {
+  for (const page of pages) {
     const ctx = makeCtx({ lang, content: content[lang], en, site, products, record, svgs, mode, assetVersion, page, langNames });
     const r = RENDERERS[page.key](ctx);
     const html = layout(ctx, { ...r, bodyClass: `p-${page.key}` });
     write(`${lang}/${page.slug ? page.slug + '/' : ''}index.html`, html);
     count++;
+  }
+  // The address of a page that is not shown leads on to the offer: old links, bookmarks and search results do not end at an error page
+  for (const page of gone) {
+    const ctx = makeCtx({ lang, content: content[lang], en, site, products, record, svgs, mode, assetVersion, page, langNames });
+    const to = page.key === 'wholeLamb' && ctx.hasPage('lamb') ? 'lamb' : 'home';
+    write(`${lang}/${page.slug}/index.html`, `<!doctype html>
+<html lang="${lang}" dir="${ctx.dir}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=${ctx.url(to)}">
+<title>${esc(strip(ctx.raw('meta.siteName')))}</title>
+<link rel="canonical" href="${ctx.absUrl(to)}">
+<link rel="icon" href="${ctx.rootFile('favicon.svg')}" type="image/svg+xml">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#110e0c;color:#efe7dc;font:1.1rem/1.6 system-ui,sans-serif}a{color:inherit}</style>
+</head>
+<body><p><a href="${ctx.url(to)}">${ctx.t('offer.gone.cta')}</a></p></body>
+</html>
+`);
   }
 }
 
@@ -130,6 +152,10 @@ write('assets/js/site.js', js);
 copyDir(path.join(ROOT, 'src/assets/img/brand'), path.join(OUT, 'assets/img/brand'));
 copyDir(path.join(ROOT, 'src/assets/img/og'), path.join(OUT, 'assets/img/og'));
 copyDir(path.join(ROOT, 'src/assets/img/photo'), path.join(OUT, 'assets/img/photo'));
+if (isLimited(site)) { // the pictures of the full range (trays with beef and turkey) are not published; the earlier share addresses show the current picture
+  for (const l of site.languages) fs.copyFileSync(path.join(OUT, `assets/img/og/og-offer-${l}.jpg`), path.join(OUT, `assets/img/og/og-${l}.jpg`));
+  for (const f of fs.readdirSync(path.join(OUT, 'assets/img/photo'))) if (f.startsWith('hero-trays-')) fs.rmSync(path.join(OUT, 'assets/img/photo', f));
+}
 if (exists('src/assets/video')) copyDir(path.join(ROOT, 'src/assets/video'), path.join(OUT, 'assets/video'));
 copyDir(path.join(ROOT, 'src/assets/fonts'), path.join(OUT, 'assets/fonts'));
 copyDir(path.join(ROOT, 'src/static'), OUT);
@@ -145,7 +171,7 @@ write('site.webmanifest', JSON.stringify({
 // Sitemap + robots
 const today = new Date().toISOString().slice(0, 10);
 const urls = [];
-for (const page of PAGES) for (const l of site.languages) {
+for (const page of pages) for (const l of site.languages) {
   const loc = `${site.baseUrl}/${l}/${page.slug ? page.slug + '/' : ''}`;
   const alts = site.languages.map((x) => `    <xhtml:link rel="alternate" hreflang="${x}" href="${site.baseUrl}/${x}/${page.slug ? page.slug + '/' : ''}"/>`).join('\n');
   const def = page.key === 'home' ? `${site.baseUrl}/` : `${site.baseUrl}/${site.defaultLanguage}/${page.slug}/`;
@@ -180,7 +206,7 @@ function checkOffer() {
   const o = site.offer, bad = [];
   const species = Object.fromEntries(products.species.flatMap((s) => s.items.map((it) => [it.id, s.key])));
   const at = (c, p) => p.split('.').reduce((x, k) => (x == null ? x : x[k]), c);
-  if (!['sold-out', 'available'].includes(o.everythingElse)) bad.push('everythingElse must be "sold-out" or "available"');
+  if (!['hidden', 'sold-out', 'available'].includes(o.everythingElse)) bad.push('everythingElse must be "hidden", "sold-out" or "available"');
   for (const k of ['minOrderKg', 'depositPercent']) if (!(o[k] > 0)) bad.push(`${k} is missing`);
   if (!(o.deliveryIncluded || []).length) bad.push('deliveryIncluded needs at least one country');
   for (const k of o.deliveryIncluded || []) if (!en.countries[k]) bad.push(`deliveryIncluded: unknown country "${k}"`);
@@ -188,9 +214,13 @@ function checkOffer() {
   for (const [id, p] of Object.entries(o.products || {})) {
     if (!species[id]) { bad.push(`unknown product "${id}"`); continue; }
     if (p.pricePerKg !== null && !(typeof p.pricePerKg === 'number' && p.pricePerKg > 0)) bad.push(`${id}: pricePerKg must be a number, or null for "by quote"`);
+    if ('soldOut' in p && typeof p.soldOut !== 'boolean') bad.push(`${id}: soldOut must be true or false`);
     for (const l of site.languages) for (const k of [`offer.names.${id}`, `offer.${species[id]}.title1`, `offer.form.${species[id]}.title1`]) if (!at(content[l], k)) bad.push(`${l}.json has no text ${k}`);
   }
   if (isLimited(site) && offerVars(site, 'en').price == null) bad.push('the texts quote the lamb carcass price: set lamb-whole-carcass.pricePerKg');
+  // the texts for a sold-out product exist for kid goat only; the lamb carcass is what the pages, the form and the texts are about
+  for (const [id, p] of Object.entries(o.products || {})) if (p.soldOut && id !== 'goat-whole-carcass') bad.push(`${id}: only goat-whole-carcass can be marked soldOut (there are no texts for another one)`);
+  if (!isLimited(site)) for (const [id, p] of Object.entries(o.products || {})) if (p.soldOut) bad.push(`${id}: soldOut has no effect with everythingElse "available"; use "hidden" or "sold-out", or remove soldOut`);
   // the order form knows one product per kind of animal and works out a total only for the lamb carcass
   if (isLimited(site)) {
     const ids = Object.keys(o.products || {}).filter((id) => species[id]);
@@ -207,6 +237,6 @@ function checkOffer() {
   if (bad.length) { console.error('src/data/offer.json and the site texts do not match:\n  - ' + bad.join('\n  - ')); process.exit(1); }
 }
 
-console.log(`Built ${count} pages (${site.languages.length} languages × ${PAGES.length}) + chooser + 404 → ${path.relative(ROOT, OUT)}  [assets v${assetVersion}]`);
+console.log(`Built ${count} pages (${site.languages.length} languages × ${pages.length})${gone.length ? ` + ${gone.length * site.languages.length} addresses that lead on (${gone.map((p) => p.slug).join(', ')})` : ''} + chooser + 404 → ${path.relative(ROOT, OUT)}  [assets v${assetVersion}]`);
 if (Object.keys(svgs).length < Object.keys(SVG_FILES).length) console.log('Missing illustrations:', Object.keys(SVG_FILES).filter((k) => !svgs[k]).join(', '));
 if (untranslated.length) console.log('Using English fallback for:', untranslated.join(', '));

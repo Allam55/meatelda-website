@@ -94,7 +94,7 @@
     "gallery": {
       "eyebrow": "Foto e video",
       "title": "Guardate la merce *prima di ordinare.*",
-      "lead": "Foto reali e un breve video dal nostro macello partner: le carcasse di agnello nella cella frigorifera, la sala di macellazione e l'edificio.",
+      "lead": "Foto reali e un breve video dal macello: le carcasse di agnello nella cella frigorifera, la sala di macellazione e l'edificio.",
       "video": "Un giro nella cella frigorifera",
       "play": "Riproduci il video",
       "open": "Ingrandisci la foto",
@@ -116,12 +116,12 @@
         "wrapped-close": "Il telo bianco visto da vicino",
         "fresh-row": "Carcasse di agnello nella sala di macellazione",
         "fresh-close": "Carcasse senza telo, viste da vicino",
-        "partner-hall": "La sala di macellazione con le guidovie",
-        "partner-dock": "L'edificio con la baia di carico",
-        "partner-building": "L'edificio visto di lato",
-        "partner-drive": "Il viale d'accesso al macello",
-        "partner-outside": "Il nostro macello partner dall'esterno",
-        "partner-yard": "Il piazzale del macello"
+        "slaughterhouse-hall": "La sala di macellazione con le guidovie",
+        "slaughterhouse-dock": "L'edificio con la baia di carico",
+        "slaughterhouse-building": "L'edificio visto di lato",
+        "slaughterhouse-drive": "Il viale d'accesso al macello",
+        "slaughterhouse-outside": "Il macello dall'esterno",
+        "slaughterhouse-yard": "Il piazzale del macello"
       }
     },
     "meta": { "title": "Carcasse di agnello e capretto halal all'ingrosso | MEATELDA", "description": "Carcasse intere di agnello halal a {price} al kg, consegna refrigerata inclusa verso le destinazioni confermate, minimo {min}. Capretto su preventivo." },
@@ -130,9 +130,9 @@
     "lamb": { "title": "Carcasse di agnello halal all'ingrosso | MEATELDA", "description": "Carcasse intere di agnello halal a {price} al kg più eventuale IVA, consegna refrigerata inclusa verso le destinazioni confermate. Minimo {min}.", "title1": "Agnello halal, *in carcasse intere.*", "lead": "{price} al kg più eventuale IVA, con consegna refrigerata inclusa verso le destinazioni confermate. Ordine minimo {min}. Mezzene, tagli, frattaglie e ossa sono al momento esauriti." },
     "goat": { "title": "Carcasse di capretto halal all'ingrosso | MEATELDA", "description": "Carcasse intere di capretto halal all'ingrosso. Indicate quantità, codice postale e data: confermiamo prezzo e disponibilità nel preventivo.", "title1": "Capretto halal, *in carcasse intere.*", "lead": "Confermiamo prezzo e disponibilità nel preventivo: diteci quanto vi serve e dove. Mezzene, tagli, frattaglie e ossa sono al momento esauriti.", "listLead": "Ora potete richiedere un preventivo per la carcassa intera. Tutto ciò che è indicato come “Esaurito” al momento non è disponibile.", "terms": [{ "t": "La quantità che vi serve", "d": "Diteci semplicemente quanti chilogrammi vi servono, dove e quando." }, { "t": "Prezzo su preventivo", "d": "Confermiamo prezzo e disponibilità nel preventivo. Non pagate nulla prima di accettarlo." }, { "t": "Consegna nel preventivo", "d": "Il costo della consegna al vostro indirizzo è indicato nel preventivo." }] },
     "listLead": "Ora potete ordinare la carcassa intera. Tutto ciò che è indicato come “Esaurito” al momento non è disponibile.",
-    "gone": { "d": "Al momento vendiamo carcasse intere di agnello e capretto halal.", "meta": "{name}: esaurito.", "cta": "Vedi l'offerta attuale" },
+    "gone": { "d": "Al momento vendiamo carcasse intere di agnello e capretto halal.", "meta": "{name}: scorte esaurite.", "cta": "Vedi l'offerta attuale" },
     "contact": { "description": "Carcasse intere di agnello e capretto halal: contattateci per telefono, WhatsApp o email, o inviate una richiesta d'ordine o di preventivo.", "lead": "Chiamateci, scriveteci su WhatsApp o via email — oppure inviate una richiesta d'ordine per l'agnello o di preventivo per il capretto.", "card": "Ordine o preventivo", "cardLead": "Peso, indirizzo di consegna e data in un unico modulo: richiesta d'ordine per l'agnello, di preventivo per il capretto." },
-    "privacy": { "collect": "Quando inviate una richiesta d'ordine o di preventivo o ci contattate, riceviamo i dati che ci fornite: ragione sociale e partita IVA (se le indicate), nome del referente, indirizzo email, numero di telefono e modalità di contatto preferita, indirizzo di consegna, data di consegna preferita, prodotto e quantità, e il vostro messaggio.", "sent": "Il modulo di questo sito prepara la richiesta sul vostro dispositivo; siete voi a inviarcela via email o WhatsApp. I nostri fornitori di hosting e di posta elettronica trattano i dati per nostro conto. Se ci contattate tramite WhatsApp, WhatsApp (Meta) tratta i vostri messaggi secondo i propri termini. In caso di ordine, comunichiamo ai nostri fornitori di carne e al trasportatore solo i dati necessari per la consegna. Non vendiamo i vostri dati né li utilizziamo a fini pubblicitari.", "stored": "Questo sito non utilizza cookie di tracciamento o pubblicitari. Salva la lingua scelta nella memoria locale del browser, così da ritrovarla quando tornate. Il paese e il codice postale inseriti nella verifica della consegna restano salvati solo fino alla chiusura della scheda. Potete cancellare tutto in qualsiasi momento dalle impostazioni del browser." },
+    "privacy": { "collect": "Quando inviate una richiesta d'ordine o di preventivo o ci contattate, riceviamo i dati che ci fornite: ragione sociale e partita IVA (se le indicate), nome del referente, indirizzo email, numero di telefono e modalità di contatto preferita, indirizzo di consegna, data di consegna preferita, prodotto e quantità, e il vostro messaggio.", "sent": "Il modulo di questo sito prepara la richiesta sul vostro dispositivo; siete voi a inviarcela via email o WhatsApp. I nostri fornitori di hosting e di posta elettronica trattano i dati per nostro conto. Se ci contattate tramite WhatsApp, WhatsApp (Meta) tratta i vostri messaggi secondo i propri termini. In caso di ordine, comunichiamo ai nostri fornitori di carne e al trasportatore solo i dati necessari per la consegna. Non vendiamo i vostri dati né li utilizziamo a fini pubblicitari.", "social": "Se visitate le nostre pagine su Instagram o Facebook, Meta tratta i vostri dati secondo i propri termini.", "stored": "Questo sito non utilizza cookie di tracciamento o pubblicitari. Salva la lingua scelta nella memoria locale del browser, così da ritrovarla quando tornate. Il paese e il codice postale inseriti nella verifica della consegna restano salvati solo fino alla chiusura della scheda. Potete cancellare tutto in qualsiasi momento dalle impostazioni del browser." },
     "form": {
       "title": "Richiesta d'ordine o di preventivo | MEATELDA",
       "description": "Carcasse intere di agnello halal, minimo {min}, o preventivo per il capretto: indicate peso e indirizzo, confermiamo totale e data per iscritto.",
@@ -178,6 +178,33 @@
     },
     "online": "Pagate tramite un link di pagamento sicuro.",
     "code": "Codice ordine"
+  },
+  "overrides": {
+    "hidden": {
+      "offer.strip": "Disponibili ora: carcasse intere di agnello e capretto halal.",
+      "offer.lamb.lead": "{price} al kg più eventuale IVA, con consegna refrigerata inclusa verso le destinazioni confermate. Ordine minimo {min}.",
+      "offer.goat.lead": "Confermiamo prezzo e disponibilità nel preventivo: diteci quanto vi serve e dove.",
+      "home.halal.body": "Tutta la nostra carne è halal. Vi inviamo il certificato halal del vostro lotto subito dopo la macellazione."
+    },
+    "goatSoldOut": {
+      "offer.strip": "Disponibili ora: carcasse intere di agnello halal. Il capretto è al momento esaurito.",
+      "offer.hero.titleB": "Carcasse di agnello.",
+      "offer.meta.title": "Agnello halal all'ingrosso, in carcasse intere | MEATELDA",
+      "offer.meta.description": "Carcasse intere di agnello halal a {price} al kg, consegna refrigerata inclusa verso le destinazioni confermate, minimo {min}. Video in diretta e certificato halal.",
+      "offer.terms.0.d": "Vale per le carcasse intere di agnello.",
+      "offer.rangeLead": "Agnello, manzo, capra e tacchino, in carcasse e in tagli. Ora potete ordinare carcasse intere di agnello; tutto il resto è esaurito.",
+      "offer.goat.lead": "Il capretto è al momento esaurito. Le carcasse intere di agnello halal sono disponibili ora.",
+      "offer.goat.title": "Carcasse intere di capretto halal: esaurite | MEATELDA",
+      "offer.gone.d": "Al momento vendiamo carcasse intere di agnello halal.",
+      "offer.contact.description": "Carcasse intere di agnello halal: contattateci per telefono, WhatsApp o email, o inviate una richiesta d'ordine con peso, indirizzo di consegna e data.",
+      "offer.contact.lead": "Chiamateci, scriveteci su WhatsApp o via email — oppure inviate una richiesta d'ordine.",
+      "offer.contact.card": "Modulo d'ordine",
+      "offer.contact.cardLead": "Peso, indirizzo di consegna e data in un unico modulo.",
+      "offer.form.title": "Richiesta d'ordine | MEATELDA",
+      "offer.form.description": "Carcasse intere di agnello halal, minimo {min}: indicate peso e indirizzo di consegna, confermiamo totale e data per iscritto.",
+      "delivery.faq.2.a": "Per le carcasse intere di agnello, la consegna nei paesi indicati sopra è inclusa nel prezzo. Per le altre destinazioni trovate il costo nel preventivo.",
+      "delivery.faq.3.a": "Sì, {min} per le carcasse intere di agnello."
+    }
   },
   "species": {
     "lamb": { "name": "Agnello", "halalName": "Agnello halal", "lower": "agnello" },
@@ -340,7 +367,7 @@
     },
     "halal": {
       "eyebrow": "Halal",
-      "title": "Halal. *Dichiarato con chiarezza, documentato a dovere.*",
+      "title": "Halal. *Dichiarato con chiarezza, documentato a\u00a0dovere.*",
       "body": "Tutti i prodotti che forniamo sono halal — agnello, manzo, capra e tacchino. Vi inviamo il certificato halal del vostro lotto subito dopo la macellazione.",
       "points": ["Tutti i prodotti sono halal", "Certificato halal per ogni lotto", "Video privato in diretta durante la macellazione"]
     },
