@@ -170,7 +170,7 @@
       "errMin": "La commande minimale est de {min}. Indiquez au moins {min}.",
       "errKg": "Indiquez le poids en kilogrammes.",
       "errDate": "Choisissez une date à partir d'aujourd'hui.",
-      "noJs": "Le formulaire de commande nécessite JavaScript. Envoyez-nous le produit, le poids, l'adresse de livraison et la date souhaitée par WhatsApp ({whatsapp}) ou par e-\u2060mail ({email}), ou appelez-nous au {phone}.",
+      "noJs": "Le formulaire de commande nécessite JavaScript. Indiquez-nous le produit, le poids, l'adresse de livraison et la date souhaitée par WhatsApp ({whatsapp}) ou par e-\u2060mail ({email}), ou appelez-nous au {phone}.",
       "vat": "Numéro de TVA",
       "ifAny": "le cas échéant",
       "street": "Rue et numéro"

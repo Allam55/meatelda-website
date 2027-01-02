@@ -170,7 +170,7 @@
       "errMin": "The minimum order is {min}. Please enter {min} or more.",
       "errKg": "Please enter the weight in kilograms.",
       "errDate": "Please choose a date from today onwards.",
-      "noJs": "The order form needs JavaScript. Please send us the product, weight, delivery address and preferred date by WhatsApp ({whatsapp}) or email ({email}), or call {phone}.",
+      "noJs": "The order form needs JavaScript. Please tell us the product, weight, delivery address and preferred date by WhatsApp ({whatsapp}) or email ({email}), or call {phone}.",
       "vat": "VAT number",
       "ifAny": "if applicable",
       "street": "Street and number"

@@ -169,7 +169,7 @@
       "errMin": "Minimum sipariş {min}. Lütfen en az {min} girin.",
       "errKg": "Lütfen ağırlığı kilogram olarak girin.",
       "errDate": "Lütfen bugün veya sonrası için bir tarih seçin.",
-      "noJs": "Sipariş formu için JavaScript gereklidir. Lütfen ürünü, ağırlığı, teslimat adresini ve istediğiniz tarihi WhatsApp ({whatsapp}) veya e-posta ({email}) ile gönderin ya da {phone} numarasını arayın.",
+      "noJs": "Sipariş formu için JavaScript gereklidir. Lütfen ürünü, ağırlığı, teslimat adresini ve istediğiniz tarihi WhatsApp ({whatsapp}) veya e-posta ({email}) ile bize bildirin ya da {phone} numarasını arayın.",
       "vat": "KDV numarası",
       "ifAny": "varsa",
       "street": "Cadde/sokak ve numara"

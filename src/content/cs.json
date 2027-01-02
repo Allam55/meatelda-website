@@ -169,7 +169,7 @@
       "errMin": "Minimální objednávka je {min}. Zadejte prosím alespoň {min}.",
       "errKg": "Zadejte prosím hmotnost v kilogramech.",
       "errDate": "Vyberte prosím dnešní nebo pozdější datum.",
-      "noJs": "Objednávkový formulář vyžaduje JavaScript. Pošlete nám prosím produkt, hmotnost, doručovací adresu a požadovaný termín přes WhatsApp ({whatsapp}) nebo e-mailem ({email}), případně zavolejte na {phone}.",
+      "noJs": "Objednávkový formulář vyžaduje JavaScript. Napište nám prosím produkt, hmotnost, doručovací adresu a požadovaný termín přes WhatsApp ({whatsapp}) nebo e-mailem ({email}), případně zavolejte na {phone}.",
       "vat": "DIČ",
       "ifAny": "pokud ho máte",
       "street": "Ulice a číslo"

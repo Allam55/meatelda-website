@@ -169,7 +169,7 @@
       "errMin": "El pedido mínimo es de {min}. Indique al menos {min}.",
       "errKg": "Indique el peso en kilogramos.",
       "errDate": "Elija una fecha a partir de hoy.",
-      "noJs": "El formulario de pedido necesita JavaScript. Envíenos el producto, el peso, la dirección de entrega y la fecha deseada por WhatsApp ({whatsapp}) o por correo electrónico ({email}), o llámenos al {phone}.",
+      "noJs": "El formulario de pedido necesita JavaScript. Indíquenos el producto, el peso, la dirección de entrega y la fecha deseada por WhatsApp ({whatsapp}) o por correo electrónico ({email}), o llámenos al {phone}.",
       "vat": "NIF-IVA",
       "ifAny": "si procede",
       "street": "Calle y número"

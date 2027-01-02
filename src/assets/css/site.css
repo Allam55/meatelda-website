@@ -1294,6 +1294,7 @@ input, select, textarea { max-width: 100%; min-width: 0; }
 /* long button labels wrap onto two centred lines on narrow phones instead of running off-screen */
 @media (max-width: 480px) {
   .btn { white-space: normal; text-align: center; text-wrap: balance; max-width: 100%; }
+  .form__submit .btn, .offer__go .btn, .btn--block { padding-inline: 0.75rem; } /* they fill the width anyway: room for the label on one line, with the arrow right behind it */
   .actions { flex-wrap: wrap; }
   .actions > .btn { flex: 1 1 100%; }
   .record { padding-inline: 1.1rem; margin-inline: 0; } /* the card is a <figure>: on phones it drops the default 40px side margins and uses the full width */
@@ -1301,3 +1302,4 @@ input, select, textarea { max-width: 100%; min-width: 0; }
   .record td.c-share { width: auto; }
   .record th { letter-spacing: 0.06em; }
 }
+@media (max-width: 352px) { .form__submit .btn, .offer__go .btn, .btn--block { padding-inline: 0.5rem; font-size: 0.9rem; } }
